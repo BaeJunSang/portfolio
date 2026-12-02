@@ -1,7 +1,9 @@
 // 사용법: node test.js
 const assert = require("assert");
 const { validate } = require("./check.js");
+const { esc, splitFeatured, filterByCategory, neighbors, wipePercent } = require("./main.js");
 
+// --- validate ---
 const ok = {
   id: "x", title: "t", year: 2025, category: "web", featured: true,
   summary: "s", role: "r", duration: "d", team: "1인", tools: ["a"],
@@ -18,5 +20,24 @@ assert.ok(validate(three, () => false).some(e => e.includes("파일 없음")));
 assert.ok(validate([{ ...ok, images: { final: "f.png" } }, three[1], three[2]], yes).some(e => e.includes("sketch")));
 assert.ok(validate([{ ...ok, title: "" }, three[1], three[2]], yes).some(e => e.includes("title")));
 assert.ok(validate([{ ...ok, category: "etc" }, three[1], three[2]], yes).some(e => e.includes("category")));
+
+// --- main.js helpers ---
+const list = [
+  { id: "a", featured: true, category: "web" },
+  { id: "b", featured: false, category: "game" },
+  { id: "c", featured: false, category: "web" },
+];
+assert.deepStrictEqual(splitFeatured(list).featured.map(p => p.id), ["a"]);
+assert.deepStrictEqual(splitFeatured(list).rest.map(p => p.id), ["b", "c"]);
+assert.deepStrictEqual(filterByCategory(list, "web").map(p => p.id), ["a", "c"]);
+assert.strictEqual(filterByCategory(list, "all").length, 3);
+assert.strictEqual(neighbors(list, "a").prev.id, "c");
+assert.strictEqual(neighbors(list, "a").next.id, "b");
+assert.strictEqual(neighbors(list, "zzz"), null);
+assert.strictEqual(wipePercent(150, 100, 200), 25);
+assert.strictEqual(wipePercent(0, 100, 200), 0);
+assert.strictEqual(wipePercent(999, 100, 200), 100);
+assert.strictEqual(esc('<a href="x">'), "&lt;a href=&quot;x&quot;&gt;");
+assert.strictEqual(esc(undefined), "");
 
 console.log("test OK");
