@@ -66,7 +66,7 @@ const PROJECTS = [
       },
     ],
     result:
-      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 노트가 몰리는 고밀도 구간의 프레임 저하는 이펙트 구조와 렌더링 순서를 다시 설계해 잡았다.",
+      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 기획·그래픽·개발·배포를 한 사람이 처음부터 끝까지 맡았다.",
     images: {
       sketch: "assets/rhythm-game/sketch.webp",
       final: "assets/rhythm-game/final.webp",
