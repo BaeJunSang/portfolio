@@ -137,3 +137,30 @@ a { color: inherit; }
 .pager a { max-width: 45%; text-decoration: none; font-weight: 600; }
 .pager span { display: block; font: 12px var(--mono); color: var(--graphite); }
 .pager-next { text-align: right; }
+
+/* PDF */
+@page { size: A4; margin: 14mm; }
+.pdf { max-width: calc(210mm + 2 * var(--gutter)); margin: 0 auto; padding: 24px var(--gutter); }
+.pdf-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.sheet { min-height: 297mm; margin-bottom: 24px; padding: 14mm; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.sheet h1 { margin: 16mm 0 8px; font-size: 40px; line-height: 1.15; letter-spacing: -0.03em; }
+.sheet-title { margin: 4px 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -0.02em; }
+.sheet h3 { margin: 20px 0 4px; font-size: 14px; }
+.sheet p { margin: 0; font-size: 13px; }
+.sheet .lead { margin-bottom: 16px; font-size: 15px; }
+.sheet img, .sheet .img-missing { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; }
+.sheet .facts { margin: 16px 0; font-size: 13px; }
+.cover-name { margin: 0 0 24px !important; font-size: 18px !important; font-weight: 600; }
+.cover-contact { margin-top: 24px !important; font-family: var(--mono); }
+.table-wrap { overflow-x: auto; }
+.pdf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.pdf-table th, .pdf-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pdf-table th { font: 500 11px var(--mono); color: var(--graphite); }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+  .pdf-toolbar { display: none; }
+  .pdf { max-width: none; padding: 0; }
+  .sheet { min-height: auto; margin: 0; padding: 0; box-shadow: none; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}

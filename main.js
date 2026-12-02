@@ -180,6 +180,37 @@ function renderProject() {
   initWipe(main.querySelector(".wipe"), false);
 }
 
+function renderPdf() {
+  const { featured, rest } = splitFeatured(PROJECTS);
+  document.title = `${SITE.name} 포트폴리오`;
+  document.querySelector(".pdf-sheets").innerHTML = `
+    <section class="sheet">
+      <p class="eyebrow">${esc(SITE.role)}</p>
+      <h1 class="headline">${esc(SITE.headline)}</h1>
+      <p class="cover-name">${esc(SITE.name)}</p>
+      <p>${esc(SITE.intro)}</p>
+      <p class="cover-contact">${esc(SITE.email)}<br>${esc(SITE.url)}</p>
+    </section>
+    ${featured.map(p => `<section class="sheet">
+      <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
+      <h2 class="sheet-title">${esc(p.title)}</h2>
+      <p class="lead">${esc(p.summary)}</p>
+      <img src="${esc(p.images.final)}" alt="${esc(p.title)} 완성 화면">
+      ${factsHTML(p)}
+      <h3>기획 의도</h3><p>${esc(p.intent)}</p>
+      <h3>결과</h3><p>${esc(p.result)}</p>
+    </section>`).join("")}
+    ${rest.length ? `<section class="sheet">
+      <h2 class="sheet-title">그 밖의 작업</h2>
+      <div class="table-wrap"><table class="pdf-table">
+        <thead><tr><th>연도</th><th>작업</th><th>분류</th><th>소개</th></tr></thead>
+        <tbody>${rest.map(p => `<tr><td>${esc(p.year)}</td><td>${esc(p.title)}</td><td>${CATEGORY_LABEL[p.category]}</td><td>${esc(p.summary)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      <p class="cover-contact">전체 케이스 스터디: ${esc(SITE.url)}</p>
+    </section>` : ""}`;
+  document.querySelector(".print-btn").addEventListener("click", () => print());
+}
+
 // --- boot ---
 if (typeof document !== "undefined") {
   document.addEventListener("error", onImageError, true);
