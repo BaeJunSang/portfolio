@@ -285,7 +285,8 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .sheet-cols h3:first-child { margin-top: 0; }
 .sheet p { margin: 0; }
 .sheet .pairs { font-size: 9.5pt; }
-.sheet-url { margin-top: 10mm !important; font-family: var(--mono); font-size: 8pt; color: var(--ink-2); }
+.sheet-url { margin-top: 10mm !important; font-size: 8pt; color: var(--ink-2); }
+.sheet-url span { font-family: var(--mono); }
 .sheet-title { display: flex; align-items: flex-end; gap: .35em; margin: 0 0 3mm; font-size: 24pt; line-height: 1.1; letter-spacing: -0.03em; }
 .sheet-lead { margin-bottom: 6mm !important; font-size: 11pt; color: var(--ink-2); }
 .sheet-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3mm; }

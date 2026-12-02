@@ -304,7 +304,7 @@ function renderPdf() {
   // 주소를 비워 두면 배포된 주소(로컬이 아닐 때)를 대신 쓴다
   const deployed = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
   const url = SITE.url || (deployed ? new URL(".", location.href).href : "");
-  const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 ${esc(url)}</p>` : "";
+  const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 <span>${esc(url)}</span></p>` : "";
   document.title = `${SITE.name} 포트폴리오`;
   document.querySelector(".pdf-sheets").innerHTML = `
     <section class="sheet">
