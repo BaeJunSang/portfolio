@@ -2,87 +2,275 @@
 // - 배열 순서가 곧 노출 순서다. featured: true는 정확히 3개, 그중 첫 번째가 히어로다(images.sketch 필수).
 // - category: "web" | "exhibition" | "game"
 // - 수정한 뒤에는 node check.js 로 검사한다.
+// - "(확인 필요)"가 붙은 문장은 아직 본인 확인 전인 초안이다.
 const SITE = {
-  name: "홍길동",
+  name: "배준상",
   role: "인터랙티브 콘텐츠 기획·제작",
   headline: "기획부터 구현까지,\n혼자 끝냅니다.",
   intro: "웹, 전시, 게임을 오가며 사람이 직접 만지고 반응하는 콘텐츠를 기획하고 만듭니다.",
-  email: "hello@example.com",
+  email: "tkstka4242@gmail.com",
   url: "https://username.github.io/portfolio",
 };
 
-const SAMPLE = { sketch: "assets/_sample/sketch.svg", final: "assets/_sample/final.svg" };
-
 const PROJECTS = [
   {
-    id: "sample-web",
-    title: "샘플 — 스크롤 스토리 프로모션",
+    id: "rhythm-game",
+    title: "자작 리듬게임",
     year: 2025,
-    category: "web",
-    featured: true,
-    summary: "스크롤에 따라 제품 이야기가 펼쳐지는 프로모션 페이지",
-    role: "기획·디자인·개발 전담",
-    duration: "2025.03–2025.05, 10주",
-    team: "1인",
-    tools: ["Figma", "JavaScript", "GSAP"],
-    intent: "제품 설명을 읽게 만드는 대신 스크롤로 직접 경험하게 만들고 싶었다.",
-    process: [
-      { text: "스토리보드로 장면 12개를 나누고 스크롤 구간을 배정했다.", image: SAMPLE.sketch },
-      { text: "프로토타입으로 스크롤 속도와 장면 전환 타이밍을 맞췄다.", image: SAMPLE.final },
-    ],
-    result: "평균 체류 시간 2분 40초, 기존 페이지 대비 3배.",
-    images: { ...SAMPLE, gallery: [] },
-    links: { live: "", video: "" },
-  },
-  {
-    id: "sample-exhibition",
-    title: "샘플 — 반응형 빛 설치 작품",
-    year: 2024,
-    category: "exhibition",
-    featured: true,
-    summary: "관람객의 움직임에 따라 빛의 흐름이 바뀌는 설치 작품",
-    role: "기획·인터랙션 개발",
-    duration: "2024.08–2024.10, 8주",
-    team: "3인 중 기획·개발",
-    tools: ["TouchDesigner", "Kinect", "Arduino"],
-    intent: "관람객이 작품 앞에서 머무는 시간을 늘리는 것이 목표였다.",
-    process: [{ text: "센서 위치를 세 번 바꿔 가며 반응 범위를 조정했다." }],
-    result: "전시 기간 2주, 관람객 약 4,000명.",
-    images: { ...SAMPLE, gallery: [] },
-    links: { live: "", video: "" },
-  },
-  {
-    id: "sample-game",
-    title: "샘플 — 실시간 3D 체험 게임",
-    year: 2024,
     category: "game",
     featured: true,
-    summary: "브랜드 공간을 걸어 다니며 탐험하는 3D 체험",
-    role: "기획·레벨 디자인·구현",
-    duration: "2024.01–2024.04, 14주",
+    summary: "기획·그래픽·엔지니어링을 혼자 맡아 스토브 인디 프로토타입으로 등재한 건반형 리듬게임",
+    role: "기획·그래픽·개발·배포 전담",
+    duration: "2025.09–2025.12 (가상현실콘텐츠 기말 과제)",
     team: "1인",
-    tools: ["Unreal Engine", "Blender"],
-    intent: "공간을 설명하는 대신 직접 걸어 보게 하고 싶었다.",
-    process: [{ text: "블록아웃으로 동선을 먼저 확정한 뒤 에셋을 입혔다." }],
-    result: "행사 부스에서 체험자 600명, 평균 플레이 6분.",
-    images: { final: SAMPLE.final, gallery: [] },
+    tools: ["Unreal Engine", "C++", "osu! 에디터"],
+    intent:
+      "DEEMO, CHUNITHM 같은 건반형 리듬게임을 직접 만들어 보는 것이 출발점이었다. 리듬게임은 노트와 이펙트가 한꺼번에 몰리는 구간에서 프레임이 떨어지면 판정 자체를 믿을 수 없게 된다. 화려한 연출을 유지하면서도 그 구간에서 끊기지 않는 게임을 목표로 했다.",
+    process: [
+      { text: "DEEMO, CHUNITHM의 노트 디자인과 판정 UI를 분석해 레인 구조와 화면 구성을 정했다." },
+      {
+        text: "osu! 에디터로 만든 .osu 채보를 언리얼에서 바로 읽어 노트 데이터로 바꾸는 C++ 모듈(MyMapLoader)을 만들었다. 롱 노트 종료 시점을 읽지 못하면 최소 길이를 보장하도록 예외 처리를 넣었다.",
+      },
+      {
+        text: "블루프린트로 입력마다 Perfect·Great·Good·Miss 판정을 정하고, 정해진 좌표 안의 입력만 인정하도록 했다. 일반 노트와 롱 노트는 액터를 나눠 처리했다.",
+        image: "assets/rhythm-game/sketch.webp",
+      },
+      {
+        text: "채보에서 불러온 곡을 직접 플레이하며 판정 문구, 콤보, 정확도 표시가 맞는지 확인했다. 정확도는 100%에서 깎이는 대신 판정이 쌓일수록 올라가게 연출했다.",
+        image: "assets/rhythm-game/final.webp",
+      },
+      {
+        text: "고밀도 패턴 구간에서 렌더링 병목으로 프레임이 떨어졌다. 시각 완성도는 유지한 채 이펙트 구조와 렌더링 순서를 다시 설계해 해결했다.",
+      },
+    ],
+    result:
+      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 그래픽은 보이기 전에 먼저 안정적으로 실행되어야 한다는 기준을 이 작업에서 얻었다.",
+    images: {
+      sketch: "assets/rhythm-game/sketch.webp",
+      final: "assets/rhythm-game/final.webp",
+      gallery: ["assets/rhythm-game/stove.webp"],
+    },
+    links: { live: "https://store.onstove.com/ko/games/103447", video: "" },
+  },
+  {
+    id: "media-facade-2026",
+    title: "공항으로 간 학생회",
+    year: 2026,
+    category: "exhibition",
+    featured: true,
+    summary: "총학생회를 비행기 기장에 빗대 지성관 외벽에 투사하도록 만든 축제 미디어파사드 3D 영상",
+    role: "팀장 · 기획 · 스토리보드 · 캐릭터 모델링 · 영상 총괄",
+    duration: "2026.04–2026.05",
+    team: "15인 중 팀장",
+    tools: ["Unreal Engine", "Blender", "Photoshop", "Premiere Pro", "After Effects"],
+    intent:
+      "\"대학 생활이라는 비행에서 총학생회가 기장이 되어 학우들을 목적지까지 안전하게 이끌겠다\"는 메시지를 2580×1080 건물 외벽 한 면에 담는 것이 과제였다. 관람객이 계단을 내려오며 가려져 있던 외벽이 점점 드러나는 현장 구조까지 연출에 끌어들이고자 했다.",
+    process: [
+      {
+        text: "수하물 레인에서 출발해 기내를 지나 구름 위로 날아오르고, 입국 스탬프로 끝나는 5단계 스토리보드를 짰다. 무채색을 빼고 골든아워 색감으로 톤을 맞췄다.",
+        image: "assets/media-facade-2026/baggage.webp",
+      },
+      {
+        text: "외벽을 실측해 보니 화면 전체를 쏘면 창문으로 빛이 새고 앞의 나뭇가지에 그림이 걸렸다. 전체 투사를 접고, 창문은 검은 면으로 막고, 창 사이 기둥을 비행기 창틀처럼 보이게 하는 구성으로 바꿨다. 글자와 로고는 가지에 가리지 않는 위쪽 가운데에 모았다.",
+        image: "assets/media-facade-2026/sketch.webp",
+      },
+      {
+        text: "기내와 바깥, 골든아워와 밤 사이의 끊김은 피사계 심도로 만든 눈 깜빡임 효과와 나이아가라 파티클 구름 전환으로 이었다.",
+        image: "assets/media-facade-2026/windows.webp",
+      },
+      {
+        text: "15명을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었다. 팀원 대부분이 1학년이어서, 팀이 만든 모델과 장면을 바탕으로 후반 작업에 AI를 함께 썼다(스토리보드 이미지 생성, 영상 일부).",
+      },
+      {
+        text: "BGM이 화면보다 먼저 들리도록 스피커를 배치하고, 도입부터 메인 관람까지 4단계 관람 동선을 설계했다.",
+      },
+    ],
+    result:
+      "영상은 완성했지만 지원팀의 출력 장비 확보가 무산돼 현장 송출은 하지 못했다. 업무가 팀장에게 몰렸던 경험에서 업무 분배와 사전 리스크 관리의 중요성을 배웠다.",
+    images: {
+      sketch: "assets/media-facade-2026/sketch.webp",
+      final: "assets/media-facade-2026/final.webp",
+      gallery: [
+        "assets/media-facade-2026/cabin.webp",
+        "assets/media-facade-2026/props.webp",
+        "assets/media-facade-2026/flight.webp",
+      ],
+    },
     links: { live: "", video: "" },
   },
   {
-    id: "sample-archive",
-    title: "샘플 — 웹 미니게임",
-    year: 2023,
-    category: "web",
+    id: "honjae",
+    title: "혼재 (HONJAE)",
+    year: 2026,
+    category: "game",
+    featured: true,
+    summary: "한 몸에 세 세계의 자아가 겹친 사람들이 3 대 3으로 거점을 차지하는 대전 게임. 맵 3종 레벨 디자인 전담",
+    role: "팀장 · 레벨 디자이너 (맵 3종 디자인 전담, 3D 모델링)",
+    duration: "2026.03–2026.11 (졸업 전시 2026.11.26–29)",
+    team: "4인 중 팀장 (팀 OFF LIMITS)",
+    tools: ["Unreal Engine", "Blender", "Tripo", "Meshy"],
+    intent:
+      "\"익숙한 FPS 전투 속에서 갑자기 내가 다른 사람이 되는 경험\"이 핵심이다. 캐릭터가 세계마다 모습과 능력을 바꾸므로, 맵도 세계마다 하나씩 그 세계의 분위기와 구조에 맞춰 설계해야 했다. 전시는 지스타나 AGF 같은 게임 행사에 온 것처럼 느끼게 만들고자 했다.",
+    process: [
+      {
+        text: "아이디어 워크숍, RMIT 학생들과의 글로벌 워크숍, 두 번의 발표 피드백을 거치며 '마키나' 전쟁 뒤 한 사람 안에 세 세계의 자아가 겹쳐 깨어나는 세계관을 다듬었다.",
+      },
+      {
+        text: "동선 도면: 넥서스 맵의 중앙 거점과 양쪽 진입로를 먼저 배치했다.",
+        image: "assets/honjae/sketch.webp",
+      },
+      {
+        text: "블록아웃: 구역 사이 높이와 거리를 확인했다. 이 단계부터 고친 것은 대부분 맵 규모와 캐릭터 스킬 균형이었다.",
+        image: "assets/honjae/blockout.webp",
+      },
+      {
+        text: "아트 패스: 양쪽 계단이 중앙 거점으로 모이고 바깥은 옥상으로 둘러싸인 보랏빛 밤의 도시로 완성했다.",
+        image: "assets/honjae/final.webp",
+      },
+      {
+        text: "같은 과정으로 하늘이 무너지는 한낮의 거리 '아스트라'와 구름 위에 떠 있는 섬 '수에르'를 만들었다. 세 세계는 힘이 어디서 나오는지로 나뉘고, 맵마다 그 세계에 맞는 분위기를 입혔다.",
+        image: "assets/honjae/astra.webp",
+      },
+      {
+        text: "캐릭터 6명의 세계별 모습 18폼을 원화·포즈 시트 → Tripo 모델 생성 → Blender 리깅 → 언리얼 애니메이션 순서로 옮겼다. AI 생성 결과를 그대로 쓰는 안은 얼굴과 비율이 컨셉 아트와 달라 접고, 캐릭터마다 얼굴과 키 비율을 다시 맞췄다.",
+        image: "assets/honjae/characters.webp",
+      },
+      {
+        text: "전시장은 프롤로그 영상, 굿즈, 10~15분 플레이, 굿즈 이벤트 순으로 동선을 짰다. 기다리는 관람객이 앞사람 화면을 보며 게임을 익히도록 시연대를 열린 구조로 두었다.",
+      },
+      {
+        text: "전시장에서는 PC 6대를 유선 LAN으로 묶어 관람객 6명이 3 대 3으로 붙고, 방장 PC가 옵저버 화면을 TV로 송출하도록 구성했다.",
+        image: "assets/honjae/play-nexus.webp",
+      },
+    ],
+    result:
+      "2026년 11월 26일부터 29일까지 졸업 전시에서 관람객이 세 맵을 오가며 3 대 3 대전을 직접 플레이했다. 넥서스, 아스트라, 수에르 맵 3종의 레벨 디자인을 모두 맡아 실제 플레이 가능한 상태까지 완성했다.",
+    images: {
+      sketch: "assets/honjae/sketch.webp",
+      final: "assets/honjae/final.webp",
+      gallery: ["assets/honjae/suer.webp", "assets/honjae/play-suer.webp"],
+    },
+    links: { live: "", video: "" },
+  },
+  {
+    id: "jeonho-vr",
+    title: "전호습지 360° VR",
+    year: 2026,
+    category: "game",
     featured: false,
-    summary: "이벤트용 30초 웹 미니게임",
-    role: "기획·개발",
-    duration: "2023.11, 2주",
-    team: "1인",
-    tools: ["Canvas", "JavaScript"],
-    intent: "이벤트 참여 장벽을 낮추는 것.",
-    process: [{ text: "규칙을 한 문장으로 설명할 수 있을 때까지 줄였다." }],
-    result: "참여자 1,200명.",
-    images: { ...SAMPLE, gallery: [] },
+    summary: "지도에 없는 습지 산책로 1.29km를 직접 찍어 Quest 3 안에서 걷게 만든 탐방 앱",
+    role: "360° 촬영 · 경로 구성 · 이미지 처리 · 앱 개발 전담",
+    duration: "2026.09–2026.10",
+    team: "1인 (통진고등학교 의뢰)",
+    tools: ["Unreal Engine 5", "OpenXR", "Meta Quest 3", "Real-ESRGAN"],
+    intent:
+      "통진고등학교가 축제에서 쓸 체험형 콘텐츠를 원했지만 직접 만들 기술이 없어 맡긴 작업이다. 전호습지 산책로를 헤드셋 안에서 실제로 걷는 느낌이 나게 하는 것, 그리고 한 대를 여러 사람이 돌려 쓰는 축제 현장에서 누구든 혼자 시작할 수 있게 하는 것이 목표였다.",
+    process: [
+      {
+        text: "산책로가 지도 서비스에 없어 9월 22일 360° 카메라를 들고 34분 동안 7680×3840 영상 8개를 찍었다. GPS 기록 2.62km에서 되돌아온 구간을 빼고 1.29km를 탐방 경로로 썼다.",
+        image: "assets/jeonho-vr/sketch.webp",
+      },
+      {
+        text: "처음 만든 88지점 시험판은 버튼 한 번에 약 15m씩 건너뛰어 걷는 느낌이 나지 않았다. 간격을 약 6m로 줄여 219지점으로 늘렸다.",
+        image: "assets/jeonho-vr/map.webp",
+      },
+      {
+        text: "촬영자가 지점마다 발밑에 찍혀 발밑 약 55도를 학교 로고 원판으로 덮었다. 해상도가 낮은 사진은 Real-ESRGAN으로 가로세로 두 배(15360×7680)로 키웠고, 설정에서 원본과 보정본을 같은 자리에서 바꿔 볼 수 있게 했다.",
+        image: "assets/jeonho-vr/upscale.webp",
+      },
+      {
+        text: "시작 화면에 실제 컨트롤러 그림과 버튼별 안내를 모으고, 트리거나 A 버튼 하나로 바로 시작하게 했다. 다음 사용자를 위한 초기화 버튼은 설정에 두었다.",
+        image: "assets/jeonho-vr/start.webp",
+      },
+    ],
+    result:
+      "360° 사진 219장을 잇는 Quest 3 탐방 앱을 일정 안에 납품했다. A·B 버튼으로 한 지점씩 걷고, 탐방 지도에서는 미리보기 사진을 보며 원하는 지점으로 바로 건너뛸 수 있다.",
+    images: {
+      sketch: "assets/jeonho-vr/sketch.webp",
+      final: "assets/jeonho-vr/final.webp",
+      gallery: ["assets/jeonho-vr/settings.webp"],
+    },
+    links: { live: "", video: "" },
+  },
+  {
+    id: "bisang",
+    title: "비상(飛翔)",
+    year: 2026,
+    category: "exhibition",
+    featured: false,
+    summary: "민화 병풍 속 나비가 깨어나 밤의 도시를 날아오르는 1분 언리얼 미디어아트. DMAF 2026 출품",
+    role: "공동 기획 · 영상 제작 (Niagara 파티클, 시퀀서)",
+    duration: "2026.03–2026.06",
+    team: "2인 (기획 참여 김윤서)",
+    tools: ["Unreal Engine", "Niagara", "Sequencer"],
+    intent:
+      "민화는 단순한 그림이 아니라 소망과 희망을 담은 생활 예술이다. 행운을 부르는 나비가 병풍을 빠져나와 어두운 현실을 밝힌다는 이야기로, 전통 상징이 지금의 도시에서도 살아 움직일 수 있는지 묻고자 했다.",
+    process: [
+      {
+        text: "병풍 → 잔디밭 → 지하철 → 빌딩 외벽 → 밤의 옥상으로 공간 흐름을 잡고, 느리게 시작해 점점 빨라지다 클라이맥스 뒤 다시 느려지는 템포를 설계했다.",
+        image: "assets/bisang/meadow.webp",
+      },
+      {
+        text: "나비의 움직임은 블루프린트로 만들고, 나비가 지나간 자리에 남는 빛의 흔적은 나이아가라 파티클로 만들었다.",
+        image: "assets/bisang/subway.webp",
+      },
+      {
+        text: "공간이 바뀌는 네 번의 전환을 시퀀서 카메라로 이어, 한 번의 비행처럼 보이게 했다.",
+        image: "assets/bisang/building.webp",
+      },
+    ],
+    result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께 했고, 제작은 끝까지 맡았다.",
+    images: {
+      final: "assets/bisang/final.webp",
+      gallery: ["assets/bisang/rooftop.webp"],
+    },
+    links: { live: "", video: "" },
+  },
+  {
+    id: "skwt-2026",
+    title: "SKWT 2026 결승곡 비주얼",
+    year: 2026,
+    category: "game",
+    featured: false,
+    summary: "osu! 사설 리듬게임 대회 결승곡 2곡의 앨범 커버와 쇼케이스 영상",
+    role: "앨범 커버 · 쇼케이스 영상 디자인",
+    duration: "2026.01–2026.02",
+    team: "해외 디자이너 포함 7인 디자인팀",
+    tools: ["Unreal Engine", "Photoshop"],
+    intent:
+      "대회 결승곡 두 곡(Diarin 「Snowy Rush!!」, Labyrinth 「Dance with Glass Shards」)에 얼굴을 입히는 일이었다. 작곡가의 음악을 듣고 해석해 곡마다 방향을 정하되, 두 곡이 같은 대회의 오리지널 곡으로 보여야 했다.",
+    process: [
+      { text: "곡을 반복해 들으며 분위기를 해석하고, 곡마다 커버의 방향을 정했다.", image: "assets/skwt-2026/snowy-rush.webp" },
+      { text: "해외 디자이너가 섞인 7인 팀과 온라인으로 시안을 공유하고 피드백을 주고받으며, 곡마다 다른 분위기를 한 대회 톤으로 맞췄다." },
+      { text: "대회 인트로로 쓰일 쇼케이스 영상을 언리얼로 만들었다.", image: "assets/skwt-2026/showcase.webp" },
+    ],
+    result: "앨범 커버 2점과 쇼케이스 영상을 대회에 사용했다. 정해진 가이드 없이 해외 팀원들과 방향을 맞춰 간 첫 협업이었다.",
+    images: { final: "assets/skwt-2026/final.webp", gallery: [] },
+    links: { live: "", video: "" },
+  },
+  {
+    id: "new-wave-2022",
+    title: "NEW WAVE",
+    year: 2022,
+    category: "exhibition",
+    featured: false,
+    summary: "대학 본부 외벽에 실제로 송출한 첫 미디어파사드. 디마저널 196호 표지",
+    role: "영상 제작 총괄 · 무드 영상 3편 · 타이틀 매핑 · 현장 촬영",
+    duration: "2022.10–2022.12",
+    team: "과동아리 V-CON 협업",
+    tools: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator"],
+    intent:
+      "3년 만에 열린 2022 대동제에서 대학 본부 외벽에 영상을 트는 작업이었다. 창과 기둥으로 나뉜 외벽 위에서 장면이 어색하게 잘리지 않게 하는 것이 과제였다.",
+    process: [
+      { text: "무드 영상 3편(파도·사슴·고래)과 타이틀 매핑을 외벽의 창과 기둥 사이 면에 맞춰 다시 구성했다.", image: "assets/new-wave-2022/whale.webp" },
+      { text: "10월 6–7일 오후 7시부터 송출하며 현장 촬영과 아카이빙을 맡았다.", image: "assets/new-wave-2022/deer.webp" },
+    ],
+    result:
+      "대학 본부 외벽 송출이 실제로 이뤄졌고, 그 장면이 디마저널 196호 표지에 실렸다. 소리가 함께 나올 때 몰입감이 배로 커지는 것을 현장에서 겪었고, 이 경험이 이후 외벽과 공간 작업으로 이어졌다.",
+    images: {
+      final: "assets/new-wave-2022/final.webp",
+      gallery: ["assets/new-wave-2022/wave.webp", "assets/new-wave-2022/journal.webp"],
+    },
     links: { live: "", video: "" },
   },
 ];
