@@ -28,6 +28,7 @@ a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px
 ::selection { background: var(--marker); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
+.noscript { margin: 0; padding: 2rem var(--gutter); max-width: 40rem; }
 .q, .num, time { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .img-missing {
   display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 1rem;
