@@ -274,7 +274,7 @@ Ink bar, paper text, 0.75rem 600, 2.5rem line height. Used for the column header
 A4 with 12mm margins, 10pt base. Each sheet opens with a band (name 큐시트 left, cue and period right) over a 2px rule; plan and result images pair at 16:9 with 8pt captions; the process steps flow in two 8pt columns between intent and result so each featured work stays on one page (five pages in all); remaining cues fall into a ruled table.
 
 ### Record Gallery (detail)
-Gallery images sit in rows of two (an odd first image takes a full row). From 60rem each pair shares the row width in proportion to its images' own aspect ratios, so both stand at the same height without cropping (a portrait magazine cover beside a 16:9 still keeps its shape). Below 60rem they stack.
+Gallery images sit in rows of two (an odd first image takes a full row). From 60rem each pair shares the row width in proportion to its images' own aspect ratios, so both stand at the same height without cropping (a portrait magazine cover beside a 16:9 still keeps its shape). Below 60rem they stack. Step and gallery images are links (zoom-in cursor) that open the original in a new tab, since maps and character sheets carry small text; step images never scale past their own pixel width.
 
 ## Do's and Don'ts
 
