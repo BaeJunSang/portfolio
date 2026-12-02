@@ -214,11 +214,11 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .steps li { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); gap: 1rem; }
 .steps .q { padding-top: .2rem; font-size: .8125rem; }
 .steps img, .gallery img, .gallery .img-missing { width: 100%; margin-top: 1rem; background: var(--ink); }
-.gallery { display: grid; gap: 1rem; align-items: start; }
+.gallery, .gallery-row { display: grid; gap: 1rem; }
 .gallery img { margin-top: 0; }
 @media (min-width: 60rem) {
-  .gallery { grid-template-columns: 1fr 1fr; }
-  .gallery > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .gallery-row { display: flex; align-items: flex-start; }
+  .gallery-row > * { flex: var(--r, 1.6) 1 0; min-width: 0; }
 }
 .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .btn {

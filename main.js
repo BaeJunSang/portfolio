@@ -310,6 +310,10 @@ function renderProject() {
   const qOf = x => cueNo(PROJECTS.indexOf(x));
   const links = p.links || {};
   const gallery = p.images.gallery || [];
+  // 홀수면 첫 장은 한 줄을 다 쓰고, 나머지는 두 장씩 한 줄
+  const galleryRows = [];
+  for (let k = gallery.length % 2; k < gallery.length; k += 2) galleryRows.push([k, k + 1]);
+  if (gallery.length % 2) galleryRows.unshift([0]);
   document.title = `${p.title} — ${SITE.name}`;
   document.querySelector(".strip").innerHTML = stripHTML(
     `<a href="index.html#${esc(p.id)}">전체 큐</a><a href="pdf.html">PDF</a><a href="mailto:${esc(SITE.email)}">메일</a>`);
@@ -341,12 +345,17 @@ function renderProject() {
         ${links.video ? `<a class="btn btn--ghost" href="${esc(links.video)}" target="_blank" rel="noopener">영상 보기</a>` : ""}
       </div>` : ""}
     </div></section>
-    ${gallery.length ? `<section class="row"><h2>기록</h2><div class="row-body gallery">${gallery.map((g, k) =>
-      `<img src="${esc(g)}" alt="${esc(p.title)} 기록 ${k + 1}" loading="lazy">`).join("")}</div></section>` : ""}
+    ${gallery.length ? `<section class="row"><h2>기록</h2><div class="row-body gallery">${galleryRows.map(r =>
+      `<div class="gallery-row">${r.map(k => `<img src="${esc(gallery[k])}" alt="${esc(p.title)} 기록 ${k + 1}" loading="lazy">`).join("")}</div>`).join("")}</div></section>` : ""}
     <nav class="pager" aria-label="다른 큐">
       <a href="${projectURL(n.prev)}"><span>이전 큐 <span class="q">${qOf(n.prev)}</span></span>${esc(n.prev.title)}</a>
       <a href="${projectURL(n.next)}"><span>다음 큐 <span class="q">${qOf(n.next)}</span></span>${esc(n.next.title)}</a>
     </nav>`;
+  // 한 줄의 두 장은 원본 비율만큼 폭을 나눠 높이를 맞춘다 (자르지 않는다)
+  main.querySelectorAll(".gallery-row img").forEach(img => {
+    const fit = () => img.naturalWidth && img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+    img.complete ? fit() : img.addEventListener("load", fit, { once: true });
+  });
   bindMotionNote(main);
   const player = initCue(main.querySelector(".row--monitor"));
   if (player) setTimeout(player.go, 900);
