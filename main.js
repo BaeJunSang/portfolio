@@ -396,6 +396,7 @@ function renderPdf() {
       ${`<dl class="fields">
         <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
         <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
+        <div><dt>큐</dt><dd><span class="num">${PROJECTS.length}</span>${crewNote(PROJECTS)}</dd></div>
         <div class="fields-wide"><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
       </dl>`}
       <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
