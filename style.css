@@ -218,6 +218,9 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .steps img, .gallery img, .gallery .img-missing { width: 100%; margin-top: 1rem; background: var(--ink); }
 /* 작은 원본(대회 커버 444px 등)은 원래 크기 이상으로 늘리지 않는다: 두 배로 키우면 흐려진다 */
 .steps img { width: auto; max-width: 100%; }
+.zoom { display: block; max-width: 100%; cursor: zoom-in; }
+.steps .zoom { width: fit-content; margin-top: 1rem; }
+.steps .zoom img { margin-top: 0; }
 .gallery, .gallery-row { display: grid; gap: 1rem; }
 .gallery img { margin-top: 0; }
 @media (min-width: 60rem) {

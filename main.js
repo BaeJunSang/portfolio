@@ -30,6 +30,11 @@ function crewNote(list) {
   return parts.length ? ` <span class="fields-sub">${parts.join(" · ")}</span>` : "";
 }
 
+// 단계·기록 이미지: 지도·캐릭터 시트처럼 글자가 작은 그림이 많아, 누르면 원본을 새 탭에서 연다
+function zoomImg(src, alt) {
+  return `<a class="zoom" href="${esc(src)}" target="_blank" rel="noopener" aria-label="${esc(alt)} 원본 보기 (새 탭)"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></a>`;
+}
+
 // 갤러리 줄 나누기: 홀수면 첫 장이 한 줄을 다 쓰고, 나머지는 두 장씩 (값은 이미지 순번)
 function pairRows(n) {
   const rows = n % 2 ? [[0]] : [];
@@ -351,7 +356,7 @@ function renderProject() {
     <section class="row"><h2>제작 과정</h2><ol class="row-body steps">${p.process.map((s, k) => `<li>
       <span class="q">${q}.${k + 1}</span>
       <div><p>${esc(s.text)}</p>
-      ${s.image ? `<img src="${esc(s.image)}" alt="${esc(p.title)} 제작 과정 ${k + 1}" loading="lazy">` : ""}</div>
+      ${s.image ? zoomImg(s.image, `${p.title} 제작 과정 ${k + 1}`) : ""}</div>
     </li>`).join("")}</ol></section>
     <section class="row"><h2>결과</h2><div class="row-body"><p>${esc(p.result)}</p>
       ${links.live || links.video ? `<div class="links">
@@ -360,14 +365,14 @@ function renderProject() {
       </div>` : ""}
     </div></section>
     ${gallery.length ? `<section class="row"><h2>기록</h2><div class="row-body gallery">${galleryRows.map(r =>
-      `<div class="gallery-row">${r.map(k => `<img src="${esc(gallery[k])}" alt="${esc(p.title)} 기록 ${k + 1}" loading="lazy">`).join("")}</div>`).join("")}</div></section>` : ""}
+      `<div class="gallery-row">${r.map(k => zoomImg(gallery[k], `${p.title} 기록 ${k + 1}`)).join("")}</div>`).join("")}</div></section>` : ""}
     <nav class="pager" aria-label="다른 큐">
       <a href="${projectURL(n.prev)}"><span>이전 큐 <span class="q">${qOf(n.prev)}</span></span>${esc(n.prev.title)}</a>
       <a href="${projectURL(n.next)}"><span>다음 큐 <span class="q">${qOf(n.next)}</span></span>${esc(n.next.title)}</a>
     </nav>`;
   // 한 줄의 두 장은 원본 비율만큼 폭을 나눠 높이를 맞춘다 (자르지 않는다)
   main.querySelectorAll(".gallery-row img").forEach(img => {
-    const fit = () => img.naturalWidth && img.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
+    const fit = () => img.naturalWidth && img.parentElement.style.setProperty("--r", (img.naturalWidth / img.naturalHeight).toFixed(3));
     img.complete ? fit() : img.addEventListener("load", fit, { once: true });
   });
   bindMotionNote(main);
