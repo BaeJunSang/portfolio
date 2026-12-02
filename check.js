@@ -24,7 +24,7 @@ function validate(projects, exists) {
     if (p.year !== undefined && typeof p.year !== "number") errors.push(`${name}: year는 숫자여야 함`);
     const img = p.images || {};
     if (!img.final) errors.push(`${name}: images.final 누락`);
-    const files = [img.final, img.sketch, img.video, ...(img.gallery || []), ...(Array.isArray(p.process) ? p.process : []).map(s => s.image)].filter(Boolean);
+    const files = [img.final, img.sketch, img.video, img.thumb, ...(img.gallery || []), ...(Array.isArray(p.process) ? p.process : []).map(s => s.image)].filter(Boolean);
     for (const f of files) if (!exists(f)) errors.push(`${name}: 파일 없음 ${f}`);
   });
   const featured = projects.filter(p => p.featured);

@@ -3,6 +3,7 @@
 // - category: "web" | "exhibition" | "game"
 // - 수정한 뒤에는 node check.js 로 검사한다.
 // - "(확인 필요)"가 붙은 문장은 아직 본인 확인 전인 초안이다.
+// - images.thumb(선택): 큐시트 목록 썸네일(480×300). 없으면 images.final을 쓴다.
 // - images.video(선택): 완성 화면 대신 도는 무음 mp4. 포스터는 images.final이 쓰인다.
 const SITE = {
   name: "배준상",
@@ -211,6 +212,7 @@ const PROJECTS = [
     images: {
       sketch: "assets/jeonho-vr/sketch.webp",
       final: "assets/jeonho-vr/final.webp",
+      thumb: "assets/jeonho-vr/thumb.webp",
       gallery: ["assets/jeonho-vr/settings.webp"],
     },
     links: { live: "", video: "" },
@@ -245,6 +247,7 @@ const PROJECTS = [
       "6월 21일 밤 라운지 벽에 10장면을 실제로 투사하고, 4K 풀영상과 장면별 스틸로 기록했다.",
     images: {
       final: "assets/subway-mapping/final.webp",
+      thumb: "assets/subway-mapping/thumb.webp",
       gallery: ["assets/subway-mapping/spring.webp", "assets/subway-mapping/city.webp", "assets/subway-mapping/forest.webp"],
     },
     links: { live: "", video: "" },
@@ -279,6 +282,7 @@ const PROJECTS = [
     result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께 했고, 제작은 끝까지 맡았다.",
     images: {
       final: "assets/bisang/final.webp",
+      thumb: "assets/bisang/thumb.webp",
       gallery: ["assets/bisang/rooftop.webp"],
     },
     links: { live: "", video: "" },
@@ -311,7 +315,7 @@ const PROJECTS = [
     ],
     result:
       "화면 설계와 클릭 가능한 HTML 프로토타입까지 완성했다. 3D 시뮬레이션 자체는 구현하지 않은 UI 시안 단계다.",
-    images: { final: "assets/xrchieve/final.webp", gallery: [] },
+    images: { final: "assets/xrchieve/final.webp", thumb: "assets/xrchieve/thumb.webp", gallery: [] },
     links: { live: "", video: "" },
   },
   {
@@ -333,7 +337,7 @@ const PROJECTS = [
       { text: "대회 인트로로 쓰일 쇼케이스 영상을 언리얼로 만들었다.", image: "assets/skwt-2026/showcase.webp" },
     ],
     result: "앨범 커버 2점과 쇼케이스 영상을 대회에 사용했다. 정해진 가이드 없이 해외 팀원들과 방향을 맞춰 간 첫 협업이었다.",
-    images: { final: "assets/skwt-2026/final.webp", gallery: [] },
+    images: { final: "assets/skwt-2026/final.webp", thumb: "assets/skwt-2026/thumb.webp", gallery: [] },
     links: { live: "", video: "" },
   },
   {
@@ -357,6 +361,7 @@ const PROJECTS = [
       "대학 본부 외벽 송출이 실제로 이뤄졌고, 그 장면이 디마저널 196호 표지에 실렸다. 소리가 함께 나올 때 몰입감이 배로 커지는 것을 현장에서 겪었고, 이 경험이 이후 외벽과 공간 작업으로 이어졌다.",
     images: {
       final: "assets/new-wave-2022/final.webp",
+      thumb: "assets/new-wave-2022/thumb.webp",
       gallery: ["assets/new-wave-2022/wave.webp", "assets/new-wave-2022/journal.webp"],
     },
     links: { live: "", video: "" },

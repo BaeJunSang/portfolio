@@ -137,7 +137,7 @@ function cueHTML(p, i) {
       <div class="cue-q"><span class="q">${q}</span></div>
       <div class="cue-time">${time}</div>
       <div class="cue-body">
-        <img class="cue-thumb" src="${esc(p.images.final)}" alt="" loading="lazy">
+        <img class="cue-thumb" src="${esc(p.images.thumb || p.images.final)}" alt="" loading="lazy" width="480" height="300">
         <div class="cue-text"><h2 class="cue-title"><mark>${esc(p.title)}</mark></h2>
         <p class="cue-summary">${esc(p.summary)}</p></div>
       </div>

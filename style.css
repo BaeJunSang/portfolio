@@ -99,7 +99,7 @@ h1, h2, h3 { text-wrap: balance; }
 .cue-more { margin-top: .75rem; font-weight: 600; }
 .cue-link { text-decoration: none; }
 .cue-link .cue-body { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.cue-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
+.cue-thumb { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
 .cue-link .cue-title { margin: 0 0 .3rem; font-size: 1.25rem; }
 .cue-link .cue-summary { font-size: .9375rem; }
 .cue-link:hover .cue-title { text-decoration: underline; text-decoration-thickness: 2px; }
