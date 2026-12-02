@@ -1,7 +1,7 @@
 // 사용법: node test.js
 const assert = require("assert");
 const { validate } = require("./check.js");
-const { esc, splitFeatured, neighbors, wipePercent, cueNo, period } = require("./main.js");
+const { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows } = require("./main.js");
 
 // --- validate ---
 const ok = {
@@ -46,5 +46,10 @@ assert.strictEqual(cueNo(11), "Q12");
 assert.strictEqual(period("2025.09–2025.12 (기말 과제)"), "2025.09–2025.12");
 assert.strictEqual(period("2026.03–2026.11 (졸업 전시 2026.11.26–29)"), "2026.03–2026.11");
 assert.strictEqual(period("2026.04"), "2026.04");
+assert.deepStrictEqual(pairRows(0), []);
+assert.deepStrictEqual(pairRows(1), [[0]]);
+assert.deepStrictEqual(pairRows(2), [[0, 1]]);
+assert.deepStrictEqual(pairRows(3), [[0], [1, 2]]);
+assert.deepStrictEqual(pairRows(5), [[0], [1, 2], [3, 4]]);
 
 console.log("test OK");

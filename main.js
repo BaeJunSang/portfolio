@@ -20,6 +20,13 @@ function splitFeatured(list) {
   return { featured: list.filter(p => p.featured), rest: list.filter(p => !p.featured) };
 }
 
+// 갤러리 줄 나누기: 홀수면 첫 장이 한 줄을 다 쓰고, 나머지는 두 장씩 (값은 이미지 순번)
+function pairRows(n) {
+  const rows = n % 2 ? [[0]] : [];
+  for (let k = n % 2; k < n; k += 2) rows.push([k, k + 1]);
+  return rows;
+}
+
 function neighbors(list, id) {
   const i = list.findIndex(p => p.id === id);
   if (i < 0) return null;
@@ -310,10 +317,7 @@ function renderProject() {
   const qOf = x => cueNo(PROJECTS.indexOf(x));
   const links = p.links || {};
   const gallery = p.images.gallery || [];
-  // 홀수면 첫 장은 한 줄을 다 쓰고, 나머지는 두 장씩 한 줄
-  const galleryRows = [];
-  for (let k = gallery.length % 2; k < gallery.length; k += 2) galleryRows.push([k, k + 1]);
-  if (gallery.length % 2) galleryRows.unshift([0]);
+  const galleryRows = pairRows(gallery.length);
   document.title = `${p.title} — ${SITE.name}`;
   document.querySelector(".strip").innerHTML = stripHTML(
     `<a href="index.html#${esc(p.id)}">전체 큐</a><a href="pdf.html">PDF</a><a href="mailto:${esc(SITE.email)}">메일</a>`);
@@ -428,4 +432,4 @@ if (typeof document !== "undefined") {
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();
 }
 
-if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period };
+if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows };
