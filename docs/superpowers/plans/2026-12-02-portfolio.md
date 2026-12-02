@@ -6,20 +6,24 @@
 
 **Architecture:** 프레임워크와 빌드 도구 없이 HTML 페이지 3개(index, project, pdf)로 구성한다. 공용 `style.css` 하나와 `main.js` 하나를 쓴다. 모든 콘텐츠는 `projects.js`(전역 `SITE`, `PROJECTS`)에 두고, `main.js`가 `<body data-page>` 값을 보고 해당 페이지를 렌더링한다. 순수 함수는 Node에서도 `require`할 수 있게 export해서 `test.js`로 검증한다.
 
-**Tech Stack:** HTML, CSS, 바닐라 JS(classic script), Node 18 이상(검사·테스트 전용, npm 의존성 없음), Pretendard 웹폰트(jsDelivr CDN), GitHub Pages.
+**Tech Stack:** HTML, CSS, 바닐라 JS(classic script), three.js 0.170.0(히어로 3D 전용, importmap + jsDelivr), Node 18 이상(검사·테스트 전용, npm 의존성 없음), Pretendard 웹폰트(jsDelivr CDN), GitHub Pages.
+
+**three.js 사용 범위:** three.js는 3D가 강점을 보이는 히어로에만 쓴다. 대표 오브젝트("인터랙티브 키트")가 와이어프레임(기획) 상태로 있다가 스윕을 따라 완성(재질·조명) 상태로 바뀐다. 목록, 상세, PDF는 HTML/CSS로 둔다. 텍스트 위주 화면이고 빠르게 읽혀야 하기 때문이다. 3D를 띄울 수 없는 환경(WebGL 없음, `file://`, CDN 실패)에서는 이미지 기반 스케치→완성 wipe가 그대로 남는다.
 
 **Spec:** `docs/superpowers/specs/2026-12-02-portfolio-design.md`
 
 ## Global Constraints
 
-- 프레임워크, 빌드 도구, npm 의존성은 쓰지 않는다. 브라우저 스크립트는 classic `<script src>`만 쓴다. ES module은 `file://`에서 동작하지 않으므로 금지한다.
+- 프레임워크, 빌드 도구, npm 의존성은 쓰지 않는다. 브라우저 스크립트는 classic `<script src>`만 쓴다. ES module은 `file://`에서 동작하지 않으므로 금지한다. 예외는 `hero3d.js` 하나뿐이다. 이 파일은 `<script type="module">`과 importmap으로 three.js를 불러오며, `file://`에서 로드에 실패하는 것은 의도된 동작이다(이미지 wipe로 대체).
+- three.js 버전은 `0.170.0`으로 고정한다. importmap: `"three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"`, `"three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"`
+- 3D 확인은 로컬 서버에서 한다: `python -m http.server 8000` 실행 후 `http://localhost:8000/`
 - 언어는 한국어만 쓴다. 모든 HTML에 `lang="ko"`를 넣는다.
 - 콘텐츠를 바꿀 때 수정하는 파일은 `projects.js` 하나다.
 - `category` 값은 `"web" | "exhibition" | "game"` 중 하나다. `featured: true`는 정확히 3개다.
 - 히어로 작품은 `featured`의 첫 번째 항목이며 `images.sketch`가 반드시 있어야 한다.
 - `prefers-reduced-motion: reduce`일 때 자동 힌트와 스크롤 연동을 끄고, 스케치와 완성 이미지를 나란히 정적으로 보여준다.
 - 슬라이더 핸들은 키보드(←/→)로 조작할 수 있어야 하고 `role="slider"`와 aria 값을 가진다.
-- 외부 리소스는 Pretendard CSS 하나만 쓴다: `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css`
+- 외부 리소스는 Pretendard CSS와 위의 three.js 두 경로만 쓴다. Pretendard: `https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css`
 - 검증 명령은 `node test.js`(단위 테스트)와 `node check.js`(실데이터 검사)다. 두 명령 모두 프로젝트 루트에서 실행한다.
 - 범위 밖: 영어 토글, CMS, 분석 도구, 다크 모드, QR 코드.
 
@@ -31,6 +35,7 @@
 | `check.js` | `validate(projects, exists)` → 오류 문자열 배열. 직접 실행하면 실데이터를 검사하고, 오류가 있으면 exit 1 |
 | `test.js` | `validate`와 `main.js` 순수 함수의 assert 테스트 |
 | `main.js` | 순수 헬퍼(`esc`, `splitFeatured`, `filterByCategory`, `neighbors`, `wipePercent`), HTML 조각 생성(`wipeHTML`, `cardHTML`, `factsHTML`), `initWipe`, 페이지 렌더러(`renderIndex`, `renderProject`, `renderPdf`), boot |
+| `hero3d.js` | (ES module) WebGL이 가능하면 `#hero-stage`에 three.js 캔버스를 얹는다. 스윕 위치는 `#hero-stage`의 CSS 변수 `--pos`를 매 프레임 읽는다. 조작(드래그·키보드·스크롤·힌트)은 main.js의 `initWipe`가 그대로 담당한다 |
 | `style.css` | 토큰, 기본, 히어로·wipe, 카드·필터, 소개, 상세 페이지, PDF·인쇄 |
 | `index.html` / `project.html` / `pdf.html` | 빈 컨테이너 + 스크립트 로드 |
 | `assets/_sample/sketch.svg`, `final.svg` | 샘플 데이터용 플레이스홀더 이미지 |
@@ -304,7 +309,7 @@ git commit -m "feat: 작품 데이터 파일과 검사기 추가" -m "Co-Authore
   - `neighbors(list, id): { prev: Project, next: Project } | null`: 순환한다. 없는 id면 `null`
   - `wipePercent(x, left, width): number`: 0–100 범위로 clamp
   - `CATEGORY_LABEL: { web: "웹 인터랙티브", exhibition: "전시·설치", game: "게임·3D" }`
-  - boot: `<body data-page="index|project|pdf">`에 따라 `renderIndex()` / `renderProject()` / `renderPdf()`를 호출한다(Task 3–5에서 정의).
+  - boot: `<body data-page="index|project|pdf">`에 따라 `renderIndex()` / `renderProject()` / `renderPdf()`를 호출한다(Task 3, 5, 6에서 정의).
 
 - [ ] **Step 1: 실패하는 테스트 작성** — `test.js` 전체를 아래로 교체
 
@@ -420,7 +425,8 @@ git commit -m "feat: 렌더링 헬퍼와 boot 추가" -m "Co-Authored-By: Claude
 **Interfaces:**
 - Consumes: `SITE`, `PROJECTS` (Task 1), `esc`, `splitFeatured`, `filterByCategory`, `wipePercent`, `CATEGORY_LABEL` (Task 2)
 - Produces:
-  - `wipeHTML(p): string`: sketch가 있으면 `.wipe.hint` 슬라이더, 없으면 `.wipe.wipe--static` 단일 이미지
+  - `wipeHTML(p, id = ""): string`: sketch가 있으면 `.wipe.hint` 슬라이더, 없으면 `.wipe.wipe--static` 단일 이미지. `id`를 주면 바깥 div에 붙는다(히어로는 `"hero-stage"`, Task 4의 hero3d.js가 이 id로 찾는다)
+  - 히어로 슬라이더 요소: `#hero-stage` (`.wipe.hint`, 안에 `.wipe-handle`). 기본값 `--pos: 100%` = 전부 기획 상태
   - `initWipe(el: Element|null, scrollLinked: boolean): void`
   - `cardHTML(p, large: boolean): string`
   - `onImageError(e: Event): void`: 깨진 이미지를 alt 텍스트가 든 `.img-missing` div로 교체. alt가 비어 있으면 제거
@@ -584,10 +590,11 @@ a { color: inherit; }
 - [ ] **Step 3: `main.js`에 함수 추가** — `// --- boot ---` 줄 바로 위에 삽입
 
 ```js
-function wipeHTML(p) {
+function wipeHTML(p, id = "") {
   const i = p.images;
-  if (!i.sketch) return `<div class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"></div>`;
-  return `<div class="wipe hint">
+  const idAttr = id ? ` id="${id}"` : "";
+  if (!i.sketch) return `<div${idAttr} class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"></div>`;
+  return `<div${idAttr} class="wipe hint">
     <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면">
     <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 스케치">
     <div class="wipe-handle" role="slider" tabindex="0" aria-label="기획 스케치와 완성 화면 비교, 좌우 화살표로 이동"
@@ -665,8 +672,7 @@ function renderIndex() {
   const hero = featured[0];
   if (hero) {
     const media = document.getElementById("hero-media");
-    media.innerHTML = wipeHTML(hero) +
-      `<p class="hero-caption"><a href="project.html?id=${encodeURIComponent(hero.id)}">${esc(hero.title)} 케이스 보기 →</a></p>`;
+    media.innerHTML = wipeHTML(hero, "hero-stage") + `<p class="hero-caption"><a href="#featured">대표 작업 보기 ↓</a></p>`;
     initWipe(media.querySelector(".wipe"), true);
   }
 
@@ -714,7 +720,8 @@ Run: `node test.js && node check.js`
 Expected: `test OK`, `OK: 작품 4개`
 
 - [ ] **Step 6: 브라우저 확인** — `index.html`을 더블클릭해서 `file://`로 연다. 콘솔에 오류가 없어야 하고 아래가 모두 맞아야 한다.
-  - 히어로 오른쪽(모바일에서는 아래)에 스케치가 보이고, 0.8초 뒤 핸들이 한 번 왕복한다.
+  - 히어로 오른쪽(모바일에서는 아래)에 스케치가 보이고, 0.8초 뒤 핸들이 한 번 왕복한다. (이 Task에서는 이미지 wipe만 있다. 3D는 Task 4에서 얹는다.)
+  - 슬라이더 바깥 div의 id가 `hero-stage`다(DevTools로 확인).
   - 드래그하면 핸들을 따라 왼쪽은 스케치, 오른쪽은 완성 화면으로 나뉜다.
   - 핸들에 Tab으로 포커스한 뒤 ←/→를 누르면 5%씩 움직인다.
   - 조작하기 전에 스크롤을 내리면 완성 쪽으로 넘어간다. 한 번 조작하면 스크롤 연동이 멈춘다.
@@ -733,7 +740,200 @@ git commit -m "feat: 메인 페이지와 스케치→완성 인터랙션" -m "Co
 
 ---
 
-### Task 4: 케이스 스터디 상세 페이지
+### Task 4: 히어로 3D (three.js) — 와이어프레임 → 완성 오브젝트
+
+**Files:**
+- Create: `hero3d.js`
+- Modify: `index.html` (`main.js` 스크립트 태그 바로 아래에 importmap과 module 스크립트 추가), `style.css` (파일 끝에 추가)
+
+**Interfaces:**
+- Consumes: `#hero-stage` 요소와 그 CSS 변수 `--pos`(0–100%, 100 = 전부 기획). `initWipe`(Task 3)가 이미 이 요소에 드래그, 키보드, 스크롤 연동, 첫 로드 힌트를 붙여 두었다. hero3d.js는 조작 코드를 따로 만들지 않고 `--pos`만 읽는다.
+- Produces: `#hero-stage`에 `.wipe--3d` 클래스와 `<canvas>`. WebGL2를 쓸 수 없으면 아무것도 바꾸지 않는다.
+
+**동작 요약:**
+- 오브젝트 "인터랙티브 키트"는 화면 패널, 버튼, 구, 링 네 부품으로 이루어진다. 부품마다 완성용 매끈한 지오메트리(`solid`)와 기획용 저해상도 와이어프레임(`sketch`)을 둔다.
+- 월드 좌표의 수직 평면 x = c를 기준으로, 왼쪽(x ≤ c)은 와이어프레임만, 오른쪽(x ≥ c)은 완성 메시만 보인다. clipping plane 두 개를 쓴다.
+- c는 `--pos`를 z=0 평면의 화면 가로 범위에 대응시켜 구한다. 그래서 핸들(CSS `left: var(--pos)`)과 3D 스윕 경계가 화면에서 일치한다.
+- 키트는 천천히 흔들리고 떠 있으며, 포인터 위치에 따라 살짝 기운다. 히어로가 화면 밖에 있으면 렌더 루프를 멈춘다.
+- `prefers-reduced-motion: reduce`이면 애니메이션 없이 `--pos` 50%(반은 기획, 반은 완성)로 한 프레임만 그린다. 크기가 바뀌면 다시 그린다.
+
+- [ ] **Step 1: `hero3d.js` 작성**
+
+```js
+// 히어로 3D: 와이어프레임(기획) → 완성 오브젝트.
+// main.js가 만든 #hero-stage(이미지 wipe) 위에 캔버스를 얹는다.
+// 모듈 로드나 WebGL이 실패하면 이미지 wipe가 그대로 남는다.
+// 스윕 위치는 #hero-stage의 CSS 변수 --pos(0–100, 100 = 전부 기획)를 매 프레임 읽는다.
+// 드래그·키보드·스크롤·힌트는 main.js의 initWipe가 담당한다.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+// 인터랙티브 키트: 부품마다 완성용(solid)과 기획용 와이어프레임(sketch) 지오메트리
+const KIT = [
+  { // 화면 패널
+    solid: new RoundedBoxGeometry(2.4, 1.5, 0.16, 4, 0.08),
+    sketch: new THREE.BoxGeometry(2.4, 1.5, 0.16, 6, 4, 1),
+    color: "#16161a", pos: [-0.2, 0.25, 0], rot: [0, 0, 0],
+  },
+  { // 버튼
+    solid: new THREE.CylinderGeometry(0.32, 0.32, 0.18, 48),
+    sketch: new THREE.CylinderGeometry(0.32, 0.32, 0.18, 16, 1),
+    color: "#2f4bff", pos: [-1.55, -0.95, 0.35], rot: [Math.PI / 2, 0, 0],
+  },
+  { // 구
+    solid: new THREE.SphereGeometry(0.45, 48, 32),
+    sketch: new THREE.SphereGeometry(0.45, 14, 10),
+    color: "#ff6b4a", pos: [1.45, -0.8, 0.45], rot: [0, 0, 0],
+  },
+  { // 링
+    solid: new THREE.TorusGeometry(0.5, 0.12, 32, 96),
+    sketch: new THREE.TorusGeometry(0.5, 0.12, 8, 24),
+    color: "#d9d4c7", pos: [1.35, 1.1, -0.3], rot: [0.6, 0.4, 0],
+  },
+];
+
+const stage = document.getElementById("hero-stage");
+const canvas = document.createElement("canvas");
+const gl = stage && canvas.getContext("webgl2");
+if (gl) mount();
+
+function mount() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  canvas.setAttribute("aria-hidden", "true");
+  stage.prepend(canvas);
+  stage.classList.add("wipe--3d");
+
+  const renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.localClippingEnabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+  camera.position.set(0, 0, 7);
+
+  // 완성 쪽(x >= c)과 기획 쪽(x <= c)을 나누는 두 평면. c는 매 프레임 setSweep이 갱신한다
+  const finalClip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+  const sketchClip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+  const lineMat = new THREE.LineBasicMaterial({ color: "#3a3a3a", transparent: true, opacity: 0.7, clippingPlanes: [sketchClip] });
+
+  const kit = new THREE.Group();
+  for (const part of KIT) {
+    const mat = new THREE.MeshPhysicalMaterial({ color: part.color, roughness: 0.35, clearcoat: 0.6, clippingPlanes: [finalClip] });
+    const mesh = new THREE.Mesh(part.solid, mat);
+    const lines = new THREE.LineSegments(new THREE.WireframeGeometry(part.sketch), lineMat);
+    for (const o of [mesh, lines]) {
+      o.position.set(...part.pos);
+      o.rotation.set(...part.rot);
+      kit.add(o);
+    }
+  }
+  scene.add(kit);
+
+  // --pos(화면 가로 %)를 z=0 평면의 월드 x로 바꿔 스윕 경계를 핸들 위치와 맞춘다
+  const setSweep = pos => {
+    const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
+    const c = (pos / 100 * 2 - 1) * halfW;
+    finalClip.constant = -c;  // x - c >= 0 인 곳만 보임
+    sketchClip.constant = c;  // -x + c >= 0 인 곳만 보임
+  };
+  const readPos = () => {
+    const v = parseFloat(getComputedStyle(stage).getPropertyValue("--pos"));
+    return Number.isNaN(v) ? 100 : v;
+  };
+  const draw = () => {
+    setSweep(reduce ? 50 : readPos());
+    renderer.render(scene, camera);
+  };
+  const resize = () => {
+    const { width, height } = stage.getBoundingClientRect();
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    draw();
+  };
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  if (reduce) return;
+
+  const tilt = { x: 0, y: 0 };
+  addEventListener("pointermove", e => {
+    tilt.x = e.clientX / innerWidth - 0.5;
+    tilt.y = e.clientY / innerHeight - 0.5;
+  }, { passive: true });
+
+  const clock = new THREE.Clock();
+  const frame = () => {
+    const t = clock.getElapsedTime();
+    kit.rotation.y += (Math.sin(t * 0.4) * 0.35 + tilt.x * 0.6 - kit.rotation.y) * 0.05;
+    kit.rotation.x += (tilt.y * 0.3 - kit.rotation.x) * 0.05;
+    kit.position.y = Math.sin(t * 0.8) * 0.06;
+    draw();
+  };
+  // 히어로가 보일 때만 렌더 루프를 돌린다
+  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(stage);
+}
+```
+
+- [ ] **Step 2: `index.html`에 스크립트 추가** — `<script src="main.js"></script>` 줄 바로 아래에 삽입
+
+```html
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="hero3d.js"></script>
+```
+
+- [ ] **Step 3: `style.css` 끝에 추가**
+
+```css
+/* 히어로 3D */
+.wipe--3d { background: transparent; }
+.wipe--3d img { display: none; }
+.wipe--3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+```
+
+그리고 Task 3에서 만든 `@media (prefers-reduced-motion: reduce)` 블록의 두 선택자에 `:not(.wipe--3d)`를 덧붙인다. 3D 모드에서는 2열 이미지 배치가 적용되면 안 되기 때문이다.
+
+```css
+  .wipe:not(.wipe--static):not(.wipe--3d) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: auto; background: none; cursor: default; }
+  .wipe:not(.wipe--static):not(.wipe--3d) img { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
+```
+
+- [ ] **Step 4: 단위 테스트 재확인**
+
+Run: `node test.js && node check.js`
+Expected: `test OK`, `OK: 작품 4개`
+
+- [ ] **Step 5: 브라우저 확인** — 프로젝트 루트에서 `python -m http.server 8000`을 실행하고 `http://localhost:8000/`을 연다.
+  - 콘솔에 오류가 없다.
+  - 히어로에 회색 와이어프레임 키트(패널, 버튼, 구, 링)가 종이색 배경 위에 떠 있다. 0.8초 뒤 핸들이 왼쪽으로 갔다 돌아오는 동안, 핸들 오른쪽 부분이 재질과 조명이 입혀진 완성 메시로 바뀌었다가 다시 와이어프레임으로 돌아간다.
+  - 드래그하거나 ←/→를 누르면 핸들과 3D 스윕 경계가 함께 움직이고, 화면에서 둘의 위치가 맞는다(오차는 수 px 이내).
+  - 조작하기 전에 스크롤을 내리면 키트가 점점 완성 쪽으로 바뀐다.
+  - 마우스를 움직이면 키트가 살짝 기운다.
+  - 창 크기를 바꿔도 캔버스가 찌그러지지 않는다.
+  - 대표 작업까지 스크롤하면 렌더 루프가 멈춘다. DevTools Performance에서 히어로가 보이지 않을 때 rAF가 돌지 않는 것을 확인한다.
+  - reduced-motion을 켜고 새로고침하면 반은 와이어프레임, 반은 완성인 정지 화면이 나오고 핸들은 보이지 않는다.
+  - `index.html`을 `file://`로 직접 열면 콘솔에 module 로드 오류가 하나 나오고, 히어로는 Task 3의 이미지 wipe로 정상 동작한다.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add hero3d.js index.html style.css
+git commit -m "feat: three.js 히어로 — 와이어프레임에서 완성 오브젝트로" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
+
+---
+
+### Task 5: 케이스 스터디 상세 페이지
 
 **Files:**
 - Create: `project.html`
@@ -741,7 +941,7 @@ git commit -m "feat: 메인 페이지와 스케치→완성 인터랙션" -m "Co
 
 **Interfaces:**
 - Consumes: `esc`, `neighbors`, `wipeHTML`, `initWipe`, `CATEGORY_LABEL`, `PROJECTS`, `SITE`
-- Produces: `factsHTML(p): string` (`<dl class="facts">`: 역할·기간·팀·도구. Task 5에서도 사용), `renderProject(): void`
+- Produces: `factsHTML(p): string` (`<dl class="facts">`: 역할·기간·팀·도구. Task 6에서도 사용), `renderProject(): void`
 
 - [ ] **Step 1: `project.html` 작성**
 
@@ -863,7 +1063,7 @@ git commit -m "feat: 케이스 스터디 상세 페이지" -m "Co-Authored-By: C
 
 ---
 
-### Task 5: PDF 요약본 페이지
+### Task 6: PDF 요약본 페이지
 
 **Files:**
 - Create: `pdf.html`
@@ -984,7 +1184,7 @@ git commit -m "feat: PDF 요약본 페이지" -m "Co-Authored-By: Claude Opus 5.
 
 ---
 
-### Task 6: GitHub Pages 배포 (사용자 확인 필요)
+### Task 7: GitHub Pages 배포 (사용자 확인 필요)
 
 외부에 공개되는 작업이므로 실행 전에 사용자에게 저장소 이름과 공개 여부를 확인받는다.
 
@@ -1004,7 +1204,7 @@ gh api -X POST repos/{owner}/<이름>/pages -f "source[branch]=main" -f "source[
 
 (기본 브랜치가 `master`이면 `source[branch]=master`로 바꾼다.)
 
-- [ ] **Step 4: 확인** — 1–2분 뒤 `https://<owner>.github.io/<이름>/`에서 Task 3–5의 브라우저 확인 항목을 다시 점검한다. 그다음 `projects.js`의 `SITE.url`을 실제 주소로 바꾸고 커밋·푸시한다.
+- [ ] **Step 4: 확인** — 1–2분 뒤 `https://<owner>.github.io/<이름>/`에서 Task 3–6의 브라우저 확인 항목을 다시 점검한다. 그다음 `projects.js`의 `SITE.url`을 실제 주소로 바꾸고 커밋·푸시한다.
 
 ---
 
