@@ -64,7 +64,7 @@ h1, h2, h3 { text-wrap: balance; }
 .fields > div:last-child { margin-right: 0; border-right: 0; }
 .fields .fields-wide { flex-grow: 3; }
 .fields dt { font-size: .75rem; color: var(--ink-2); }
-.fields dd { margin: .1rem 0 0; font-weight: 600; }
+.fields dd { margin: .1rem 0 0; font-weight: 600; text-wrap: balance; }
 
 /* 진행표 */
 .run { margin-top: clamp(1.25rem, 2vw, 1.5rem); border-top: 2px solid var(--ink); }
@@ -237,11 +237,11 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .go-ctl { margin-left: auto; padding-top: 0; }
   .cue-link .cue-role { flex-direction: row; flex-wrap: wrap; gap: .25rem .75rem; }
   .row { grid-template-columns: 6.5rem minmax(0, 1fr); }
-  .fields { display: block; }
-  .fields > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; margin: 0; padding: .6rem 0; border-right: 0; border-bottom: 1px solid var(--rule-2); }
+  /* 좁은 화면: 짧은 칸은 둘씩, 긴 칸과 마지막 칸은 한 줄 전체 (첫 화면에 Q01 모니터가 걸리게) */
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fields > div { margin: 0; padding: .6rem 1.25rem .6rem 0; border-right: 0; border-bottom: 1px solid var(--rule-2); }
+  .fields > .fields-wide, .fields > div:last-child { grid-column: 1 / -1; }
   .fields > div:last-child { border-bottom: 0; }
-  .fields dt { padding-top: .2rem; }
-  .fields dd { margin: 0; }
   .row--monitor .go-ctl { margin-left: 0; }
   .row > h2, .row > h3, .row-label { grid-column: 1; }
   .row-body { grid-column: 2; }
