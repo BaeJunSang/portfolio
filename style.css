@@ -152,7 +152,8 @@ h1, h2, h3 { text-wrap: balance; }
   font-size: .75rem; font-weight: 600;
 }
 .wipe-label-l { left: .75rem; }
-.wipe-label-r { right: .75rem; }
+/* 완성 표지는 오른쪽 아래: 게임 화면의 점수·정확도 HUD가 대개 오른쪽 위에 있다 */
+.wipe-label-r { top: auto; right: .75rem; bottom: .75rem; }
 .wipe--static { cursor: default; }
 /* 첫 화면에서 Q01 모니터가 다 보이게(모니터 위쪽 머리가 약 30rem). 나머지 대표 큐는 열 폭을 다 쓴다 */
 @media (min-width: 68rem) {
