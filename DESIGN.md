@@ -118,6 +118,16 @@ components:
   button-go-hover:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
+  button-hold:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.mono-label}"
+    rounded: "{rounded.none}"
+    padding: "0 0.9rem"
+    height: "2.75rem"
+  button-hold-pressed:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -160,7 +170,7 @@ components:
 
 **Creative North Star: "The Stage Manager's Cue Sheet"**
 
-The site is a show's printed running order: laser toner on cool white paper, ruled like a table, read top to bottom. Each work is a cue (Q01 to Q09) with four columns, 큐 / 시점 / 내용 / 담당. The featured cues carry a monitor that wipes from the plan (STANDBY) to the result (GO); that wipe is the proof of the positioning line and the only thing on the page that moves besides the highlighter.
+The site is a show's printed running order: laser toner on cool white paper, ruled like a table, read top to bottom. Each work is a cue (Q01 to Q09) with four columns, 큐 / 시점 / 내용 / 담당. The featured cues carry a monitor that wipes from the plan (STANDBY) to the result (GO); that wipe is the proof of the positioning line. After GO, the live cue's result plays as a short silent loop of the real work (gameplay, render, level flythrough); only the live cue plays, HOLD pauses it, and reduced motion or data saver shows the still. The monitor and the highlighter are the only things that move.
 
 Density is that of a working document: tight rows, hairline rules, small labels, and then one deliberate jump in scale for the show title and the live cue's numeral. Volume is carried by scale, never by colour. There is one colour on the sheet, highlighter yellow, and it means "live now". The interface recedes so that the plan and result images, mostly dark renders and drawings, do all the colour work.
 
@@ -207,7 +217,7 @@ A monochrome print palette with a single fluorescent accent.
 - **Body** (400, 1rem, 1.65): summaries and notes, max 40 to 42em; keep-all word breaking for Korean. About text and leads step up to clamp(1.0625rem, 1.5vw, 1.25rem).
 - **Label** (600, 0.75rem): column band, field labels (작성, 역할, 큐 수, 연락), wipe labels 기획 / 완성.
 - **Cue Numeral** (Martian Mono 300, width 75%, clamp(2.5rem, 4.4vw, 4.25rem), 0.9, -0.06em): the big Q numeral, with a small raised "Q" at 0.3em weight 500. Standby cue numbers are 1.125rem.
-- **Mono Label** (Martian Mono 500 to 600, 0.6875 to 0.8125rem, +0.04 to 0.06em, tabular): GO, STANDBY / LIVE / DONE, dates, step numbers (Q03.1).
+- **Mono Label** (Martian Mono 500 to 600, 0.6875 to 0.8125rem, +0.04 to 0.06em, tabular): GO, HOLD, STANDBY / LIVE / DONE, dates, step numbers (Q03.1).
 
 ### Named Rules
 **The Mono Never Speaks Korean Rule.** Martian Mono sets cue numbers, dates, the year list, and GO/state labels, and nothing else. Any string containing Hangul is Pretendard.

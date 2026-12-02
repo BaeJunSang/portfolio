@@ -66,6 +66,7 @@ function goHTML(p, q) {
   if (!p.images.sketch) return "";
   return `<div class="go-ctl">
     <button class="go" type="button" aria-label="${q} 실행: 기획에서 완성으로">GO</button>
+    ${p.images.video ? `<button class="hold" type="button" aria-pressed="false" aria-label="${q} 완성 영상 멈춤">HOLD</button>` : ""}
     <span class="go-state">STANDBY</span>
   </div>`;
 }
@@ -79,6 +80,8 @@ function initCue(root) {
   const state = root.querySelector(".go-state");
   const video = el.querySelector("video");
   const saveData = navigator.connection && navigator.connection.saveData;
+  const hold = root.querySelector(".hold");
+  let held = false; // HOLD를 누르면 LIVE여도 영상이 멈춰 있는다
   let touched = false;
   let pct = 100;
   const show = v => {
@@ -91,7 +94,7 @@ function initCue(root) {
     const live = root.classList.contains("is-live") || root.classList.contains("row--monitor");
     if (state) state.textContent = done ? (live ? "LIVE" : "DONE") : "STANDBY";
     // 완성 영상은 지금 LIVE인 큐에서만 돈다
-    if (video && done && live && !saveData) video.play().catch(() => {});
+    if (video && done && live && !saveData && !held) video.play().catch(() => {});
     else if (video) video.pause();
   };
   const play = () => {
@@ -122,6 +125,7 @@ function initCue(root) {
     show(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
   });
   if (btn) btn.addEventListener("click", () => { touched = true; play(); });
+  if (hold) hold.addEventListener("click", () => { held = !held; hold.setAttribute("aria-pressed", held); show(pct); });
   return { go: () => { if (!touched) play(); }, refresh: () => show(pct) };
 }
 
