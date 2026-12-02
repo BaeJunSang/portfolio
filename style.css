@@ -123,8 +123,9 @@ h1, h2, h3 { text-wrap: balance; }
   transition: background-color .2s, color .2s;
 }
 .go:hover { background: var(--paper); color: var(--ink); }
+/* 최소 폭은 GO와 같게: 웹 글꼴이 늦게 오면 PLAY/HOLD 폭이 바뀌어 옆 요소가 밀린다 */
 .hold {
-  min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink);
+  min-width: 4.25rem; min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink);
   font: 500 .75rem var(--mono); letter-spacing: .06em; cursor: pointer; transition: background-color .2s, color .2s;
 }
 .hold:hover { background: var(--ink); color: var(--paper); }
