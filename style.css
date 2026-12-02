@@ -52,10 +52,10 @@ h1, h2, h3 { text-wrap: balance; }
 .strip-links a:hover { text-decoration: underline; }
 
 /* 큐시트 머리: 공연명 + 기재란 */
-.title-block { padding: clamp(1.75rem, 4.5vw, 3.75rem) var(--gutter) 0; }
+.title-block { padding: clamp(1.5rem, 3vw, 2.25rem) var(--gutter) 0; }
 .show-title {
   margin: 0 0 clamp(1.25rem, 2.6vw, 2.25rem);
-  font-size: clamp(2.25rem, 5.6vw, 5.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.04em;
+  font-size: clamp(2.25rem, min(5.6vw, 9.5svh), 5.5rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.04em;
 }
 .show-title span { display: inline-block; }
 .fields { display: flex; flex-wrap: wrap; margin: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
@@ -66,7 +66,7 @@ h1, h2, h3 { text-wrap: balance; }
 .fields dd { margin: .1rem 0 0; font-weight: 600; }
 
 /* 진행표 */
-.run { margin-top: clamp(2rem, 4vw, 3rem); border-top: 2px solid var(--ink); }
+.run { margin-top: clamp(1.25rem, 2vw, 1.5rem); border-top: 2px solid var(--ink); }
 .cue-head, .band {
   margin: 0; padding: 0 var(--gutter); background: var(--ink); color: var(--paper);
   font-size: .75rem; font-weight: 600; letter-spacing: .02em; line-height: 2.5rem;
@@ -106,6 +106,8 @@ h1, h2, h3 { text-wrap: balance; }
 .cue-link:hover .cue-thumb { filter: contrast(1.08) brightness(1.06); }
 @media (min-width: 68rem) {
   .cue-head { display: grid; }
+  .detail .fields-tools { flex-basis: 100%; margin-right: 0; border-right: 0; border-top: 1px solid var(--rule-2); }
+  .detail .fields > div:has(+ .fields-tools) { margin-right: 0; border-right: 0; }
   .cue-time, .cue-body, .cue-role, .row > .row-body { padding-left: 1.25rem; border-left: 1px solid var(--rule-2); }
 }
 
@@ -119,7 +121,7 @@ h1, h2, h3 { text-wrap: balance; }
 .go:hover { background: var(--paper); color: var(--ink); }
 .go:active { translate: 0 1px; }
 .go-state { padding: .15em .45em; font: 500 .6875rem/1.5 var(--mono); letter-spacing: .04em; }
-.is-go .go-state { background: var(--marker); }
+.is-live.is-go .go-state, .row--monitor.is-go .go-state { background: var(--marker); }
 
 /* 모니터: 기획(STANDBY) → 완성(GO) */
 .wipe {
@@ -143,6 +145,20 @@ h1, h2, h3 { text-wrap: balance; }
 .wipe-label-l { left: .75rem; }
 .wipe-label-r { right: .75rem; }
 .wipe--static { cursor: default; }
+/* 첫 화면에서 Q01 모니터가 다 보이게(모니터 위쪽 머리가 약 30rem). 나머지 대표 큐는 열 폭을 다 쓴다 */
+@media (min-width: 68rem) and (prefers-reduced-motion: no-preference) {
+  .cue--main:first-child .wipe { width: min(100%, max(22rem, calc((100svh - 30rem) * 1.6))); }
+}
+/* 낮고 넓은 화면(노트북): Q01 제목·요약을 모니터 오른쪽으로 옮겨, 모니터가 위로 올라가 더 커지게 한다 */
+@media (min-width: 68rem) and (max-height: 50rem) and (min-aspect-ratio: 16/9) and (prefers-reduced-motion: no-preference) {
+  .cue--main:first-child .cue-body {
+    display: grid; column-gap: 1.5rem; align-items: start; grid-template-rows: auto 1fr;
+    grid-template-columns: min(calc((100svh - 24rem) * 1.6), calc(100% - 15rem)) minmax(0, 1fr);
+  }
+  .cue--main:first-child .wipe { grid-column: 1; grid-row: 1 / 3; width: auto; }
+  .cue--main:first-child .cue-title { grid-column: 2; grid-row: 1; }
+  .cue--main:first-child .cue-summary { grid-column: 2; grid-row: 2; }
+}
 
 /* 작성자 */
 .notes { margin-top: clamp(4rem, 9vw, 8rem); border-top: 2px solid var(--ink); }
@@ -154,7 +170,8 @@ h1, h2, h3 { text-wrap: balance; }
 .notes-about p { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.7; }
 .pairs { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .4rem 1rem; margin: 0; }
 .pairs > div { display: contents; }
-.pairs dt { color: var(--ink-2); font-family: var(--mono); font-size: .8125rem; line-height: 1.65rem; }
+.pairs dt { color: var(--ink-2); font-size: .8125rem; line-height: 1.65rem; }
+.pairs--years dt { font-family: var(--mono); }
 .pairs dd { margin: 0; }
 .row--end { border-bottom: 2px solid var(--ink); }
 .mail {
@@ -183,7 +200,10 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .steps img, .gallery img, .gallery .img-missing { width: 100%; margin-top: 1rem; background: var(--ink); }
 .gallery { display: grid; gap: 1rem; align-items: start; }
 .gallery img { margin-top: 0; }
-@media (min-width: 60rem) { .gallery { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 60rem) {
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+}
 .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 .btn {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid var(--ink);
@@ -229,7 +249,7 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .cue-q { padding-bottom: 0; }
   .q.q--big { font-size: 2.75rem; }
   .cue-link .cue-body { grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
-  .cue-link .cue-summary { display: none; }
+  .cue-link .cue-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: .875rem; }
   .row { grid-template-columns: 1fr; }
   .row > h2, .row > h3, .row-label { grid-column: 1; padding-bottom: 0; }
   .row-body { grid-column: 1; }

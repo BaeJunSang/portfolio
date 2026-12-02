@@ -75,12 +75,16 @@ function initCue(root) {
   const btn = root.querySelector(".go");
   const state = root.querySelector(".go-state");
   let touched = false;
-  const show = pct => {
-    el.style.setProperty("--pos", pct + "%");
-    handle.setAttribute("aria-valuenow", Math.round(pct));
-    const live = pct < 50;
-    root.classList.toggle("is-go", live);
-    if (state) state.textContent = live ? "LIVE" : "STANDBY";
+  let pct = 100;
+  const show = v => {
+    pct = v;
+    el.style.setProperty("--pos", v + "%");
+    handle.setAttribute("aria-valuenow", Math.round(v));
+    const done = v < 50;
+    root.classList.toggle("is-go", done);
+    // LIVE는 지금 진행 중인 큐 하나뿐이다. 이미 지나간 큐는 DONE.
+    const live = root.classList.contains("is-live") || root.classList.contains("row--monitor");
+    if (state) state.textContent = done ? (live ? "LIVE" : "DONE") : "STANDBY";
   };
   const play = () => {
     el.classList.remove("is-animating");
@@ -110,7 +114,7 @@ function initCue(root) {
     show(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
   });
   if (btn) btn.addEventListener("click", () => { touched = true; play(); });
-  return { go: () => { if (!touched) play(); } };
+  return { go: () => { if (!touched) play(); }, refresh: () => show(pct) };
 }
 
 function cueHTML(p, i) {
@@ -145,8 +149,8 @@ function cueHTML(p, i) {
   </li>`;
 }
 
-function pairsHTML(rows) {
-  return `<dl class="pairs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+function pairsHTML(rows, cls = "") {
+  return `<dl class="pairs${cls ? " " + cls : ""}">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 }
 
 function notesHTML() {
@@ -154,7 +158,7 @@ function notesHTML() {
     <h2 class="band" id="notes-h">작성자 · ${esc(SITE.name)}</h2>
     <div class="row"><h3>소개</h3><div class="row-body notes-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
     <div class="row"><h3>학력</h3><div class="row-body"><p>${esc(SITE.school)}</p></div></div>
-    <div class="row"><h3>경력·자격</h3><div class="row-body">${pairsHTML(SITE.history)}</div></div>
+    <div class="row"><h3>경력·자격</h3><div class="row-body">${pairsHTML(SITE.history, "pairs--years")}</div></div>
     <div class="row"><h3>도구</h3><div class="row-body">${pairsHTML(SITE.tools)}</div></div>
     <div class="row row--end"><h3>연락</h3><div class="row-body">
       <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
@@ -172,9 +176,11 @@ function runShow(root) {
   let live = null;
   const setLive = c => {
     if (c === live) return;
-    if (live) live.classList.remove("is-live");
+    const prev = live;
+    if (prev) prev.classList.remove("is-live");
     live = c;
     c.classList.add("is-live");
+    for (const x of [prev, c]) players.get(x)?.refresh();
     liveQ.textContent = c.dataset.q;
     liveT.textContent = c.dataset.title;
     const player = players.get(c);
@@ -219,6 +225,7 @@ function renderIndex() {
         <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
         <div class="fields-wide"><dt>분야</dt><dd>${esc(SITE.intro)}</dd></div>
         <div><dt>큐</dt><dd class="num">${PROJECTS.length}</dd></div>
+        <div><dt>개정</dt><dd class="num">${esc(SITE.updated)}</dd></div>
         <div><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
       </dl>
     </section>
@@ -236,7 +243,7 @@ function factsHTML(p) {
     <div><dt>구분</dt><dd>${CATEGORY_LABEL[p.category]}</dd></div>
     <div><dt>팀</dt><dd>${esc(p.team)}</dd></div>
     <div class="fields-wide"><dt>담당</dt><dd>${esc(p.role)}</dd></div>
-    <div class="fields-wide"><dt>도구</dt><dd>${p.tools.map(esc).join(" · ")}</dd></div>
+    <div class="fields-wide fields-tools"><dt>도구</dt><dd>${p.tools.map(esc).join(" · ")}</dd></div>
   </dl>`;
 }
 
@@ -265,7 +272,7 @@ function renderProject() {
     </header>
     ${factsHTML(p)}
     <section class="row row--monitor" aria-label="기획과 완성 비교">
-      <div class="row-label">${p.images.sketch ? goHTML(p, q) : `<span class="go-state">완성</span>`}</div>
+      <div class="row-label">${p.images.sketch ? goHTML(p, q) : "완성"}</div>
       <div class="row-body">${monitorHTML(p, true)}</div>
     </section>
     <section class="row"><h2>기획 의도</h2><div class="row-body"><p>${esc(p.intent)}</p></div></section>
@@ -294,10 +301,14 @@ function renderPdf() {
   const { rest } = splitFeatured(PROJECTS);
   const qOf = p => cueNo(PROJECTS.indexOf(p));
   const band = right => `<div class="sheet-band"><span>${esc(SITE.name)} 큐시트</span><span>${right}</span></div>`;
+  // 주소를 비워 두면 배포된 주소(로컬이 아닐 때)를 대신 쓴다
+  const deployed = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
+  const url = SITE.url || (deployed ? new URL(".", location.href).href : "");
+  const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 ${esc(url)}</p>` : "";
   document.title = `${SITE.name} 포트폴리오`;
   document.querySelector(".pdf-sheets").innerHTML = `
     <section class="sheet">
-      ${band(`큐 ${PROJECTS.length}`)}
+      ${band(`큐 ${PROJECTS.length} · ${esc(SITE.updated)} 개정`)}
       <h1 class="show-title">${showTitleHTML()}</h1>
       ${`<dl class="fields">
         <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
@@ -306,10 +317,10 @@ function renderPdf() {
       </dl>`}
       <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       <div class="sheet-cols">
-        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>경력·자격</h3>${pairsHTML(SITE.history)}</div>
+        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>경력·자격</h3>${pairsHTML(SITE.history, "pairs--years")}</div>
         <div><h3>도구</h3>${pairsHTML(SITE.tools)}</div>
       </div>
-      <p class="sheet-url">전체 케이스 스터디 ${esc(SITE.url)}</p>
+      ${urlLine}
     </section>
     ${PROJECTS.filter(p => p.featured).map(p => `<section class="sheet">
       ${band(`${qOf(p)} · ${esc(period(p.duration))}`)}
@@ -331,7 +342,7 @@ function renderPdf() {
         <tbody>${rest.map(p => `<tr><td class="q">${qOf(p)}</td><td class="num">${esc(period(p.duration))}</td>
           <td><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="sheet-url">전체 케이스 스터디 ${esc(SITE.url)}</p>
+      ${urlLine}
     </section>` : ""}`;
   document.querySelector(".print-btn").addEventListener("click", () => print());
 }

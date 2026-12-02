@@ -9,7 +9,9 @@ const SITE = {
   headline: "기획부터 구현까지,\n혼자 끝냅니다.",
   intro: "미디어파사드, 실감형 콘텐츠, 3D 공간을 기획하고 직접 만듭니다.",
   email: "tkstka4242@gmail.com",
-  url: "https://username.github.io/portfolio",
+  // 배포 주소. 정해지면 채운다(예: "https://아이디.github.io/portfolio"). 비어 있으면 PDF에 주소 줄을 넣지 않는다.
+  url: "",
+  updated: "2026.12", // 큐시트 개정 시점. 내용을 고치면 함께 바꾼다.
   school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",
   about: [
     "짧은 순간 시선을 붙잡고, 그 순간이 지난 뒤에도 오래 남는 표현에 끌려 왔습니다. 영상 제작으로 시작한 관심이 광고를 거쳐 건물 외벽을 무대로 쓰는 미디어파사드까지 넓어졌고, 지금은 관람객이 직접 마주하는 전시를 만들고 싶습니다.",
@@ -228,7 +230,6 @@ const PROJECTS = [
       },
       {
         text: "10장면 × 6초 스토리보드를 짰다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했다.",
-        image: "assets/subway-mapping/spring.webp",
       },
       {
         text: "장면 원화를 AI로 만들어 6초 영상으로 옮기고, MadMapper에서 영상 좌표를 실제 벽 좌표에 1:1로 맞추는 캘리브레이션을 했다. 박스 미니어처로 먼저 시연한 뒤 실제 공간으로 옮겼다.",
@@ -239,7 +240,7 @@ const PROJECTS = [
       "6월 21일 밤 라운지 벽에 10장면을 실제로 투사하고, 4K 풀영상과 장면별 스틸로 기록했다.",
     images: {
       final: "assets/subway-mapping/final.webp",
-      gallery: ["assets/subway-mapping/city.webp", "assets/subway-mapping/forest.webp"],
+      gallery: ["assets/subway-mapping/spring.webp", "assets/subway-mapping/city.webp", "assets/subway-mapping/forest.webp"],
     },
     links: { live: "", video: "" },
   },

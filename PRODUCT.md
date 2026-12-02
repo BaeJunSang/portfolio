@@ -20,12 +20,14 @@ A personal recruiting portfolio for 배준상, an interactive-content planner an
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `projects.js`; `check.js` and `test.js` validate it. three.js hero via import map with an image fallback. Deployment is the owner's call.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Content lives in `projects.js`; `check.js` and `test.js` validate it. The site is a show cue sheet: each work is a cue (Q01–Q09); the three featured cues carry a monitor that wipes from plan to result on GO. Under `prefers-reduced-motion: reduce` the plan and result sit side by side, static, with no GO control. Deployment is the owner's call; `SITE.url` stays empty until a deploy address exists.
 
 ## Capabilities and Constraints
 
 - Korean only.
-- Works: 7 real projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, DMAF submission 비상, osu! tournament visuals, 2022 NEW WAVE facade).
+- Works: 9 real projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 전철 창밖 사계 projection mapping, DMAF submission 비상, XRchieve UI concept, osu! tournament visuals, 2022 NEW WAVE facade).
+- 전철 창밖 사계: the owner's role and team size are drafts marked "(확인 필요)" on the site until he confirms them.
+- XRchieve is a UI concept and click prototype only; the 3D simulation was not built.
 - No visitor numbers, awards, or metrics exist; none may be invented.
 - The 2026 facade video was never screened (equipment fell through) and has no public link.
 
