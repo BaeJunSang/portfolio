@@ -9,8 +9,8 @@ const SITE = {
   headline: "기획부터 구현까지,\n혼자 끝냅니다.",
   intro: "미디어파사드, 실감형 콘텐츠, 3D 공간을 기획하고 직접 만듭니다.",
   email: "tkstka4242@gmail.com",
-  // 배포 주소. 정해지면 채운다(예: "https://아이디.github.io/portfolio"). 비어 있으면 PDF에 주소 줄을 넣지 않는다.
-  url: "",
+  // 배포 주소. PDF 표지와 마지막 장에 찍힌다.
+  url: "https://baejunsang.github.io/portfolio/",
   updated: "2026.12", // 큐시트 개정 시점. 내용을 고치면 함께 바꾼다.
   school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",
   about: [
