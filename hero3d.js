@@ -51,7 +51,7 @@ function mount() {
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-  camera.position.set(0, 0, 7);
+  camera.position.set(0, 0, 6);
 
   // 완성 쪽(x >= c)과 기획 쪽(x <= c)을 나누는 두 평면. c는 매 프레임 setSweep이 갱신한다
   const finalClip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
@@ -75,8 +75,12 @@ function mount() {
   const setSweep = pos => {
     const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z * camera.aspect;
     const c = (pos / 100 * 2 - 1) * halfW;
-    finalClip.constant = -c;  // x - c >= 0 인 곳만 보임
-    sketchClip.constant = c;  // -x + c >= 0 인 곳만 보임
+    // 두 평면 모두 카메라 눈(0,0,d)과 z=0의 선 x=c를 지난다: 어떤 깊이에서도 경계가 핸들과 정렬
+    const d = camera.position.z, L = Math.hypot(d, c);
+    finalClip.normal.set(d, 0, c).divideScalar(L);    // z=0에서 x > c 쪽(오른쪽)만 보임
+    finalClip.constant = -c * d / L;
+    sketchClip.normal.set(-d, 0, -c).divideScalar(L); // z=0에서 x < c 쪽(왼쪽)만 보임
+    sketchClip.constant = c * d / L;
   };
   const readPos = () => {
     const v = parseFloat(getComputedStyle(stage).getPropertyValue("--pos"));
@@ -115,5 +119,5 @@ function mount() {
     draw();
   };
   // 히어로가 보일 때만 렌더 루프를 돌린다
-  new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(stage);
+  new IntersectionObserver(entries => renderer.setAnimationLoop(entries.at(-1).isIntersecting ? frame : null)).observe(stage);
 }

@@ -20,6 +20,9 @@ assert.ok(validate(three, () => false).some(e => e.includes("파일 없음")));
 assert.ok(validate([{ ...ok, images: { final: "f.png" } }, three[1], three[2]], yes).some(e => e.includes("sketch")));
 assert.ok(validate([{ ...ok, title: "" }, three[1], three[2]], yes).some(e => e.includes("title")));
 assert.ok(validate([{ ...ok, category: "etc" }, three[1], three[2]], yes).some(e => e.includes("category")));
+assert.ok(validate([{ ...ok, tools: "a" }, three[1], three[2]], yes).some(e => e.includes("tools")));
+assert.ok(validate([{ ...ok, process: "a" }, three[1], three[2]], yes).some(e => e.includes("process")));
+assert.ok(validate([{ ...ok, year: "2025" }, three[1], three[2]], yes).some(e => e.includes("year")));
 
 // --- main.js helpers ---
 const list = [

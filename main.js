@@ -47,12 +47,14 @@ function initWipe(el, scrollLinked) {
   };
   const take = () => { userTook = true; el.classList.remove("hint"); };
   const move = e => { const r = el.getBoundingClientRect(); set(wipePercent(e.clientX, r.left, r.width)); };
-  const stop = () => el.removeEventListener("pointermove", move);
+  // 터치/펜은 세로 스크롤(pointercancel)일 수 있으니 첫 pointermove에서만 잡는다
+  const drag = e => { take(); move(e); };
+  const stop = () => el.removeEventListener("pointermove", drag);
   el.addEventListener("pointerdown", e => {
-    take();
+    if (e.button) return;
     el.setPointerCapture(e.pointerId);
-    move(e);
-    el.addEventListener("pointermove", move);
+    if (e.pointerType === "mouse") drag(e);
+    el.addEventListener("pointermove", drag);
   });
   el.addEventListener("pointerup", stop);
   el.addEventListener("pointercancel", stop);
