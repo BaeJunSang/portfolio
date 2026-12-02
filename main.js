@@ -332,7 +332,7 @@ function renderProject() {
   main.innerHTML = `
     <header class="detail-head">
       <a class="back" href="index.html#${esc(p.id)}">큐시트로 돌아가기</a>
-      <h1>${bigQ(q)}<span class="detail-title">${esc(p.title)}</span></h1>
+      <h1>${bigQ(q)}<span class="detail-title"><mark>${esc(p.title)}</mark></span></h1>
       <p class="lead">${esc(p.summary)}</p>
     </header>
     ${factsHTML(p)}

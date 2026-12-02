@@ -198,6 +198,14 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   font-size: clamp(2.25rem, 5.4vw, 5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em;
 }
 .detail-head h1 .q.q--big { font-size: 1em; }
+/* 상세 페이지의 큐는 늘 LIVE: 제목에 형광펜이 한 번 그어진다 */
+.detail-title mark {
+  padding: 0 .06em; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 66%;
+  animation: mark-in .8s var(--ease-out) .3s both;
+}
+@keyframes mark-in { from { background-size: 0% 66%; } }
+.calm .detail-title mark { animation: none; }
 .lead { max-width: 36em; margin: 0; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); color: var(--ink-2); }
 .detail .fields { padding: 0 var(--gutter); }
 .row--monitor .row-label { display: flex; flex-direction: column; justify-content: flex-start; }
