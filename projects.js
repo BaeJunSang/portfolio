@@ -11,7 +11,7 @@ const SITE = {
   headline: "기획부터 구현까지,\n혼자 끝냅니다.",
   intro: "미디어파사드, 실감형 콘텐츠, 3D 공간을 기획하고 직접 만듭니다.",
   email: "tkstka4242@gmail.com",
-  // 배포 주소. PDF 표지와 마지막 장에 찍힌다.
+  // 배포 주소. PDF 표지와 마지막 장에 찍힌다. 바꾸면 assets/qr.svg(PDF 표지 QR)도 새 주소로 다시 만든다.
   url: "https://baejunsang.github.io/portfolio/",
   updated: "2026.12", // 큐시트 개정 시점. 내용을 고치면 함께 바꾼다.
   school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",

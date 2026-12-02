@@ -284,14 +284,19 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .sheet-band { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 14mm; padding-bottom: 2.5mm; border-bottom: 2px solid var(--ink); font-size: 8.5pt; font-weight: 600; }
 .sheet .show-title { margin-bottom: 8mm; font-size: 30pt; }
 .sheet .fields { margin-bottom: 8mm; font-size: 9.5pt; }
-.sheet-about p { margin: 0 0 3mm; font-size: 10.5pt; }
+.sheet-about p { font-size: 10.5pt; }
 .sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 8mm; padding-top: 5mm; border-top: 1px solid var(--ink); }
 .sheet h3 { margin: 5mm 0 2mm; font-size: 9pt; }
 .sheet-cols h3:first-child { margin-top: 0; }
 .sheet p { margin: 0; }
 .sheet .pairs { font-size: 9.5pt; }
+.sheet .pairs--years dt { font-size: 8.5pt; }
+.sheet-about p + p { margin-top: 2.5mm; }
 .sheet-url { margin-top: 10mm !important; font-size: 8pt; color: var(--ink-2); }
-.sheet-url span { font-family: var(--mono); }
+.sheet-url a { font-family: var(--mono); color: inherit; }
+.sheet-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; margin-top: 10mm; }
+.sheet-foot .sheet-url { margin-top: 0 !important; }
+.sheet-qr { width: 18mm; height: 18mm; }
 .sheet-title { display: flex; align-items: flex-end; gap: .35em; margin: 0 0 3mm; font-size: 24pt; line-height: 1.1; letter-spacing: -0.03em; }
 .sheet-lead { margin-bottom: 6mm !important; font-size: 11pt; color: var(--ink-2); }
 .sheet-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3mm; }

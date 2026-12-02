@@ -316,7 +316,7 @@ function renderPdf() {
   // 주소를 비워 두면 배포된 주소(로컬이 아닐 때)를 대신 쓴다
   const deployed = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname);
   const url = SITE.url || (deployed ? new URL(".", location.href).href : "");
-  const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 <span>${esc(url)}</span></p>` : "";
+  const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 <a href="${esc(url)}">${esc(url)}</a></p>` : "";
   document.title = `${SITE.name} 포트폴리오`;
   document.querySelector(".pdf-sheets").innerHTML = `
     <section class="sheet">
@@ -325,14 +325,14 @@ function renderPdf() {
       ${`<dl class="fields">
         <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
         <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
-        <div class="fields-wide"><dt>연락</dt><dd>${esc(SITE.email)}</dd></div>
+        <div class="fields-wide"><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
       </dl>`}
       <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       <div class="sheet-cols">
         <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>경력·자격</h3>${pairsHTML(SITE.history, "pairs--years")}</div>
         <div><h3>도구</h3>${pairsHTML(SITE.tools)}</div>
       </div>
-      ${urlLine}
+      ${url ? `<div class="sheet-foot">${urlLine}<img class="sheet-qr" src="assets/qr.svg" alt="사이트로 가는 QR 코드" width="29" height="29"></div>` : ""}
     </section>
     ${PROJECTS.filter(p => p.featured).map(p => `<section class="sheet">
       ${band(`${qOf(p)} · ${esc(period(p.duration))}`)}
