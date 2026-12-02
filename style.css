@@ -103,7 +103,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .wipe:not(.wipe--static) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: auto; background: none; cursor: default; }
-  .wipe:not(.wipe--static) img { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
+  .wipe:not(.wipe--static) img, .wipe:not(.wipe--static) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
   .wipe-sketch { order: -1; }
   .wipe-handle { display: none; }
   .wipe.hint { animation: none; }

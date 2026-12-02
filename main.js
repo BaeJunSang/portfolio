@@ -90,7 +90,7 @@ function onImageError(e) {
   if (img.tagName !== "IMG") return;
   if (!img.alt) { img.remove(); return; }
   const div = document.createElement("div");
-  div.className = "img-missing";
+  div.className = ("img-missing " + img.className).trim();
   div.textContent = img.alt;
   img.replaceWith(div);
 }
