@@ -393,6 +393,8 @@ function renderPdf() {
       </div>
       ${factsHTML(p)}
       <h3>기획 의도</h3><p>${esc(p.intent)}</p>
+      <h3>제작 과정</h3><ol class="sheet-steps">${p.process.map((s, k) =>
+        `<li><span class="q">${qOf(p)}.${k + 1}</span><span>${esc(s.text)}</span></li>`).join("")}</ol>
       <h3>결과</h3><p>${esc(p.result)}</p>
       ${p.links?.live ? `<p class="sheet-url">직접 체험하기 <a href="${esc(p.links.live)}">${esc(p.links.live)}</a></p>` : ""}
     </section>`).join("")}
