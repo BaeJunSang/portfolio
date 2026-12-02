@@ -124,7 +124,7 @@ h1, h2, h3 { text-wrap: balance; }
   min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink);
   font: 500 .75rem var(--mono); letter-spacing: .06em; cursor: pointer; transition: background-color .2s, color .2s;
 }
-.hold:hover, .hold[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.hold:hover { background: var(--ink); color: var(--paper); }
 .go:active { translate: 0 1px; }
 .go-state { padding: .15em .45em; font: 500 .6875rem/1.5 var(--mono); letter-spacing: .04em; }
 .is-live.is-go .go-state, .row--monitor.is-go .go-state { background: var(--marker); }
@@ -152,11 +152,11 @@ h1, h2, h3 { text-wrap: balance; }
 .wipe-label-r { right: .75rem; }
 .wipe--static { cursor: default; }
 /* 첫 화면에서 Q01 모니터가 다 보이게(모니터 위쪽 머리가 약 30rem). 나머지 대표 큐는 열 폭을 다 쓴다 */
-@media (min-width: 68rem) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 68rem) {
   .cue--main:first-child .wipe { width: min(100%, max(22rem, calc((100svh - 30rem) * 1.6))); }
 }
 /* 낮고 넓은 화면(노트북): Q01 제목·요약을 모니터 오른쪽으로 옮겨, 모니터가 위로 올라가 더 커지게 한다 */
-@media (min-width: 68rem) and (max-height: 50rem) and (min-aspect-ratio: 16/9) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 68rem) and (max-height: 50rem) and (min-aspect-ratio: 16/9) {
   .cue--main:first-child .cue-body {
     display: grid; column-gap: 1.5rem; align-items: start; grid-template-rows: auto 1fr;
     grid-template-columns: min(calc((100svh - 24rem) * 1.6), calc(100% - 15rem)) minmax(0, 1fr);
@@ -265,12 +265,13 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .pager a + a { border-left: 0; border-top: 1px solid var(--ink); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wipe:not(.wipe--static) { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: auto; cursor: default; }
-  .wipe:not(.wipe--static) img, .wipe:not(.wipe--static) video, .wipe:not(.wipe--static) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
-  .wipe-sketch { order: -1; }
-  .wipe-handle, .go-ctl { display: none; }
-  .cue-title mark, .go { transition: none; }
+/* 동작 줄이기(.calm): 모니터·GO·끌어 비교는 그대로, 쓸어 넘김과 형광펜 번짐만 없앤다 */
+.calm .wipe.is-animating, .calm .cue-title mark, .calm .go, .calm .hold { transition: none; }
+.motion-note { margin: .9rem 0 0; font-size: .8125rem; color: var(--ink-2); }
+.detail .motion-note { margin: 0; padding: .9rem var(--gutter) 0; }
+.motion-note button {
+  margin-left: .35rem; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600;
+  text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 1px; cursor: pointer;
 }
 
 /* PDF: 인쇄용 큐시트 */

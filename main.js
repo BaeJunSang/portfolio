@@ -4,6 +4,13 @@
 const CATEGORY_LABEL = { web: "웹·UI", exhibition: "전시·미디어아트", game: "게임·3D", xr: "VR·XR" };
 const GO_END = 6; // GO 뒤에도 왼쪽 끝에 기획이 조금 남아, 끌어서 비교할 수 있다는 걸 보여 준다
 const REDUCED = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// 기기의 '동작 줄이기'를 따르되, 방문자가 "연출 켜기"를 누르면 이 브라우저에서는 원래 연출로 본다
+const MOTION_KEY = "cue-motion";
+function motionOverride() {
+  try { return localStorage.getItem(MOTION_KEY) === "on"; } catch { return false; }
+}
+// CALM: 쓸어 넘기는 움직임 대신 컷으로 바꾸고, 영상은 PLAY를 눌러야 돈다
+const CALM = REDUCED && !motionOverride();
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -66,7 +73,7 @@ function goHTML(p, q) {
   if (!p.images.sketch) return "";
   return `<div class="go-ctl">
     <button class="go" type="button" aria-label="${q} 실행: 기획에서 완성으로">GO</button>
-    ${p.images.video ? `<button class="hold" type="button" aria-pressed="false" aria-label="${q} 완성 영상 멈춤">HOLD</button>` : ""}
+    ${p.images.video ? `<button class="hold" type="button" data-name="${q} 완성 영상">HOLD</button>` : ""}
     <span class="go-state">STANDBY</span>
   </div>`;
 }
@@ -74,14 +81,22 @@ function goHTML(p, q) {
 // 모니터(wipe)와 GO 버튼을 묶는다. 사용자가 직접 끌기 전까지만 자동 GO가 먹는다.
 function initCue(root) {
   const el = root && root.querySelector(".wipe:not(.wipe--static)");
-  if (!el || REDUCED) return null;
+  if (!el) return null;
   const handle = el.querySelector(".wipe-handle");
   const btn = root.querySelector(".go");
   const state = root.querySelector(".go-state");
   const video = el.querySelector("video");
   const saveData = navigator.connection && navigator.connection.saveData;
   const hold = root.querySelector(".hold");
-  let held = false; // HOLD를 누르면 LIVE여도 영상이 멈춰 있는다
+  // HOLD를 누르면 LIVE여도 영상이 멈춰 있는다. 동작 줄이기·데이터 절약에서는 멈춘 채로 시작해 PLAY를 기다린다.
+  let held = CALM || !!saveData;
+  const syncHold = () => {
+    if (!hold) return;
+    hold.textContent = held ? "PLAY" : "HOLD";
+    hold.setAttribute("aria-label", `${hold.dataset.name} ${held ? "재생" : "멈춤"}`);
+  };
+  syncHold();
+  let cut = 0;
   let touched = false;
   let pct = 100;
   const show = v => {
@@ -94,17 +109,20 @@ function initCue(root) {
     const live = root.classList.contains("is-live") || root.classList.contains("row--monitor");
     if (state) state.textContent = done ? (live ? "LIVE" : "DONE") : "STANDBY";
     // 완성 영상은 지금 LIVE인 큐에서만 돈다
-    if (video && done && live && !saveData && !held) video.play().catch(() => {});
+    if (video && done && live && !held) video.play().catch(() => {});
     else if (video) video.pause();
   };
   const play = () => {
     el.classList.remove("is-animating");
+    clearTimeout(cut);
     show(100);
+    // 동작 줄이기: 쓸어 넘기지 않고, 기획을 잠깐 보여 준 뒤 완성으로 컷
+    if (CALM) { cut = setTimeout(() => show(GO_END), 600); return; }
     void el.offsetWidth; // 처음(기획)으로 되돌린 뒤 다시 재생
     el.classList.add("is-animating");
     show(GO_END);
   };
-  const take = () => { touched = true; el.classList.remove("is-animating"); };
+  const take = () => { touched = true; clearTimeout(cut); el.classList.remove("is-animating"); };
   const move = e => { const r = el.getBoundingClientRect(); show(wipePercent(e.clientX, r.left, r.width)); };
   // 터치/펜은 세로 스크롤(pointercancel)일 수 있으니 첫 pointermove에서만 잡는다
   const drag = e => { take(); move(e); };
@@ -125,7 +143,7 @@ function initCue(root) {
     show(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
   });
   if (btn) btn.addEventListener("click", () => { touched = true; play(); });
-  if (hold) hold.addEventListener("click", () => { held = !held; hold.setAttribute("aria-pressed", held); show(pct); });
+  if (hold) hold.addEventListener("click", () => { held = !held; syncHold(); show(pct); });
   return { go: () => { if (!touched) play(); }, refresh: () => show(pct) };
 }
 
@@ -159,6 +177,24 @@ function cueHTML(p, i) {
     <div class="cue-role">${role}<span class="cue-tools">${p.tools.map(esc).join(" · ")}</span>
       <a class="cue-more" href="${projectURL(p)}">상세 큐 열기</a></div>
   </li>`;
+}
+
+// 기기에서 동작 줄이기가 켜져 있을 때만 보이는 안내와 전환 버튼
+function motionNoteHTML() {
+  if (!REDUCED) return "";
+  return `<p class="motion-note">${CALM
+    ? "기기의 '동작 줄이기' 설정에 따라 전환 효과와 영상 자동 재생을 껐습니다."
+    : "기기 설정과 달리 원래 연출로 보는 중입니다."}
+    <button type="button" data-motion="${CALM ? "on" : "off"}">${CALM ? "원래 연출로 보기" : "다시 줄이기"}</button></p>`;
+}
+
+function bindMotionNote(root) {
+  const b = root.querySelector("[data-motion]");
+  if (!b) return;
+  b.addEventListener("click", () => {
+    try { b.dataset.motion === "on" ? localStorage.setItem(MOTION_KEY, "on") : localStorage.removeItem(MOTION_KEY); } catch {}
+    location.reload();
+  });
 }
 
 function pairsHTML(rows, cls = "") {
@@ -240,12 +276,14 @@ function renderIndex() {
         <div><dt>개정</dt><dd class="num">${esc(SITE.updated)}</dd></div>
         <div><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
       </dl>
+      ${motionNoteHTML()}
     </section>
     <section class="run" aria-label="작업 목록">
       <div class="cue-head" aria-hidden="true"><span>큐</span><span>시점</span><span>내용</span><span>담당</span></div>
       <ol class="cues">${PROJECTS.map(cueHTML).join("")}</ol>
     </section>
     ${notesHTML()}`;
+  bindMotionNote(main);
   runShow(main);
 }
 
@@ -283,6 +321,7 @@ function renderProject() {
       <p class="lead">${esc(p.summary)}</p>
     </header>
     ${factsHTML(p)}
+    ${p.images.sketch ? motionNoteHTML() : ""}
     <section class="row row--monitor" aria-label="기획과 완성 비교">
       <div class="row-label">${p.images.sketch ? goHTML(p, q) : "완성"}</div>
       <div class="row-body">${monitorHTML(p, true)}</div>
@@ -305,6 +344,7 @@ function renderProject() {
       <a href="${projectURL(n.prev)}"><span>이전 큐 <span class="q">${qOf(n.prev)}</span></span>${esc(n.prev.title)}</a>
       <a href="${projectURL(n.next)}"><span>다음 큐 <span class="q">${qOf(n.next)}</span></span>${esc(n.next.title)}</a>
     </nav>`;
+  bindMotionNote(main);
   const player = initCue(main.querySelector(".row--monitor"));
   if (player) setTimeout(player.go, 900);
 }
@@ -368,6 +408,7 @@ function renderPdf() {
 
 // --- boot ---
 if (typeof document !== "undefined") {
+  document.documentElement.classList.toggle("calm", CALM);
   document.addEventListener("error", onImageError, true);
   const page = document.body.dataset.page;
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();

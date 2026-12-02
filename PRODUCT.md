@@ -20,7 +20,7 @@ A personal recruiting portfolio for 배준상, an interactive-content planner an
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Content lives in `projects.js`; `check.js` and `test.js` validate it. The site is a show cue sheet: each work is a cue (Q01–Q09); the three featured cues carry a monitor that wipes from plan to result on GO. Under `prefers-reduced-motion: reduce` the plan and result sit side by side, static, with no GO control. Deployment is the owner's call; `SITE.url` stays empty until a deploy address exists.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Content lives in `projects.js`; `check.js` and `test.js` validate it. The site is a show cue sheet: each work is a cue (Q01–Q09); the three featured cues carry a monitor that wipes from plan to result on GO. Under `prefers-reduced-motion: reduce` the same monitor stays, GO cuts instead of sweeping and video waits for PLAY; a note lets the visitor switch the full show back on (the owner's own PC has reduced motion on). Deployed at https://baejunsang.github.io/portfolio/ (`SITE.url`).
 
 ## Capabilities and Constraints
 
