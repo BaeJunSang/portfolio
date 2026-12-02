@@ -4,7 +4,7 @@ const path = require("path");
 
 const REQUIRED = ["id", "title", "year", "category", "featured", "summary", "role",
   "duration", "team", "tools", "intent", "process", "result"];
-const CATEGORIES = ["web", "exhibition", "game"];
+const CATEGORIES = ["web", "exhibition", "game", "xr"];
 
 function validate(projects, exists) {
   const errors = [];
@@ -18,7 +18,7 @@ function validate(projects, exists) {
     if (p.id && !/^[a-z0-9-]+$/.test(p.id)) errors.push(`${name}: id는 영문 소문자·숫자·하이픈만`);
     if (ids.has(p.id)) errors.push(`${name}: id 중복`);
     ids.add(p.id);
-    if (p.category && !CATEGORIES.includes(p.category)) errors.push(`${name}: category는 web|exhibition|game 중 하나`);
+    if (p.category && !CATEGORIES.includes(p.category)) errors.push(`${name}: category는 web|exhibition|game|xr 중 하나`);
     if (p.tools !== undefined && !Array.isArray(p.tools)) errors.push(`${name}: tools는 배열이어야 함`);
     if (p.process !== undefined && !Array.isArray(p.process)) errors.push(`${name}: process는 배열이어야 함`);
     if (p.year !== undefined && typeof p.year !== "number") errors.push(`${name}: year는 숫자여야 함`);

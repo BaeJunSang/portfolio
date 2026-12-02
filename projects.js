@@ -1,6 +1,6 @@
 // 콘텐츠는 이 파일에서만 수정한다.
 // - 배열 순서가 곧 노출 순서다. featured: true는 정확히 3개, 그중 첫 번째가 히어로다(images.sketch 필수).
-// - category: "web" | "exhibition" | "game"
+// - category: "web" | "exhibition" | "game" | "xr"
 // - 수정한 뒤에는 node check.js 로 검사한다.
 // - "(확인 필요)"가 붙은 문장은 아직 본인 확인 전인 초안이다.
 // - images.thumb(선택): 큐시트 목록 썸네일(480×300). 없으면 images.final을 쓴다.
@@ -25,7 +25,8 @@ const SITE = {
     ["2023", "뉴미디어콘텐츠과 과동아리 V-CON 회장"],
   ],
   tools: [
-    ["3D", "Unreal Engine · Blender"],
+    ["3D", "Unreal Engine (Blueprint · C++ · Niagara · Sequencer) · Blender"],
+    ["XR", "Meta Quest 3 · OpenXR"],
     ["영상", "Premiere Pro · After Effects"],
     ["매핑", "MadMapper"],
     ["그래픽", "Photoshop · Illustrator"],
@@ -40,7 +41,7 @@ const PROJECTS = [
     year: 2025,
     category: "game",
     featured: true,
-    summary: "기획·그래픽·엔지니어링을 혼자 맡아 스토브 인디 프로토타입으로 등재한 건반형 리듬게임",
+    summary: "기획·그래픽·개발을 혼자 맡아 스토브 인디 프로토타입으로 등재한 건반형 리듬게임",
     role: "기획·그래픽·개발·배포 전담",
     duration: "2025.09–2025.12 (가상현실콘텐츠 기말 과제)",
     team: "1인",
@@ -65,7 +66,7 @@ const PROJECTS = [
       },
     ],
     result:
-      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 그래픽은 보이기 전에 먼저 안정적으로 실행되어야 한다는 기준을 이 작업에서 얻었다.",
+      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 노트가 몰리는 고밀도 구간의 프레임 저하는 이펙트 구조와 렌더링 순서를 다시 설계해 잡았다.",
     images: {
       sketch: "assets/rhythm-game/sketch.webp",
       final: "assets/rhythm-game/final.webp",
@@ -84,7 +85,7 @@ const PROJECTS = [
     role: "팀장 · 기획 · 스토리보드 · 캐릭터 모델링 · 영상 총괄",
     duration: "2026.04–2026.05",
     team: "15인 중 팀장",
-    tools: ["Unreal Engine", "Blender", "Photoshop", "Premiere Pro", "After Effects"],
+    tools: ["Unreal Engine", "Blender", "MadMapper", "Photoshop", "Premiere Pro", "After Effects"],
     intent:
       "\"대학 생활이라는 비행에서 총학생회가 기장이 되어 학우들을 목적지까지 안전하게 이끌겠다\"는 메시지를 2580×1080 건물 외벽 한 면에 담는 것이 과제였다. 관람객이 계단을 내려오며 가려져 있던 외벽이 점점 드러나는 현장 구조까지 연출에 끌어들이고자 했다.",
     process: [
@@ -101,14 +102,14 @@ const PROJECTS = [
         image: "assets/media-facade-2026/windows.webp",
       },
       {
-        text: "15명을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었다. 팀원 대부분이 1학년이어서, 팀이 만든 모델과 장면을 바탕으로 후반 작업에 AI를 함께 썼다(스토리보드 이미지 생성, 영상 일부).",
+        text: "15명(대부분 1학년)을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었다. 스토리보드 이미지와 영상 일부는 팀이 만든 모델과 장면을 바탕으로 AI로 생성했다.",
       },
       {
         text: "BGM이 화면보다 먼저 들리도록 스피커를 배치하고, 도입부터 메인 관람까지 4단계 관람 동선을 설계했다.",
       },
     ],
     result:
-      "영상은 완성했지만 지원팀의 출력 장비 확보가 무산돼 현장 송출은 하지 못했다. 업무가 팀장에게 몰렸던 경험에서 업무 분배와 사전 리스크 관리의 중요성을 배웠다.",
+      "15명 팀을 세 파트로 나눠 2580×1080 외벽 실측에 맞춘 영상을 완성했다. 다만 출력 장비가 확보되지 않아 현장 송출은 하지 못했다.",
     images: {
       sketch: "assets/media-facade-2026/sketch.webp",
       final: "assets/media-facade-2026/final.webp",
@@ -167,7 +168,7 @@ const PROJECTS = [
       },
     ],
     result:
-      "2026년 11월 26일부터 29일까지 졸업 전시에서 관람객이 세 맵을 오가며 3 대 3 대전을 직접 플레이했다. 넥서스, 아스트라, 수에르 맵 3종의 레벨 디자인을 모두 맡아 실제 플레이 가능한 상태까지 완성했다.",
+      "2026년 11월 26일부터 29일까지 졸업 전시의 PC 6대 시연대에서 관람객이 세 맵을 오가며 3 대 3 대전을 직접 플레이했다. 넥서스, 아스트라, 수에르 맵 3종의 레벨 디자인을 모두 맡아 실제 플레이 가능한 상태까지 완성했다.",
     images: {
       sketch: "assets/honjae/sketch.webp",
       final: "assets/honjae/final.webp",
@@ -180,7 +181,7 @@ const PROJECTS = [
     id: "jeonho-vr",
     title: "전호습지 360° VR",
     year: 2026,
-    category: "game",
+    category: "xr",
     featured: false,
     summary: "지도에 없는 습지 산책로 1.29km를 직접 찍어 Quest 3 안에서 걷게 만든 탐방 앱",
     role: "360° 촬영 · 경로 구성 · 이미지 처리 · 앱 개발 전담",
@@ -188,7 +189,7 @@ const PROJECTS = [
     team: "1인 (통진고등학교 의뢰)",
     tools: ["Unreal Engine 5", "OpenXR", "Meta Quest 3", "Real-ESRGAN"],
     intent:
-      "통진고등학교가 축제에서 쓸 체험형 콘텐츠를 원했지만 직접 만들 기술이 없어 맡긴 작업이다. 전호습지 산책로를 헤드셋 안에서 실제로 걷는 느낌이 나게 하는 것, 그리고 한 대를 여러 사람이 돌려 쓰는 축제 현장에서 누구든 혼자 시작할 수 있게 하는 것이 목표였다.",
+      "통진고등학교가 축제 체험 콘텐츠로 의뢰한 작업이다. 전호습지 산책로를 헤드셋 안에서 실제로 걷는 느낌이 나게 하는 것, 그리고 한 대를 여러 사람이 돌려 쓰는 축제 현장에서 누구든 혼자 시작할 수 있게 하는 것이 목표였다.",
     process: [
       {
         text: "산책로가 지도 서비스에 없어 9월 22일 360° 카메라를 들고 34분 동안 7680×3840 영상 8개를 찍었다. GPS 기록 2.62km에서 되돌아온 구간을 빼고 1.29km를 탐방 경로로 썼다.",
@@ -264,7 +265,7 @@ const PROJECTS = [
     team: "2인 (기획 참여 김윤서)",
     tools: ["Unreal Engine", "Niagara", "Sequencer"],
     intent:
-      "민화는 단순한 그림이 아니라 소망과 희망을 담은 생활 예술이다. 행운을 부르는 나비가 병풍을 빠져나와 어두운 현실을 밝힌다는 이야기로, 전통 상징이 지금의 도시에서도 살아 움직일 수 있는지 묻고자 했다.",
+      "민화 속 나비는 행운을 부르는 상징이다. 그 나비가 병풍을 빠져나와 어두운 현실을 밝힌다는 이야기로, 전통 상징이 지금의 도시에서도 살아 움직일 수 있는지 묻고자 했다.",
     process: [
       {
         text: "병풍 → 잔디밭 → 지하철 → 빌딩 외벽 → 밤의 옥상으로 공간 흐름을 잡고, 느리게 시작해 점점 빨라지다 클라이맥스 뒤 다시 느려지는 템포를 설계했다.",
@@ -279,7 +280,7 @@ const PROJECTS = [
         image: "assets/bisang/building.webp",
       },
     ],
-    result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께 했고, 제작은 끝까지 맡았다.",
+    result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께 했고, 블루프린트·나이아가라·시퀀서 제작은 직접 맡았다.",
     images: {
       final: "assets/bisang/final.webp",
       thumb: "assets/bisang/thumb.webp",

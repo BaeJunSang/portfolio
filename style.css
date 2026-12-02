@@ -310,6 +310,17 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .pdf-table th, .pdf-table td { padding: 2.5mm 2mm 2.5mm 0; border-bottom: 1px solid var(--rule-2); text-align: left; vertical-align: top; }
 .pdf-table th { border-bottom: 1px solid var(--ink); font-size: 8pt; }
 .pdf-table td.q, .pdf-table td.num { white-space: nowrap; font-size: 8pt; }
+.sheet-index-head { margin-top: 6mm !important; padding-top: 5mm; border-top: 1px solid var(--ink); }
+/* 표지 한 장에 소개·도구·큐 목록·QR까지 넣으려고 간격을 줄인다 */
+.sheet--cover .sheet-band { margin-bottom: 9mm; }
+.sheet--cover .show-title { margin-bottom: 6mm; }
+.sheet--cover .sheet-cols { margin-top: 6mm; }
+.sheet--cover .sheet-foot { margin-top: 6mm; }
+.pdf-table--index { font-size: 8.5pt; }
+.pdf-table--index td { padding: 1.1mm 3mm 1.1mm 0; }
+.pdf-table--index td:nth-child(3) { font-weight: 600; }
+.pdf-table--index td:nth-child(3) a { text-decoration: none; }
+.pdf-table--index td:nth-child(n+4) { color: var(--ink-2); }
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; }
@@ -317,4 +328,13 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .pdf { max-width: none; padding: 0; }
   .sheet { min-height: auto; margin: 0; padding: 0; box-shadow: none; break-after: page; }
   .sheet:last-child { break-after: auto; }
+  /* 인쇄 폭은 68rem보다 좁아 화면용 세로 쌓기가 걸린다: 종이에서는 한 줄 칸으로 되돌린다 */
+  .sheet .fields { display: flex; }
+  .sheet .fields > div { display: block; margin: 0 1.25rem 0 0; padding: .65rem 1.25rem .75rem 0; border-right: 1px solid var(--rule-2); border-bottom: 0; }
+  .sheet .fields > div:last-child { margin-right: 0; border-right: 0; }
+}
+/* 작품 장: 시점·구분·팀 한 줄, 담당과 도구는 각각 한 줄 (A4 폭에서 줄바꿈 위치가 작품마다 달라지지 않게) */
+@media print, (min-width: 68rem) {
+  .sheet .fields:has(.fields-tools) > div:nth-child(3) { margin-right: 0; border-right: 0; }
+  .sheet .fields:has(.fields-tools) > div:nth-child(n+4) { flex-basis: 100%; margin-right: 0; border-right: 0; border-top: 1px solid var(--rule-2); }
 }

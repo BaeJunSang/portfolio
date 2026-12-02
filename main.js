@@ -1,7 +1,7 @@
 // 렌더링 + 시그니처 인터랙션(STANDBY → GO). 데이터는 projects.js의 SITE, PROJECTS.
 // 사이트는 공연 큐시트 형식이다. 작업 하나가 큐 하나이고, 배열 순서가 곧 큐 번호다.
 // 새 함수는 "--- boot ---" 줄 위에 추가한다.
-const CATEGORY_LABEL = { web: "웹·UI", exhibition: "전시·미디어아트", game: "게임·3D" };
+const CATEGORY_LABEL = { web: "웹·UI", exhibition: "전시·미디어아트", game: "게임·3D", xr: "VR·XR" };
 const GO_END = 6; // GO 뒤에도 왼쪽 끝에 기획이 조금 남아, 끌어서 비교할 수 있다는 걸 보여 준다
 const REDUCED = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -170,7 +170,7 @@ function notesHTML() {
     <h2 class="band" id="notes-h">작성자 · ${esc(SITE.name)}</h2>
     <div class="row"><h3>소개</h3><div class="row-body notes-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
     <div class="row"><h3>학력</h3><div class="row-body"><p>${esc(SITE.school)}</p></div></div>
-    <div class="row"><h3>경력·자격</h3><div class="row-body">${pairsHTML(SITE.history, "pairs--years")}</div></div>
+    <div class="row"><h3>자격·활동</h3><div class="row-body">${pairsHTML(SITE.history, "pairs--years")}</div></div>
     <div class="row"><h3>도구</h3><div class="row-body">${pairsHTML(SITE.tools)}</div></div>
     <div class="row row--end"><h3>연락</h3><div class="row-body">
       <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
@@ -319,7 +319,7 @@ function renderPdf() {
   const urlLine = url ? `<p class="sheet-url">전체 케이스 스터디 <a href="${esc(url)}">${esc(url)}</a></p>` : "";
   document.title = `${SITE.name} 포트폴리오`;
   document.querySelector(".pdf-sheets").innerHTML = `
-    <section class="sheet">
+    <section class="sheet sheet--cover">
       ${band(`큐 ${PROJECTS.length} · ${esc(SITE.updated)} 개정`)}
       <h1 class="show-title">${showTitleHTML()}</h1>
       ${`<dl class="fields">
@@ -329,9 +329,15 @@ function renderPdf() {
       </dl>`}
       <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       <div class="sheet-cols">
-        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>경력·자격</h3>${pairsHTML(SITE.history, "pairs--years")}</div>
+        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>자격·활동</h3>${pairsHTML(SITE.history, "pairs--years")}</div>
         <div><h3>도구</h3>${pairsHTML(SITE.tools)}</div>
       </div>
+      <h3 class="sheet-index-head">큐 목록</h3>
+      <table class="pdf-table pdf-table--index">
+        <tbody>${PROJECTS.map((p, i) => `<tr><td class="q">${cueNo(i)}</td><td class="num">${esc(period(p.duration))}</td>
+          <td>${url ? `<a href="${esc(url)}project.html?id=${esc(p.id)}">${esc(p.title)}</a>` : esc(p.title)}</td>
+          <td>${CATEGORY_LABEL[p.category]}</td><td>${esc(p.team)}</td></tr>`).join("")}</tbody>
+      </table>
       ${url ? `<div class="sheet-foot">${urlLine}<img class="sheet-qr" src="assets/qr.svg" alt="사이트로 가는 QR 코드" width="29" height="29"></div>` : ""}
     </section>
     ${PROJECTS.filter(p => p.featured).map(p => `<section class="sheet">
@@ -345,6 +351,7 @@ function renderPdf() {
       ${factsHTML(p)}
       <h3>기획 의도</h3><p>${esc(p.intent)}</p>
       <h3>결과</h3><p>${esc(p.result)}</p>
+      ${p.links?.live ? `<p class="sheet-url">직접 체험하기 <a href="${esc(p.links.live)}">${esc(p.links.live)}</a></p>` : ""}
     </section>`).join("")}
     ${rest.length ? `<section class="sheet">
       ${band("그 밖의 큐")}
