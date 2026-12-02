@@ -55,18 +55,17 @@ function stripHTML(links) {
 
 function monitorHTML(p, eager) {
   const i = p.images;
-  // 첫 화면 모니터는 먼저 받고, 나머지는 한 화면 앞까지 왔을 때 받는다(wakeImages)
-  const src = eager ? "src" : "data-src";
-  const load = eager ? ` fetchpriority="high"` : "";
-  if (!i.sketch) return `<div class="wipe wipe--static"><img ${src}="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}></div>`;
+  // 첫 화면 모니터는 먼저 받고(index.html preload와 함께), 나머지는 브라우저 lazy에 맡긴다
+  const load = eager ? ` fetchpriority="high"` : ` loading="lazy"`;
+  if (!i.sketch) return `<div class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}></div>`;
   // 영상은 poster 없이 완성 이미지 위에 얹는다: poster는 lazy가 안 돼 아래쪽 큐 이미지까지 첫 화면과 다투기 때문
   const video = i.video
     ? `<video class="wipe-video" src="${esc(i.video)}" muted loop playsinline preload="none" aria-label="${esc(p.title)} 완성 화면 영상"></video>`
     : "";
   return `<div class="wipe">
-    <img class="wipe-final" ${src}="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
+    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
     ${video}
-    <img class="wipe-sketch" ${src}="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
+    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
     <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
     <span class="wipe-label wipe-label-l">기획</span><span class="wipe-label wipe-label-r">완성</span>
@@ -250,16 +249,6 @@ function runShow(root) {
   update();
 }
 
-// 브라우저 lazy는 느린 회선에서 2500px 앞부터 받아 첫 화면 이미지와 대역폭을 다툰다. 한 화면 앞에서만 받는다.
-function wakeImages(root) {
-  const imgs = root.querySelectorAll("img[data-src]");
-  const wake = img => { img.src = img.dataset.src; img.removeAttribute("data-src"); };
-  if (!("IntersectionObserver" in window)) return imgs.forEach(wake);
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { wake(e.target); io.unobserve(e.target); } }),
-    { rootMargin: "100% 0px" });
-  imgs.forEach(img => io.observe(img));
-}
-
 function onImageError(e) {
   const img = e.target;
   if (img.tagName !== "IMG") return;
@@ -298,7 +287,6 @@ function renderIndex() {
     </section>
     ${notesHTML()}`;
   bindMotionNote(main);
-  wakeImages(main);
   runShow(main);
 }
 
