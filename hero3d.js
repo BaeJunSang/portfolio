@@ -34,13 +34,14 @@ const KIT = [
 const stage = document.getElementById("hero-stage");
 const canvas = document.createElement("canvas");
 const gl = stage && canvas.getContext("webgl2");
-if (gl) mount();
+if (gl) {
+  try { mount(); }
+  catch (err) { console.error("hero3d: 3D 초기화 실패, 이미지 wipe 유지", err); }
+}
 
 function mount() {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   canvas.setAttribute("aria-hidden", "true");
-  stage.prepend(canvas);
-  stage.classList.add("wipe--3d");
 
   const renderer = new THREE.WebGLRenderer({ canvas, context: gl, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -95,6 +96,8 @@ function mount() {
   };
   new ResizeObserver(resize).observe(stage);
   resize();
+  stage.prepend(canvas);
+  stage.classList.add("wipe--3d");
   if (reduce) return;
 
   const tilt = { x: 0, y: 0 };
