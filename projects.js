@@ -193,6 +193,40 @@ const PROJECTS = [
     links: { live: "", video: "" },
   },
   {
+    id: "subway-mapping",
+    title: "전철 창밖 사계",
+    year: 2026,
+    category: "exhibition",
+    featured: false,
+    summary: "학교 라운지 벽을 전철 한 칸으로 바꾸고, 창밖으로 사계절이 지나가게 한 10장면 프로젝션 매핑",
+    role: "MadMapper 매핑·캘리브레이션 · 장면 영상 제작 (확인 필요)",
+    duration: "2026.04–2026.06 (공간컴퓨팅콘텐츠 기초)",
+    team: "팀 요양원 (4인, 확인 필요)",
+    tools: ["MadMapper", "ChatGPT 이미지 생성", "프로젝터 2대"],
+    intent:
+      "라운지 한쪽 벽의 모양이 전철 한쪽 면과 닮았다는 데서 출발했다. 매일 타는 전철 창밖으로 봄 한낮부터 겨울 밤까지 시간이 지나가게 해, 반복되는 일상 속에서 잊고 있던 순간을 떠올리게 하고 싶었다.",
+    process: [
+      {
+        text: "덕성관 2층 라운지를 답사해 긴 의자와 벽면 구조가 전철 한쪽 면과 닮은 점을 확인하고 장소로 정했다.",
+      },
+      {
+        text: "10장면 × 6초 스토리보드를 짰다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했다.",
+        image: "assets/subway-mapping/spring.webp",
+      },
+      {
+        text: "장면 원화를 AI로 만들어 6초 영상으로 옮기고, MadMapper에서 영상 좌표를 실제 벽 좌표에 1:1로 맞추는 캘리브레이션을 했다. 박스 미니어처로 먼저 시연한 뒤 실제 공간으로 옮겼다.",
+        image: "assets/subway-mapping/winter.webp",
+      },
+    ],
+    result:
+      "6월 21일 밤 라운지 벽에 10장면을 실제로 투사하고, 4K 풀영상과 장면별 스틸로 기록했다.",
+    images: {
+      final: "assets/subway-mapping/final.webp",
+      gallery: ["assets/subway-mapping/city.webp", "assets/subway-mapping/forest.webp"],
+    },
+    links: { live: "", video: "" },
+  },
+  {
     id: "bisang",
     title: "비상(飛翔)",
     year: 2026,
@@ -224,6 +258,37 @@ const PROJECTS = [
       final: "assets/bisang/final.webp",
       gallery: ["assets/bisang/rooftop.webp"],
     },
+    links: { live: "", video: "" },
+  },
+  {
+    id: "xrchieve",
+    title: "XRchieve",
+    year: 2026,
+    category: "web",
+    featured: false,
+    summary: "지난 공연·행사 구성을 템플릿으로 불러와 장비 배치와 카메라 리허설을 미리 해 보는 XR 아카이브 UI",
+    role: "UI/UX 디자인 (화면 설계 · 컴포넌트 · 클릭 프로토타입)",
+    duration: "2026.04 (공간컴퓨팅콘텐츠 기초)",
+    team: "4인 (팀 요양원)",
+    tools: ["Photoshop", "HTML·CSS·JS"],
+    intent:
+      "학교 행사나 공연을 준비할 때 지난 사례의 공간 도면, 조명, 카메라, 예산을 찾기 어렵다는 문제에서 출발했다. 디지털 트윈 공간에서 지난 구성을 템플릿으로 복제해 장비를 배치하고, 카메라 전환을 리허설하고, 기획서까지 뽑아내는 서비스를 그렸다.",
+    process: [
+      {
+        text: "학생회 축제 기획자와 콘서트 기획자, 두 사용자 시나리오로 필요한 기능을 시뮬레이션·리허설·기획서 출력 세 묶음으로 정리했다.",
+      },
+      {
+        text: "시작 → 공연장 선택 → 템플릿 선택 → 라이브 송출 → 타임테이블 순서로 화면을 설계했다. 송출 화면에는 카메라 6대와 비트레이트·지연·드롭 프레임 상태를 한곳에 모았다.",
+        image: "assets/xrchieve/map.webp",
+      },
+      {
+        text: "컴포넌트 단위로 나눠 내보낸 뒤, 다섯 화면을 오갈 수 있는 HTML 클릭 프로토타입으로 묶었다.",
+        image: "assets/xrchieve/splash.webp",
+      },
+    ],
+    result:
+      "화면 설계와 클릭 가능한 HTML 프로토타입까지 완성했다. 3D 시뮬레이션 자체는 구현하지 않은 UI 시안 단계다.",
+    images: { final: "assets/xrchieve/final.webp", gallery: [] },
     links: { live: "", video: "" },
   },
   {
