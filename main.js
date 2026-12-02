@@ -420,6 +420,7 @@ function renderPdf() {
           <td><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
       ${urlLine}
+      <p class="sheet-url sheet-url--mail">연락 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
     </section>` : ""}`;
   document.querySelector(".print-btn").addEventListener("click", () => print());
 }

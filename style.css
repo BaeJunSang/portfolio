@@ -306,6 +306,7 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .sheet-about p + p { margin-top: 2.5mm; }
 .sheet-url { margin-top: 6mm !important; font-size: 8pt; color: var(--ink-2); }
 .sheet-url a { font-family: var(--mono); color: inherit; }
+.sheet-url--mail { margin-top: 1.5mm !important; }
 .sheet-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; margin-top: 10mm; }
 .sheet-foot .sheet-url { margin-top: 0 !important; }
 .sheet-qr { width: 18mm; height: 18mm; }
