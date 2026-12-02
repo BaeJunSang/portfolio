@@ -55,13 +55,16 @@ function stripHTML(links) {
 
 function monitorHTML(p, eager) {
   const i = p.images;
-  const load = eager ? "" : ` loading="lazy"`;
+  // 첫 화면 모니터는 먼저 받고, 나머지는 가까워질 때 받는다
+  const load = eager ? ` fetchpriority="high"` : ` loading="lazy"`;
   if (!i.sketch) return `<div class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}></div>`;
-  const final = i.video
-    ? `<video class="wipe-final" src="${esc(i.video)}" poster="${esc(i.final)}" muted loop playsinline preload="none" aria-label="${esc(p.title)} 완성 화면 영상"></video>`
-    : `<img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>`;
+  // 영상은 poster 없이 완성 이미지 위에 얹는다: poster는 lazy가 안 돼 아래쪽 큐 이미지까지 첫 화면과 다투기 때문
+  const video = i.video
+    ? `<video class="wipe-video" src="${esc(i.video)}" muted loop playsinline preload="none" aria-label="${esc(p.title)} 완성 화면 영상"></video>`
+    : "";
   return `<div class="wipe">
-    ${final}
+    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
+    ${video}
     <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
     <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
