@@ -134,6 +134,52 @@ function renderIndex() {
     <div class="contact"><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><a href="pdf.html">PDF 포트폴리오</a></div>`;
 }
 
+function factsHTML(p) {
+  return `<dl class="facts">
+    <div><dt>역할</dt><dd>${esc(p.role)}</dd></div>
+    <div><dt>기간</dt><dd>${esc(p.duration)}</dd></div>
+    <div><dt>팀</dt><dd>${esc(p.team)}</dd></div>
+    <div><dt>도구</dt><dd>${p.tools.map(esc).join(", ")}</dd></div>
+  </dl>`;
+}
+
+function renderProject() {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PROJECTS.find(x => x.id === id);
+  if (!p) { location.replace("index.html"); return; }
+  const n = neighbors(PROJECTS, id);
+  const links = p.links || {};
+  const gallery = p.images.gallery || [];
+  document.title = `${p.title} — ${SITE.name}`;
+
+  const main = document.querySelector("main");
+  main.innerHTML = `
+    <a class="back" href="index.html">← 전체 작업</a>
+    <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
+    <h1>${esc(p.title)}</h1>
+    <p class="lead">${esc(p.summary)}</p>
+    ${wipeHTML(p)}
+    ${factsHTML(p)}
+    <section><h2>기획 의도</h2><p>${esc(p.intent)}</p></section>
+    <section><h2>제작 과정</h2><ol class="steps">${p.process.map((s, i) => `<li>
+      <p>${esc(s.text)}</p>
+      ${s.image ? `<img src="${esc(s.image)}" alt="${esc(p.title)} 제작 과정 ${i + 1}" loading="lazy">` : ""}
+    </li>`).join("")}</ol></section>
+    <section><h2>결과</h2><p>${esc(p.result)}</p>
+      ${links.live || links.video ? `<div class="links">
+        ${links.live ? `<a class="btn" href="${esc(links.live)}" target="_blank" rel="noopener">직접 체험하기</a>` : ""}
+        ${links.video ? `<a class="btn btn--ghost" href="${esc(links.video)}" target="_blank" rel="noopener">영상 보기</a>` : ""}
+      </div>` : ""}
+    </section>
+    ${gallery.length ? `<section><h2>갤러리</h2><div class="gallery">${gallery.map((g, i) =>
+      `<img src="${esc(g)}" alt="${esc(p.title)} 이미지 ${i + 1}" loading="lazy">`).join("")}</div></section>` : ""}
+    <nav class="pager" aria-label="다른 작업">
+      <a href="project.html?id=${encodeURIComponent(n.prev.id)}"><span>이전</span>${esc(n.prev.title)}</a>
+      <a class="pager-next" href="project.html?id=${encodeURIComponent(n.next.id)}"><span>다음</span>${esc(n.next.title)}</a>
+    </nav>`;
+  initWipe(main.querySelector(".wipe"), false);
+}
+
 // --- boot ---
 if (typeof document !== "undefined") {
   document.addEventListener("error", onImageError, true);

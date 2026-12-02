@@ -114,3 +114,26 @@ a { color: inherit; }
 .wipe--3d { background: transparent; }
 .wipe--3d img { display: none; }
 .wipe--3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* 상세 페이지 */
+.project { max-width: 960px; margin: 0 auto; padding: 32px var(--gutter) 96px; }
+.project > .eyebrow { margin-top: 32px; }
+.project h1 { margin: 8px 0 12px; font-size: clamp(32px, 5vw, 60px); line-height: 1.15; letter-spacing: -0.03em; }
+.project section { margin-top: 64px; }
+.project section p { max-width: 40em; margin: 0; }
+.facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 24px;
+  margin: 32px 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.facts dt { font: 13px var(--mono); color: var(--graphite); }
+.facts dd { margin: 4px 0 0; font-weight: 600; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; margin-bottom: 8px; font: 13px var(--mono); color: var(--accent); }
+.steps img, .steps .img-missing, .gallery img, .gallery .img-missing { width: 100%; margin-top: 16px; border-radius: var(--radius); }
+.gallery { display: grid; gap: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pager a { max-width: 45%; text-decoration: none; font-weight: 600; }
+.pager span { display: block; font: 12px var(--mono); color: var(--graphite); }
+.pager-next { text-align: right; }
