@@ -3,6 +3,7 @@
 // - category: "web" | "exhibition" | "game"
 // - 수정한 뒤에는 node check.js 로 검사한다.
 // - "(확인 필요)"가 붙은 문장은 아직 본인 확인 전인 초안이다.
+// - images.video(선택): 완성 화면 대신 도는 무음 mp4. 포스터는 images.final이 쓰인다.
 const SITE = {
   name: "배준상",
   role: "인터랙티브 콘텐츠 기획·제작",
@@ -67,6 +68,7 @@ const PROJECTS = [
     images: {
       sketch: "assets/rhythm-game/sketch.webp",
       final: "assets/rhythm-game/final.webp",
+      video: "assets/rhythm-game/loop.mp4", // GO 뒤 완성 화면에서 도는 무음 루프(10초 안팎)
       gallery: ["assets/rhythm-game/stove.webp"],
     },
     links: { live: "https://store.onstove.com/ko/games/103447", video: "" },
@@ -109,6 +111,7 @@ const PROJECTS = [
     images: {
       sketch: "assets/media-facade-2026/sketch.webp",
       final: "assets/media-facade-2026/final.webp",
+      video: "assets/media-facade-2026/loop.mp4", // GO 뒤 완성 화면에서 도는 무음 루프(10초 안팎)
       gallery: [
         "assets/media-facade-2026/cabin.webp",
         "assets/media-facade-2026/props.webp",
@@ -167,6 +170,7 @@ const PROJECTS = [
     images: {
       sketch: "assets/honjae/sketch.webp",
       final: "assets/honjae/final.webp",
+      video: "assets/honjae/loop.mp4", // GO 뒤 완성 화면에서 도는 무음 루프(10초 안팎)
       gallery: ["assets/honjae/suer.webp", "assets/honjae/play-suer.webp"],
     },
     links: { live: "", video: "" },
@@ -218,9 +222,9 @@ const PROJECTS = [
     category: "exhibition",
     featured: false,
     summary: "학교 라운지 벽을 전철 한 칸으로 바꾸고, 창밖으로 사계절이 지나가게 한 10장면 프로젝션 매핑",
-    role: "MadMapper 매핑·캘리브레이션 · 장면 영상 제작 (확인 필요)",
+    role: "장면 영상 10편 제작 · MadMapper 매핑 · 현장 기록",
     duration: "2026.04–2026.06 (공간컴퓨팅콘텐츠 기초)",
-    team: "팀 요양원 (4인, 확인 필요)",
+    team: "4인 (팀 요양원)",
     tools: ["MadMapper", "ChatGPT 이미지 생성", "프로젝터 2대"],
     intent:
       "라운지 한쪽 벽의 모양이 전철 한쪽 면과 닮았다는 데서 출발했다. 매일 타는 전철 창밖으로 봄 한낮부터 겨울 밤까지 시간이 지나가게 해, 반복되는 일상 속에서 잊고 있던 순간을 떠올리게 하고 싶었다.",
@@ -229,7 +233,8 @@ const PROJECTS = [
         text: "덕성관 2층 라운지를 답사해 긴 의자와 벽면 구조가 전철 한쪽 면과 닮은 점을 확인하고 장소로 정했다.",
       },
       {
-        text: "10장면 × 6초 스토리보드를 짰다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했다.",
+        text: "10장면 × 6초, 1분짜리 흐름을 짰다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했다. 아래는 장면 순서대로 놓은 창밖 배경 10컷이다.",
+        image: "assets/subway-mapping/scenes.webp",
       },
       {
         text: "장면 원화를 AI로 만들어 6초 영상으로 옮기고, MadMapper에서 영상 좌표를 실제 벽 좌표에 1:1로 맞추는 캘리브레이션을 했다. 박스 미니어처로 먼저 시연한 뒤 실제 공간으로 옮겼다.",

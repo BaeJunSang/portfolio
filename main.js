@@ -50,8 +50,11 @@ function monitorHTML(p, eager) {
   const i = p.images;
   const load = eager ? "" : ` loading="lazy"`;
   if (!i.sketch) return `<div class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}></div>`;
+  const final = i.video
+    ? `<video class="wipe-final" src="${esc(i.video)}" poster="${esc(i.final)}" muted loop playsinline preload="none" aria-label="${esc(p.title)} 완성 화면 영상"></video>`
+    : `<img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>`;
   return `<div class="wipe">
-    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
+    ${final}
     <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
     <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
@@ -74,6 +77,8 @@ function initCue(root) {
   const handle = el.querySelector(".wipe-handle");
   const btn = root.querySelector(".go");
   const state = root.querySelector(".go-state");
+  const video = el.querySelector("video");
+  const saveData = navigator.connection && navigator.connection.saveData;
   let touched = false;
   let pct = 100;
   const show = v => {
@@ -85,6 +90,9 @@ function initCue(root) {
     // LIVE는 지금 진행 중인 큐 하나뿐이다. 이미 지나간 큐는 DONE.
     const live = root.classList.contains("is-live") || root.classList.contains("row--monitor");
     if (state) state.textContent = done ? (live ? "LIVE" : "DONE") : "STANDBY";
+    // 완성 영상은 지금 LIVE인 큐에서만 돈다
+    if (video && done && live && !saveData) video.play().catch(() => {});
+    else if (video) video.pause();
   };
   const play = () => {
     el.classList.remove("is-animating");

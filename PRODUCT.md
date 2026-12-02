@@ -26,7 +26,7 @@ Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Co
 
 - Korean only.
 - Works: 9 real projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 전철 창밖 사계 projection mapping, DMAF submission 비상, XRchieve UI concept, osu! tournament visuals, 2022 NEW WAVE facade).
-- 전철 창밖 사계: the owner's role and team size are drafts marked "(확인 필요)" on the site until he confirms them.
+- 전철 창밖 사계: the owner's role (scene videos, MadMapper mapping, on-site recording) and the 4-person team are inferred from the source files on his PC and the XRchieve team page, not yet confirmed by him.
 - XRchieve is a UI concept and click prototype only; the 3D simulation was not built.
 - No visitor numbers, awards, or metrics exist; none may be invented.
 - The 2026 facade video was never screened (equipment fell through) and has no public link.

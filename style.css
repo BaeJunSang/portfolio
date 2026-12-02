@@ -129,7 +129,7 @@ h1, h2, h3 { text-wrap: balance; }
   position: relative; aspect-ratio: 16 / 10; overflow: hidden;
   background: var(--ink); cursor: ew-resize; touch-action: pan-y; user-select: none;
 }
-.wipe img, .wipe .img-missing { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.wipe img, .wipe video, .wipe .img-missing { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .wipe-sketch { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .wipe.is-animating { transition: --pos 1.8s var(--ease-out); }
 .wipe-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; translate: -1px 0; background: var(--marker); }
@@ -261,7 +261,7 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 
 @media (prefers-reduced-motion: reduce) {
   .wipe:not(.wipe--static) { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: auto; cursor: default; }
-  .wipe:not(.wipe--static) img, .wipe:not(.wipe--static) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
+  .wipe:not(.wipe--static) img, .wipe:not(.wipe--static) video, .wipe:not(.wipe--static) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
   .wipe-sketch { order: -1; }
   .wipe-handle, .go-ctl { display: none; }
   .cue-title mark, .go { transition: none; }
