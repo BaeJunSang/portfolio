@@ -300,8 +300,9 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .sheet .fields { margin-bottom: 8mm; font-size: 9.5pt; }
 .sheet-about p { font-size: 10.5pt; }
 .sheet-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 8mm; padding-top: 5mm; border-top: 1px solid var(--ink); }
-.sheet h3 { margin: 4mm 0 1.5mm; font-size: 9pt; }
-.sheet-cols h3:first-child { margin-top: 0; }
+/* 표지의 소제목은 h2(제목 h1 바로 아래), 작품 장의 소제목은 h3: 모양은 같다 */
+.sheet h3, .sheet--cover h2 { margin: 4mm 0 1.5mm; font-size: 9pt; }
+.sheet-cols :is(h2, h3):first-child { margin-top: 0; }
 .sheet p { margin: 0; }
 .sheet .pairs { font-size: 9.5pt; }
 .sheet .pairs--years dt { font-size: 8.5pt; }

@@ -385,10 +385,10 @@ function renderPdf() {
       </dl>`}
       <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
       <div class="sheet-cols">
-        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>자격·활동</h3>${pairsHTML(SITE.history, "pairs--years")}</div>
-        <div><h3>도구</h3>${pairsHTML(SITE.tools)}</div>
+        <div><h2>학력</h2><p>${esc(SITE.school)}</p><h2>자격·활동</h2>${pairsHTML(SITE.history, "pairs--years")}</div>
+        <div><h2>도구</h2>${pairsHTML(SITE.tools)}</div>
       </div>
-      <h3 class="sheet-index-head">큐 목록</h3>
+      <h2 class="sheet-index-head">큐 목록</h2>
       <table class="pdf-table pdf-table--index">
         <tbody>${PROJECTS.map((p, i) => `<tr><td class="q">${cueNo(i)}</td><td class="num">${esc(period(p.duration))}</td>
           <td>${url ? `<a href="${esc(url)}project.html?id=${esc(p.id)}">${esc(p.title)}</a>` : esc(p.title)}</td>
