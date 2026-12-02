@@ -20,6 +20,16 @@ function splitFeatured(list) {
   return { featured: list.filter(p => p.featured), rest: list.filter(p => !p.featured) };
 }
 
+// 헤드라인 근거: 혼자 끝낸 작업과 팀장을 맡은 작업 수 (team 칸에서 센다)
+function crewCounts(list) {
+  return { solo: list.filter(p => /^1인/.test(p.team)).length, lead: list.filter(p => /팀장/.test(p.team)).length };
+}
+function crewNote(list) {
+  const { solo, lead } = crewCounts(list);
+  const parts = [solo && `1인 작업 ${solo}`, lead && `팀장 ${lead}`].filter(Boolean);
+  return parts.length ? ` <span class="fields-sub">${parts.join(" · ")}</span>` : "";
+}
+
 // 갤러리 줄 나누기: 홀수면 첫 장이 한 줄을 다 쓰고, 나머지는 두 장씩 (값은 이미지 순번)
 function pairRows(n) {
   const rows = n % 2 ? [[0]] : [];
@@ -282,7 +292,7 @@ function renderIndex() {
         <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
         <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
         <div class="fields-wide"><dt>분야</dt><dd>${esc(SITE.intro)}</dd></div>
-        <div><dt>큐</dt><dd class="num">${PROJECTS.length}</dd></div>
+        <div><dt>큐</dt><dd><span class="num">${PROJECTS.length}</span>${crewNote(PROJECTS)}</dd></div>
         <div><dt>개정</dt><dd class="num">${esc(SITE.updated)}</dd></div>
         <div><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
       </dl>
@@ -417,7 +427,8 @@ function renderPdf() {
       <div class="table-wrap"><table class="pdf-table">
         <thead><tr><th>큐</th><th>시점</th><th>작업</th><th>담당</th></tr></thead>
         <tbody>${rest.map(p => `<tr><td class="q">${qOf(p)}</td><td class="num">${esc(period(p.duration))}</td>
-          <td><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
+          <td><div class="pdf-work"><img class="pdf-thumb" src="${esc(p.images.thumb || p.images.final)}" alt="">
+            <div><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</div></div></td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
       ${urlLine}
       <p class="sheet-url sheet-url--mail">연락 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
@@ -433,4 +444,4 @@ if (typeof document !== "undefined") {
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();
 }
 
-if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows };
+if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows, crewCounts };

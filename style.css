@@ -67,6 +67,7 @@ h1, h2, h3 { text-wrap: balance; }
 .fields .fields-wide { flex-grow: 3; }
 .fields dt { font-size: .75rem; color: var(--ink-2); }
 .fields dd { margin: .1rem 0 0; font-weight: 600; text-wrap: balance; }
+.fields-sub { margin-left: .6em; font-size: .75rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 
 /* 진행표 */
 .run { margin-top: clamp(1.25rem, 2vw, 1.5rem); border-top: 2px solid var(--ink); }
@@ -330,6 +331,9 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .pdf-table th, .pdf-table td { padding: 2.5mm 2mm 2.5mm 0; border-bottom: 1px solid var(--rule-2); text-align: left; vertical-align: top; }
 .pdf-table th { border-bottom: 1px solid var(--ink); font-size: 8pt; }
 .pdf-table td.q, .pdf-table td.num { white-space: nowrap; font-size: 8pt; }
+/* 그 밖의 큐: 사이트 목록과 같은 썸네일을 붙여 글만 있는 쪽이 되지 않게 */
+.pdf-work { display: flex; align-items: flex-start; gap: 3mm; }
+.pdf-thumb { flex: none; width: 24mm; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
 .sheet-index-head { margin-top: 6mm !important; padding-top: 5mm; border-top: 1px solid var(--ink); }
 /* 표지 한 장에 소개·도구·큐 목록·QR까지 넣으려고 간격을 줄인다 */
 .sheet--cover .show-title { margin-bottom: 6mm; }
