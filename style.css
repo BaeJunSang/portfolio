@@ -347,6 +347,16 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .sheet .fields { display: flex; }
   .sheet .fields > div { display: block; margin: 0 1.25rem 0 0; padding: .65rem 1.25rem .75rem 0; border-right: 1px solid var(--rule-2); border-bottom: 0; }
   .sheet .fields > div:last-child { margin-right: 0; border-right: 0; }
+  /* 사이트 페이지를 바로 인쇄할 때: 화면 조작부는 빼고, 단계는 페이지 경계에서 쪼개지 않는다
+     (grid 단계 목록이 쪼개지면 Chrome이 다음 단계를 이미지 위에 겹쳐 찍는다) */
+  .strip, .cue-head { position: static; }
+  .motion-note, .go-ctl, .wipe-handle, .wipe-video { display: none; }
+  .steps { display: block; }
+  .steps li { break-inside: avoid; margin-bottom: 1.75rem; }
+  .gallery img, .wipe, .cue, .notes .row { break-inside: avoid; }
+  .band { break-after: avoid; }
+  /* 목록 인쇄: 모니터를 줄여 첫 쪽에 Q01이, 다음 쪽에 Q02·Q03이 함께 들어가게 */
+  .cue--main .wipe, .cue--main:first-child .wipe { width: 72%; }
 }
 /* 작품 장: 시점·구분·팀 한 줄, 담당과 도구는 각각 한 줄 (A4 폭에서 줄바꿈 위치가 작품마다 달라지지 않게) */
 @media print, (min-width: 68rem) {
