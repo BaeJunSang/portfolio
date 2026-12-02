@@ -579,7 +579,7 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .wipe:not(.wipe--static) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: auto; background: none; cursor: default; }
-  .wipe:not(.wipe--static) img { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
+  .wipe:not(.wipe--static) img, .wipe:not(.wipe--static) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
   .wipe-sketch { order: -1; }
   .wipe-handle { display: none; }
   .wipe.hint { animation: none; }
@@ -656,7 +656,7 @@ function onImageError(e) {
   if (img.tagName !== "IMG") return;
   if (!img.alt) { img.remove(); return; }
   const div = document.createElement("div");
-  div.className = "img-missing";
+  div.className = ("img-missing " + img.className).trim();
   div.textContent = img.alt;
   img.replaceWith(div);
 }
@@ -905,7 +905,7 @@ function mount() {
 
 ```css
   .wipe:not(.wipe--static):not(.wipe--3d) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; aspect-ratio: auto; background: none; cursor: default; }
-  .wipe:not(.wipe--static):not(.wipe--3d) img { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
+  .wipe:not(.wipe--static):not(.wipe--3d) img, .wipe:not(.wipe--static):not(.wipe--3d) .img-missing { position: static; aspect-ratio: 16 / 10; height: auto; clip-path: none; }
 ```
 
 - [ ] **Step 4: 단위 테스트 재확인**
