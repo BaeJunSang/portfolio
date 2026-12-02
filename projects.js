@@ -66,7 +66,7 @@ const PROJECTS = [
       },
     ],
     result:
-      "정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다. 기획·그래픽·개발·배포를 한 사람이 처음부터 끝까지 맡았다.",
+      "고밀도 구간에서도 연출을 줄이지 않고 프레임 저하를 잡아, 정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다.",
     images: {
       sketch: "assets/rhythm-game/sketch.webp",
       final: "assets/rhythm-game/final.webp",
