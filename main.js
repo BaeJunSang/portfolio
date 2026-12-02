@@ -1,6 +1,9 @@
-// 렌더링 + 시그니처 인터랙션. 데이터는 projects.js의 SITE, PROJECTS.
+// 렌더링 + 시그니처 인터랙션(STANDBY → GO). 데이터는 projects.js의 SITE, PROJECTS.
+// 사이트는 공연 큐시트 형식이다. 작업 하나가 큐 하나이고, 배열 순서가 곧 큐 번호다.
 // 새 함수는 "--- boot ---" 줄 위에 추가한다.
-const CATEGORY_LABEL = { web: "웹 인터랙티브", exhibition: "전시·설치", game: "게임·3D" };
+const CATEGORY_LABEL = { web: "웹·UI", exhibition: "전시·미디어아트", game: "게임·3D" };
+const GO_END = 6; // GO 뒤에도 왼쪽 끝에 기획이 조금 남아, 끌어서 비교할 수 있다는 걸 보여 준다
+const REDUCED = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -8,10 +11,6 @@ function esc(s) {
 
 function splitFeatured(list) {
   return { featured: list.filter(p => p.featured), rest: list.filter(p => !p.featured) };
-}
-
-function filterByCategory(list, cat) {
-  return cat === "all" ? list : list.filter(p => p.category === cat);
 }
 
 function neighbors(list, id) {
@@ -24,29 +23,74 @@ function wipePercent(x, left, width) {
   return Math.min(100, Math.max(0, ((x - left) / width) * 100));
 }
 
-function wipeHTML(p, id = "") {
+function cueNo(i) {
+  return "Q" + String(i + 1).padStart(2, "0");
+}
+
+// "2025.09–2025.12 (기말 과제)" → "2025.09–2025.12"
+function period(duration) {
+  return String(duration ?? "").replace(/\s*\(.*\)\s*$/, "");
+}
+
+function projectURL(p) {
+  return `project.html?id=${encodeURIComponent(p.id)}`;
+}
+
+function bigQ(q) {
+  return `<span class="q q--big"><span class="q-letter">Q</span>${esc(q.slice(1))}</span>`;
+}
+
+function stripHTML(links) {
+  return `<a class="strip-name" href="index.html">${esc(SITE.name)}<span> 큐시트</span></a>
+    <p class="strip-live"><span class="q" data-live-q></span><span class="strip-title" data-live-t></span></p>
+    <nav class="strip-links" aria-label="바로가기">${links}</nav>`;
+}
+
+function monitorHTML(p, eager) {
   const i = p.images;
-  const idAttr = id ? ` id="${id}"` : "";
-  if (!i.sketch) return `<div${idAttr} class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"></div>`;
-  return `<div${idAttr} class="wipe hint">
-    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면">
-    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 스케치">
-    <div class="wipe-handle" role="slider" tabindex="0" aria-label="기획 스케치와 완성 화면 비교, 좌우 화살표로 이동"
+  const load = eager ? "" : ` loading="lazy"`;
+  if (!i.sketch) return `<div class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}></div>`;
+  return `<div class="wipe">
+    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
+    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
+    <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
     <span class="wipe-label wipe-label-l">기획</span><span class="wipe-label wipe-label-r">완성</span>
   </div>`;
 }
 
-function initWipe(el, scrollLinked) {
-  const handle = el && el.querySelector(".wipe-handle");
-  if (!handle || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let userTook = false;
-  const set = pct => {
+function goHTML(p, q) {
+  if (!p.images.sketch) return "";
+  return `<div class="go-ctl">
+    <button class="go" type="button" aria-label="${q} 실행: 기획에서 완성으로">GO</button>
+    <span class="go-state">STANDBY</span>
+  </div>`;
+}
+
+// 모니터(wipe)와 GO 버튼을 묶는다. 사용자가 직접 끌기 전까지만 자동 GO가 먹는다.
+function initCue(root) {
+  const el = root && root.querySelector(".wipe:not(.wipe--static)");
+  if (!el || REDUCED) return null;
+  const handle = el.querySelector(".wipe-handle");
+  const btn = root.querySelector(".go");
+  const state = root.querySelector(".go-state");
+  let touched = false;
+  const show = pct => {
     el.style.setProperty("--pos", pct + "%");
     handle.setAttribute("aria-valuenow", Math.round(pct));
+    const live = pct < 50;
+    root.classList.toggle("is-go", live);
+    if (state) state.textContent = live ? "LIVE" : "STANDBY";
   };
-  const take = () => { userTook = true; el.classList.remove("hint"); };
-  const move = e => { const r = el.getBoundingClientRect(); set(wipePercent(e.clientX, r.left, r.width)); };
+  const play = () => {
+    el.classList.remove("is-animating");
+    show(100);
+    void el.offsetWidth; // 처음(기획)으로 되돌린 뒤 다시 재생
+    el.classList.add("is-animating");
+    show(GO_END);
+  };
+  const take = () => { touched = true; el.classList.remove("is-animating"); };
+  const move = e => { const r = el.getBoundingClientRect(); show(wipePercent(e.clientX, r.left, r.width)); };
   // 터치/펜은 세로 스크롤(pointercancel)일 수 있으니 첫 pointermove에서만 잡는다
   const drag = e => { take(); move(e); };
   const stop = () => el.removeEventListener("pointermove", drag);
@@ -63,28 +107,89 @@ function initWipe(el, scrollLinked) {
     if (!step) return;
     e.preventDefault();
     take();
-    set(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
+    show(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
   });
-  // 사용자가 직접 조작하기 전까지는 스크롤할수록 완성 쪽으로 넘어간다
-  if (scrollLinked) addEventListener("scroll", () => {
-    if (!userTook) set(100 - wipePercent(scrollY, 0, el.offsetTop + el.offsetHeight * 0.6));
-  }, { passive: true });
+  if (btn) btn.addEventListener("click", () => { touched = true; play(); });
+  return { go: () => { if (!touched) play(); } };
 }
 
-function cardHTML(p, large) {
-  const i = p.images;
-  return `<a class="card${large ? " card--large" : ""}" href="project.html?id=${encodeURIComponent(p.id)}">
-    <div class="card-media">
-      <img class="card-final" src="${esc(i.final)}" alt="${esc(p.title)}" loading="lazy">
-      ${i.sketch ? `<img class="card-sketch" src="${esc(i.sketch)}" alt="" loading="lazy">` : ""}
+function cueHTML(p, i) {
+  const q = cueNo(i);
+  const [from, to] = period(p.duration).split("–");
+  const time = `<span class="cue-dates"><time>${esc(from)}</time>${to ? `<time>–${esc(to)}</time>` : ""}</span>
+    <span class="cue-cat">${CATEGORY_LABEL[p.category]}</span>`;
+  const role = `<span class="cue-role-main">${esc(p.role)}</span><span class="cue-team">${esc(p.team)}</span>`;
+  const head = `class="cue${p.featured ? " cue--main" : ""}" id="${esc(p.id)}" data-q="${q}" data-title="${esc(p.title)}"`;
+  if (!p.featured) return `<li ${head}>
+    <a class="cue-link" href="${projectURL(p)}">
+      <div class="cue-q"><span class="q">${q}</span></div>
+      <div class="cue-time">${time}</div>
+      <div class="cue-body">
+        <img class="cue-thumb" src="${esc(p.images.final)}" alt="" loading="lazy">
+        <div class="cue-text"><h2 class="cue-title"><mark>${esc(p.title)}</mark></h2>
+        <p class="cue-summary">${esc(p.summary)}</p></div>
+      </div>
+      <div class="cue-role">${role}</div>
+    </a>
+  </li>`;
+  return `<li ${head}>
+    <div class="cue-q">${bigQ(q)}</div>
+    <div class="cue-time">${time}${goHTML(p, q)}</div>
+    <div class="cue-body">
+      <h2 class="cue-title"><a href="${projectURL(p)}"><mark>${esc(p.title)}</mark></a></h2>
+      <p class="cue-summary">${esc(p.summary)}</p>
+      ${monitorHTML(p, i === 0)}
     </div>
-    <div class="card-body">
-      <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
-      <h3>${esc(p.title)}</h3>
-      <p class="card-summary">${esc(p.summary)}</p>
-      <p class="card-role">${esc(p.role)}</p>
-    </div>
-  </a>`;
+    <div class="cue-role">${role}<span class="cue-tools">${p.tools.map(esc).join(" · ")}</span>
+      <a class="cue-more" href="${projectURL(p)}">상세 큐 열기</a></div>
+  </li>`;
+}
+
+function pairsHTML(rows) {
+  return `<dl class="pairs">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+}
+
+function notesHTML() {
+  return `<section class="notes" id="notes" aria-labelledby="notes-h">
+    <h2 class="band" id="notes-h">작성자 · ${esc(SITE.name)}</h2>
+    <div class="row"><h3>소개</h3><div class="row-body notes-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
+    <div class="row"><h3>학력</h3><div class="row-body"><p>${esc(SITE.school)}</p></div></div>
+    <div class="row"><h3>경력·자격</h3><div class="row-body">${pairsHTML(SITE.history)}</div></div>
+    <div class="row"><h3>도구</h3><div class="row-body">${pairsHTML(SITE.tools)}</div></div>
+    <div class="row row--end"><h3>연락</h3><div class="row-body">
+      <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
+      <p><a href="pdf.html">PDF 포트폴리오 보기</a></p>
+    </div></div>
+  </section>`;
+}
+
+// 스크롤로 공연이 진행된다: 화면 가운데 줄에 닿은 큐가 LIVE가 되고, 대표 큐는 자동으로 GO.
+function runShow(root) {
+  const cues = [...root.querySelectorAll(".cue")];
+  const players = new Map(cues.map(c => [c, initCue(c)]));
+  const liveQ = document.querySelector("[data-live-q]");
+  const liveT = document.querySelector("[data-live-t]");
+  let live = null;
+  const setLive = c => {
+    if (c === live) return;
+    if (live) live.classList.remove("is-live");
+    live = c;
+    c.classList.add("is-live");
+    liveQ.textContent = c.dataset.q;
+    liveT.textContent = c.dataset.title;
+    const player = players.get(c);
+    if (player) setTimeout(player.go, 700);
+  };
+  // 빠르게 건너뛰어도 맞도록 매번 "가운데 줄을 이미 넘은 마지막 큐"를 고른다
+  const update = () => {
+    const line = innerHeight * 0.5;
+    let cur = cues[0];
+    for (const c of cues) if (c.getBoundingClientRect().top < line) cur = c;
+    setLive(cur);
+  };
+  let raf = 0;
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+  update();
 }
 
 function onImageError(e) {
@@ -97,118 +202,136 @@ function onImageError(e) {
   img.replaceWith(div);
 }
 
+function showTitleHTML() {
+  return SITE.headline.split("\n").map(l => `<span>${esc(l)}</span>`).join(" ");
+}
+
 function renderIndex() {
-  const { featured, rest } = splitFeatured(PROJECTS);
   document.title = `${SITE.name} — ${SITE.role}`;
-  document.querySelector(".hero-text").innerHTML = `
-    <p class="eyebrow">${esc(SITE.role)}</p>
-    <h1 class="headline">${esc(SITE.headline)}</h1>
-    <p class="hero-name">${esc(SITE.name)}</p>`;
-
-  const hero = featured[0];
-  if (hero) {
-    const media = document.getElementById("hero-media");
-    media.innerHTML = wipeHTML(hero, "hero-stage") + `<p class="hero-caption"><a href="#featured">대표 작업 보기 ↓</a></p>`;
-    initWipe(media.querySelector(".wipe"), true);
-  }
-
-  document.querySelector(".featured-list").innerHTML = featured.map(p => cardHTML(p, true)).join("");
-
-  const archive = document.getElementById("archive");
-  if (!rest.length) { archive.hidden = true; }
-  else {
-    const grid = archive.querySelector(".grid");
-    const filters = archive.querySelector(".filters");
-    filters.innerHTML = ["all", ...Object.keys(CATEGORY_LABEL)].map(c =>
-      `<button type="button" data-cat="${c}" aria-pressed="false">${c === "all" ? "전체" : CATEGORY_LABEL[c]}</button>`).join("");
-    const show = cat => {
-      const items = filterByCategory(rest, cat);
-      grid.innerHTML = items.length ? items.map(p => cardHTML(p, false)).join("")
-        : `<p class="empty">이 분류의 작업은 아직 없습니다.</p>`;
-      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
-    };
-    filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.cat); });
-    show("all");
-  }
-
-  document.querySelector(".about-body").innerHTML = `
-    <p>${esc(SITE.intro)}</p>
-    <div class="contact"><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><a href="pdf.html">PDF 포트폴리오</a></div>`;
+  document.querySelector(".strip").innerHTML = stripHTML(
+    `<a href="#notes">소개</a><a href="pdf.html">PDF</a><a href="mailto:${esc(SITE.email)}">메일</a>`);
+  const main = document.querySelector("main");
+  main.innerHTML = `
+    <section class="title-block">
+      <h1 class="show-title">${showTitleHTML()}</h1>
+      <dl class="fields">
+        <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
+        <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
+        <div class="fields-wide"><dt>분야</dt><dd>${esc(SITE.intro)}</dd></div>
+        <div><dt>큐</dt><dd class="num">${PROJECTS.length}</dd></div>
+        <div><dt>연락</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
+      </dl>
+    </section>
+    <section class="run" aria-label="작업 목록">
+      <div class="cue-head" aria-hidden="true"><span>큐</span><span>시점</span><span>내용</span><span>담당</span></div>
+      <ol class="cues">${PROJECTS.map(cueHTML).join("")}</ol>
+    </section>
+    ${notesHTML()}`;
+  runShow(main);
 }
 
 function factsHTML(p) {
-  return `<dl class="facts">
-    <div><dt>역할</dt><dd>${esc(p.role)}</dd></div>
-    <div><dt>기간</dt><dd>${esc(p.duration)}</dd></div>
+  return `<dl class="fields">
+    <div class="fields-wide"><dt>시점</dt><dd>${esc(p.duration)}</dd></div>
+    <div><dt>구분</dt><dd>${CATEGORY_LABEL[p.category]}</dd></div>
     <div><dt>팀</dt><dd>${esc(p.team)}</dd></div>
-    <div><dt>도구</dt><dd>${p.tools.map(esc).join(", ")}</dd></div>
+    <div class="fields-wide"><dt>담당</dt><dd>${esc(p.role)}</dd></div>
+    <div class="fields-wide"><dt>도구</dt><dd>${p.tools.map(esc).join(" · ")}</dd></div>
   </dl>`;
 }
 
 function renderProject() {
   const id = new URLSearchParams(location.search).get("id");
-  const p = PROJECTS.find(x => x.id === id);
-  if (!p) { location.replace("index.html"); return; }
+  const i = PROJECTS.findIndex(x => x.id === id);
+  if (i < 0) { location.replace("index.html"); return; }
+  const p = PROJECTS[i];
+  const q = cueNo(i);
   const n = neighbors(PROJECTS, id);
+  const qOf = x => cueNo(PROJECTS.indexOf(x));
   const links = p.links || {};
   const gallery = p.images.gallery || [];
   document.title = `${p.title} — ${SITE.name}`;
+  document.querySelector(".strip").innerHTML = stripHTML(
+    `<a href="index.html#${esc(p.id)}">전체 큐</a><a href="pdf.html">PDF</a><a href="mailto:${esc(SITE.email)}">메일</a>`);
+  document.querySelector("[data-live-q]").textContent = q;
+  document.querySelector("[data-live-t]").textContent = p.title;
 
   const main = document.querySelector("main");
   main.innerHTML = `
-    <a class="back" href="index.html">← 전체 작업</a>
-    <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
-    <h1>${esc(p.title)}</h1>
-    <p class="lead">${esc(p.summary)}</p>
-    ${wipeHTML(p)}
+    <header class="detail-head">
+      <a class="back" href="index.html#${esc(p.id)}">큐시트로 돌아가기</a>
+      <h1>${bigQ(q)}<span class="detail-title">${esc(p.title)}</span></h1>
+      <p class="lead">${esc(p.summary)}</p>
+    </header>
     ${factsHTML(p)}
-    <section><h2>기획 의도</h2><p>${esc(p.intent)}</p></section>
-    <section><h2>제작 과정</h2><ol class="steps">${p.process.map((s, i) => `<li>
-      <p>${esc(s.text)}</p>
-      ${s.image ? `<img src="${esc(s.image)}" alt="${esc(p.title)} 제작 과정 ${i + 1}" loading="lazy">` : ""}
+    <section class="row row--monitor" aria-label="기획과 완성 비교">
+      <div class="row-label">${p.images.sketch ? goHTML(p, q) : `<span class="go-state">완성</span>`}</div>
+      <div class="row-body">${monitorHTML(p, true)}</div>
+    </section>
+    <section class="row"><h2>기획 의도</h2><div class="row-body"><p>${esc(p.intent)}</p></div></section>
+    <section class="row"><h2>제작 과정</h2><ol class="row-body steps">${p.process.map((s, k) => `<li>
+      <span class="q">${q}.${k + 1}</span>
+      <div><p>${esc(s.text)}</p>
+      ${s.image ? `<img src="${esc(s.image)}" alt="${esc(p.title)} 제작 과정 ${k + 1}" loading="lazy">` : ""}</div>
     </li>`).join("")}</ol></section>
-    <section><h2>결과</h2><p>${esc(p.result)}</p>
+    <section class="row"><h2>결과</h2><div class="row-body"><p>${esc(p.result)}</p>
       ${links.live || links.video ? `<div class="links">
         ${links.live ? `<a class="btn" href="${esc(links.live)}" target="_blank" rel="noopener">직접 체험하기</a>` : ""}
         ${links.video ? `<a class="btn btn--ghost" href="${esc(links.video)}" target="_blank" rel="noopener">영상 보기</a>` : ""}
       </div>` : ""}
-    </section>
-    ${gallery.length ? `<section><h2>갤러리</h2><div class="gallery">${gallery.map((g, i) =>
-      `<img src="${esc(g)}" alt="${esc(p.title)} 이미지 ${i + 1}" loading="lazy">`).join("")}</div></section>` : ""}
-    <nav class="pager" aria-label="다른 작업">
-      <a href="project.html?id=${encodeURIComponent(n.prev.id)}"><span>이전</span>${esc(n.prev.title)}</a>
-      <a class="pager-next" href="project.html?id=${encodeURIComponent(n.next.id)}"><span>다음</span>${esc(n.next.title)}</a>
+    </div></section>
+    ${gallery.length ? `<section class="row"><h2>기록</h2><div class="row-body gallery">${gallery.map((g, k) =>
+      `<img src="${esc(g)}" alt="${esc(p.title)} 기록 ${k + 1}" loading="lazy">`).join("")}</div></section>` : ""}
+    <nav class="pager" aria-label="다른 큐">
+      <a href="${projectURL(n.prev)}"><span>이전 큐 <span class="q">${qOf(n.prev)}</span></span>${esc(n.prev.title)}</a>
+      <a href="${projectURL(n.next)}"><span>다음 큐 <span class="q">${qOf(n.next)}</span></span>${esc(n.next.title)}</a>
     </nav>`;
-  initWipe(main.querySelector(".wipe"), false);
+  const player = initCue(main.querySelector(".row--monitor"));
+  if (player) setTimeout(player.go, 900);
 }
 
 function renderPdf() {
-  const { featured, rest } = splitFeatured(PROJECTS);
+  const { rest } = splitFeatured(PROJECTS);
+  const qOf = p => cueNo(PROJECTS.indexOf(p));
+  const band = right => `<div class="sheet-band"><span>${esc(SITE.name)} 큐시트</span><span>${right}</span></div>`;
   document.title = `${SITE.name} 포트폴리오`;
   document.querySelector(".pdf-sheets").innerHTML = `
     <section class="sheet">
-      <p class="eyebrow">${esc(SITE.role)}</p>
-      <h1 class="headline">${esc(SITE.headline)}</h1>
-      <p class="cover-name">${esc(SITE.name)}</p>
-      <p>${esc(SITE.intro)}</p>
-      <p class="cover-contact">${esc(SITE.email)}<br>${esc(SITE.url)}</p>
+      ${band(`큐 ${PROJECTS.length}`)}
+      <h1 class="show-title">${showTitleHTML()}</h1>
+      ${`<dl class="fields">
+        <div><dt>작성</dt><dd>${esc(SITE.name)}</dd></div>
+        <div><dt>역할</dt><dd>${esc(SITE.role)}</dd></div>
+        <div class="fields-wide"><dt>연락</dt><dd>${esc(SITE.email)}</dd></div>
+      </dl>`}
+      <div class="sheet-about">${SITE.about.map(t => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="sheet-cols">
+        <div><h3>학력</h3><p>${esc(SITE.school)}</p><h3>경력·자격</h3>${pairsHTML(SITE.history)}</div>
+        <div><h3>도구</h3>${pairsHTML(SITE.tools)}</div>
+      </div>
+      <p class="sheet-url">전체 케이스 스터디 ${esc(SITE.url)}</p>
     </section>
-    ${featured.map(p => `<section class="sheet">
-      <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
-      <h2 class="sheet-title">${esc(p.title)}</h2>
-      <p class="lead">${esc(p.summary)}</p>
-      <img src="${esc(p.images.final)}" alt="${esc(p.title)} 완성 화면">
+    ${PROJECTS.filter(p => p.featured).map(p => `<section class="sheet">
+      ${band(`${qOf(p)} · ${esc(period(p.duration))}`)}
+      <h2 class="sheet-title">${bigQ(qOf(p))}<span>${esc(p.title)}</span></h2>
+      <p class="sheet-lead">${esc(p.summary)}</p>
+      <div class="sheet-pair">
+        ${p.images.sketch ? `<figure><img src="${esc(p.images.sketch)}" alt="${esc(p.title)} 기획 단계"><figcaption>기획</figcaption></figure>` : ""}
+        <figure><img src="${esc(p.images.final)}" alt="${esc(p.title)} 완성 화면"><figcaption>완성</figcaption></figure>
+      </div>
       ${factsHTML(p)}
       <h3>기획 의도</h3><p>${esc(p.intent)}</p>
       <h3>결과</h3><p>${esc(p.result)}</p>
     </section>`).join("")}
     ${rest.length ? `<section class="sheet">
-      <h2 class="sheet-title">그 밖의 작업</h2>
+      ${band("그 밖의 큐")}
+      <h2 class="sheet-title"><span>그 밖의 큐</span></h2>
       <div class="table-wrap"><table class="pdf-table">
-        <thead><tr><th>연도</th><th>작업</th><th>분류</th><th>소개</th></tr></thead>
-        <tbody>${rest.map(p => `<tr><td>${esc(p.year)}</td><td>${esc(p.title)}</td><td>${CATEGORY_LABEL[p.category]}</td><td>${esc(p.summary)}</td></tr>`).join("")}</tbody>
+        <thead><tr><th>큐</th><th>시점</th><th>작업</th><th>담당</th></tr></thead>
+        <tbody>${rest.map(p => `<tr><td class="q">${qOf(p)}</td><td class="num">${esc(period(p.duration))}</td>
+          <td><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
-      <p class="cover-contact">전체 케이스 스터디: ${esc(SITE.url)}</p>
+      <p class="sheet-url">전체 케이스 스터디 ${esc(SITE.url)}</p>
     </section>` : ""}`;
   document.querySelector(".print-btn").addEventListener("click", () => print());
 }
@@ -220,4 +343,4 @@ if (typeof document !== "undefined") {
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();
 }
 
-if (typeof module !== "undefined") module.exports = { esc, splitFeatured, filterByCategory, neighbors, wipePercent };
+if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period };

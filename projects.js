@@ -7,9 +7,26 @@ const SITE = {
   name: "배준상",
   role: "인터랙티브 콘텐츠 기획·제작",
   headline: "기획부터 구현까지,\n혼자 끝냅니다.",
-  intro: "웹, 전시, 게임을 오가며 사람이 직접 만지고 반응하는 콘텐츠를 기획하고 만듭니다.",
+  intro: "미디어파사드, 실감형 콘텐츠, 3D 공간을 기획하고 직접 만듭니다.",
   email: "tkstka4242@gmail.com",
   url: "https://username.github.io/portfolio",
+  school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",
+  about: [
+    "짧은 순간 시선을 붙잡고, 그 순간이 지난 뒤에도 오래 남는 표현에 끌려 왔습니다. 영상 제작으로 시작한 관심이 광고를 거쳐 건물 외벽을 무대로 쓰는 미디어파사드까지 넓어졌고, 지금은 관람객이 직접 마주하는 전시를 만들고 싶습니다.",
+    "모르는 것이 생기면 먼저 찾아서 익힙니다. 15명이 함께한 파사드 팀에서는 MadMapper를 미리 익혀 팀원들에게 사용법을 알려 줬고, 「혼재」 팀에서는 팀원이 겪던 Unreal Engine 오류의 해결 방법을 찾아 정리해 줬습니다.",
+  ],
+  history: [
+    ["2026", "NPS 니콘 프로페셔널 서비스 회원"],
+    ["2025", "초경량비행장치 조종자 4종"],
+    ["2023", "뉴미디어콘텐츠과 과동아리 V-CON 회장"],
+  ],
+  tools: [
+    ["3D", "Unreal Engine · Blender"],
+    ["영상", "Premiere Pro · After Effects"],
+    ["매핑", "MadMapper"],
+    ["그래픽", "Photoshop · Illustrator"],
+    ["AI", "Tripo · Meshy · ChatGPT · Claude"],
+  ],
 };
 
 const PROJECTS = [

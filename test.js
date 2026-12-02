@@ -1,7 +1,7 @@
 // 사용법: node test.js
 const assert = require("assert");
 const { validate } = require("./check.js");
-const { esc, splitFeatured, filterByCategory, neighbors, wipePercent } = require("./main.js");
+const { esc, splitFeatured, neighbors, wipePercent, cueNo, period } = require("./main.js");
 
 // --- validate ---
 const ok = {
@@ -32,8 +32,6 @@ const list = [
 ];
 assert.deepStrictEqual(splitFeatured(list).featured.map(p => p.id), ["a"]);
 assert.deepStrictEqual(splitFeatured(list).rest.map(p => p.id), ["b", "c"]);
-assert.deepStrictEqual(filterByCategory(list, "web").map(p => p.id), ["a", "c"]);
-assert.strictEqual(filterByCategory(list, "all").length, 3);
 assert.strictEqual(neighbors(list, "a").prev.id, "c");
 assert.strictEqual(neighbors(list, "a").next.id, "b");
 assert.strictEqual(neighbors(list, "zzz"), null);
@@ -42,5 +40,11 @@ assert.strictEqual(wipePercent(0, 100, 200), 0);
 assert.strictEqual(wipePercent(999, 100, 200), 100);
 assert.strictEqual(esc('<a href="x">'), "&lt;a href=&quot;x&quot;&gt;");
 assert.strictEqual(esc(undefined), "");
+
+assert.strictEqual(cueNo(0), "Q01");
+assert.strictEqual(cueNo(11), "Q12");
+assert.strictEqual(period("2025.09–2025.12 (기말 과제)"), "2025.09–2025.12");
+assert.strictEqual(period("2026.03–2026.11 (졸업 전시 2026.11.26–29)"), "2026.03–2026.11");
+assert.strictEqual(period("2026.04"), "2026.04");
 
 console.log("test OK");
