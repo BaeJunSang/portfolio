@@ -24,8 +24,119 @@ function wipePercent(x, left, width) {
   return Math.min(100, Math.max(0, ((x - left) / width) * 100));
 }
 
+function wipeHTML(p, id = "") {
+  const i = p.images;
+  const idAttr = id ? ` id="${id}"` : "";
+  if (!i.sketch) return `<div${idAttr} class="wipe wipe--static"><img src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"></div>`;
+  return `<div${idAttr} class="wipe hint">
+    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면">
+    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 스케치">
+    <div class="wipe-handle" role="slider" tabindex="0" aria-label="기획 스케치와 완성 화면 비교, 좌우 화살표로 이동"
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    <span class="wipe-label wipe-label-l">기획</span><span class="wipe-label wipe-label-r">완성</span>
+  </div>`;
+}
+
+function initWipe(el, scrollLinked) {
+  const handle = el && el.querySelector(".wipe-handle");
+  if (!handle || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let userTook = false;
+  const set = pct => {
+    el.style.setProperty("--pos", pct + "%");
+    handle.setAttribute("aria-valuenow", Math.round(pct));
+  };
+  const take = () => { userTook = true; el.classList.remove("hint"); };
+  const move = e => { const r = el.getBoundingClientRect(); set(wipePercent(e.clientX, r.left, r.width)); };
+  const stop = () => el.removeEventListener("pointermove", move);
+  el.addEventListener("pointerdown", e => {
+    take();
+    el.setPointerCapture(e.pointerId);
+    move(e);
+    el.addEventListener("pointermove", move);
+  });
+  el.addEventListener("pointerup", stop);
+  el.addEventListener("pointercancel", stop);
+  handle.addEventListener("keydown", e => {
+    const step = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    take();
+    set(Math.min(100, Math.max(0, +handle.getAttribute("aria-valuenow") + step)));
+  });
+  // 사용자가 직접 조작하기 전까지는 스크롤할수록 완성 쪽으로 넘어간다
+  if (scrollLinked) addEventListener("scroll", () => {
+    if (!userTook) set(100 - wipePercent(scrollY, 0, el.offsetTop + el.offsetHeight * 0.6));
+  }, { passive: true });
+}
+
+function cardHTML(p, large) {
+  const i = p.images;
+  return `<a class="card${large ? " card--large" : ""}" href="project.html?id=${encodeURIComponent(p.id)}">
+    <div class="card-media">
+      <img class="card-final" src="${esc(i.final)}" alt="${esc(p.title)}" loading="lazy">
+      ${i.sketch ? `<img class="card-sketch" src="${esc(i.sketch)}" alt="" loading="lazy">` : ""}
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">${esc(p.year)} · ${CATEGORY_LABEL[p.category]}</p>
+      <h3>${esc(p.title)}</h3>
+      <p class="card-summary">${esc(p.summary)}</p>
+      <p class="card-role">${esc(p.role)}</p>
+    </div>
+  </a>`;
+}
+
+function onImageError(e) {
+  const img = e.target;
+  if (img.tagName !== "IMG") return;
+  if (!img.alt) { img.remove(); return; }
+  const div = document.createElement("div");
+  div.className = "img-missing";
+  div.textContent = img.alt;
+  img.replaceWith(div);
+}
+
+function renderIndex() {
+  const { featured, rest } = splitFeatured(PROJECTS);
+  document.title = `${SITE.name} — ${SITE.role}`;
+  document.querySelector(".hero-text").innerHTML = `
+    <p class="eyebrow">${esc(SITE.role)}</p>
+    <h1 class="headline">${esc(SITE.headline)}</h1>
+    <p class="hero-name">${esc(SITE.name)}</p>`;
+
+  const hero = featured[0];
+  if (hero) {
+    const media = document.getElementById("hero-media");
+    media.innerHTML = wipeHTML(hero, "hero-stage") + `<p class="hero-caption"><a href="#featured">대표 작업 보기 ↓</a></p>`;
+    initWipe(media.querySelector(".wipe"), true);
+  }
+
+  document.querySelector(".featured-list").innerHTML = featured.map(p => cardHTML(p, true)).join("");
+
+  const archive = document.getElementById("archive");
+  if (!rest.length) { archive.hidden = true; }
+  else {
+    const grid = archive.querySelector(".grid");
+    const filters = archive.querySelector(".filters");
+    filters.innerHTML = ["all", ...Object.keys(CATEGORY_LABEL)].map(c =>
+      `<button type="button" data-cat="${c}" aria-pressed="false">${c === "all" ? "전체" : CATEGORY_LABEL[c]}</button>`).join("");
+    const show = cat => {
+      const items = filterByCategory(rest, cat);
+      grid.innerHTML = items.length ? items.map(p => cardHTML(p, false)).join("")
+        : `<p class="empty">이 분류의 작업은 아직 없습니다.</p>`;
+      filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+    };
+    filters.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.cat); });
+    show("all");
+  }
+
+  document.querySelector(".about-body").innerHTML = `
+    <p>${esc(SITE.intro)}</p>
+    <div class="contact"><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><a href="pdf.html">PDF 포트폴리오</a></div>`;
+}
+
 // --- boot ---
 if (typeof document !== "undefined") {
+  document.addEventListener("error", onImageError, true);
   const page = document.body.dataset.page;
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();
 }
