@@ -10,30 +10,30 @@ colors:
   sheet-white: "#ffffff"
 typography:
   display:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(2.25rem, min(5.6vw, 9.5svh), 5.5rem)"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(2.25rem, 5.4vw, 5rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.04em"
   title:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.02em"
@@ -51,40 +51,40 @@ typography:
     letterSpacing: "0.06em"
     fontFeature: "'tnum'"
   lead:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 1.6vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.65
   about:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 1.5vw, 1.25rem)"
     fontWeight: 400
     lineHeight: 1.7
   pager:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 2vw, 1.5rem)"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   mail:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.5rem, 4.2vw, 3.25rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.03em"
   title-compact:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   summary-compact:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.65
   small:
-    fontFamily: "Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.65

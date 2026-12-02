@@ -36,6 +36,11 @@ function validate(projects, exists) {
 if (require.main === module) {
   const { PROJECTS } = require("./projects.js");
   const errors = validate(PROJECTS, f => fs.existsSync(path.join(__dirname, f)));
+  // index.html이 미리 받는 이미지는 첫 큐의 기획·완성 이미지여야 한다
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+  const pre = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(m => m[1]).sort().join(", ");
+  const first = PROJECTS[0] && PROJECTS[0].featured ? [PROJECTS[0].images.sketch, PROJECTS[0].images.final].filter(Boolean).sort().join(", ") : "";
+  if (pre !== first) errors.push(`index.html preload 이미지(${pre || "없음"})가 첫 큐 이미지(${first || "없음"})와 다름`);
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);
