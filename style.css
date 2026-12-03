@@ -128,8 +128,6 @@ h1, h2, h3, .lead, .cue--main .cue-summary { text-wrap: balance; }
 .cue-link:hover .cue-thumb { filter: contrast(1.08) brightness(1.06); }
 @media (min-width: 68rem) {
   .cue-head { display: grid; }
-  .detail .fields-tools { flex-basis: 100%; margin-right: 0; border-right: 0; border-top: 1px solid var(--rule-2); }
-  .detail .fields > div:has(+ .fields-tools) { margin-right: 0; border-right: 0; }
   .cue-time, .cue-body, .cue-role, .row > .row-body { padding-left: 1.25rem; border-left: 1px solid var(--rule-2); }
 }
 
@@ -227,8 +225,19 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 }
 @keyframes mark-in { from { background-size: 0% 66%; } }
 .calm .detail-title mark { animation: none; }
-.lead { max-width: 36em; margin: 0; font-size: clamp(1.0625rem, 1.6vw, 1.3125rem); color: var(--ink-2); }
-.detail .fields { padding: 0 var(--gutter); }
+.lead { max-width: 36em; margin: 0; font-size: clamp(1.0625rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.35; }
+/* 케이스 스터디: 개요 → 문제·과정·결과 → 정보 → 숫자 */
+.overview { font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.7; }
+.flow { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem clamp(1.25rem, 2.5vw, 2.5rem); margin: 0; padding: 0; }
+.flow li { padding-top: .8rem; border-top: 2px solid var(--ink); }
+.flow h3 { margin: 0 0 .5rem; font-size: .875rem; font-weight: 700; }
+.flow .links { margin-top: 1.1rem; }
+.assume { margin-top: 1.75rem; color: var(--ink-2); font-size: .9375rem; }
+.assume b { margin-right: .9em; color: var(--ink); }
+.metrics { list-style: none; display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2.5rem, 7vw, 6rem); }
+.metrics b { display: block; font-size: clamp(2.5rem, 4.4vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
+.metrics span { display: block; margin-top: .6rem; color: var(--ink-2); font-size: .875rem; }
+@media (max-width: 60rem) { .flow { grid-template-columns: 1fr; gap: 1.25rem; } }
 .row--monitor .row-label { display: flex; flex-direction: column; justify-content: flex-start; }
 .row--monitor .go-ctl { padding-top: 0; }
 .steps { list-style: none; display: grid; gap: 2.25rem; }

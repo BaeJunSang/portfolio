@@ -8,6 +8,7 @@ const ok = {
   id: "x", title: "t", year: 2025, category: "web", featured: true,
   summary: "s", role: "r", duration: "d", team: "1인", tools: ["a"],
   intent: "i", process: [{ text: "p" }], result: "r",
+  tagline: "t", overview: "o", problem: "p", approach: "a", client: "c", metrics: [["1", "a"], ["2", "b"]],
   images: { final: "f.png", sketch: "s.png" },
 };
 const three = [ok, { ...ok, id: "y" }, { ...ok, id: "z" }];
@@ -23,6 +24,8 @@ assert.ok(validate([{ ...ok, category: "etc" }, three[1], three[2]], yes).some(e
 assert.ok(validate([{ ...ok, tools: "a" }, three[1], three[2]], yes).some(e => e.includes("tools")));
 assert.ok(validate([{ ...ok, process: "a" }, three[1], three[2]], yes).some(e => e.includes("process")));
 assert.ok(validate([{ ...ok, year: "2025" }, three[1], three[2]], yes).some(e => e.includes("year")));
+assert.ok(validate([{ ...ok, metrics: [["1", "a"]] }, three[1], three[2]], yes).some(e => e.includes("metrics")));
+assert.ok(validate([{ ...ok, tagline: "" }, three[1], three[2]], yes).some(e => e.includes("tagline")));
 
 // --- main.js helpers ---
 const list = [

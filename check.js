@@ -3,7 +3,8 @@ const fs = require("fs");
 const path = require("path");
 
 const REQUIRED = ["id", "title", "year", "category", "featured", "summary", "role",
-  "duration", "team", "tools", "intent", "process", "result"];
+  "duration", "team", "tools", "intent", "process", "result",
+  "tagline", "overview", "problem", "approach", "client", "metrics"];
 const CATEGORIES = ["web", "exhibition", "game", "xr"];
 
 function validate(projects, exists) {
@@ -22,6 +23,8 @@ function validate(projects, exists) {
     if (p.tools !== undefined && !Array.isArray(p.tools)) errors.push(`${name}: tools는 배열이어야 함`);
     if (p.process !== undefined && !Array.isArray(p.process)) errors.push(`${name}: process는 배열이어야 함`);
     if (p.year !== undefined && typeof p.year !== "number") errors.push(`${name}: year는 숫자여야 함`);
+    if (p.metrics !== undefined && !(Array.isArray(p.metrics) && p.metrics.length === 2 && p.metrics.every(m => Array.isArray(m) && m.length === 2 && m[0] && m[1])))
+      errors.push(`${name}: metrics는 [값, 설명] 2개여야 함`);
     const img = p.images || {};
     if (!img.final) errors.push(`${name}: images.final 누락`);
     const files = [img.final, img.sketch, img.video, img.thumb, ...(img.gallery || []), ...(Array.isArray(p.process) ? p.process : []).map(s => s.image)].filter(Boolean);

@@ -331,6 +331,7 @@ function renderIndex() {
   runShow(main);
 }
 
+// 요약본(PDF) 대표작 머리의 사실 칸
 function factsHTML(p) {
   return `<dl class="fields">
     <div class="fields-wide"><dt>시점</dt><dd>${esc(p.duration)}</dd></div>
@@ -339,6 +340,13 @@ function factsHTML(p) {
     <div class="fields-wide"><dt>담당</dt><dd>${roleSeg(p)}</dd></div>
     <div class="fields-wide fields-tools"><dt>도구</dt><dd>${seg(p.tools)}</dd></div>
   </dl>`;
+}
+
+// 상세의 '정보' 칸: 의뢰처(또는 개인·수업·컨셉 구분), 분야, 역할, 기간, 팀, 도구
+function metaHTML(p) {
+  const rows = [["구분", esc(p.client)], ["분야", CATEGORY_LABEL[p.category]], ["역할", roleSeg(p)],
+    ["기간", esc(period(p.duration))], ["팀", esc(p.team)], ["도구", seg(p.tools)]];
+  return `<dl class="row-body pairs">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
 
 function renderProject() {
@@ -363,26 +371,33 @@ function renderProject() {
     <header class="detail-head">
       <a class="back" href="index.html#${esc(p.id)}">큐시트로 돌아가기</a>
       <h1>${bigQ(q)}<span class="detail-title"><mark>${esc(p.title)}</mark></span></h1>
-      <p class="lead">${esc(p.summary)}</p>
+      <p class="lead">${esc(p.tagline)}</p>
     </header>
-    ${factsHTML(p)}
     ${p.images.sketch ? motionNoteHTML() : ""}
     <section class="row row--monitor" aria-label="${p.images.sketch ? esc(sketchName(p) + wa(sketchName(p))) + " 완성 비교" : "완성"}">
       <div class="row-label">${p.images.sketch ? goHTML(p, q) : "완성"}</div>
       <div class="row-body">${monitorHTML(p, true)}</div>
     </section>
-    <section class="row"><h2>기획 의도</h2><div class="row-body"><p>${esc(p.intent)}</p></div></section>
+    <section class="row"><h2>개요</h2><div class="row-body"><p class="overview">${esc(p.overview)}</p></div></section>
+    <section class="row"><h2>요약</h2><div class="row-body">
+      <ol class="flow">
+        <li><h3>문제</h3><p>${esc(p.problem)}</p></li>
+        <li><h3>과정</h3><p>${esc(p.approach)}</p></li>
+        <li><h3>결과</h3><p>${esc(p.result)}</p>
+          ${links.live || links.video ? `<div class="links">
+            ${links.live ? `<a class="btn" href="${esc(links.live)}" target="_blank" rel="noopener">직접 체험하기</a>` : ""}
+            ${links.video ? `<a class="btn btn--ghost" href="${esc(links.video)}" target="_blank" rel="noopener">영상 보기</a>` : ""}
+          </div>` : ""}</li>
+      </ol>
+      ${p.assumption ? `<p class="assume"><b>가정</b>${esc(p.assumption)}</p>` : ""}
+    </div></section>
+    <section class="row"><h2>정보</h2>${metaHTML(p)}</section>
+    <section class="row"><h2>숫자</h2><ul class="row-body metrics">${p.metrics.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join("")}</ul></section>
     <section class="row"><h2>제작 과정</h2><ol class="row-body steps">${p.process.map((s, k) => `<li>
       <span class="q">${q}.${k + 1}</span>
       <div><p>${esc(s.text)}</p>
       ${s.image ? zoomImg(s.image, `${p.title} 제작 과정 ${k + 1}`) : ""}</div>
     </li>`).join("")}</ol></section>
-    <section class="row"><h2>결과</h2><div class="row-body"><p>${esc(p.result)}</p>
-      ${links.live || links.video ? `<div class="links">
-        ${links.live ? `<a class="btn" href="${esc(links.live)}" target="_blank" rel="noopener">직접 체험하기</a>` : ""}
-        ${links.video ? `<a class="btn btn--ghost" href="${esc(links.video)}" target="_blank" rel="noopener">영상 보기</a>` : ""}
-      </div>` : ""}
-    </div></section>
     ${gallery.length ? `<section class="row"><h2>기록</h2><div class="row-body gallery">${galleryRows.map(r =>
       `<div class="gallery-row">${r.map(k => zoomImg(gallery[k], `${p.title} 기록 ${k + 1}`)).join("")}</div>`).join("")}</div></section>` : ""}
     <nav class="pager" aria-label="다른 큐">
