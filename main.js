@@ -20,6 +20,13 @@ function splitFeatured(list) {
   return { featured: list.filter(p => p.featured), rest: list.filter(p => !p.featured) };
 }
 
+// 항목(·로 나눈 덩어리) 단위로 줄을 바꾼다: 항목 중간이나 구분점 앞에서 끊기지 않게
+function seg(list) {
+  // 구분점은 앞 항목 안에 둔다: 덩어리(inline-block) 바로 뒤는 NBSP가 있어도 줄이 바뀔 수 있다
+  return list.map((t, i) => `<span class="seg">${esc(t)}${i < list.length - 1 ? "&nbsp;·" : ""}</span>`).join(" ");
+}
+const roleSeg = p => seg(p.role.split(" · "));
+
 // 헤드라인 근거: 혼자 끝낸 작업과 팀장을 맡은 작업 수 (team 칸에서 센다)
 function crewCounts(list) {
   return { solo: list.filter(p => /^1인/.test(p.team)).length, lead: list.filter(p => /팀장/.test(p.team)).length };
@@ -178,7 +185,7 @@ function cueHTML(p, i) {
   const [from, to] = period(p.duration).split("–");
   const time = `<span class="cue-dates"><time>${esc(from)}</time>${to ? `<time>–${esc(to)}</time>` : ""}</span>
     <span class="cue-cat">${CATEGORY_LABEL[p.category]}</span>`;
-  const role = `<span class="cue-role-main">${esc(p.role)}</span><span class="cue-team">${esc(p.team)}</span>`;
+  const role = `<span class="cue-role-main">${roleSeg(p)}</span><span class="cue-team">${esc(p.team)}</span>`;
   const head = `class="cue${p.featured ? " cue--main" : ""}" id="${esc(p.id)}" data-q="${q}" data-title="${esc(p.title)}"`;
   if (!p.featured) return `<li ${head}>
     <a class="cue-link" href="${projectURL(p)}">
@@ -200,7 +207,7 @@ function cueHTML(p, i) {
       <p class="cue-summary">${esc(p.summary)}</p>
       ${monitorHTML(p, i === 0)}
     </div>
-    <div class="cue-role">${role}<span class="cue-tools">${p.tools.map(esc).join(" · ")}</span>
+    <div class="cue-role">${role}<span class="cue-tools">${seg(p.tools)}</span>
       <a class="cue-more" href="${projectURL(p)}">상세 큐 열기</a></div>
   </li>`;
 }
@@ -320,8 +327,8 @@ function factsHTML(p) {
     <div class="fields-wide"><dt>시점</dt><dd>${esc(p.duration)}</dd></div>
     <div><dt>구분</dt><dd>${CATEGORY_LABEL[p.category]}</dd></div>
     <div><dt>팀</dt><dd>${esc(p.team)}</dd></div>
-    <div class="fields-wide"><dt>담당</dt><dd>${esc(p.role)}</dd></div>
-    <div class="fields-wide fields-tools"><dt>도구</dt><dd>${p.tools.map(esc).join(" · ")}</dd></div>
+    <div class="fields-wide"><dt>담당</dt><dd>${roleSeg(p)}</dd></div>
+    <div class="fields-wide fields-tools"><dt>도구</dt><dd>${seg(p.tools)}</dd></div>
   </dl>`;
 }
 
@@ -437,7 +444,7 @@ function renderPdf() {
         <thead><tr><th>큐</th><th>시점</th><th>작업</th><th>담당</th></tr></thead>
         <tbody>${rest.map(p => `<tr><td class="q">${qOf(p)}</td><td class="num">${esc(period(p.duration))}</td>
           <td><div class="pdf-work"><img class="pdf-thumb" src="${esc(p.images.thumb || p.images.final)}" alt="">
-            <div><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</div></div></td><td>${esc(p.role)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
+            <div><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</div></div></td><td>${roleSeg(p)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
       ${urlLine}
       <p class="sheet-url sheet-url--mail">연락 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>

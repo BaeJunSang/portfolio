@@ -67,6 +67,7 @@ h1, h2, h3 { text-wrap: balance; }
 .fields .fields-wide { flex-grow: 3; }
 .fields dt { font-size: .75rem; color: var(--ink-2); }
 .fields dd { margin: .1rem 0 0; font-weight: 600; text-wrap: balance; }
+.seg { display: inline-block; } /* 항목이 한 줄보다 길면 그 안에서만 줄바꿈 */
 .fields-sub { margin-left: .6em; font-size: .75rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 
 /* 진행표 */
