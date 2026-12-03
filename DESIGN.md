@@ -1,6 +1,6 @@
 ---
 name: 배준상 스테이지 선택
-description: A recruiting portfolio built as a game's stage-select screen; each of the nine works is a stage, the chosen work's footage fills the screen and a HUD sits on top.
+description: A recruiting portfolio built as a game's stage-select screen; each of the eight works is a stage, the chosen work's footage fills the screen and a HUD sits on top.
 colors:
   bg: "#07060d"
   fg: "#f4f2ff"
@@ -72,17 +72,26 @@ Site Sans is a self-hosted subset of Pretendard Variable (make-font.py). Black H
 
 ## Layout
 
-**Profile (home, first screen, min 100svh):** the owner comes first, at their request. Top HUD: name, role, UNREAL ENGINE badge, menu, sound and motion toggles. Left: PROFILE label, the name in the stage-title face, role, one bold sentence, the owner's own paragraph, the Unreal panel (gauge and four skill chips), then the cyan 작업 보기 start button and the mail plate. Right: tools, history, school panels over a dimmed still from one work. Bottom HUD: scroll and ENTER hints. Scrolling, the button or ENTER leads down to stage select.
+**Profile (home, first screen, min 100svh):** the owner comes first, at their request. Top HUD: name, role, UNREAL ENGINE badge, menu, sound and motion toggles. Left: PROFILE label, the name in the stage-title face, role, one bold sentence, the owner's own paragraph, the Unreal panel (gauge and four skill chips), then the cyan 작업 보기 start button and the mail plate. Right: tools, history, school panels. Behind everything the works' key images pass one after another on a three.js plane (every 5s, same band wipe), heavily dimmed on the left. Bottom HUD: scroll and ENTER hints. Scrolling, the button or ENTER leads down to stage select.
 
-**Stage select (second screen, 100svh):** footage fills the screen. Left: the nine stages as rows (number, title, kind); the selected row grows and sits on a skewed accent plate. Lower right: STAGE n / 9, the big title with an italic sub-title, tagline, four stat cells (engine first when the work used Unreal), two scores, and the skewed cyan start button. Bottom HUD: key hints and a nine-segment gauge where segments for Unreal works are lit and the current stage is outlined.
+**Stage select (second screen, 100svh):** footage fills the screen. Left: the eight stages as rows (number, title, kind); the selected row grows and sits on a skewed accent plate. Lower right: a large outlined stage number top right, STAGE n / 8, the big title (or the work's own logo image when it has one) with an italic sub-title, tagline, four stat cells (engine first when the work used Unreal), two scores, and the skewed cyan start button. Bottom HUD: key hints and a gauge with one segment per work where segments for Unreal works are lit and the current stage is outlined.
 
-**Stage (case study):** footage hero with the HUD, an ESC back link, and the title block at the bottom. Then six info cells, 개요, three flow panels numbered 01 to 03 (the order is the content), two score boards, the record figures with captions, NEXT STAGE with a start button, and the bottom HUD.
+**Stage (case study):** footage hero with the HUD, an ESC back link, and the title block at the bottom. Then six info cells, 개요, three flow panels numbered 01 to 03 with chevrons between them (the order is the content), two score boards, 제작 기록 (the production log: LOG 01, 02 … each a title and a paragraph, with its image alternating left and right; steps without an image sit in a panel), 그 밖의 기록 for leftover images with captions, NEXT STAGE with a start button, and the bottom HUD. A 3px cyan bar at the top of the window fills as the page is read.
 
 **Below 62rem:** no footage stage. Each stage is a card with its image, STAGE number, title and kind. Case study sections stack; toggles are hidden.
 
+## HUD Decoration
+
+Added after the owner found the first game UI flat. Each element marks something rather than filling space:
+- A faint 3rem grid on the page ground.
+- Panels, stat cells, info cells and score boards carry a cyan corner mark top left and an accent corner mark bottom right.
+- Each case-study section opens with a ruler of ticks and an outlined two-digit section number at the right of its heading.
+- The engine cell has a cyan border.
+- Stage rows shift right on hover.
+
 ## Motion and Interaction
 
-- Keyboard: on the profile screen ENTER goes down to stage select; there ↑↓ and 1–9 select and ENTER opens (only while stage select sits across the middle of the viewport); in a stage ESC returns and ←→ step through stages. Hover and focus select too.
+- Keyboard: on the profile screen ENTER goes down to stage select; there ↑↓ and 1–8 select and ENTER opens (only while stage select sits across the middle of the viewport); in a stage ESC returns and ←→ step through stages. Hover and focus select too.
 - Background: a three.js plane. On change, 22 horizontal bands wipe at slightly different times with a brief RGB split (750ms, cubic ease-out). Works with a loop play it as a video texture. The pointer shifts the footage slightly.
 - Stage info re-enters on every change (title clip-wipe with skew, the rest slide in, staggered) and scores count up over 700ms. The first paint has no entrance.
 - Left idle, the screen steps to the next stage every 7s until the visitor selects anything.

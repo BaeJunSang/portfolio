@@ -16,7 +16,7 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: the first screen is the owner's profile (the owner asked to be emphasised first, with the works reached by scrolling), and below it nine works are nine stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: the first screen is the owner's profile (the owner asked to be emphasised first, with the works reached by scrolling), and below it eight works are eight stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
 
 ## Operating Context
 
@@ -25,9 +25,10 @@ Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in 
 ## Capabilities and Constraints
 
 - Korean only.
-- Works: 9 real projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 전철 창밖 사계 projection mapping, DMAF submission 비상, XRchieve UI concept, osu! tournament visuals, 2022 NEW WAVE facade).
+- Works: 8 projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 전철 창밖 사계 projection mapping, DMAF submission 비상, osu! tournament visuals SKWT 2026, 2022 NEW WAVE facade). XRchieve was removed at the owner's request.
 - 전철 창밖 사계: the owner's role (scene videos, MadMapper mapping, on-site recording) and the 4-person team are inferred from the source files on the owner's PC and the XRchieve team page, not yet confirmed by the owner.
-- XRchieve is a UI concept and click prototype only; the 3D simulation was not built.
+- 혼재 shows its own logo and the 수에르 map as its key image; SKWT 2026 shows the tournament logo screen as its cover, with the owner's covers and showcase frames recorded below (owner's requests).
+- Each work carries a step-by-step production log so a reviewer can understand it in detail (owner's request).
 - No visitor numbers, awards, or metrics exist; none may be invented.
 - The 2026 facade video was never screened (equipment fell through) and has no public link.
 

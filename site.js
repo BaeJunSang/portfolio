@@ -90,7 +90,10 @@ function bigSize(w, scale = 1) {
   const rem = [10.5, 8.6, 6.8, 5.4, 4.4][k] * scale, min = [5.5, 4.2, 3.2, 2.5, 2.1][k]; // min: 좁은 화면에서의 크기
   return `clamp(${min}rem, ${(rem * 1.11).toFixed(2)}vw, ${rem}rem)`;
 }
-const titleHTML = w => `<span class="big">${esc(w.big)}</span>${w.sub ? `<span class="sub">${esc(w.sub)}</span>` : ""}`;
+// 로고가 있는 작품은 큰 이름 자리에 로고를 쓴다
+const titleHTML = w => (w.logo
+  ? `<img class="logo" src="${src(w.logo)}" alt="${esc(w.title)}">`
+  : `<span class="big">${esc(w.big)}</span>${w.sub ? `<span class="sub">${esc(w.sub)}</span>` : ""}`);
 // "219곳" → 숫자와 단위를 나눠 점수판처럼 보여 준다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다.
 function scoreHTML([v, l]) {
   const m = /^([\d.]+)(\D*)$/.exec(v);
@@ -120,7 +123,8 @@ function renderHome() {
   $(".hud-bottom .gauge-slot").innerHTML = gaugeHTML(0);
   // 첫 화면: 사람을 먼저. 이름, 직함, 한 문장, 소개 글, Unreal, 그리고 스테이지 선택으로 내려가는 버튼
   $("#about").innerHTML = `
-  <img class="title-art" src="${src(ME.art)}" alt="">
+  <canvas class="art" aria-hidden="true"></canvas>
+  <img class="art-img" src="${src(ME.art)}" alt="">
   <div class="scrim"></div>
   <div class="title-main">
     <p class="label">PROFILE</p>
@@ -148,6 +152,8 @@ function renderHome() {
     <span class="scroll-note">SCROLL · STAGE SELECT</span>
   </footer>`;
   $("#about .start").addEventListener("click", () => sfx.open());
+  $(".n-works").textContent = `작업 ${N}개`;
+  $(".n-max").textContent = N;
 
   const sel = $(".select"), items = $$(".stage-list li"), info = $(".stage-info"), img = $(".art-img"), start = $(".start");
   const wide = matchMedia("(min-width: 62.01rem)");
@@ -161,6 +167,7 @@ function renderHome() {
     const w = WORKS[i], ue = w.tools.find(isUE);
     items.forEach((li, k) => { li.classList.toggle("on", k === i); k === i ? li.firstElementChild.setAttribute("aria-current", "true") : li.firstElementChild.removeAttribute("aria-current"); });
     $(".stage-no", info).textContent = `STAGE ${pad(i + 1)} / ${pad(N)}`;
+    $(".ghost", sel).textContent = pad(i + 1);
     const title = $(".stage-title", info);
     title.innerHTML = titleHTML(w);
     title.style.setProperty("--big", bigSize(w));
@@ -211,11 +218,20 @@ function renderHome() {
   select(from < 0 ? 0 : from, from < 0 ? "auto" : "init");
   // 작업 화면에서 돌아오면 그 스테이지가 골라진 채로 스테이지 선택에서 시작한다
   if (from >= 0) { touched = true; sel.scrollIntoView({ behavior: "instant" }); }
-  if (wide.matches) artGL(sel).then(g => { if (g) { gl = g; g.show(active); } });
+  if (wide.matches) {
+    artGL(sel).then(g => { if (g) { gl = g; g.show(active); } });
+    // 첫 화면 배경: 작업 화면이 차례로 지나간다(영상 없이 그림만). 스테이지 선택으로 내려가면 멈춘다.
+    artGL($("#about"), false).then(g => {
+      if (!g) return;
+      let k = Math.max(0, WORKS.findIndex(w => w.hero === ME.art));
+      g.show(k);
+      if (!REDUCED) setInterval(() => { if (!document.hidden && scrollY < innerHeight * 0.6) g.show((k = (k + 1) % N)); }, 5000);
+    });
+  }
 }
 
 // three.js 배경. 그림은 화면을 가득 덮고(cover), 바뀔 때 가로 띠마다 조금씩 다른 때에 넘어가며 색이 잠깐 갈라진다.
-async function artGL(host) {
+async function artGL(host, withVideo = true) {
   let THREE, renderer;
   const canvas = host.querySelector("canvas");
   try {
@@ -279,7 +295,7 @@ async function artGL(host) {
     if (slots[i]) return slots[i];
     const w = WORKS[i], s = (slots[i] = { tex: null, r: 1.6, video: null });
     loader.load(src(w.hero), t => { if (!s.live) { s.tex = t; s.r = t.image.width / t.image.height; } refresh(); });
-    if (w.video && !REDUCED) {
+    if (w.video && !REDUCED && withVideo) {
       const v = (s.video = document.createElement("video"));
       v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none";
       v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
@@ -346,6 +362,7 @@ function renderCase() {
   $("main").innerHTML = `
   <section class="hero">
     ${media}<div class="scrim"></div>
+    <span class="ghost" aria-hidden="true">${pad(i + 1)}</span>
     <a class="back" href="index.html#${w.id}"><kbd>ESC</kbd>스테이지 선택으로</a>
     <div class="hero-title">
       <p class="label">STAGE ${pad(i + 1)} / ${pad(N)}</p>
@@ -366,7 +383,13 @@ function renderCase() {
       ${w.assumption ? `<p class="assume"><b>가정</b>${esc(w.assumption)}</p>` : ""}
     </section>
     <section class="sec"><h2>숫자</h2><ul class="board">${w.numbers.map(scoreHTML).join("")}</ul></section>
-    ${w.shots.length ? `<section class="sec"><h2>기록</h2><div class="shots">${w.shots.map(([s, cap]) =>
+    <section class="sec"><h2>제작 기록</h2>
+      <ol class="log">${w.log.map(([t, d, img], k) => `<li${img ? "" : ' class="text-only"'}>
+        <div class="log-text"><p class="label">LOG ${pad(k + 1)}</p><h3>${esc(t)}</h3><p>${esc(d)}</p></div>
+        ${img ? `<a class="log-img" href="${src(img)}" target="_blank" rel="noopener" aria-label="${esc(t)} 그림 원본 보기 (새 탭)"><img src="${src(img)}" alt="${esc(w.title)}: ${esc(t)}" loading="lazy" decoding="async"></a>` : ""}
+      </li>`).join("")}</ol>
+    </section>
+    ${w.shots.length ? `<section class="sec"><h2>그 밖의 기록</h2><div class="shots">${w.shots.map(([s, cap]) =>
       `<figure><a href="${src(s)}" target="_blank" rel="noopener" aria-label="${esc(cap)} 원본 보기 (새 탭)"><img src="${src(s)}" alt="${esc(w.title)}: ${esc(cap)}" loading="lazy" decoding="async"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div></section>` : ""}
     <div class="next">
       <div>
@@ -383,6 +406,7 @@ function renderCase() {
     </footer>
   </div>`;
   $(".start").addEventListener("click", () => sfx.open());
+  document.body.insertAdjacentHTML("afterbegin", '<div class="progress" aria-hidden="true"></div>'); // 얼마나 내려왔는지
   addEventListener("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "Escape") { sfx.back(); location.href = `index.html#${w.id}`; }

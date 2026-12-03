@@ -1,7 +1,9 @@
 // 사이트의 내용은 이 파일에서만 고친다. 고친 뒤에는 node check.js 로 검사한다.
 // - WORKS 순서가 곧 노출 순서다.
 // - numbers에는 자료에 있는 숫자만 쓴다. 아직 재지 못한 숫자는 "측정 필요" 주석으로만 남기고 화면에는 내보내지 않는다.
-// - shots: [그림 경로, 설명]. 설명은 그림에 실제로 보이는 것만 짧게 쓴다.
+// - log: 제작 기록. [제목, 설명, 그림 경로(선택)] 순서대로. 작업을 자세히 알 수 있게 단계마다 무엇을 했는지 적는다.
+// - shots: log에 넣지 않은 나머지 그림. [그림 경로, 설명]. 설명은 그림에 실제로 보이는 것만 짧게 쓴다.
+// - logo(선택): 큰 이름 자리에 글자 대신 쓰는 로고 그림.
 // - big / sub: 스테이지 화면에 크게 뜨는 이름과 곁이름. title을 나눈 것이라 새 말을 만들지 않는다.
 // - assumption(선택): 컨셉 프로젝트일 때 어떤 가정으로 설계했는지.
 const ME = {
@@ -51,10 +53,15 @@ const WORKS = [
     numbers: [["1인", "기획부터 배포까지"], ["4단계", "입력 판정"]], // 측정 필요: 고밀도 구간 프레임(고치기 전 → 후), 스토브 인디 플레이 수
     hero: "assets/rhythm-game/final.webp",
     video: "assets/rhythm-game/loop.mp4",
-    shots: [
-      ["assets/rhythm-game/sketch.webp", "입력 판정 블루프린트"],
-      ["assets/rhythm-game/stove.webp", "스토브 인디 등재 페이지"],
+    log: [
+      ["레퍼런스 분석", "DEEMO, CHUNITHM의 노트 디자인과 판정 UI를 분석해 레인 구조와 화면 구성을 정했습니다."],
+      ["채보 불러오기", "osu! 에디터로 만든 .osu 채보를 언리얼에서 바로 읽어 노트 데이터로 바꾸는 C++ 모듈(MyMapLoader)을 만들었습니다. 롱 노트가 끝나는 시점을 읽지 못하면 최소 길이를 보장하도록 예외 처리를 넣었습니다."],
+      ["판정", "블루프린트로 입력마다 Perfect, Great, Good, Miss를 가리고, 정해진 좌표 안의 입력만 인정하게 했습니다. 일반 노트와 롱 노트는 액터를 나눠 처리했습니다.", "assets/rhythm-game/sketch.webp"],
+      ["플레이 확인", "채보에서 불러온 곡을 직접 치며 판정 문구, 콤보, 정확도 표시가 맞는지 확인했습니다. 정확도는 100%에서 깎이는 대신 판정이 쌓일수록 올라가게 했습니다.", "assets/rhythm-game/final.webp"],
+      ["프레임 저하 해결", "고밀도 패턴 구간에서 렌더링 병목으로 프레임이 떨어졌습니다. 보이는 완성도는 그대로 두고 이펙트 구조와 렌더링 순서를 다시 설계해 해결했습니다."],
+      ["등재", "완성본을 정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했습니다.", "assets/rhythm-game/stove.webp"],
     ],
+    shots: [],
     link: ["스토브에서 해 보기", "https://store.onstove.com/ko/games/103447"],
   },
   {
@@ -78,10 +85,14 @@ const WORKS = [
     numbers: [["15명", "팀원 (3개 파트)"], ["2580×1080", "실측한 외벽 한 면"]],
     hero: "assets/media-facade-2026/final.webp",
     video: "assets/media-facade-2026/loop.mp4",
+    log: [
+      ["스토리보드", "수하물 레인에서 출발해 기내를 지나 구름 위로 날아오르고 입국 스탬프로 끝나는 5단계 스토리보드를 짰습니다. 무채색을 빼고 골든아워 색감으로 톤을 맞췄습니다.", "assets/media-facade-2026/baggage.webp"],
+      ["외벽 실측과 구성 변경", "외벽을 실측해 보니 화면 전체를 쏘면 창문으로 빛이 새고 앞의 나뭇가지에 그림이 걸렸습니다. 전체 투사를 접고 창문은 검은 면으로 막은 뒤, 창 사이 기둥이 비행기 창틀처럼 보이게 구성을 바꿨습니다. 글자와 로고는 가지에 가리지 않는 위쪽 가운데에 모았습니다.", "assets/media-facade-2026/sketch.webp"],
+      ["장면 전환", "기내와 바깥, 골든아워와 밤 사이의 끊김은 피사계 심도로 만든 눈 깜빡임 효과와 나이아가라 파티클 구름 전환으로 이었습니다.", "assets/media-facade-2026/windows.webp"],
+      ["팀 운영", "15명(대부분 1학년)을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었습니다. 스토리보드 이미지와 영상 일부는 팀이 만든 모델과 장면을 바탕으로 AI로 생성했습니다. 매핑에 쓸 MadMapper는 미리 익혀 팀원들에게 사용법을 알려 주었습니다."],
+      ["소리와 관람 동선", "BGM이 화면보다 먼저 들리도록 스피커를 배치하고, 도입부터 메인 관람까지 4단계 관람 동선을 설계했습니다. 관람객이 계단을 내려오며 가려져 있던 외벽이 점점 드러나는 현장 구조도 연출에 끌어들이려 했습니다."],
+    ],
     shots: [
-      ["assets/media-facade-2026/sketch.webp", "외벽 실측을 바탕으로 잡은 투사 구성"],
-      ["assets/media-facade-2026/baggage.webp", "수하물 레인 장면"],
-      ["assets/media-facade-2026/windows.webp", "비행기 창 장면"],
       ["assets/media-facade-2026/cabin.webp", "기내 장면"],
       ["assets/media-facade-2026/flight.webp", "구름 위 비행 장면"],
       ["assets/media-facade-2026/props.webp", "소품 장면"],
@@ -106,16 +117,21 @@ const WORKS = [
     team: "4인 중 팀장",
     tools: ["Unreal Engine", "Blender", "Tripo", "Meshy"],
     numbers: [["3종", "플레이 가능한 맵"], ["18폼", "캐릭터 6명 × 세 세계"]], // 측정 필요: 전시 플레이 인원
-    hero: "assets/honjae/final.webp",
-    video: "assets/honjae/loop.mp4",
+    logo: "assets/honjae/logo.webp", // 큰 이름 자리에 로고를 쓴다
+    hero: "assets/honjae/suer.webp", // 수에르 맵
+    log: [
+      ["세계관", "아이디어 워크숍, RMIT 학생들과의 글로벌 워크숍, 두 번의 발표 피드백을 거치며 '마키나' 전쟁 뒤 한 사람 안에 세 세계의 자아가 겹쳐 깨어난다는 세계관을 다듬었습니다."],
+      ["동선 도면", "넥서스 맵의 중앙 거점과 양쪽 진입로를 먼저 배치했습니다.", "assets/honjae/sketch.webp"],
+      ["블록아웃", "구역 사이의 높이와 거리를 확인했습니다. 이 단계부터 고친 것은 대부분 맵 규모와 캐릭터 스킬 균형이었습니다.", "assets/honjae/blockout.webp"],
+      ["넥서스", "양쪽 계단이 중앙 거점으로 모이고 바깥은 옥상으로 둘러싸인 보랏빛 밤의 도시로 완성했습니다.", "assets/honjae/final.webp"],
+      ["아스트라와 수에르", "같은 과정으로 하늘이 무너지는 한낮의 거리 '아스트라'와 구름 위에 떠 있는 섬 '수에르'를 만들었습니다. 세 세계는 힘이 어디서 나오는지로 나뉘고, 맵마다 그 세계에 맞는 분위기를 입혔습니다.", "assets/honjae/astra.webp"],
+      ["캐릭터 18폼", "캐릭터 6명의 세계별 모습 18폼을 원화·포즈 시트, Tripo 모델 생성, Blender 리깅, 언리얼 애니메이션 순서로 옮겼습니다. AI 생성 결과를 그대로 쓰는 안은 얼굴과 비율이 컨셉 아트와 달라 접고, 캐릭터마다 얼굴과 키 비율을 다시 맞췄습니다.", "assets/honjae/characters.webp"],
+      ["팀 지원", "팀원이 겪던 Unreal Engine 오류는 해결 방법을 찾아 정리해 주었습니다."],
+      ["전시 동선", "전시장은 프롤로그 영상, 굿즈, 10~15분 플레이, 굿즈 이벤트 순으로 동선을 짰습니다. 기다리는 관람객이 앞사람 화면을 보며 게임을 익히도록 시연대를 열린 구조로 두었습니다."],
+      ["시연 구성", "PC 6대를 유선 LAN으로 묶어 관람객 6명이 3 대 3으로 붙고, 방장 PC가 옵저버 화면을 TV로 송출하도록 구성했습니다.", "assets/honjae/play-suer.webp"],
+    ],
     shots: [
-      ["assets/honjae/sketch.webp", "넥서스 맵 동선 도면"],
-      ["assets/honjae/blockout.webp", "넥서스 블록아웃"],
-      ["assets/honjae/astra.webp", "아스트라 맵"],
-      ["assets/honjae/suer.webp", "수에르 맵"],
-      ["assets/honjae/characters.webp", "캐릭터 6명의 18폼"],
       ["assets/honjae/play-nexus.webp", "넥서스 플레이 화면"],
-      ["assets/honjae/play-suer.webp", "수에르 플레이 화면"],
     ],
   },
   {
@@ -138,11 +154,13 @@ const WORKS = [
     tools: ["Unreal Engine 5", "OpenXR", "Meta Quest 3", "Real-ESRGAN"],
     numbers: [["219곳", "탐방 지점"], ["1.29km", "탐방 경로"]], // 측정 필요: 축제 체험 인원
     hero: "assets/jeonho-vr/final.webp",
+    log: [
+      ["촬영", "산책로가 지도 서비스에 없어 9월 22일 360° 카메라를 들고 34분 동안 7680×3840 영상 8개를 찍었습니다. GPS 기록 2.62km에서 되돌아온 구간을 빼고 1.29km를 탐방 경로로 썼습니다.", "assets/jeonho-vr/sketch.webp"],
+      ["지점 간격", "처음 만든 88지점 시험판은 버튼 한 번에 약 15m씩 건너뛰어 걷는 느낌이 나지 않았습니다. 간격을 약 6m로 줄여 219지점으로 늘렸습니다.", "assets/jeonho-vr/map.webp"],
+      ["사진 보정", "지점마다 촬영자가 발밑에 찍혀, 아래쪽 약 55도를 학교 로고 원판으로 덮었습니다. 해상도가 낮은 사진은 Real-ESRGAN으로 가로세로 두 배(15360×7680)로 키웠고, 설정에서 원본과 보정본을 같은 자리에서 바꿔 볼 수 있게 했습니다.", "assets/jeonho-vr/upscale.webp"],
+      ["시작 화면", "시작 화면에 실제 컨트롤러 그림과 버튼별 안내를 모으고 트리거나 A 버튼 하나로 바로 시작하게 했습니다. 다음 사용자를 위한 초기화 버튼은 설정에 두었습니다.", "assets/jeonho-vr/start.webp"],
+    ],
     shots: [
-      ["assets/jeonho-vr/sketch.webp", "촬영 경로 GPS 기록"],
-      ["assets/jeonho-vr/map.webp", "탐방 지도 (88지점 시험판)"],
-      ["assets/jeonho-vr/start.webp", "시작 화면의 조작 안내"],
-      ["assets/jeonho-vr/upscale.webp", "원본과 보정본 비교"],
       ["assets/jeonho-vr/settings.webp", "탐방 설정 화면"],
     ],
   },
@@ -166,12 +184,15 @@ const WORKS = [
     tools: ["MadMapper", "ChatGPT 이미지 생성", "프로젝터 2대"],
     numbers: [["10장면", "6초씩 1분"], ["2대", "프로젝터"]], // 측정 필요: 관람 인원
     hero: "assets/subway-mapping/final.webp",
+    log: [
+      ["장소", "덕성관 2층 라운지를 답사해 긴 의자와 벽면 구조가 전철 한쪽 면과 닮은 점을 확인하고 장소로 정했습니다."],
+      ["장면 구성", "10장면 × 6초, 1분짜리 흐름을 짰습니다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했습니다.", "assets/subway-mapping/scenes.webp"],
+      ["매핑", "장면 원화를 AI로 만들어 6초 영상으로 옮기고, MadMapper에서 영상 좌표를 실제 벽 좌표에 1:1로 맞추는 캘리브레이션을 했습니다. 박스 미니어처로 먼저 시연한 뒤 실제 공간으로 옮겼습니다.", "assets/subway-mapping/winter.webp"],
+      ["투사와 기록", "6월 21일 밤 라운지 벽에 10장면을 투사하고 4K 풀영상과 장면별 스틸로 기록했습니다.", "assets/subway-mapping/spring.webp"],
+    ],
     shots: [
-      ["assets/subway-mapping/scenes.webp", "창밖 배경 10컷"],
-      ["assets/subway-mapping/spring.webp", "봄 장면 투사"],
       ["assets/subway-mapping/city.webp", "도시 장면 투사"],
       ["assets/subway-mapping/forest.webp", "침엽수와 설산 장면 투사"],
-      ["assets/subway-mapping/winter.webp", "겨울 강 장면 투사"],
     ],
   },
   {
@@ -194,38 +215,13 @@ const WORKS = [
     tools: ["Unreal Engine", "Blueprint", "Niagara", "Sequencer"],
     numbers: [["1분", "러닝타임"], ["4번", "공간 전환"]], // 측정 필요: 출품 뒤 심사 결과
     hero: "assets/bisang/final.webp",
-    shots: [
-      ["assets/bisang/meadow.webp", "잔디밭 장면"],
-      ["assets/bisang/subway.webp", "지하철 장면"],
-      ["assets/bisang/building.webp", "빌딩 외벽 장면"],
-      ["assets/bisang/rooftop.webp", "밤의 옥상 장면"],
+    log: [
+      ["공간과 템포", "병풍, 잔디밭, 지하철, 빌딩 외벽, 밤의 옥상으로 공간 흐름을 잡고, 느리게 시작해 점점 빨라지다 클라이맥스 뒤 다시 느려지는 템포를 설계했습니다.", "assets/bisang/meadow.webp"],
+      ["나비와 빛", "나비의 움직임은 블루프린트로 만들고, 나비가 지나간 자리에 남는 빛의 흔적은 나이아가라 파티클로 만들었습니다.", "assets/bisang/subway.webp"],
+      ["전환", "공간이 바뀌는 네 번의 전환을 시퀀서 카메라로 이어 한 번의 비행처럼 보이게 했습니다.", "assets/bisang/building.webp"],
+      ["출품", "1분 영상을 완성해 DMAF 2026에 출품했습니다. 기획은 김윤서와 함께했고 블루프린트, 나이아가라, 시퀀서 제작은 직접 맡았습니다.", "assets/bisang/rooftop.webp"],
     ],
-  },
-  {
-    id: "xrchieve",
-    big: "XRchieve",
-    title: "XRchieve",
-    year: 2026,
-    kind: "UI 디자인",
-    tagline: "지난 행사를 꺼내 리허설하는 서비스 UI",
-    overview:
-      "지난 공연이나 행사 구성을 템플릿으로 꺼내 장비를 배치하고 카메라 리허설까지 해 보는 XR 아카이브 서비스의 UI 시안입니다. 행사를 준비하는 학생회나 공연 기획자가 예전 도면, 조명, 카메라, 예산 자료를 찾기 어렵다는 데서 출발했습니다.",
-    problem: "행사 준비 때 지난 사례의 공간 도면, 조명, 카메라, 예산 자료를 찾기가 어렵습니다.",
-    process:
-      "축제 기획자와 콘서트 기획자 시나리오를 세워 기능을 시뮬레이션, 리허설, 기획서 출력으로 묶었습니다. 시작부터 타임테이블까지 화면 다섯 개를 설계하고 HTML 클릭 프로토타입으로 연결했습니다.",
-    result: "화면 설계와 눌러 볼 수 있는 프로토타입을 완성했습니다. 3D 시뮬레이션은 만들지 않은 UI 시안 단계입니다.",
-    assumption: "사용자를 학생회 축제 기획자와 콘서트 기획자 두 유형으로 가정했고, 디지털 트윈 공간과 3D 시뮬레이션 기능은 이미 있다고 보고 화면만 설계했습니다.",
-    client: "컨셉 프로젝트 (공간컴퓨팅콘텐츠 기초 수업)",
-    role: "UI/UX 디자인(화면 설계, 컴포넌트, 클릭 프로토타입)",
-    period: "2026.04",
-    team: "4인",
-    tools: ["Photoshop", "HTML·CSS·JS"],
-    numbers: [["5개", "프로토타입 화면"], ["2개", "사용자 시나리오"]], // 측정 필요: 사용자 테스트 결과
-    hero: "assets/xrchieve/final.webp",
-    shots: [
-      ["assets/xrchieve/map.webp", "공연 맵 선택 화면"],
-      ["assets/xrchieve/splash.webp", "시작 화면"],
-    ],
+    shots: [],
   },
   {
     id: "skwt-2026",
@@ -245,11 +241,17 @@ const WORKS = [
     team: "7인 디자인팀",
     tools: ["Unreal Engine", "Photoshop"],
     numbers: [["2점", "앨범 커버"], ["7명", "디자인팀"]], // 측정 필요: 쇼케이스 영상 조회 수
-    hero: "assets/skwt-2026/final.webp",
-    shots: [
-      ["assets/skwt-2026/snowy-rush.webp", "「Snowy Rush!!」 앨범 커버"],
-      ["assets/skwt-2026/showcase.webp", "쇼케이스 영상 장면"],
+    hero: "assets/skwt-2026/main.webp", // 대회 로고 화면
+    log: [
+      ["결승곡 두 곡", "대회 결승곡 두 곡, Diarin의 「Snowy Rush!!」와 Labyrinth의 「Dance with Glass Shards」에 얼굴을 입히는 일이었습니다. 곡을 반복해 들으며 분위기를 해석하고 곡마다 커버 방향을 정했습니다."],
+      ["「Snowy Rush!!」 커버", "눈 결정과 눈 내리는 숲을 바탕으로 한 「Snowy Rush!!」 앨범 커버입니다.", "assets/skwt-2026/snowy-rush.webp"],
+      ["「Dance with Glass Shards」 커버", "깨진 유리 조각과 촛불 사이에 후드를 쓴 인물이 선 「Dance with Glass Shards」 커버입니다.", "assets/skwt-2026/final.webp"],
+      ["팀 협업", "해외 디자이너가 섞인 7인 팀과 온라인으로 시안을 공유하고 피드백을 주고받으며, 곡마다 다른 분위기를 하나의 대회 톤으로 맞췄습니다. 정해진 가이드 없이 해외 팀원들과 방향을 맞춰 간 첫 협업이었습니다."],
+      ["쇼케이스 영상", "대회 인트로로 쓰일 쇼케이스 영상을 언리얼로 만들었습니다. 영상은 SKWT 로고로 시작합니다.", "assets/skwt-2026/show-intro.webp"],
+      ["쇼케이스: Snowy Rush!!", "커버 옆에서 채보 플레이가 이어지고, 아래에 곡 정보가 놓이는 쇼케이스 화면입니다.", "assets/skwt-2026/show-snowy.webp"],
+      ["쇼케이스: Dance with Glass Shards", "같은 구성에 곡의 커버와 색을 바꿔 넣은 쇼케이스 화면입니다.", "assets/skwt-2026/show-shards.webp"],
     ],
+    shots: [],
   },
   {
     id: "new-wave-2022",
@@ -270,11 +272,14 @@ const WORKS = [
     tools: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator"],
     numbers: [["2일", "외벽 송출"], ["3편", "무드 영상"]], // 측정 필요: 관람 인원
     hero: "assets/new-wave-2022/final.webp",
+    log: [
+      ["외벽에 맞춘 재구성", "무드 영상 3편(파도, 사슴, 고래)과 타이틀 매핑을 외벽의 창과 기둥 사이 면에 맞춰 다시 구성했습니다.", "assets/new-wave-2022/whale.webp"],
+      ["송출", "10월 6일과 7일 오후 7시부터 송출하며 현장 촬영과 아카이빙을 맡았습니다.", "assets/new-wave-2022/deer.webp"],
+      ["표지", "외벽 송출 장면이 디마저널 196호 표지에 실렸습니다.", "assets/new-wave-2022/journal.webp"],
+      ["배운 것", "소리가 함께 나올 때 몰입감이 크게 달라지는 것을 현장에서 체감했고, 이 경험이 이후 외벽과 공간 작업으로 이어졌습니다."],
+    ],
     shots: [
       ["assets/new-wave-2022/wave.webp", "파도 영상 송출"],
-      ["assets/new-wave-2022/deer.webp", "사슴 영상 송출"],
-      ["assets/new-wave-2022/whale.webp", "고래 영상 송출"],
-      ["assets/new-wave-2022/journal.webp", "디마저널 196호 표지"],
     ],
   },
 ];

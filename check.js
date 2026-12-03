@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 const REQUIRED = ["id", "big", "title", "year", "kind", "tagline", "overview", "problem", "process", "result",
-  "client", "role", "period", "team", "tools", "numbers", "hero", "shots"];
+  "client", "role", "period", "team", "tools", "numbers", "hero", "log", "shots"];
 
 function validate(works, exists) {
   const errors = [];
@@ -21,9 +21,11 @@ function validate(works, exists) {
     if (w.tools !== undefined && !Array.isArray(w.tools)) errors.push(`${name}: tools는 배열이어야 함`);
     const pairs = v => Array.isArray(v) && v.every(m => Array.isArray(m) && m.length === 2 && m[0] && m[1]);
     if (w.numbers !== undefined && !(pairs(w.numbers) && w.numbers.length === 2)) errors.push(`${name}: numbers는 [값, 설명] 2개여야 함`);
+    const logOk = Array.isArray(w.log) && w.log.every(l => Array.isArray(l) && (l.length === 2 || l.length === 3) && l[0] && l[1]);
+    if (w.log !== undefined && !logOk) errors.push(`${name}: log는 [제목, 설명, 그림 경로(선택)] 목록이어야 함`);
     if (w.shots !== undefined && !pairs(w.shots)) errors.push(`${name}: shots는 [그림 경로, 설명] 목록이어야 함`);
     if (w.link !== undefined && !(Array.isArray(w.link) && w.link.length === 2)) errors.push(`${name}: link는 [글자, 주소]여야 함`);
-    const files = [w.hero, w.video, ...(pairs(w.shots) ? w.shots.map(s => s[0]) : [])].filter(Boolean);
+    const files = [w.hero, w.video, w.logo, ...(logOk ? w.log.map(l => l[2]) : []), ...(pairs(w.shots) ? w.shots.map(s => s[0]) : [])].filter(Boolean);
     for (const f of files) if (!exists(f)) errors.push(`${name}: 파일 없음 ${f}`);
   });
   return errors;
