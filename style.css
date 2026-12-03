@@ -38,14 +38,15 @@
 html { scroll-padding-top: calc(var(--strip-h) + 2.5rem); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font: 400 1rem/1.65 var(--font); word-break: keep-all; overflow-wrap: break-word;
+  font: 400 1rem/1.65 var(--font); word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 ::selection { background: var(--marker); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-h1, h2, h3 { text-wrap: balance; }
+/* 본문은 마지막 줄에 한 낱말만 남지 않게(pretty), 두세 줄짜리 요약은 줄 길이를 고르게(balance) */
+h1, h2, h3, .lead, .cue--main .cue-summary { text-wrap: balance; }
 .noscript { margin: 0; padding: 2rem var(--gutter); max-width: 40rem; }
 .q, .num, time { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .img-missing {
