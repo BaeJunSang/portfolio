@@ -295,7 +295,7 @@ const PROJECTS = [
     category: "web",
     featured: false,
     summary: "지난 공연·행사 구성을 템플릿으로 불러와 장비 배치와 카메라 리허설을 미리 해 보는 XR 아카이브 UI",
-    role: "UI/UX 디자인 (화면 설계 · 컴포넌트 · 클릭 프로토타입)",
+    role: "UI/UX 디자인 (화면 설계, 컴포넌트, 클릭 프로토타입)",
     duration: "2026.04 (공간컴퓨팅콘텐츠 기초)",
     team: "4인 (팀 요양원)",
     tools: ["Photoshop", "HTML·CSS·JS"],
