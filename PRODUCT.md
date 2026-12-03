@@ -16,11 +16,11 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: nine works are nine stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: the first screen is the owner's profile (the owner asked to be emphasised first, with the works reached by scrolling), and below it nine works are nine stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. The background stage is drawn with three.js loaded from a CDN; without WebGL the same screen shows the still image. Under `prefers-reduced-motion: reduce` transitions, count-ups, auto-advance, the boot screen and video autoplay are off, and a button lets the visitor turn them on.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. The background stage is drawn with three.js loaded from a CDN; without WebGL the same screen shows the still image. Under `prefers-reduced-motion: reduce` transitions, count-ups, auto-advance, entrances and video autoplay are off, and a button lets the visitor turn them on.
 
 ## Capabilities and Constraints
 

@@ -30,12 +30,13 @@ function validate(works, exists) {
 }
 
 if (require.main === module) {
-  const { WORKS } = require("./works.js");
+  const { ME, WORKS } = require("./works.js");
   const errors = validate(WORKS, f => fs.existsSync(path.join(__dirname, f)));
-  // index.html이 미리 받는 그림은 첫 스테이지의 대표 그림이어야 한다
+  // index.html이 미리 받는 그림은 첫 화면(프로필) 배경이어야 한다
   const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
   const pre = (/<link rel="preload" as="image" href="([^"]+)"/.exec(html) || [])[1];
-  if (WORKS[0] && pre !== WORKS[0].hero) errors.push(`index.html preload 그림(${pre || "없음"})이 첫 스테이지 그림(${WORKS[0].hero})과 다름`);
+  if (pre !== ME.art) errors.push(`index.html preload 그림(${pre || "없음"})이 첫 화면 배경(${ME.art})과 다름`);
+  if (!fs.existsSync(path.join(__dirname, ME.art))) errors.push(`파일 없음 ${ME.art}`);
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
   const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
   const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));

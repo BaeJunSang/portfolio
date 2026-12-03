@@ -1,5 +1,5 @@
-// site.js — 게임 UI. 홈은 스테이지 선택 화면, 작업 하나는 스테이지 하나다.
-// 조작: ↑↓(또는 숫자 1–9)로 고르고 ENTER로 연다. 케이스 스터디에서는 ESC로 돌아가고 ←→로 넘긴다.
+// site.js — 게임 UI. 홈 첫 화면은 프로필(타이틀 화면)이고, 스크롤하면 스테이지 선택이 나온다. 작업 하나는 스테이지 하나다.
+// 조작: 첫 화면에서 ENTER로 스테이지 선택으로 내려간다. 거기서 ↑↓(또는 숫자 1–9)로 고르고 ENTER로 연다. 케이스 스터디에서는 ESC로 돌아가고 ←→로 넘긴다.
 // 배경은 three.js로 그린다: 고른 작품의 영상·그림이 화면을 덮고, 바뀔 때 띠 단위로 어긋나며 넘어간다.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -118,23 +118,36 @@ function renderHome() {
     <img class="card-img" src="${src(w.hero)}" alt="" loading="lazy" decoding="async">
     <span class="no">${pad(i + 1)}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)}</span></a></li>`).join("");
   $(".hud-bottom .gauge-slot").innerHTML = gaugeHTML(0);
+  // 첫 화면: 사람을 먼저. 이름, 직함, 한 문장, 소개 글, Unreal, 그리고 스테이지 선택으로 내려가는 버튼
   $("#about").innerHTML = `
-  <div>
+  <img class="title-art" src="${src(ME.art)}" alt="">
+  <div class="scrim"></div>
+  <div class="title-main">
     <p class="label">PROFILE</p>
-    <h2 class="profile-name">${esc(ME.name)}</h2>
+    <h1 class="profile-name">${esc(ME.name)}</h1>
     <p class="profile-role">${esc(ME.role)}</p>
+    <p class="profile-lead">${esc(ME.intro)}</p>
     <p class="profile-text">${esc(ME.about)}</p>
     <div class="panel ue-panel">
       <div class="ue-row">${gaugeHTML(-1)}</div>
       <ul class="chips">${ME.unreal.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
     </div>
+    <div class="title-actions">
+      <a class="start" href="#works">작업 보기<kbd>ENTER</kbd></a>
+      <a class="mail" href="mailto:${ME.email}">${ME.email}</a>
+    </div>
   </div>
-  <div>
-    <div class="panel"><h3>도구</h3><ul>${ME.tools.map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
-    <div class="panel"><h3>이력</h3><ul>${ME.history.map(([y, t]) => `<li><span class="yr">${y}</span><span>${esc(t)}</span></li>`).join("")}</ul></div>
-    <div class="panel"><h3>학교</h3><ul><li><span>재학</span><span>${esc(ME.school)}</span></li></ul></div>
-    <a class="mail" href="mailto:${ME.email}">${ME.email}</a>
-  </div>`;
+  <div class="title-side">
+    <div class="panel"><h2>도구</h2><ul>${ME.tools.map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></div>
+    <div class="panel"><h2>이력</h2><ul>${ME.history.map(([y, t]) => `<li><span class="yr">${y}</span><span>${esc(t)}</span></li>`).join("")}</ul></div>
+    <div class="panel"><h2>학교</h2><ul><li><span>재학</span><span>${esc(ME.school)}</span></li></ul></div>
+  </div>
+  <footer class="hud-bottom">
+    <span class="hint"><kbd>↓</kbd>스크롤</span>
+    <span class="hint"><kbd>ENTER</kbd>작업 보기</span>
+    <span class="scroll-note">SCROLL · STAGE SELECT</span>
+  </footer>`;
+  $("#about .start").addEventListener("click", () => sfx.open());
 
   const sel = $(".select"), items = $$(".stage-list li"), info = $(".stage-info"), img = $(".art-img"), start = $(".start");
   const wide = matchMedia("(min-width: 62.01rem)");
@@ -180,31 +193,25 @@ function renderHome() {
     a.addEventListener("click", () => sfx.open());
   });
   start.addEventListener("click", () => sfx.open());
+  // 스테이지 선택이 화면 가운데에 걸려 있을 때만 키로 고른다. 그 위(첫 화면)에서는 ENTER가 여기로 내려온다.
+  const inView = () => { const r = sel.getBoundingClientRect(); return r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5; };
   addEventListener("keydown", e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || !wide.matches || scrollY > innerHeight * 0.5) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || !wide.matches) return;
+    if (!inView()) {
+      if (e.key === "Enter" && scrollY < innerHeight * 0.5 && !e.target.closest?.("a, button")) { sfx.open(); sel.scrollIntoView(); }
+      return;
+    }
     if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); select(active + (e.key === "ArrowDown" ? 1 : -1), "user"); }
     else if (/^[1-9]$/.test(e.key) && +e.key <= N) select(+e.key - 1, "user");
-    else if (e.key === "Enter" && !e.target.closest("a, button")) { sfx.open(); location.href = workURL(WORKS[active]); }
+    else if (e.key === "Enter" && !e.target.closest?.("a, button")) { sfx.open(); location.href = workURL(WORKS[active]); }
   });
   document.addEventListener("visibilitychange", schedule);
   wide.addEventListener("change", schedule);
   const from = WORKS.findIndex(w => "#" + w.id === location.hash);
   select(from < 0 ? 0 : from, from < 0 ? "auto" : "init");
-  if (from >= 0) touched = true;
+  // 작업 화면에서 돌아오면 그 스테이지가 골라진 채로 스테이지 선택에서 시작한다
+  if (from >= 0) { touched = true; sel.scrollIntoView({ behavior: "instant" }); }
   if (wide.matches) artGL(sel).then(g => { if (g) { gl = g; g.show(active); } });
-  boot();
-}
-
-// 시작 화면: 이 탭에서 처음 들어올 때 한 번. 아무 키나 누르면 바로 넘어간다.
-function boot() {
-  const b = $(".boot");
-  let seen = true;
-  try { seen = sessionStorage.getItem("boot") === "1"; sessionStorage.setItem("boot", "1"); } catch {}
-  if (!b || REDUCED || seen || location.hash) return;
-  b.hidden = false;
-  const done = () => { b.classList.add("done"); removeEventListener("keydown", done); removeEventListener("pointerdown", done); setTimeout(() => (b.hidden = true), 500); };
-  addEventListener("keydown", done); addEventListener("pointerdown", done);
-  setTimeout(done, 1500);
 }
 
 // three.js 배경. 그림은 화면을 가득 덮고(cover), 바뀔 때 가로 띠마다 조금씩 다른 때에 넘어가며 색이 잠깐 갈라진다.
