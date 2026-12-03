@@ -243,7 +243,7 @@ function notesHTML() {
     <div class="row"><h3>도구</h3><div class="row-body">${pairsHTML(SITE.tools)}</div></div>
     <div class="row row--end"><h3>연락</h3><div class="row-body">
       <a class="mail" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
-      <p><a href="pdf.html">PDF 포트폴리오 보기</a></p>
+      <p><a href="pdf.html">PDF 포트폴리오 보기</a> · <a href="assets/baejunsang-portfolio.pdf" download="배준상_포트폴리오.pdf">PDF 내려받기</a></p>
     </div></div>
   </section>`;
 }
@@ -449,7 +449,6 @@ function renderPdf() {
       ${urlLine}
       <p class="sheet-url sheet-url--mail">연락 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
     </section>` : ""}`;
-  document.querySelector(".print-btn").addEventListener("click", () => print());
 }
 
 // --- boot ---

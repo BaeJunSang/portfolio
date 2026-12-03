@@ -41,6 +41,10 @@ if (require.main === module) {
   const pre = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(m => m[1]).sort().join(", ");
   const first = PROJECTS[0] && PROJECTS[0].featured ? [PROJECTS[0].images.sketch, PROJECTS[0].images.final].filter(Boolean).sort().join(", ") : "";
   if (pre !== first) errors.push(`index.html preload 이미지(${pre || "없음"})가 첫 큐 이미지(${first || "없음"})와 다름`);
+  // 내려받기용 PDF가 지금 내용으로 만든 것인지 (make-pdf.js가 남긴 해시와 비교)
+  const { PDF, STAMP, sourceHash } = require("./make-pdf.js");
+  const stamp = fs.existsSync(STAMP) ? fs.readFileSync(STAMP, "utf8").trim() : "";
+  if (!fs.existsSync(PDF) || stamp !== sourceHash()) errors.push("assets/baejunsang-portfolio.pdf가 지금 내용과 다름: node make-pdf.js로 다시 만들기");
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exit(1);
