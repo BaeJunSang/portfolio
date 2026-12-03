@@ -41,10 +41,12 @@ if (require.main === module) {
   }
   // Chrome은 webp를 무손실 PNG로 다시 넣어 파일이 커진다(약 6MB). python과 pymupdf가 있으면
   // 300dpi JPEG로 다시 압축해 1MB대로 줄인다(지원서 첨부 용량 제한 대비). 없으면 그대로 둔다.
+  // 만든 날짜는 지운다: 내용이 같으면 같은 파일이 나와 git에 새 사본이 쌓이지 않게
   const squeeze = `import pymupdf,sys,os
 p=sys.argv[1]; d=pymupdf.open(p)
 d.rewrite_images(dpi_threshold=320, dpi_target=300, quality=85)
-d.save(p+".tmp", garbage=4, deflate=True); d.close(); os.replace(p+".tmp", p)`;
+d.set_metadata({"title": "배준상 포트폴리오", "author": "배준상", "producer": "", "creator": "", "creationDate": "", "modDate": ""})
+d.save(p+".tmp", garbage=4, deflate=True, no_new_id=True); d.close(); os.replace(p+".tmp", p)`;
   const py = ["python3", "python"].find(cmd => {
     try { execFileSync(cmd, ["-c", "import pymupdf"], { stdio: "ignore" }); return true; } catch { return false; }
   });

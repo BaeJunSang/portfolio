@@ -91,8 +91,10 @@ function monitorHTML(p, eager) {
   const video = i.video
     ? `<video class="wipe-video" src="${esc(i.video)}" muted loop playsinline preload="none" aria-label="${esc(p.title)} 완성 화면 영상"></video>`
     : "";
+  // 완성 이미지는 GO 전까지 기획 이미지 밑에 가려 있다: 먼저 보이는 기획에 대역폭을 몰아 준다
+  const finalLoad = eager ? ` fetchpriority="low"` : load;
   return `<div class="wipe">
-    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${load}>
+    <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${finalLoad}>
     ${video}
     <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
     <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
