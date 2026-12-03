@@ -10,30 +10,30 @@ colors:
   sheet-white: "#ffffff"
 typography:
   display:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(2.25rem, min(5.6vw, 9.5svh), 5.5rem)"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.04em"
   headline:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(2.25rem, 5.4vw, 5rem)"
     fontWeight: 800
     lineHeight: 1.05
     letterSpacing: "-0.04em"
   title:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.5rem, 2.4vw, 2.25rem)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   body:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.02em"
@@ -51,40 +51,40 @@ typography:
     letterSpacing: "0.06em"
     fontFeature: "'tnum'"
   lead:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 1.6vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.65
   about:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 1.5vw, 1.25rem)"
     fontWeight: 400
     lineHeight: 1.7
   pager:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.0625rem, 2vw, 1.5rem)"
     fontWeight: 700
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   mail:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "clamp(1.5rem, 4.2vw, 3.25rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.03em"
   title-compact:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.03em"
   summary-compact:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.65
   small:
-    fontFamily: "Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.65
@@ -205,7 +205,7 @@ A monochrome print palette with a single fluorescent accent.
 ## Typography
 
 **Display Font:** Pretendard (with system-ui, Apple SD Gothic Neo, Malgun Gothic)
-**Body Font:** Pretendard
+**Body Font:** Pretendard, served on the site as Site Sans: a ~100KB subset of Pretendard Variable (weights 400 to 800) holding only the characters the site uses, built by make-font.py; the CDN dynamic subset loads non-blocking only to fill characters added later. pdf.html keeps static Pretendard for the PDF.
 **Label/Mono Font:** Martian Mono (with ui-monospace, Consolas), self-hosted as five static Latin subsets in assets/fonts: 400 and 600 and 500 at width 100, 300 and 500 at width 75
 
 **Character:** Heavy, tightly tracked Korean Gothic for titles against a condensed light monospace for numerals: the stage manager's bold hand over a printer's tabular numbers.

@@ -41,6 +41,12 @@ if (require.main === module) {
   const pre = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)"/g)].map(m => m[1]).sort().join(", ");
   const first = PROJECTS[0] && PROJECTS[0].featured ? [PROJECTS[0].images.sketch, PROJECTS[0].images.final].filter(Boolean).sort().join(", ") : "";
   if (pre !== first) errors.push(`index.html preload 이미지(${pre || "없음"})가 첫 큐 이미지(${first || "없음"})와 다름`);
+  // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
+  const GLYPH_SOURCES = ["projects.js", "main.js", "index.html", "project.html", "404.html"]; // make-font.py의 SOURCES와 같게
+  const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));
+  const fresh = [...new Set(GLYPH_SOURCES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join(""))]
+    .filter(c => c.codePointAt(0) > 0x7e && !/\s/.test(c) && !listed.has(c));
+  if (fresh.length) console.log(`참고: 본문 글꼴에 없는 새 글자 ${fresh.length}개(${fresh.slice(0, 20).join("")}). python make-font.py로 다시 만들면 가벼워집니다`);
   // 내려받기용 PDF가 지금 내용으로 만든 것인지 (make-pdf.js가 남긴 해시와 비교)
   const { PDF, STAMP, sourceHash } = require("./make-pdf.js");
   const stamp = fs.existsSync(STAMP) ? fs.readFileSync(STAMP, "utf8").trim() : "";
