@@ -1,33 +1,37 @@
 # 배준상 포트폴리오
 
-인터랙티브 콘텐츠 기획·제작. 미디어파사드, 실감형 콘텐츠, 3D 공간을 기획하고 직접 만듭니다.
+인터랙티브 콘텐츠 디자이너 배준상의 채용용 포트폴리오입니다. 게임 화면처럼 만든 사이트로, 작업 9개가 스테이지 9개입니다.
 
 - 사이트: https://baejunsang.github.io/portfolio/
-- 요약본: https://baejunsang.github.io/portfolio/pdf.html (A4 5쪽, PDF 파일 내려받기 가능)
 - 연락: tkstka4242@gmail.com
+
+## 조작
+
+- 홈(스테이지 선택): ↑↓ 또는 숫자 1–9로 고르고 ENTER로 엽니다. 마우스를 올려도 고를 수 있습니다.
+- 작업 화면: ESC로 스테이지 선택으로 돌아가고 ←→로 이전·다음 작업으로 넘어갑니다.
+- 위쪽 "소리 켜기"를 누르면 효과음이 납니다(기본은 꺼짐).
+- 기기에서 '동작 줄이기'를 켜 두었으면 움직임 없이 보이고, "움직임 켜기"를 누르면 보입니다.
 
 ## 구조
 
-빌드 없는 정적 사이트입니다. 작품 내용은 전부 `projects.js` 한 파일에 있고, `main.js`가 목록(`index.html`), 상세(`project.html?id=…`), 요약본(`pdf.html`)을 그립니다.
+빌드 없는 정적 사이트입니다.
 
-작품을 고친 뒤 확인:
+| 파일 | 하는 일 |
+| --- | --- |
+| `works.js` | 내용 전부. 작업 9개와 소개 글. 고칠 곳은 이 파일뿐입니다 |
+| `site.js` | 홈(`index.html`)과 작업 화면(`work.html?id=…`)을 그리고, 배경을 three.js로 그립니다 |
+| `site.css` | 디자인 |
+| `project.html`, `pdf.html` | 예전 주소로 들어온 방문자를 새 주소로 넘깁니다 |
+| `check.js`, `test.js` | `works.js` 검사와 그 검사의 테스트 |
+| `make-font.py` | 본문 글꼴(Pretendard에서 쓰는 글자만 뽑은 `assets/fonts/site-sans.woff2`)을 다시 만듭니다 |
 
-```
-node check.js && node test.js
-```
+제목 글꼴(Black Han Sans)과 HUD 글꼴(Chakra Petch)은 Google Fonts에서, three.js는 jsDelivr에서 불러옵니다.
 
-`check.js`는 필수 항목과 이미지·영상 파일이 실제로 있는지를, `test.js`는 큐 번호·기간 표기·이전/다음 작품 같은 계산 함수를 검사합니다.
+## 내용을 고칠 때
 
-내용을 고쳤다면 내려받기용 PDF(`assets/baejunsang-portfolio.pdf`)도 다시 만듭니다. Chrome으로 `pdf.html`을 그대로 인쇄하며, 다시 만들지 않으면 `check.js`가 알려 줍니다.
+1. `works.js`를 고칩니다. 숫자(`numbers`)에는 자료에 있는 값만 씁니다.
+2. `node check.js && node test.js` 가 "OK: 작품 9개"와 "test OK"를 내는지 봅니다.
+3. 새 글자가 생겼다고 나오면 `python make-font.py` 를 돌립니다(필요: `pip install fonttools brotli`).
+4. `main`에 올리면 GitHub Pages가 배포합니다.
 
-```
-node make-pdf.js
-```
-
-본문 글꼴 `assets/fonts/site-sans.woff2`(약 100KB)는 Pretendard Variable(SIL Open Font License 1.1)에서 사이트에 쓰인 글자만 뽑은 파일입니다. CDN의 조각 글꼴은 한 페이지에 400KB 넘게 받아야 해서 대신 씁니다. 요약본은 같은 글자를 굵기별 고정 파일(`site-sans-400~800.woff2`)로 씁니다: 가변 글꼴은 PDF에 Type3로 들어가 흐리게 보이기 때문입니다. 새 글자가 생겨도 CDN 글꼴로 채워져 깨지지 않으며, `check.js`가 알려 주면 다시 만듭니다(fonttools·brotli 필요).
-
-```
-python make-font.py
-```
-
-`assets/fonts`의 Martian Mono(SIL Open Font License 1.1)는 사이트에서 쓰는 굵기·폭 다섯 가지만 고정 글꼴로 뽑아 라틴 문자로 줄인 파일입니다(각 6KB). 가변 글꼴은 PDF에 Type3로 들어가 뷰어에 따라 흐리게 보이고, Google Fonts는 외부 CSS를 한 번 더 기다리게 하기 때문입니다.
+로컬에서 보려면 폴더에서 `python -m http.server 8000` 을 띄우고 http://127.0.0.1:8000/ 을 엽니다.

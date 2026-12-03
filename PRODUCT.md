@@ -12,15 +12,15 @@ Recruiters, art directors, and team leads at Korean media-art studios, exhibitio
 
 ## Product Purpose
 
-A personal recruiting portfolio for 배준상, an interactive-content planner and maker (인터랙티브 콘텐츠 기획·제작). Success: a reviewer leaves believing the owner plans and builds a work end to end alone, and opens at least one case study. A printable PDF summary ships alongside the site.
+A personal recruiting portfolio for 배준상, an interactive content designer (인터랙티브 콘텐츠 디자이너) who works in Unreal Engine. Success: a reviewer leaves reading the owner as a game and interactive-content designer who plans and builds, and opens at least one case study.
 
 ## Positioning
 
-"기획부터 구현까지 혼자 끝냅니다." Every featured work shows the plan (drawing, mapping mask, blockout, blueprint) and the finished result side by side. The sketch-to-finished reveal is the signature interaction and the proof of the claim.
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: nine works are nine stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Content lives in `projects.js`; `check.js` and `test.js` validate it. The site is a show cue sheet: each work is a cue (Q01–Q09); the three featured cues carry a monitor that wipes from plan to result on GO. Under `prefers-reduced-motion: reduce` the same monitor stays, GO cuts instead of sweeping and video waits for PLAY; a note lets the visitor switch the full show back on (the owner's own PC has reduced motion on). Deployed at https://baejunsang.github.io/portfolio/ (`SITE.url`).
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. The background stage is drawn with three.js loaded from a CDN; without WebGL the same screen shows the still image. Under `prefers-reduced-motion: reduce` transitions, count-ups, auto-advance, the boot screen and video autoplay are off, and a button lets the visitor turn them on.
 
 ## Capabilities and Constraints
 
@@ -33,7 +33,8 @@ Static GitHub Pages site (HTML/CSS/vanilla JS, no build step, no 3D library). Co
 
 ## Brand Commitments
 
-- Headline chosen by the owner: "기획부터 구현까지, 혼자 끝냅니다."
+- Role wording chosen by the owner: 인터랙티브 콘텐츠 디자이너, with Unreal Engine emphasised.
+- The owner discarded the earlier cue-sheet design and its copy; the case-study copy was rewritten from the facts.
 - Contact email on the site: tkstka4242@gmail.com. Never publish the phone number.
 - Inferred, not confirmed: the owner's own PDF portfolio uses a dark ground with warm orange accents.
 
@@ -43,7 +44,7 @@ Real screenshots, renders, blueprints, and storyboards under `assets/<project-id
 
 ## Product Principles
 
-1. The work leads; interface recedes.
-2. Show the plan next to the result, every time.
+1. The work's own footage is the screen; the HUD sits on top of it.
+2. The site should feel like a game: operable, responsive, with its own controls.
 3. Every claim traceable to a real file, date, or link.
 4. Honest about team size, AI use, and what did not ship.

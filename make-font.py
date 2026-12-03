@@ -15,8 +15,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SOURCES = ["projects.js", "main.js", "index.html", "project.html", "404.html", "pdf.html"]  # check.js의 GLYPH_SOURCES와 같게
-STATIC_WEIGHTS = (400, 500, 600, 700, 800)  # 요약본이 쓰는 굵기
+SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]  # check.js의 GLYPH_SOURCES와 같게
 SRC_URL = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2"
 OUT = os.path.join(ROOT, "assets", "fonts", "site-sans.woff2")
 LIST = os.path.join(ROOT, "assets", "fonts", "site-sans.txt")  # 만들 때 쓰인 글자 목록: check.js가 지금 글자와 비교한다
@@ -56,14 +55,6 @@ def main():
 
     font.flavor = "woff2"
     font.save(OUT)
-    # 요약본(pdf.html)용 고정 굵기: 가변 글꼴은 PDF에 Type3로 들어가 뷰어에 따라 흐리게 보인다
-    font.flavor = None
-    buf = io.BytesIO()
-    font.save(buf)
-    for w in STATIC_WEIGHTS:
-        static = instancer.instantiateVariableFont(TTFont(io.BytesIO(buf.getvalue())), {"wght": w}, updateFontNames=True)
-        static.flavor = "woff2"
-        static.save(os.path.join(ROOT, "assets", "fonts", f"site-sans-{w}.woff2"))
     cmap = font.getBestCmap()
     covered = "".join(c for c in chars if ord(c) in cmap)
     with open(LIST, "w", encoding="utf-8", newline="\n") as f:
