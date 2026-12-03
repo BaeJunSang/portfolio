@@ -16,7 +16,7 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is itself a game-style stage-select screen: the first screen is the owner's profile (the owner asked to be emphasised first, with the works reached by scrolling), and below it eight works are eight stages, operated by keyboard. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is built like a game's official website (the owner pointed at the Wuthering Waves Korean site as the model): full screens turned one at a time — main (the owner first, over the works' key images), profile, works (picked from a vertical icon rail), contact. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
 
 ## Operating Context
 
@@ -45,7 +45,7 @@ Real screenshots, renders, blueprints, and storyboards under `assets/<project-id
 
 ## Product Principles
 
-1. The work's own footage is the screen; the HUD sits on top of it.
-2. The site should feel like a game: operable, responsive, with its own controls.
+1. The work's own footage is the screen; thin gold UI sits on top of it.
+2. The site should feel like a game's official site: full screens, a menu that marks where you are, controls that respond.
 3. Every claim traceable to a real file, date, or link.
 4. Honest about team size, AI use, and what did not ship.
