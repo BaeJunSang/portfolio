@@ -130,9 +130,10 @@ function initCue(root) {
     handle.setAttribute("aria-valuenow", Math.round(v));
     const done = v < 50;
     root.classList.toggle("is-go", done);
-    // LIVE는 지금 진행 중인 큐 하나뿐이다. 이미 지나간 큐는 DONE.
+    // LIVE는 지금 진행 중인 큐 하나뿐이다. LIVE보다 위(이미 지나간) 큐만 DONE, 아래 큐는 다시 STANDBY.
     const live = root.classList.contains("is-live") || root.classList.contains("row--monitor");
-    if (state) state.textContent = done ? (live ? "LIVE" : "DONE") : "STANDBY";
+    const passed = root.classList.contains("is-passed");
+    if (state) state.textContent = done && live ? "LIVE" : done && passed ? "DONE" : "STANDBY";
     // 완성 영상은 지금 LIVE인 큐에서만 돈다
     if (video && done && live && !held) video.play().catch(() => {});
     else if (video) video.pause();
@@ -253,7 +254,9 @@ function runShow(root) {
     if (prev) prev.classList.remove("is-live");
     live = c;
     c.classList.add("is-live");
-    for (const x of [prev, c]) players.get(x)?.refresh();
+    const k = cues.indexOf(c);
+    cues.forEach((x, i) => x.classList.toggle("is-passed", i < k));
+    players.forEach(p => p?.refresh());
     liveQ.textContent = c.dataset.q;
     liveT.textContent = c.dataset.title;
     const player = players.get(c);
