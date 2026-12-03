@@ -1,7 +1,7 @@
 // site.js — 게임 공식 사이트처럼 한 번에 한 화면씩 넘기는 홈(메인 · 소개 · 작업 · 연락)과 작업 상세.
 // 작업 화면: 왼쪽 세로 줄에서 고르면(마우스, ↑↓, 숫자) 가운데 정보와 오른쪽 패널이 바뀐다. ENTER로 연다.
 // 작업 상세: ESC로 목록에 돌아가고 ←→로 넘긴다.
-// 배경은 three.js로 그린다: 작업 그림이 화면을 덮고, 바뀔 때 금빛 경계선이 쓸고 지나간다.
+// 배경은 three.js로 그린다: 작업 그림이 화면을 덮고, 바뀔 때 주황빛 경계선이 쓸고 지나간다.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -81,9 +81,9 @@ const emblemSVG = no => `<svg class="emblem" viewBox="0 0 200 200" aria-hidden="
 const ueCount = WORKS.filter(w => w.tools.some(isUE)).length;
 const engineOf = w => w.tools.find(isUE);
 const metaRows = w => [engineOf(w) ? ["엔진", engineOf(w)] : ["도구", w.tools[0]], ["역할", w.role], ["팀", w.team], ["기간", w.period]];
-// 패널 셋: 대표 그림과 제작 기록의 마지막 그림 둘
-function panelsOf(w) {
-  const logs = w.log.filter(l => l[2] && l[2] !== w.hero).slice(-2).map(([t, , img]) => [img, t]);
+// 보기 창에 넣을 그림: 대표 그림과 제작 기록의 마지막 그림 셋
+function shotsOf(w) {
+  const logs = w.log.filter(l => l[2] && l[2] !== w.hero).slice(-3).map(([t, , img]) => [img, t]);
   return [[w.hero, "대표 화면"], ...logs];
 }
 
@@ -101,7 +101,7 @@ function renderHome() {
     <p class="role">${esc(ME.role)}</p>
     <p class="intro">${esc(ME.intro)}</p>
     <div class="actions">
-      <a class="btn gold" href="#works">작업 보기</a>
+      <a class="btn primary" href="#works">작업 보기</a>
       <a class="btn" href="mailto:${ME.email}">메일 보내기</a>
     </div>
   </div>
@@ -113,35 +113,43 @@ function renderHome() {
     <span class="scroll-cue" aria-hidden="true">SCROLL<i></i></span>
   </footer>`;
 
-  // 2. 소개: 탭 셋, 오른쪽에는 작업마다 제작 과정 그림이 차례로
-  const tabs = [
-    ["소개", `<p class="lead">${esc(ME.intro)}</p><p class="about-text">${esc(ME.about)}</p>
-      <div class="ue frame"><p class="eyebrow">UNREAL ENGINE</p><ul class="chips">${ME.unreal.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
-      <p class="ue-count">작업 ${N}개 가운데 <b>${ueCount}개</b>를 Unreal Engine으로 만들었습니다.</p></div>`],
-    ["이력", `<ul class="rows">${ME.history.map(([y, t]) => `<li><span class="tag">${y}</span><span>${esc(t)}</span></li>`).join("")}
-      <li><span class="tag">학교</span><span>${esc(ME.school)}</span></li></ul>`],
-    ["도구", `<ul class="rows">${ME.tools.map(([k, v]) => `<li><span class="tag">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul>`],
-  ];
-  const making = WORKS.map(w => [w, w.log.find(l => l[2])]).filter(x => x[1]);
+  // 2. 소개: 왼쪽은 글과 Unreal, 오른쪽은 이력과 도구. 한 화면에 다 보인다.
   $("#about").innerHTML = `
   ${secHead("PROFILE", "소개")}
-  <div class="tabs" role="tablist" aria-label="소개 항목">${tabs.map(([t], k) => `<button type="button" role="tab" id="tab-${k}" aria-controls="tp-${k}" aria-selected="${k === 0}"${k ? ' tabindex="-1"' : ""}>${t}</button>`).join("")}</div>
   <div class="about-body">
-    <div>${tabs.map(([, html], k) => `<div role="tabpanel" id="tp-${k}" aria-labelledby="tab-${k}"${k ? " hidden" : ""}>${html}</div>`).join("")}</div>
+    <div>
+      <p class="lead">${esc(ME.intro)}</p><p class="about-text">${esc(ME.about)}</p>
+      <div class="ue frame"><p class="eyebrow">UNREAL ENGINE</p><ul class="chips">${ME.unreal.map(u => `<li>${esc(u)}</li>`).join("")}</ul>
+        <p class="ue-count">작업 ${N}개 가운데 <b>${ueCount}개</b>를 Unreal Engine으로 만들었습니다.</p></div>
+    </div>
+    <div class="facts">
+      <section><h3 class="eyebrow">HISTORY · 이력</h3><ul class="rows">${ME.history.map(([y, t]) => `<li><span class="tag">${y}</span><span>${esc(t)}</span></li>`).join("")}
+        <li><span class="tag">학교</span><span>${esc(ME.school)}</span></li></ul></section>
+      <section><h3 class="eyebrow">TOOLS · 도구</h3><ul class="rows">${ME.tools.map(([k, v]) => `<li><span class="tag">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></section>
+    </div>
+  </div>`;
+
+  // 4. 연락: 왼쪽은 연락처, 오른쪽은 작업마다 제작 과정 그림이 차례로
+  const making = WORKS.map(w => [w, w.log.find(l => l[2])]).filter(x => x[1]);
+  $("#contact").innerHTML = `
+  <div class="shade"></div>
+  ${secHead("CONTACT", "연락")}
+  <div class="contact-body">
+    <div class="contact-text">
+      <p class="eyebrow">INTERACTIVE CONTENT DESIGNER</p>
+      <p class="contact-name">${esc(ME.name)}</p>
+      <a class="mail-plate" href="mailto:${ME.email}">${ME.email}</a>
+      <p class="contact-note">${esc(ME.role)} · ${esc(ME.school)}</p>
+      <a class="btn primary" href="mailto:${ME.email}">메일 보내기</a>
+    </div>
     <figure class="gallery frame">
-      <a href="#"><img src="" alt=""></a>
+      <p class="eyebrow">MAKING · 제작 과정</p>
+      <a href="#"><img class="view-bg" src="" alt=""><img class="view-img" src="" alt=""></a>
       <figcaption><span><b></b> · <span class="cap"></span></span><span class="dots">${making.map((_, k) => `<button type="button" aria-label="${k + 1}번째 그림"></button>`).join("")}</span></figcaption>
     </figure>
-  </div>`;
-  const tabBtns = $$("#about [role=tab]");
-  const openTab = k => tabBtns.forEach((b, j) => { b.setAttribute("aria-selected", j === k); b.tabIndex = j === k ? 0 : -1; $(`#tp-${j}`).hidden = j !== k; });
-  tabBtns.forEach((b, k) => {
-    b.addEventListener("click", () => { openTab(k); sfx.move(); });
-    b.addEventListener("keydown", e => {
-      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-      if (d) { const n = (k + d + tabBtns.length) % tabBtns.length; openTab(n); tabBtns[n].focus(); }
-    });
-  });
+    <ul class="sitemap">${WORKS.map((w, i) => `<li><a href="${workURL(w)}"><span>${pad(i + 1)}</span>${esc(w.title)}</a></li>`).join("")}</ul>
+  </div>
+  <footer class="foot"><span>© ${new Date().getFullYear()} ${esc(ME.name)}</span><a href="#top">맨 위로</a></footer>`;
   const gal = $(".gallery"), dots = $$(".dots button", gal);
   let g = 0, galTimer = 0;
   function showMaking(k, user) {
@@ -149,8 +157,8 @@ function renderHome() {
     const [w, [t, , img]] = making[g];
     $("a", gal).href = workURL(w);
     $("a", gal).setAttribute("aria-label", `${w.title} 작업 보기`);
-    $("img", gal).src = img;
-    $("img", gal).alt = `${w.title}: ${t}`;
+    $(".view-bg", gal).src = $(".view-img", gal).src = img;
+    $(".view-img", gal).alt = `${w.title}: ${t}`;
     $("b", gal).textContent = w.title;
     $(".cap", gal).textContent = t;
     dots.forEach((d, j) => d.setAttribute("aria-current", j === g));
@@ -166,27 +174,14 @@ function renderHome() {
     <span class="no">${pad(i + 1)}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)} · ${w.year}</span></a></li>`).join("");
   $(".works .sec-head h2").textContent = `작업 ${N}개`;
 
-  // 4. 연락
-  $("#contact").innerHTML = `
-  <div class="shade"></div>
-  ${secHead("CONTACT", "연락")}
-  <div class="contact-body">
-    <p class="eyebrow">${esc(ME.role)}</p>
-    <p class="contact-name">${esc(ME.name)}</p>
-    <a class="mail-plate" href="mailto:${ME.email}">${ME.email}</a>
-    <p class="contact-note">${esc(ME.school)}</p>
-    <ul class="sitemap">${WORKS.map((w, i) => `<li><a href="${workURL(w)}"><span>${pad(i + 1)}</span>${esc(w.title)}</a></li>`).join("")}</ul>
-  </div>
-  <footer class="foot"><span>© ${new Date().getFullYear()} ${esc(ME.name)}</span><a href="#top">맨 위로</a></footer>`;
-
-  // 위 메뉴: 지금 보고 있는 화면에 금빛 표시
+  // 위 메뉴: 지금 보고 있는 화면에 표시
   const menu = $$(".menu a"), screens = $$(".screen");
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) menu.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   screens.forEach(s => io.observe(s));
   // 넓은 화면에서는 휠 한 번에 한 화면씩. 트랙패드의 관성 스크롤이 이어지는 동안은 다음 화면으로 넘기지 않는다.
-  const paged = matchMedia("(min-width: 62.01rem) and (min-height: 38rem)");
+  const paged = matchMedia("(min-width: 62.01rem) and (min-height: 44rem)");
   let lock = 0;
   addEventListener("wheel", e => {
     if (!paged.matches || e.ctrlKey || Math.abs(e.deltaY) < 4) return;
@@ -214,15 +209,29 @@ function renderHome() {
       <p class="eyebrow">No.${pad(i + 1)} · ${esc(w.kind)} · ${w.year}</p>
       <h3 class="work-title" style="--big:${bigSize(w)}">${titleHTML(w)}</h3>
       <p class="work-tag">${esc(w.tagline)}</p>
-      <dl class="meta">${metaRows(w).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <dl class="meta">${metaRows(w).map(([k, v]) => `<dt${k === "엔진" ? ' class="engine"' : ""}>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
       <div class="lower"><ul class="scores">${w.numbers.map(scoreHTML).join("")}</ul>
-        <a class="btn gold" href="${workURL(w)}" aria-label="${esc(w.title)} 자세히 보기">자세히 보기</a></div>`;
-    panels.innerHTML = panelsOf(w).map(([p, t], k) => `<a class="pnl${k ? "" : " on"}" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${p}" alt="" decoding="async"><span>${esc(t)}</span></a>`).join("");
+        <a class="btn primary" href="${workURL(w)}" aria-label="${esc(w.title)} 자세히 보기">자세히 보기</a></div>`;
+    // 보기 창: 그림 비율을 그대로 두고(잘리지 않게), 남는 자리는 같은 그림을 흐리게 깔아 채운다
+    const shots = shotsOf(w);
+    panels.innerHTML = `<a class="view frame" href="${workURL(w)}" tabindex="-1" aria-hidden="true">
+        <img class="view-bg" src="${shots[0][0]}" alt=""><img class="view-img" src="${shots[0][0]}" alt="" decoding="async"><span class="view-cap">${esc(shots[0][1])}</span></a>
+      <div class="thumbs">${shots.map(([p, t], k) => `<button type="button"${k ? "" : ' aria-current="true"'} aria-label="${esc(t)} 보기"><img src="${p}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
+    const show = k => {
+      const [p, t] = shots[k];
+      $(".view-bg", panels).src = $(".view-img", panels).src = p;
+      $(".view-cap", panels).textContent = t;
+      $$(".thumbs button", panels).forEach((b, j) => b.setAttribute("aria-current", j === k));
+    };
+    $$(".thumbs button", panels).forEach((b, k) => {
+      b.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { touched = true; clearTimeout(timer); show(k); } });
+      b.addEventListener("click", () => { touched = true; clearTimeout(timer); show(k); sfx.move(); });
+    });
     img.src = w.hero;
     // 처음 그릴 때는 움직임 없이, 그다음부터 바뀔 때마다 다시 들어온다
     if (first) first = false;
     else { for (const el of [info, panels]) { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); } countUp(info); }
-    $$(".btn, .pnl", sel).forEach(a => a.addEventListener("click", () => sfx.open()));
+    $$(".btn, .view", sel).forEach(a => a.addEventListener("click", () => sfx.open()));
     gl?.show(i);
     if (how === "user") { sfx.move(); history.replaceState(null, "", "#" + w.id); }
     schedule();
@@ -272,7 +281,7 @@ function renderHome() {
   }
 }
 
-// three.js 배경. 그림은 화면을 가득 덮고(cover), 바뀔 때 결이 있는 금빛 경계선이 비스듬히 쓸고 지나간다.
+// three.js 배경. 그림은 화면을 가득 덮고(cover), 바뀔 때 결이 있는 주황빛 경계선이 비스듬히 쓸고 지나간다.
 async function artGL(host, withVideo = true) {
   let THREE, renderer;
   const canvas = host.querySelector("canvas");
@@ -320,7 +329,7 @@ async function artGL(host, withVideo = true) {
         vec2 par = uPar * 0.012;
         vec3 a = pic(tA, rA, hasA, vUv + par, 0.96);
         vec3 b = pic(tB, rB, hasB, vUv + par, 0.96 - 0.03 * (1.0 - uE)); // 새 그림은 살짝 당겨졌다가 자리 잡는다
-        gl_FragColor = vec4(mix(b, a, keep) + vec3(0.85, 0.68, 0.38) * glow * 0.9, 1.0);
+        gl_FragColor = vec4(mix(b, a, keep) + vec3(0.89, 0.6, 0.36) * glow * 0.9, 1.0);
       }`,
   })));
   const loader = new THREE.TextureLoader(), slots = [];
@@ -442,7 +451,7 @@ function renderCase() {
       <span class="eyebrow">NEXT · No.${pad(((i + 1) % N) + 1)}</span>
       <span class="next-title">${esc(nx.title)}</span>
       <span class="next-tag">${esc(nx.tagline)}</span>
-      <span class="btn gold">다음 작업</span>
+      <span class="btn primary">다음 작업</span>
     </a>
     <footer class="case-foot">
       <span><kbd>ESC</kbd>작업 목록</span>
