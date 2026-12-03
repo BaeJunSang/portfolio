@@ -32,6 +32,11 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
+  print-body:
+    fontFamily: "Site Sans Static, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
+    fontSize: "10pt"
+    fontWeight: 400
+    lineHeight: 1.6
   label:
     fontFamily: "Site Sans, Pretendard Variable, Pretendard, system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif"
     fontSize: "0.75rem"
@@ -205,7 +210,7 @@ A monochrome print palette with a single fluorescent accent.
 ## Typography
 
 **Display Font:** Pretendard (with system-ui, Apple SD Gothic Neo, Malgun Gothic)
-**Body Font:** Pretendard, served on the site as Site Sans: a ~100KB subset of Pretendard Variable (weights 400 to 800) holding only the characters the site uses, built by make-font.py; the CDN dynamic subset loads non-blocking only to fill characters added later. pdf.html keeps static Pretendard for the PDF.
+**Body Font:** Pretendard, served on the site as Site Sans: a ~100KB subset of Pretendard Variable (weights 400 to 800) holding only the characters the site uses, built by make-font.py; the CDN dynamic subset loads non-blocking only to fill characters added later. pdf.html uses the same subset as five static weights (Site Sans Static, site-sans-400 to 800) so the printed PDF embeds no Type3 fonts.
 **Label/Mono Font:** Martian Mono (with ui-monospace, Consolas), self-hosted as five static Latin subsets in assets/fonts: 400 and 600 and 500 at width 100, 300 and 500 at width 75
 
 **Character:** Heavy, tightly tracked Korean Gothic for titles against a condensed light monospace for numerals: the stage manager's bold hand over a printer's tabular numbers.

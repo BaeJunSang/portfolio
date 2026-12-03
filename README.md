@@ -24,7 +24,7 @@ node check.js && node test.js
 node make-pdf.js
 ```
 
-본문 글꼴 `assets/fonts/site-sans.woff2`(약 100KB)는 Pretendard Variable(SIL Open Font License 1.1)에서 사이트에 쓰인 글자만 뽑은 파일입니다. CDN의 조각 글꼴은 한 페이지에 400KB 넘게 받아야 해서 대신 씁니다. 새 글자가 생겨도 CDN 글꼴로 채워져 깨지지 않으며, `check.js`가 알려 주면 다시 만듭니다(fonttools·brotli 필요).
+본문 글꼴 `assets/fonts/site-sans.woff2`(약 100KB)는 Pretendard Variable(SIL Open Font License 1.1)에서 사이트에 쓰인 글자만 뽑은 파일입니다. CDN의 조각 글꼴은 한 페이지에 400KB 넘게 받아야 해서 대신 씁니다. 요약본은 같은 글자를 굵기별 고정 파일(`site-sans-400~800.woff2`)로 씁니다: 가변 글꼴은 PDF에 Type3로 들어가 흐리게 보이기 때문입니다. 새 글자가 생겨도 CDN 글꼴로 채워져 깨지지 않으며, `check.js`가 알려 주면 다시 만듭니다(fonttools·brotli 필요).
 
 ```
 python make-font.py

@@ -5,6 +5,12 @@
 /* 본문 글꼴: Pretendard Variable(OFL)에서 사이트에 쓰인 글자만 뽑은 파일(make-font.py, 약 100KB).
    CDN 조각 글꼴은 페이지마다 400KB 넘게 받는다. 목록에 없는 새 글자는 다음 순서의 CDN Pretendard로 채워진다. */
 @font-face { font-family: "Site Sans"; src: url(assets/fonts/site-sans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+/* 요약본(pdf.html)은 같은 글자를 굵기별 고정 파일로: 가변 글꼴은 PDF에 Type3로 들어가 뷰어에 따라 흐리다 */
+@font-face { font-family: "Site Sans Static"; src: url(assets/fonts/site-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Site Sans Static"; src: url(assets/fonts/site-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Site Sans Static"; src: url(assets/fonts/site-sans-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Site Sans Static"; src: url(assets/fonts/site-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Site Sans Static"; src: url(assets/fonts/site-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-400-100.woff2) format("woff2"); font-weight: 400; font-stretch: 100%; font-display: swap; }
 @font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-600-100.woff2) format("woff2"); font-weight: 600; font-stretch: 100%; font-display: swap; }
 @font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-500-100.woff2) format("woff2"); font-weight: 500; font-stretch: 100%; font-display: swap; }
@@ -26,8 +32,8 @@
   color-scheme: light;
   scrollbar-color: var(--ink) var(--paper);
 }
-/* PDF 페이지는 정적 굵기 Pretendard만: 가변 글꼴(설치본 포함)은 PDF에 Type3로 들어가 뷰어에 따라 흐리다 */
-[data-page="pdf"] { --font: "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+/* PDF 페이지는 고정 굵기 글꼴만: 가변 글꼴(설치본 포함)은 PDF에 Type3로 들어가 뷰어에 따라 흐리다 */
+[data-page="pdf"] { --font: "Site Sans Static", "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
 * { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--strip-h) + 2.5rem); }
 body {
