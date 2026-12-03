@@ -1,7 +1,7 @@
 // 사용법: node test.js
 const assert = require("assert");
 const { validate } = require("./check.js");
-const { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows, crewCounts } = require("./main.js");
+const { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows, crewCounts, wa } = require("./main.js");
 
 // --- validate ---
 const ok = {
@@ -52,5 +52,8 @@ assert.deepStrictEqual(pairRows(1), [[0]]);
 assert.deepStrictEqual(pairRows(2), [[0, 1]]);
 assert.deepStrictEqual(pairRows(3), [[0], [1, 2]]);
 assert.deepStrictEqual(pairRows(5), [[0], [1, 2], [3, 4]]);
+
+// 기획→완성 비교 이름표 뒤 조사
+assert.deepStrictEqual(["기획", "블루프린트", "촬영 경로", "도면"].map(wa), ["과", "와", "와", "과"]);
 
 console.log("test OK");

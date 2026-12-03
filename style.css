@@ -291,7 +291,7 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
   .cue-q { padding-bottom: 0; }
   .q.q--big { font-size: 2.75rem; }
   .cue-link .cue-body { grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
-  .cue-link .cue-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: .875rem; }
+  .cue-link .cue-summary { font-size: .875rem; }
   .row { grid-template-columns: 1fr; }
   .row > h2, .row > h3, .row-label { grid-column: 1; padding-bottom: 0; }
   .row-body { grid-column: 1; }
@@ -342,6 +342,8 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .sheet-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 3mm; }
 .sheet-pair figure { margin: 0; }
 .sheet-pair img, .sheet-pair .img-missing { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ink); }
+/* 기획 그림은 도면·글자가 많아 자르지 않고 다 보여 준다 */
+.sheet-pair .sheet-sketch img { object-fit: contain; }
 .sheet-pair figcaption { margin-top: 1mm; font-size: 8pt; font-weight: 600; }
 .sheet .fields { margin-top: 6mm; }
 /* 작품 장의 제작 과정: 두 단으로 흘려 한 장 안에 담는다 */
@@ -355,6 +357,7 @@ body[data-page="index"] main { padding-bottom: clamp(4rem, 10vw, 8rem); }
 .pdf-table th { border-bottom: 1px solid var(--ink); font-size: 8pt; }
 .pdf-table td.q, .pdf-table td.num { white-space: nowrap; font-size: 8pt; }
 /* 그 밖의 큐: 사이트 목록과 같은 썸네일을 붙여 글만 있는 쪽이 되지 않게 */
+.pdf-result { display: block; margin-top: 1mm; color: var(--ink-2); font-size: 8pt; }
 .pdf-work { display: flex; align-items: flex-start; gap: 3mm; }
 .pdf-thumb { flex: none; width: 24mm; aspect-ratio: 16 / 10; object-fit: cover; background: var(--ink); }
 .sheet-index-head { margin-top: 6mm !important; padding-top: 5mm; border-top: 1px solid var(--ink); }

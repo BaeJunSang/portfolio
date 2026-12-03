@@ -5,6 +5,7 @@
 // - "(확인 필요)"가 붙은 문장은 아직 본인 확인 전인 초안이다.
 // - images.thumb(선택): 큐시트 목록 썸네일(480×300). 없으면 images.final을 쓴다.
 // - images.video(선택): 완성 화면 대신 도는 무음 mp4. 포스터는 images.final이 쓰인다.
+// - images.sketchLabel(선택): images.sketch 이름표. 없으면 "기획". 기획 그림이 아닐 때만 쓴다(예: 블루프린트).
 const SITE = {
   name: "배준상",
   role: "인터랙티브 콘텐츠 기획·제작",
@@ -42,7 +43,7 @@ const PROJECTS = [
     category: "game",
     featured: true,
     summary: "기획·그래픽·개발을 혼자 맡아 스토브 인디 프로토타입으로 등재한 건반형 리듬게임",
-    role: "기획·그래픽·개발·배포 전담",
+    role: "기획 · 그래픽 · 개발 · 배포 전담",
     duration: "2025.09–2025.12 (가상현실콘텐츠 기말 과제)",
     team: "1인",
     tools: ["Unreal Engine", "C++", "osu! 에디터"],
@@ -66,9 +67,10 @@ const PROJECTS = [
       },
     ],
     result:
-      "고밀도 구간에서도 연출을 줄이지 않고 프레임 저하를 잡아, 정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다.",
+      "연출을 줄이지 않고도 고밀도 구간의 프레임 저하를 잡았다. 완성본은 정식 출시 전 단계인 스토브 인디 프로토타입으로 등재했다.",
     images: {
       sketch: "assets/rhythm-game/sketch.webp",
+      sketchLabel: "블루프린트",
       final: "assets/rhythm-game/final.webp",
       video: "assets/rhythm-game/loop.mp4", // GO 뒤 완성 화면에서 도는 무음 루프(10초 안팎)
       gallery: ["assets/rhythm-game/stove.webp"],
@@ -102,7 +104,7 @@ const PROJECTS = [
         image: "assets/media-facade-2026/windows.webp",
       },
       {
-        text: "15명(대부분 1학년)을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었다. 스토리보드 이미지와 영상 일부는 팀이 만든 모델과 장면을 바탕으로 AI로 생성했다.",
+        text: "15명(대부분 1학년)을 기획, 모델링, 시네마틱 파트로 다섯 명씩 나누고 파트장을 두었다. 스토리보드 이미지와 영상 일부는 팀이 만든 모델과 장면을 바탕으로 AI로 생성했다. 매핑에 쓸 MadMapper는 미리 익혀 팀원들에게 사용법을 알려 주었다.",
       },
       {
         text: "BGM이 화면보다 먼저 들리도록 스피커를 배치하고 도입부터 메인 관람까지 4단계 관람 동선을 설계했다.",
@@ -160,6 +162,9 @@ const PROJECTS = [
         image: "assets/honjae/characters.webp",
       },
       {
+        text: "팀원이 겪던 Unreal Engine 오류는 해결 방법을 찾아 정리해 주었다.",
+      },
+      {
         text: "전시장은 프롤로그 영상, 굿즈, 10~15분 플레이, 굿즈 이벤트 순으로 동선을 짰다. 기다리는 관람객이 앞사람 화면을 보며 게임을 익히도록 시연대를 열린 구조로 두었다.",
       },
       {
@@ -212,6 +217,7 @@ const PROJECTS = [
       "360° 사진 219장을 잇는 Quest 3 탐방 앱을 일정 안에 납품했다. A·B 버튼으로 한 지점씩 걷고 탐방 지도에서는 미리보기 사진을 보며 원하는 지점으로 바로 건너뛸 수 있다.",
     images: {
       sketch: "assets/jeonho-vr/sketch.webp",
+      sketchLabel: "촬영 경로",
       final: "assets/jeonho-vr/final.webp",
       thumb: "assets/jeonho-vr/thumb.webp",
       gallery: ["assets/jeonho-vr/settings.webp"],
@@ -260,10 +266,10 @@ const PROJECTS = [
     category: "exhibition",
     featured: false,
     summary: "민화 병풍 속 나비가 깨어나 밤의 도시를 날아오르는 1분 언리얼 미디어아트. DMAF 2026 출품",
-    role: "공동 기획 · 영상 제작 (Niagara 파티클, 시퀀서)",
+    role: "공동 기획 · 영상 제작 (블루프린트·나이아가라·시퀀서)",
     duration: "2026.03–2026.06",
     team: "2인 (기획 참여 김윤서)",
-    tools: ["Unreal Engine", "Niagara", "Sequencer"],
+    tools: ["Unreal Engine", "Blueprint", "Niagara", "Sequencer"],
     intent:
       "민화 속 나비는 행운을 부르는 상징이다. 그 나비가 병풍을 빠져나와 어두운 현실을 밝힌다는 이야기로, 전통 상징이 지금의 도시에서도 살아 움직일 수 있을지 시험해 보고 싶었다.",
     process: [
@@ -280,7 +286,7 @@ const PROJECTS = [
         image: "assets/bisang/building.webp",
       },
     ],
-    result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께 했고 블루프린트·나이아가라·시퀀서 제작은 직접 맡았다.",
+    result: "1분 영상을 완성해 DMAF 2026에 출품했다. 기획은 김윤서와 함께했고 블루프린트·나이아가라·시퀀서 제작은 직접 맡았다.",
     images: {
       final: "assets/bisang/final.webp",
       thumb: "assets/bisang/thumb.webp",
@@ -294,7 +300,7 @@ const PROJECTS = [
     year: 2026,
     category: "web",
     featured: false,
-    summary: "지난 공연·행사 구성을 템플릿으로 불러와 장비 배치와 카메라 리허설을 미리 해 보는 XR 아카이브 UI",
+    summary: "지난 공연·행사 구성을 템플릿으로 불러와 장비 배치와 카메라 리허설을 미리 해 보는 XR 아카이브 서비스의 UI 시안",
     role: "UI/UX 디자인 (화면 설계, 컴포넌트, 클릭 프로토타입)",
     duration: "2026.04 (공간컴퓨팅콘텐츠 기초)",
     team: "4인 (팀 요양원)",

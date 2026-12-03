@@ -93,20 +93,27 @@ function monitorHTML(p, eager) {
     : "";
   // 완성 이미지는 GO 전까지 기획 이미지 밑에 가려 있다: 먼저 보이는 기획에 대역폭을 몰아 준다
   const finalLoad = eager ? ` fetchpriority="low"` : load;
+  const sk = sketchName(p);
   return `<div class="wipe">
     <img class="wipe-final" src="${esc(i.final)}" alt="${esc(p.title)} 완성 화면"${finalLoad}>
     ${video}
-    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} 기획 단계"${load}>
-    <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} 기획과 완성 비교, 좌우 화살표로 이동"
+    <img class="wipe-sketch" src="${esc(i.sketch)}" alt="${esc(p.title)} ${esc(sketchAlt(p))}"${load}>
+    <div class="wipe-handle" role="slider" tabindex="0" aria-label="${esc(p.title)} ${esc(sk + wa(sk))} 완성 비교, 좌우 화살표로 이동"
       aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
-    <span class="wipe-label wipe-label-l">기획</span><span class="wipe-label wipe-label-r">완성</span>
+    <span class="wipe-label wipe-label-l">${esc(sk)}</span><span class="wipe-label wipe-label-r">완성</span>
   </div>`;
 }
+
+// 기획→완성 비교의 왼쪽 그림 이름: 기획 그림이 아니면 projects.js의 images.sketchLabel
+function sketchName(p) { return p.images.sketchLabel || "기획"; }
+function sketchAlt(p) { return p.images.sketchLabel || "기획 단계"; }
+// 받침이 있으면 "과", 없으면 "와"
+function wa(word) { const c = word.charCodeAt(word.length - 1) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? "과" : "와"; }
 
 function goHTML(p, q) {
   if (!p.images.sketch) return "";
   return `<div class="go-ctl">
-    <button class="go" type="button" aria-label="${q} 실행: 기획에서 완성으로">GO</button>
+    <button class="go" type="button" aria-label="${q} 실행: ${esc(sketchName(p))}에서 완성으로">GO</button>
     ${p.images.video ? `<button class="hold" type="button" data-name="${q} 완성 영상">HOLD</button>` : ""}
     <span class="go-state">STANDBY</span>
   </div>`;
@@ -360,7 +367,7 @@ function renderProject() {
     </header>
     ${factsHTML(p)}
     ${p.images.sketch ? motionNoteHTML() : ""}
-    <section class="row row--monitor" aria-label="기획과 완성 비교">
+    <section class="row row--monitor" aria-label="${p.images.sketch ? esc(sketchName(p) + wa(sketchName(p))) + " 완성 비교" : "완성"}">
       <div class="row-label">${p.images.sketch ? goHTML(p, q) : "완성"}</div>
       <div class="row-body">${monitorHTML(p, true)}</div>
     </section>
@@ -429,7 +436,7 @@ function renderPdf() {
       <h2 class="sheet-title">${bigQ(qOf(p))}<span>${esc(p.title)}</span></h2>
       <p class="sheet-lead">${esc(p.summary)}</p>
       <div class="sheet-pair">
-        ${p.images.sketch ? `<figure><img src="${esc(p.images.sketch)}" alt="${esc(p.title)} 기획 단계"><figcaption>기획</figcaption></figure>` : ""}
+        ${p.images.sketch ? `<figure class="sheet-sketch"><img src="${esc(p.images.sketch)}" alt="${esc(p.title)} ${esc(sketchAlt(p))}"><figcaption>${esc(sketchName(p))}</figcaption></figure>` : ""}
         <figure><img src="${esc(p.images.final)}" alt="${esc(p.title)} 완성 화면"><figcaption>완성</figcaption></figure>
       </div>
       ${factsHTML(p)}
@@ -446,7 +453,7 @@ function renderPdf() {
         <thead><tr><th>큐</th><th>시점</th><th>작업</th><th>담당</th></tr></thead>
         <tbody>${rest.map(p => `<tr><td class="q">${qOf(p)}</td><td class="num">${esc(period(p.duration))}</td>
           <td><div class="pdf-work"><img class="pdf-thumb" src="${esc(p.images.thumb || p.images.final)}" alt="">
-            <div><strong>${esc(p.title)}</strong><br>${esc(p.summary)}</div></div></td><td>${roleSeg(p)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
+            <div><strong>${esc(p.title)}</strong><br>${esc(p.summary)}<span class="pdf-result">${esc(p.result)}</span></div></div></td><td>${roleSeg(p)}<br>${esc(p.team)}</td></tr>`).join("")}</tbody>
       </table></div>
       ${urlLine}
       <p class="sheet-url sheet-url--mail">연락 <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>
@@ -461,4 +468,4 @@ if (typeof document !== "undefined") {
   ({ index: () => renderIndex(), project: () => renderProject(), pdf: () => renderPdf() })[page]();
 }
 
-if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows, crewCounts };
+if (typeof module !== "undefined") module.exports = { esc, splitFeatured, neighbors, wipePercent, cueNo, period, pairRows, crewCounts, wa };
