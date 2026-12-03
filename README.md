@@ -24,4 +24,4 @@ node check.js && node test.js
 node make-pdf.js
 ```
 
-`assets/fonts`의 Martian Mono(SIL Open Font License 1.1)는 요약본에서 쓰는 굵기·폭만 고정 글꼴로 뽑아 라틴 문자로 줄인 파일입니다. 가변 글꼴은 PDF에 Type3로 들어가 뷰어에 따라 흐리게 보이기 때문입니다.
+`assets/fonts`의 Martian Mono(SIL Open Font License 1.1)는 사이트에서 쓰는 굵기·폭 다섯 가지만 고정 글꼴로 뽑아 라틴 문자로 줄인 파일입니다(각 6KB). 가변 글꼴은 PDF에 Type3로 들어가 뷰어에 따라 흐리게 보이고, Google Fonts는 외부 CSS를 한 번 더 기다리게 하기 때문입니다.

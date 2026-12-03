@@ -1,5 +1,12 @@
 /* 공연 큐시트: 흰 종이, 토너 검정, 표 괘선, 형광펜은 지금 LIVE인 큐에만. */
 @property --pos { syntax: "<percentage>"; inherits: true; initial-value: 100%; }
+/* 숫자 글꼴 Martian Mono(OFL): 쓰는 굵기·폭만 고정 인스턴스로 뽑아 라틴 문자로 줄여 직접 싣는다.
+   Google Fonts는 굵기를 하나만 골라도 가변 파일을 보내 PDF에서 Type3가 되고, 외부 CSS 한 번을 더 기다리게 한다. */
+@font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-400-100.woff2) format("woff2"); font-weight: 400; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-600-100.woff2) format("woff2"); font-weight: 600; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-500-100.woff2) format("woff2"); font-weight: 500; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-300-75.woff2) format("woff2"); font-weight: 300; font-stretch: 75%; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url(assets/fonts/martian-mono-500-75.woff2) format("woff2"); font-weight: 500; font-stretch: 75%; font-display: swap; }
 
 :root {
   --paper: #f3f4f1;

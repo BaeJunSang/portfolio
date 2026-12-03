@@ -206,7 +206,7 @@ A monochrome print palette with a single fluorescent accent.
 
 **Display Font:** Pretendard (with system-ui, Apple SD Gothic Neo, Malgun Gothic)
 **Body Font:** Pretendard
-**Label/Mono Font:** Martian Mono (with ui-monospace, Consolas), variable width 75 to 112.5, weight 300 to 600
+**Label/Mono Font:** Martian Mono (with ui-monospace, Consolas), self-hosted as five static Latin subsets in assets/fonts: 400 and 600 and 500 at width 100, 300 and 500 at width 75
 
 **Character:** Heavy, tightly tracked Korean Gothic for titles against a condensed light monospace for numerals: the stage manager's bold hand over a printer's tabular numbers.
 
