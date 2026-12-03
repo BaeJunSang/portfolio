@@ -89,29 +89,28 @@ function shotsOf(w) {
 
 // ---------- 홈 ----------
 function renderHome() {
-  const artWork = Math.max(0, WORKS.findIndex(w => w.hero === ME.art));
-  // 1. 메인
+  // 1. 메인: 작업 그림 없이 사람 소개. 위쪽에 점으로 그린 이름과 낱말, 아래에 글.
+  // 소개 문장 속 낱말(ME.words)을 표시해 두고, 점이 그 낱말을 그릴 때 문장에서도 밝힌다
+  const introHTML = ME.words.reduce((s, w, k) => s.replace(esc(w), `<b data-w="${k + 1}">${esc(w)}</b>`), esc(ME.intro));
   $("#top").innerHTML = `
-  <canvas class="art" aria-hidden="true"></canvas>
-  <img class="art-img" src="${ME.art}" alt="">
-  <div class="shade"></div>
+  <canvas class="intro-canvas" aria-hidden="true"></canvas>
   <div class="main-title">
     <p class="eyebrow">INTERACTIVE CONTENT DESIGNER</p>
     <h1 class="name">${esc(ME.name)}</h1>
     <p class="role">${esc(ME.role)}</p>
-    <p class="intro">${esc(ME.intro)}</p>
+    <p class="intro">${introHTML}</p>
     <div class="actions">
       <a class="btn primary" href="#works">작업 보기</a>
       <a class="btn" href="mailto:${ME.email}">메일 보내기</a>
     </div>
   </div>
-  <a class="now frame" href="${workURL(WORKS[artWork])}">
-    <img src="${WORKS[artWork].hero}" alt=""><span>지금 배경에 나오는 작업</span><b>${esc(WORKS[artWork].title)}</b>
-  </a>
+  <p class="touch-hint" aria-hidden="true">마우스를 대 보거나 눌러 보세요</p>
   <footer class="main-foot">
     <span>${esc(ME.school)}</span>
     <span class="scroll-cue" aria-hidden="true">SCROLL<i></i></span>
   </footer>`;
+
+  introGL($("#top"), k => $$("#top .intro b").forEach(b => b.classList.toggle("on", +b.dataset.w === k)));
 
   // 2. 소개: 왼쪽은 글과 Unreal, 오른쪽은 이력과 도구. 한 화면에 다 보인다.
   $("#about").innerHTML = `
@@ -264,21 +263,147 @@ function renderHome() {
   if (from >= 0) { touched = true; sel.scrollIntoView({ behavior: "instant" }); }
   if (wide.matches) {
     artGL(sel).then(g => { if (g) { gl = g; g.show(active); } });
-    // 메인 배경: 작업 화면이 차례로 지나가고, 오른쪽 아래 카드가 지금 나오는 작업을 알려 준다
-    artGL($("#top")).then(g => {
-      if (!g) return;
-      let k = artWork;
-      const card = $(".now");
-      g.show(k);
-      if (REDUCED) return;
-      setInterval(() => {
-        if (document.hidden || scrollY > innerHeight * 0.6) return;
-        const w = WORKS[(k = (k + 1) % N)];
-        g.show(k);
-        card.href = workURL(w); $("img", card).src = w.hero; $("b", card).textContent = w.title;
-      }, 6000);
-    });
   }
+}
+
+// 첫 화면: 점 수천 개가 이름을 이루고, 소개 문장의 낱말(ME.words)로 차례로 모양을 바꾼다.
+// 마우스(손가락)를 대면 그 자리의 점이 비켜나고, 누르면 터지듯 퍼졌다가 다시 모인다. 'Unreal Engine'일 때만 하늘색.
+async function introGL(host, onShape) {
+  const canvas = $("canvas.intro-canvas", host);
+  let THREE, renderer;
+  try {
+    THREE = await import("three");
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
+  } catch {
+    return; // WebGL이 없으면 글자로 된 이름이 그대로 보인다
+  }
+  const seq = [ME.name, ...ME.words];
+  try { await Promise.all([document.fonts.load('900 100px "Noto Serif KR"', seq.join("")), document.fonts.load("100px Marcellus", seq.join(""))]); } catch {}
+  document.documentElement.classList.add("intro-on");
+  const dpr = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(dpr);
+  const C = innerWidth < 992 ? 3200 : 7000; // ponytail: 점 개수 고정. 느린 기기가 문제면 프레임 시간을 재서 줄인다
+  const pos = new Float32Array(C * 3), col = new Float32Array(C * 3), tcol = new Float32Array(C * 3), spd = new Float32Array(C);
+  const vel = new Float32Array(C * 2), tgt = new Float32Array(C * 2), nxt = new Float32Array(C * 2), sw = new Float64Array(C), seed = new Float32Array(C);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aColor", new THREE.BufferAttribute(col, 3));
+  geo.setAttribute("aSpeed", new THREE.BufferAttribute(spd, 1));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uSize: { value: 2.3 * dpr } },
+    vertexShader: `attribute vec3 aColor; attribute float aSpeed; uniform float uSize; varying vec3 vC; varying float vS;
+      void main() { vC = aColor; vS = min(aSpeed, 8.0); gl_PointSize = uSize * (1.0 + vS * 0.1); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec3 vC; varying float vS;
+      void main() { float a = smoothstep(0.5, 0.05, length(gl_PointCoord - 0.5)); gl_FragColor = vec4(vC * (0.9 + vS * 0.09) * a, a); }`,
+  });
+  const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, -1, 1);
+  scene.add(new THREE.Points(geo, mat));
+  // 주황(작업 그림에서 뽑은 색)과 크림, 'Unreal Engine'은 하늘색
+  const WARM = [[0.89, 0.6, 0.36], [0.97, 0.88, 0.76], [0.8, 0.46, 0.24]], BLUE = [[0.42, 0.64, 0.94], [0.86, 0.92, 1], [0.3, 0.5, 0.92]];
+  let W = 0, H = 0, shapes = [], cur = 0, px = 1e9, py = 1e9, visible = true, dirty = true;
+  for (let i = 0; i < C; i++) seed[i] = Math.random();
+
+  // 낱말을 화면 위쪽 상자에 맞춰 그리고, 칠해진 픽셀에서 점 자리를 뽑는다
+  function sample(word) {
+    const small = W < 992, bw = W * (small ? 0.9 : 0.84), bh = H * (small ? 0.2 : 0.36), cy = H * (small ? 0.24 : 0.17);
+    const latin = /^[\x20-\x7e]+$/.test(word), font = s => (latin ? `400 ${s}px Marcellus` : `900 ${s}px "Noto Serif KR"`);
+    const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true });
+    c.width = Math.ceil(bw); c.height = Math.ceil(bh);
+    g.font = font(100);
+    const fs = Math.min(bh * 0.9, (bw * 0.98 * 100) / g.measureText(word).width);
+    g.font = font(fs); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#fff";
+    g.fillText(word, c.width / 2, c.height / 2);
+    const d = g.getImageData(0, 0, c.width, c.height).data, pts = [], step = Math.max(1, Math.round(fs / 70));
+    for (let y = 0; y < c.height; y += step) for (let x = 0; x < c.width; x += step) if (d[(y * c.width + x) * 4 + 3] > 128) pts.push(x - c.width / 2, c.height / 2 - y + cy);
+    const n = pts.length / 2, out = new Float32Array(C * 2);
+    for (let i = 0; i < C; i++) {
+      const k = (Math.random() * n) | 0;
+      out[i * 2] = (n ? pts[k * 2] : 0) + (Math.random() - 0.5) * step;
+      out[i * 2 + 1] = (n ? pts[k * 2 + 1] : cy) + (Math.random() - 0.5) * step;
+    }
+    return { pts: out, blue: word === "Unreal Engine" };
+  }
+  // 모양 바꾸기: 점마다 조금씩 늦게 출발해서 물결처럼 옮겨 간다
+  function apply(k, now = performance.now(), instant = false) {
+    cur = k;
+    const s = shapes[k], P = s.blue ? BLUE : WARM;
+    for (let i = 0; i < C; i++) {
+      nxt[i * 2] = s.pts[i * 2]; nxt[i * 2 + 1] = s.pts[i * 2 + 1];
+      sw[i] = instant ? 0 : now + seed[i] * 600;
+      if (instant) { tgt[i * 2] = nxt[i * 2]; tgt[i * 2 + 1] = nxt[i * 2 + 1]; }
+      const r = seed[i], p = !s.blue && r > 0.94 ? BLUE[0] : P[r < 0.55 ? 0 : r < 0.85 ? 1 : 2]; // 따뜻한 낱말에도 하늘색 점을 조금
+      tcol.set(p, i * 3);
+    }
+    onShape?.(k);
+    dirty = true;
+  }
+  function layout() {
+    W = host.clientWidth; H = host.clientHeight;
+    if (!W || !H) return;
+    renderer.setSize(W, H, false);
+    Object.assign(cam, { left: -W / 2, right: W / 2, top: H / 2, bottom: -H / 2 });
+    cam.updateProjectionMatrix();
+    shapes = seq.map(sample);
+    apply(cur, performance.now(), REDUCED);
+  }
+  layout();
+  // 처음: 화면 곳곳에 흩어진 점이 이름으로 모인다
+  for (let i = 0; i < C; i++) {
+    if (REDUCED) { pos[i * 3] = tgt[i * 2]; pos[i * 3 + 1] = tgt[i * 2 + 1]; }
+    else { pos[i * 3] = (Math.random() - 0.5) * W * 1.2; pos[i * 3 + 1] = (Math.random() - 0.5) * H * 1.2; }
+  }
+  col.set(tcol);
+  new ResizeObserver(() => { const w = host.clientWidth, h = host.clientHeight; if (w !== W || h !== H) layout(); }).observe(host);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
+
+  const R = innerWidth < 992 ? 70 : 110;
+  function local(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left - W / 2, H / 2 - (e.clientY - r.top)]; }
+  host.addEventListener("pointermove", e => { [px, py] = local(e); });
+  host.addEventListener("pointerleave", () => { px = py = 1e9; });
+  host.addEventListener("pointerdown", e => {
+    if (e.target.closest("a, button") || REDUCED) return;
+    const [cx, cy] = local(e);
+    for (let i = 0; i < C; i++) {
+      const dx = pos[i * 3] - cx, dy = pos[i * 3 + 1] - cy, d = Math.hypot(dx, dy) || 1;
+      if (d < 320) { const f = (1 - d / 320) * 34 * (0.6 + seed[i] * 0.8); vel[i * 2] += (dx / d) * f; vel[i * 2 + 1] += (dy / d) * f; }
+    }
+    sfx.open();
+  });
+
+  function step(now) {
+    const t = now * 0.001, R2 = R * R;
+    for (let i = 0; i < C; i++) {
+      const i2 = i * 2, i3 = i * 3;
+      if (sw[i] && now >= sw[i]) { tgt[i2] = nxt[i2]; tgt[i2 + 1] = nxt[i2 + 1]; sw[i] = 0; }
+      let x = pos[i3], y = pos[i3 + 1];
+      const tx = tgt[i2] + Math.sin(t * 1.1 + seed[i] * 40) * 1.4, ty = tgt[i2 + 1] + Math.cos(t * 0.9 + seed[i] * 30) * 1.4; // 가만히 있어도 살짝 일렁인다
+      let vx = vel[i2] + (tx - x) * 0.03, vy = vel[i2 + 1] + (ty - y) * 0.03;
+      const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+      if (d2 < R2 && d2 > 0.01) { const d = Math.sqrt(d2), f = (1 - d / R) * 3.4; vx += (dx / d) * f; vy += (dy / d) * f; }
+      vx *= 0.87; vy *= 0.87;
+      pos[i3] = x + vx; pos[i3 + 1] = y + vy;
+      vel[i2] = vx; vel[i2 + 1] = vy;
+      spd[i] = Math.abs(vx) + Math.abs(vy);
+      col[i3] += (tcol[i3] - col[i3]) * 0.05; col[i3 + 1] += (tcol[i3 + 1] - col[i3 + 1]) * 0.05; col[i3 + 2] += (tcol[i3 + 2] - col[i3 + 2]) * 0.05;
+    }
+    geo.attributes.position.needsUpdate = geo.attributes.aColor.needsUpdate = geo.attributes.aSpeed.needsUpdate = true;
+  }
+  function draw() { geo.attributes.position.needsUpdate = geo.attributes.aColor.needsUpdate = true; renderer.render(scene, cam); }
+  if (REDUCED) { new ResizeObserver(() => { for (let i = 0; i < C; i++) { pos[i * 3] = tgt[i * 2]; pos[i * 3 + 1] = tgt[i * 2 + 1]; } col.set(tcol); draw(); }).observe(host); return; }
+  let last = performance.now();
+  (function tick(now) {
+    requestAnimationFrame(tick);
+    const n = Math.min(4, Math.max(1, Math.round((now - last) / 16.7))); // 화면이 느리게 그려져도 60fps 기준 속도로 모이게, 최대 4번
+    last = now;
+    if (!visible || document.hidden) return;
+    for (let k = 0; k < n; k++) step(now);
+    renderer.render(scene, cam);
+  })(performance.now());
+  // 이름을 조금 오래 보여 주고, 낱말은 차례로 넘긴다
+  (function next() {
+    setTimeout(() => { if (visible && !document.hidden) apply((cur + 1) % seq.length); next(); }, cur === 0 ? 5200 : 2600);
+  })();
 }
 
 // three.js 배경. 그림은 화면을 가득 덮고(cover), 바뀔 때 결이 있는 주황빛 경계선이 비스듬히 쓸고 지나간다.

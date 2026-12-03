@@ -103,21 +103,23 @@ button { font: inherit; color: inherit; }
 html:not(.gl) .art { display: none; }
 .shade { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
 
-/* 1. 메인: 작업 화면이 차례로 지나가고 그 위에 이름 */
-.main { display: grid; align-content: end; padding-bottom: 7.5rem; }
-.main .shade { background: linear-gradient(180deg, rgb(0 0 0 / .45), transparent 20%, transparent 42%, rgb(13 12 10 / .82) 80%, var(--bg)), radial-gradient(70% 60% at 15% 90%, rgb(13 12 10 / .75), transparent 70%); }
+/* 1. 메인: 작업 그림 없이 사람 소개. 위쪽에 점으로 그린 이름·낱말(site.js introGL), 아래에 글 */
+.main { display: grid; align-content: end; padding-bottom: 7.5rem; background: radial-gradient(55% 45% at 50% 33%, rgb(227 154 91 / .09), transparent 75%); }
+.intro-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; touch-action: pan-y; }
+/* 점이 이름을 그리면 글자 이름은 화면에서 감춘다(읽기 프로그램에는 남는다) */
+.intro-on .main .name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.intro-on .main .eyebrow { margin-bottom: .9rem; }
+.intro b { font-weight: 700; color: var(--fg); transition: color .4s, text-shadow .4s; }
+.intro b.on { color: var(--accent); text-shadow: 0 0 1rem rgb(227 154 91 / .45); }
+.intro b[data-w="1"].on { color: var(--blue); text-shadow: 0 0 1rem rgb(106 164 240 / .45); }
+.touch-hint { display: none; position: absolute; right: var(--gut); bottom: 5.25rem; font-size: .8rem; color: var(--fg-3); }
+.fx.intro-on .touch-hint { display: block; }
 .main-title { max-width: 46rem; }
 .name { margin: 1rem 0 .5rem; font: 900 clamp(4.5rem, 10vw, 9rem)/1 var(--serif); letter-spacing: .04em;
   background: linear-gradient(180deg, #fff3e6 15%, #e39a5b 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .3rem 1.4rem rgb(0 0 0 / .55)); }
 .role { font: 600 clamp(1.2rem, 1.9vw, 1.6rem)/1.4 var(--serif); }
 .intro { margin-top: .55rem; max-width: 32em; color: var(--fg-2); font-size: 1.05rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
-/* 오른쪽 아래: 지금 배경에 나오는 작업 */
-.now { position: absolute; right: var(--gut); bottom: 6.25rem; width: 17.5rem; padding: .45rem; background: rgb(13 12 10 / .7); transition: border-color .25s; }
-.now img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.now span { display: block; padding: .55rem .3rem .15rem; font-size: .78rem; color: var(--fg-2); }
-.now b { display: block; padding: 0 .3rem .25rem; font: 700 .98rem/1.4 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.now:hover { border-color: var(--accent); }
 .main-foot { position: absolute; inset: auto var(--gut) 0; display: flex; align-items: center; justify-content: space-between; height: 3.75rem; border-top: 1px solid var(--line-2); font-size: .8rem; color: var(--fg-2); }
 .main-foot a:hover { color: var(--accent); }
 .scroll-cue { display: flex; align-items: center; gap: .8rem; font: 400 .68rem/1 var(--en); letter-spacing: .32em; color: var(--fg-2); }
@@ -319,7 +321,6 @@ kbd { display: inline-block; margin-right: .35rem; padding: 0 .4rem; border: 1px
   .menu a::after { width: 3.6rem; bottom: .55rem; }
   .screen { min-height: 0; padding: calc(var(--top) + 2.5rem) var(--gut) 3rem; }
   .main { min-height: 100svh; padding-bottom: 5.5rem; }
-  .now { display: none; }
   .main-foot span:first-child { display: none; }
   .about-body, .contact-body { grid-template-columns: 1fr; margin-top: 2rem; }
   .rows li { grid-template-columns: 5.2rem minmax(0, 1fr); gap: .8rem; }

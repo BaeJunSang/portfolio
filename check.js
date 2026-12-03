@@ -34,11 +34,9 @@ function validate(works, exists) {
 if (require.main === module) {
   const { ME, WORKS } = require("./works.js");
   const errors = validate(WORKS, f => fs.existsSync(path.join(__dirname, f)));
-  // index.html이 미리 받는 그림은 첫 화면(프로필) 배경이어야 한다
-  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
-  const pre = (/<link rel="preload" as="image" href="([^"]+)"/.exec(html) || [])[1];
-  if (pre !== ME.art) errors.push(`index.html preload 그림(${pre || "없음"})이 첫 화면 배경(${ME.art})과 다름`);
-  if (!fs.existsSync(path.join(__dirname, ME.art))) errors.push(`파일 없음 ${ME.art}`);
+  // 첫 화면 점 애니메이션이 그리는 낱말은 소개 문장에 그대로 있어야 한다(새 말을 만들지 않는다)
+  for (const w of ME.words || []) if (!ME.intro.includes(w)) errors.push(`ME.words "${w}"가 ME.intro에 없음`);
+  if (!ME.words?.length) errors.push("ME.words 없음");
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
   const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
   const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));
