@@ -20,7 +20,7 @@ The owner asked for the site to read strongly as game and interactive content de
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. The background stage is drawn with three.js loaded from a CDN; without WebGL the same screen shows the still image. Under `prefers-reduced-motion: reduce` transitions, count-ups, auto-advance, entrances and video autoplay are off, and a button lets the visitor turn them on.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Under `prefers-reduced-motion: reduce` the dialogue's typing, fades and video autoplay are off (click and key interactions still work), and a button lets the visitor turn motion on.
 
 ## Capabilities and Constraints
 
