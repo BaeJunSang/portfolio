@@ -146,9 +146,11 @@ function hero() {
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`;
   }).join("");
-  if (REDUCED) return;
   const stage = $(".stage"), fall = $(".fall");
-  fall.src = "assets/dream/fall.webp?v=4";
+  const LOOP = "assets/dream/fall.webp?v=4", STILL = "assets/dream/fall-still.webp?v=4";
+  fall.src = LOOP;
+  // 동작 줄이기를 켠 기기(Windows 애니메이션 효과 해제 포함)에서도 제자리 루프는 보여 준다. 누르면 멈추고 다시 누르면 움직인다
+  if (REDUCED) return fall.addEventListener("click", () => { fall.src = fall.src.includes("still") ? LOOP : STILL; });
   fall.addEventListener("click", () => { fall.classList.remove("spin"); void fall.offsetWidth; fall.classList.add("spin"); });
   fall.addEventListener("animationend", e => { if (e.animationName === "spin") fall.classList.remove("spin"); });
   if (!hover.matches) return;
