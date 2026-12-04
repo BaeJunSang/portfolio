@@ -114,16 +114,16 @@ function renderHome() {
 
   hero();
 
-  // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · 도구, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · Unreal Engine
+  // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · Unreal Engine, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · 도구
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
   $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p>
     <div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
-    <div><h3>도구</h3>${kv(ME.tools)}</div>`;
+    <div><h3>Unreal Engine</h3><p class="skills">${ME.unreal.map(esc).join(" · ")}</p></div>`;
   $(".about-side").innerHTML = `
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
-    <div><h3>Unreal Engine</h3><p class="skills">${ME.unreal.map(esc).join(" · ")}</p></div>`;
+    <div><h3>도구</h3>${kv(ME.tools)}</div>`;
 
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
   new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));

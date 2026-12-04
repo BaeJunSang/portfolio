@@ -151,6 +151,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 홈 작업 목록 */
 .projects { display: grid; gap: 1.25rem; margin-top: 1.1rem; }
 .proj { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; padding: clamp(1rem, 1.6vw, 1.5rem); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 4.5rem; transition: translate .3s var(--out), box-shadow .3s var(--out); }
+.proj:focus-within { box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
 .proj:hover { translate: 0 -2px; box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
 .proj .media { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: #dfe7f2; overflow: hidden; }
 .media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--out); }
@@ -233,10 +234,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .flow p { line-height: 1.8; color: var(--fg); }
 .assume { margin-top: 1.5rem; color: var(--mut); }
 .assume b { margin-right: .8em; color: var(--sel); }
-.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: end; }
+.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .rec.wide, .rec-note { grid-column: 1 / -1; }
 .rec-img { display: block; cursor: zoom-in; }
-.rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); object-fit: contain; object-position: 50% 100%; transition: opacity .2s; }
+/* 그림은 제 비율 그대로(정해진 칸에 넣으면 가로로 긴 그림 위아래에 빈 띠가 생긴다) */
+.rec-img img { width: 100%; height: auto; border-radius: var(--r); transition: opacity .2s; }
 .rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 44rem; border-radius: var(--r); }
 .rec-img:hover img { opacity: .88; }
 .rec figcaption { display: grid; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
@@ -298,8 +300,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
   .rec figcaption { min-height: 0; }
-  /* 한 줄에 그림 하나: 칸 높이를 맞출 필요가 없으니 그림 제 비율로(빈 띠 없이) */
-  .rec-img img { aspect-ratio: auto; }
   .recs { row-gap: 2.25rem; }
   .nav { gap: .9rem; }
   .contact-in { min-height: 30rem; }
