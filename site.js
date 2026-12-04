@@ -50,9 +50,11 @@ function openerText(w, i, h) {
     <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>
     <p class="op-line">${esc(w.tagline)}</p>`;
 }
+// 점으로 나눈 목록(항목은 이미 esc된 HTML). 줄이 넘어가도 줄 끝에 점이 남지 않게 CSS가 처리한다
+const dots = (items, cls = "") => `<ul class="dots${cls ? " " + cls : ""}">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 const factsHTML = (w, full) => `<div class="op-facts">
-    <div class="op-role"><h3>역할</h3><ul>${rolesOf(w).map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
-    <div><h3>사용 툴</h3><p>${w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)).join(" · ")}</p></div>
+    <div class="op-role"><h3>역할</h3>${dots(rolesOf(w).map(esc))}</div>
+    <div><h3>사용 툴</h3>${dots(w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)))}</div>
     <div><h3>제작 기간</h3><p>${esc(w.period)}</p></div>
     ${full ? `<div><h3>구분</h3><p>${esc(w.client)}</p></div>` : ""}
   </div>`;
@@ -72,7 +74,7 @@ function renderHome() {
       <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}" alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h3").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h3>", "</a></h3>")}
-        ${mini ? `<p class="op-roles">${rolesOf(w).map(esc).join(" · ")}</p>` : factsHTML(w, false)}
+        ${mini ? `${dots(rolesOf(w).map(esc), "op-roles")}` : factsHTML(w, false)}
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
     </li>`;
@@ -120,7 +122,7 @@ function renderHome() {
   $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p>
     <div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
-    <div><h3>Unreal Engine</h3><p class="skills">${ME.unreal.map(esc).join(" · ")}</p></div>`;
+    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
   $(".about-side").innerHTML = `
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
     <div><h3>도구</h3>${kv(ME.tools)}</div>`;

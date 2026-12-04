@@ -144,8 +144,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op-facts h3 { margin-bottom: .35rem; font-weight: 800; font-size: .875rem; color: var(--mut); }
 .op-facts p, .op-facts li { line-height: 1.7; color: var(--fg); }
 .op-role { grid-column: 1 / -1; }
-.op-role ul { display: flex; flex-wrap: wrap; }
-.op-role li:not(:last-child)::after { content: "·"; margin-inline: .5em; color: var(--mut); }
+/* 점 목록: 점을 각 항목 앞에 두고, 줄 첫 항목의 점은 왼쪽 밖으로 밀어 잘라 낸다(줄 끝에 점이 남지 않게) */
+.dots { display: flex; flex-wrap: wrap; margin-left: -1.2em; clip-path: inset(0 0 0 1.2em); }
+.dots li::before { content: "·"; display: inline-block; width: 1.2em; text-align: center; font-weight: 400; color: var(--mut); }
 .op-facts > div:nth-child(3) { text-align: right; }
 .op-facts > div:nth-child(4) { grid-column: 1 / -1; }
 
