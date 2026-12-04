@@ -222,7 +222,7 @@ function renderCase() {
       <div class="recs">${recHTML}</div>
     </section>
     <nav class="pager wrap" aria-label="이전·다음 작업">
-      <a href="${workURL(pv)}"><span>← 이전 작업</span><b>${esc(pv.big)}</b></a>
+      <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span>← 이전 작업</span><b>${esc(pv.big)}</b></a>
       <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
