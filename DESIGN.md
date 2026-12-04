@@ -38,3 +38,9 @@ Same header. The first screen is the same opener at full height: the hero pictur
 - With a mouse, the painting and the character shift a little in opposite directions with the cursor (depth); clicking the character spins it once. The character loops slowly (bob, sway, legs paddle a little) with a gentle CSS drift.
 - Work rows lift 2px and zoom the picture 1.03; nav links, titles and the email draw an underline; buttons rise 1px and press.
 - Work-row media plays only while the pointer is on the row (visitor-started). Under `prefers-reduced-motion` (which Windows turns on when its animation effects are off, so many visitors have it) the character still plays its small in-place loop, and clicking it pauses and resumes the loop; the entrance, depth and spin are off, hover transitions are off, the case page's hero video does not autoplay (a 움직임 켜기 button turns it on) and smooth scrolling is off.
+
+## Structure and print
+
+- Headings (what a screen reader's outline shows): home is h1 the introduction, h2 작업 · 소개 · 연락, h3 each category, h4 each work, h5 역할 · 사용 툴 · 제작 기간; the four category cards on the first screen are a labelled list, not headings. A case page is h1 the work, h2 its facts, 문제에서 결과까지 and 제작 기록, h3 문제 · 과정 · 결과.
+- Words with a hyphen (V-CON, Real-ESRGAN) never break at the hyphen (`tx()` wraps them in `.nw`).
+- Print / save as PDF: the header stops sticking, the menu, buttons and 이전 / 다음 are hidden, cards keep whole and headings stay with what follows. `sitemap.xml` is written by `node check.js` from `works.js`.
