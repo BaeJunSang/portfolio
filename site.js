@@ -208,7 +208,7 @@ function renderCase() {
     <section class="opener">
       <figure class="op-media">${media}</figure>
       <div class="op-text">
-        <p class="case-nav"><a class="back" href="${list}">← 작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
+        <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
         ${openerText(w, i, "h1")}
         <p class="op-desc">${tx(w.overview)}</p>
         ${factsHTML(w, true)}
@@ -231,7 +231,7 @@ function renderCase() {
       <div class="recs">${recHTML}</div>
     </section>
     <nav class="pager wrap" aria-label="이전·다음 작업">
-      <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span>← 이전 작업</span><b>${esc(pv.big)}</b></a>
+      <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span><span aria-hidden="true">← </span>이전 작업</span><b>${esc(pv.big)}</b></a>
       <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
