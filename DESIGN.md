@@ -2,41 +2,44 @@
 
 ## Direction
 
-The owner rejected two earlier versions: a game-official-site layout with decoration (gradient text, corner brackets, English eyebrows, emblems, glows) as looking AI-made, and the stripped-down version as unfinished, badly coloured and without interaction. From three drafts (light editorial, editor, game title screen) the owner picked the editor: the site looks and behaves like the Unreal Editor, the tool the owner works in. Taken from the editor is its structure and vocabulary (outliner, viewport, details, output log, selection outline, transform gizmo, play button), not its logo or icons.
+The owner rejected two earlier versions: a game-official-site layout with decoration (gradient text, corner brackets, English eyebrows, emblems, glows) as looking AI-made, and the stripped-down version as unfinished, badly coloured and without interaction. From three drafts (light editorial, editor, game title screen) the owner picked the editor, then asked for it to follow the Unreal Engine 5 editor exactly, with the viewport as the window that shows the portfolio and the introduction. The site copies UE5's default layout, neutral grey theme, Korean UI labels and editor behaviour (menus, transform tools, view modes, content browser, Cmd). Epic's logo and icon artwork are not used: the mark is a circled 배 and the icons are simple drawn glyphs.
 
 Still deliberately absent: gradient text, corner brackets, English eyebrow labels, emblems, glows, count-up numbers, auto-advancing carousels, particle effects, WebGL backgrounds, serif display type.
 
 ## Tokens
 
-- Panels on a 1px grid of gaps: ground `#0f1114`, panels `#171a1e`, panel heads `#1f2329`, raised `#272c33`, gaps and dividers `#2a2f37`.
-- Text `#e3e6ea`, secondary `#8f96a0`.
-- Blue `#3b8cff`: selection in lists, the current tab, primary buttons, Unreal Engine marks, focus ring, section markers.
-- Selection orange `#f5a524`: the outline around the selected actor, tags (number · kind · year), history years.
-- Axis colours only for meaning: red `#e5484d` (X arrow, 문제), green `#46c35a` (Y arrow, the 작업 보기 play button, 결과, typed log lines), blue (Z arrow).
-- Type: Site Sans (Pretendard subset) for everything, 500–900. Monospace only for coordinates, log tags and key caps.
-- Radius 3–4px on buttons, tags and chips; panels square.
+- UE5 dark theme greys: window and gaps `#151515`/`#0f0f0f`, recessed `#1a1a1a`, panel `#242424`, header and hover `#2f2f2f`/`#383838`, inputs `#0f0f0f`, edges `#3d3d3d`.
+- Text `#c0c0c0`, bright `#fff`, secondary `#808080`.
+- Blue `#0070e0` (hover `#1a8cff`): primary buttons, pressed tools, focused inputs, menu hover, Unreal Engine marks. Selected list rows `#0a4f9c`.
+- Viewport selection orange `#f7a51f`: the outline around the selected actor, actor tags, history years.
+- Axis colours only for meaning: red `#e5484d`, green `#46c35a`, blue `#3b8cff` (gizmo, axis indicator, transform fields, 문제·결과 markers); green also the play icon and the project dot.
+- Type: Site Sans for everything; editor chrome 13px, viewport and documents larger. Monospace for coordinates, log tags, Cmd and number fields.
+- Icons: one-colour masks drawn from simple SVG paths (`.ic-*`), coloured by `currentColor`.
 
 ## Home (index.html)
 
-A fixed editor layout on wide screens (no page scroll):
-- **Bar**: 배준상, tabs 메인 · 소개 · 작업 · 연락 (blue underline on the current one), motion toggle (only when the device asks for reduced motion), sound toggle, green ▶ 작업 보기.
-- **Outliner** (left): 배준상 (orange dot), 소개, 연락, a 작업 folder with the eight works (blue square = made in Unreal Engine, grey = not). Selecting updates the hash (`#about`, `#honjae`…) without adding history.
-- **Viewport** (centre), over a grid that drifts against the pointer and live X·Y coordinates:
-  - 메인: the name as a selected actor (orange outline, tag 액터, role, X/Y/Z gizmo) over the picture of the current log line. Drag to move it, double-click to reset.
-  - 소개: a document sheet (intro, the owner's paragraph, 이력) over the blurred blueprint.
-  - 연락: the email as a draggable actor with 메일 보내기 and 주소 복사 (copies and logs it).
-  - a work: the picture whole (never cropped) over its blurred self, a label (number · kind · year, title, tagline) bottom left, up to four thumbnails bottom right; a work with a video plays it.
-- **Details** (right): collapsible groups. 메인: 기본, Unreal Engine (skills, works in Unreal), 작업 (fields, years). 소개: Unreal, 도구, 숫자. 연락: mail, quick links to all works. A work: 기본 (engine, kind, year), 만든 방식, 숫자, 자세히 보기 (Enter), its external link.
-- **Output log** (bottom): two system lines, then `ME.talk` types itself out line by line (each line also changes the 메인 picture), pausing 2.2s between lines and stopping at the last; a click on the log, 다음 줄 or Space jumps ahead. Every selection logs a 선택 line.
-- Keys on wide screens: ↑↓ walk the outliner, 1–8 pick a work, Enter opens it, Space advances the log.
+Fixed editor layout on wide screens (no page scroll), UE5 default arrangement:
+- **Menu bar**: mark, 파일 · 편집 · 창 · 툴 · 빌드 · 선택 · 액터 · 도움말 (real dropdowns; once one is open, hovering another opens it; arrow keys inside), motion and sound toggles, project name.
+- **Document tabs**: 메인 레벨 (a work opens as a second tab on work.html).
+- **Toolbar**: save (copies the current link), 작업 열기 dropdown, play group: 플레이 (opens the selected work), next work, stop (back to the start).
+- **Viewport** (left, large) with its own toolbar: options (실시간, 게임 뷰, 최대화, 레이아웃 초기화), projection 원근 · 상단 · 정면 (perspective floor grid or flat grid), view mode 라이팅포함 · 언릿 · 와이어프레임 (SVG edge filter) · 디테일 라이팅, 표시 (그리드, FPS, 게임 뷰); transform tools Q/W/E/R; snaps 10 · 10° · 0.25; maximize. Axis indicator bottom left, live coordinates bottom right.
+  - 메인: the name as a selected text actor with the gizmo for the current tool; drag to move, rotate or scale; double-click or Ctrl+Z resets. Background is the picture of the current log line.
+  - 소개: document sheet over the blurred blueprint. 연락: the email as a transformable actor with 메일 보내기 and 주소 복사.
+  - A work: the picture whole over its blurred self, a label bottom left, up to four thumbnails bottom right; video where there is one.
+- **Outliner** (right top): search, column header, world row, actors 배준상 · 소개 · 연락, a collapsible 작업 folder with the eight works (blue = Unreal Engine), eye toggles that hide the item in the viewport, footer count.
+- **Details** (right bottom): name field with type, search that filters rows, category chips (전부 plus each group), collapsible groups. 메인 and 연락 start with 트랜스폼 (위치 · 회전 · 스케일 with red/green/blue fields, editable where meaningful).
+- **Content browser** (bottom left): folder tree 콘텐츠 > 작업 > each field, breadcrumb, search, tiles with a colour strip (blue Unreal Engine, grey other, orange own items). Click selects, double-click or Enter opens.
+- **Output log** (bottom right): system lines, selection lines, Cmd echoes and warnings, and the self-introduction typing itself out (2.2s pause between lines; click or Space jumps ahead).
+- **Status bar**: 콘텐츠 드로어 and 출력 로그 toggles, Cmd field (help, open, play, about, contact, mail, stat fps, show grid, clear; up/down history), status messages.
+- Keys on wide screens: up/down items, 1–8 works, Enter open, Space next log line, Q/W/E/R tools, G game view, backtick Cmd, Ctrl+S link, Ctrl+Z reset, Ctrl+Space drawer, Esc start.
 
 ## Case study (work.html)
 
-Same frame. Left: 목차 (개요, 문제에서 결과까지, 숫자, 제작 기록 with each step, 그 밖의 기록, 다음 작업; the one being read is highlighted) and the eight works. Centre: a scrolling document — breadcrumb with ← 작업 목록, a 16:9 hero viewport (video or image, grid, actor label with the work's logo where it has one), then the sections with a blue square marker; 문제·과정·결과 are three panels marked red, orange, green; 제작 기록 alternates text and image, text-only steps get an orange left rule; a wide 다음 작업 card. Right: details groups, the external link, 이전/다음 작업. Bottom status bar: key hints, the current production step, ©. ESC returns to the list, ←→ move between works.
+Same menu bar (파일 · 편집 · 에셋 · 창 · 도움말, as UE asset editors have) and document tabs 메인 레벨 | the work (× closes back to the level). Left: 목차 (sections and production steps, the one being read highlighted) and the eight works. Centre: scrolling document with breadcrumb 콘텐츠 > 작업 > field > title, a 16:9 hero viewport with the actor label, sections with a blue marker; 문제·과정·결과 panels marked red, orange, green; 제작 기록 alternating text and image; a wide 다음 작업 card. Right: details with the same header, groups, external link, 이전/다음. Status bar: key hints, current production step, messages, ©. Esc returns to the level, left/right move between works.
 
 ## Narrow screens (≤ 62rem)
 
-Panels stack and the page scrolls: bar (tabs full width), viewport (72svh), log, outliner, details; on the case page: document, details, outliner, status. Selecting in the outliner scrolls back up to the viewport.
+Panels stack and the page scrolls: menu bar (menus scroll sideways), tabs, toolbar, viewport (68svh), content browser (folders as a sideways row, three tiles across), output log, outliner, details, status bar with Cmd. Snaps and maximize are hidden. Case page: document, details, outliner, status.
 
 ## Motion
 

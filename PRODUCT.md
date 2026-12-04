@@ -16,7 +16,7 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. After rejecting a game-official-site version (it looked unfinished and lacked interaction), the owner picked, from three drafts, a site built like the Unreal Editor: an outliner listing the owner, 소개, 연락 and the eight works; a viewport where the owner's name is a selected, draggable actor and works are shown whole; a details panel with collapsible groups; an output log where the self-introduction types itself out. Each work is a short case study in the same frame (table of contents, document, details).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. After rejecting a game-official-site version (it looked unfinished and lacked interaction), the owner picked, from three drafts, a site built like the Unreal Editor, then asked for it to follow the UE5 editor exactly with the viewport as the window that shows the portfolio: an outliner listing the owner, 소개, 연락 and the eight works; a viewport where the owner's name is a selected, draggable actor and works are shown whole; a details panel with collapsible groups; an output log where the self-introduction types itself out. Each work is a short case study in the same frame (table of contents, document, details).
 
 ## Operating Context
 
