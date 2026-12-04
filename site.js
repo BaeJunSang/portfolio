@@ -183,8 +183,8 @@ function renderCase() {
   document.title = `${w.title} — ${ME.name}`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   const media = w.video && !REDUCED
-    ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video>`
-    : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면">`;
+    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video>`
+    : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
   const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
