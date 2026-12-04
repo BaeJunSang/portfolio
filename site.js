@@ -65,21 +65,23 @@ function renderHome() {
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
 
-  // 작업 목록: 분류(ME.cats)마다 제목과 그 분류의 작업들. 작업마다 여는 장 하나(works.js 순서). 그림이나 제목을 누르면 작업 페이지로 간다
-  const row = (w, i) => `
-    <li class="proj" id="${w.id}">
+  // 작업 목록: 분류(ME.cats)마다 제목, 그 분류의 대표작(works.js 순서로 첫 작업)은 여는 장 하나로 크게,
+  // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다
+  const row = (w, i, mini) => `
+    <li class="proj${mini ? " mini" : ""}" id="${w.id}">
       <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}" alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h3").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h3>", "</a></h3>")}
-        ${factsHTML(w, false)}
+        ${mini ? `<p class="op-roles">${rolesOf(w).map(esc).join(" · ")}</p>` : factsHTML(w, false)}
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
     </li>`;
   $(".cats").innerHTML = ME.cats.map((c, k) => {
-    const ws = WORKS.map((w, i) => ({ w, i })).filter(x => x.w.cat === c);
+    const [lead, ...rest] = WORKS.map((w, i) => ({ w, i })).filter(x => x.w.cat === c);
     return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h">
-      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${ws.length}</span></h3>
-      <ol class="projects">${ws.map(x => row(x.w, x.i)).join("")}</ol>
+      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}</span></h3>
+      <ol class="projects">${row(lead.w, lead.i)}</ol>
+      ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true)).join("")}</ol>` : ""}
     </section>`;
   }).join("");
 
@@ -147,7 +149,7 @@ function hero() {
     </li>`;
   }).join("");
   const stage = $(".stage"), fall = $(".fall");
-  const LOOP = "assets/dream/fall.webp?v=4", STILL = "assets/dream/fall-still.webp?v=4";
+  const LOOP = "assets/dream/fall.webp?v=5", STILL = "assets/dream/fall-still.webp?v=5";
   fall.src = LOOP;
   // 동작 줄이기를 켠 기기(Windows 애니메이션 효과 해제 포함)에서도 제자리 루프는 보여 준다. 누르면 멈추고 다시 누르면 움직인다
   if (REDUCED) return fall.addEventListener("click", () => { fall.src = fall.src.includes("still") ? LOOP : STILL; });
@@ -167,13 +169,15 @@ function hero() {
 }
 
 // ---------- 작업 상세 ----------
+// 분류 색(첫 화면 카드 · 목록 제목과 같은 순서)
+const CAT_C = ["--sel", "--lotus", "--pond", "--leaf"];
 function renderCase() {
   const id = new URLSearchParams(location.search).get("id");
   const i = WORKS.findIndex(w => w.id === id);
   if (i < 0) { location.replace("index.html"); return; }
   const w = WORKS[i], nx = WORKS[(i + 1) % N], pv = WORKS[(i - 1 + N) % N];
   document.title = `${w.title} — ${ME.name}`;
-  const list = `index.html#${w.id}`;
+  const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   const media = w.video && !REDUCED
     ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video>`
     : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면">`;
@@ -195,7 +199,7 @@ function renderCase() {
     <section class="opener">
       <figure class="op-media">${media}</figure>
       <div class="op-text">
-        <a class="back" href="${list}">← 작업 목록</a>
+        <p class="case-nav"><a class="back" href="${list}">← 작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
         ${openerText(w, i, "h1")}
         <p class="op-desc">${esc(w.overview)}</p>
         ${factsHTML(w, true)}
