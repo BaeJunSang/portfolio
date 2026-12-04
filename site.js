@@ -183,7 +183,7 @@ function renderCase() {
   document.title = `${w.title} — ${ME.name}`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   const media = w.video && !REDUCED
-    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video>`
+    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
     : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
@@ -230,6 +230,9 @@ function renderCase() {
       <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
+  // 저절로 도는 영상은 멈출 수 있어야 한다(WCAG 2.2.2)
+  const vt = $(".vid-toggle");
+  if (vt) vt.addEventListener("click", () => { const v = $(".op-media video"); v.paused ? v.play() : v.pause(); vt.textContent = v.paused ? "재생" : "일시정지"; });
   // 제작 기록 그림: 읽히기 전에는 16:10 자리를 잡아 두고(높이 0으로 겹치지 않게), 읽히면 제 비율로
   $$(".rec-img img").forEach(i => {
     const ok = () => i.classList.add("ok");

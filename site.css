@@ -213,6 +213,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opener { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 3vw, 3rem); min-height: min(calc(100svh - 3.5rem), 60rem); padding: 1rem var(--pad) 1.5rem; max-width: 100rem; margin-inline: auto; }
 .op-media { position: relative; min-height: 30rem; border-radius: calc(var(--r) + 6px); background: #dfe7f2; overflow: hidden; box-shadow: var(--shadow); }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.op-media > .vid-toggle { inset: auto .9rem .9rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
+.op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
 .opener .op-text { align-self: center; padding-block: 1.5rem 2rem; }
 .case-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: 2.25rem; }
 .back { display: inline-block; padding-block: .45rem; font-weight: 700; font-size: .9375rem; color: var(--mut); transition: color .15s; }
