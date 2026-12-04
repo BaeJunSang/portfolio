@@ -11,16 +11,6 @@ const ME = {
   role: "인터랙티브 콘텐츠 디자이너",
   intro: "Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만듭니다.",
   email: "tkstka4242@gmail.com",
-  // 첫 화면 대화창에서 한 줄씩 나오는 말과 그 줄의 배경 그림. intro·about에 있는 내용만 쓴다.
-  // 배경은 완성 화면보다 만드는 과정(블루프린트, 블록아웃)을 먼저 쓴다. {n}은 작업 수, {ue}는 Unreal Engine 작업 수로 바뀐다.
-  talk: [
-    ["안녕하세요. 인터랙티브 콘텐츠 디자이너 배준상입니다.", "assets/rhythm-game/sketch.webp"],
-    ["Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만듭니다.", "assets/honjae/blockout.webp"],
-    ["영상 제작으로 시작한 관심이 광고를 거쳐, 건물 외벽을 무대로 쓰는 미디어파사드까지 넓어졌습니다.", "assets/new-wave-2022/final.webp"],
-    ["지금은 관람객이 직접 마주하는 전시를 만들고 싶습니다.", "assets/subway-mapping/final.webp"],
-    ["작업 {n}개 가운데 {ue}개를 Unreal Engine으로 만들었습니다.", "assets/honjae/final.webp"],
-    ["어디부터 보시겠어요?", "assets/bisang/final.webp"],
-  ],
   school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",
   about:
     "짧은 순간 시선을 붙잡고, 그 순간이 지난 뒤에도 오래 남는 표현에 끌려 왔습니다. 영상 제작으로 시작한 관심이 광고를 거쳐 건물 외벽을 무대로 쓰는 미디어파사드까지 넓어졌고, 지금은 관람객이 직접 마주하는 전시를 만들고 싶습니다.",

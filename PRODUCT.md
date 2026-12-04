@@ -16,11 +16,11 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. After rejecting a game-official-site version (it looked unfinished and lacked interaction), the owner picked, from three drafts, a site built like the Unreal Editor, then asked for it to follow the UE5 editor exactly with the viewport as the window that shows the portfolio: an outliner listing the owner, 소개, 연락 and the eight works; a viewport where the owner's name is a selected, draggable actor and works are shown whole; a details panel with collapsible groups; an output log where the self-introduction types itself out. Each work is a short case study in the same frame (table of contents, document, details).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. After a game-official-site version and an Unreal Editor version (the works were too small among the editor panels), the owner said the editor is not needed: the site leads with the works as large cards on the first screen, with a short introduction above and 소개 · 연락 below. Each work is a short case study (hero, info, 개요, 문제에서 결과까지, 숫자, 제작 기록).
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Under `prefers-reduced-motion: reduce` only the pointer-following background and video autoplay are off; selecting, dragging, typing and hover answers stay (the owner's own PC has that setting on and read the fully-off version as having no interaction). A button lets the visitor turn the rest on.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Card media plays only while the pointer is on a card; under `prefers-reduced-motion: reduce` only the case page's hero video autoplay is off (the owner's own PC has that setting on and read a fully-off version as having no interaction), and a button turns it on.
 
 ## Capabilities and Constraints
 
@@ -45,7 +45,7 @@ Real screenshots, renders, blueprints, and storyboards under `assets/<project-id
 
 ## Product Principles
 
-1. The work's own footage fills the viewport; the editor chrome around it stays quiet and grey.
-2. The site should feel like the tool the owner works in: things you select, drag and open respond at once.
+1. The work leads: the first screen is mostly the works themselves.
+2. Things you point at answer at once (cards play, outlines, underlines), without decoration.
 3. Every claim traceable to a real file, date, or link.
 4. Honest about team size, AI use, and what did not ship.
