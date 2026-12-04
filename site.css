@@ -256,6 +256,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); background: var(--card-hi); transition: scale .5s var(--out); }
 .rec-img img.ok { aspect-ratio: auto; }
 .rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 44rem; border-radius: var(--r); }
+/* 넓은 그림: 가로·세로를 아는 경우 읽히기 전부터 폭을 정해 둔다(높이 44rem, 원본 폭 안) */
+.rec.wide .rec-img[style] { width: min(100%, 44rem * var(--ar), var(--w)); }
+.rec.wide .rec-img[style] img { width: 100%; max-height: none; }
 .rec-img:hover img { scale: 1.03; }
 .rec figcaption { display: grid; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
 .rec.wide figcaption { min-height: 0; max-width: 52rem; }

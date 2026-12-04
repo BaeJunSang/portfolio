@@ -44,3 +44,4 @@ Same header. The first screen is the same opener at full height: the hero pictur
 - Headings (what a screen reader's outline shows): home is h1 the introduction, h2 작업 · 소개 · 연락, h3 each category, h4 each work, h5 역할 · 사용 툴 · 제작 기간; the four category cards on the first screen are a labelled list, not headings. A case page is h1 the work, h2 its facts, 문제에서 결과까지 and 제작 기록, h3 문제 · 과정 · 결과.
 - Words with a hyphen (V-CON, Real-ESRGAN) never break at the hyphen (`tx()` wraps them in `.nw`).
 - Print / save as PDF: the header stops sticking, the menu, buttons and 이전 / 다음 are hidden, cards keep whole and headings stay with what follows. `sitemap.xml` is written by `node check.js` from `works.js`.
+- `sizes.js` (also written by `node check.js`) holds each record image's width and height, so record images hold their real shape before they load and the page never jumps while scrolling. Wide images stay within 44rem tall and never grow past their own width.

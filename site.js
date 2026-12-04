@@ -197,8 +197,11 @@ function renderCase() {
   const runs = [];
   recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
   runs.push(run);
+  // check.js가 만든 sizes.js의 가로·세로로 읽히기 전부터 제 비율 자리
+  const dims = f => { const d = self.SIZES?.[f]; return d ? `width="${d[0]}" height="${d[1]}" style="aspect-ratio: ${d[0]} / ${d[1]}" ` : ""; };
+  const ar = f => { const d = self.SIZES?.[f]; return d ? ` style="--ar: ${d[0]} / ${d[1]}; --w: ${d[0]}px"` : ""; };
   const figure = (r, wide) => `<figure class="rec${wide ? " wide" : ""}">
-      <a class="rec-img" href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
+      <a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span>` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const recHTML = runs.filter(g => g.length).map(g => g[0].img
     ? g.map((r, k) => figure(r, k === 0 && g.length % 2)).join("")

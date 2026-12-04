@@ -49,6 +49,17 @@ if (require.main === module) {
   const site = "https://baejunsang.github.io/portfolio/";
   const urls = ["", ...WORKS.map(w => `work.html?id=${w.id}`)].map(u => `  <url><loc>${site}${u}</loc></url>`);
   fs.writeFileSync(path.join(__dirname, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+  // sizes.js: 제작 기록 그림의 가로·세로(webp 머리에서 읽음). 읽히기 전에도 제 비율로 자리를 잡아 화면이 밀리지 않게
+  const webpSize = f => {
+    const b = fs.readFileSync(path.join(__dirname, f));
+    const kind = b.toString("ascii", 12, 16);
+    if (kind === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  };
+  const recImgs = [...new Set(WORKS.flatMap(w => [...w.log.map(l => l[2]), ...w.shots.map(s => s[0])]).filter(Boolean))];
+  const sizes = Object.fromEntries(recImgs.map(f => [f, webpSize(f)]));
+  fs.writeFileSync(path.join(__dirname, "sizes.js"), `// node check.js가 만든다(손으로 고치지 않음)\nvar SIZES = ${JSON.stringify(sizes).replace(/\],/g, "],\n ")};\n`);
   console.log(`OK: 작품 ${WORKS.length}개`);
 }
 
