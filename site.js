@@ -181,6 +181,7 @@ function renderCase() {
   if (i < 0) { location.replace("index.html"); return; }
   const w = WORKS[i], nx = WORKS[(i + 1) % N], pv = WORKS[(i - 1 + N) % N];
   document.title = `${w.title} — ${ME.name}`;
+  $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !REDUCED && !navigator.connection?.saveData
