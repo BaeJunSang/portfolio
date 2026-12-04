@@ -260,7 +260,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pager .nx b { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.03em; color: #fff; }
 
 /* 404 */
-.missing { display: grid; place-items: center; min-height: 100vh; padding: 2rem; }
+.missing { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; padding: 2rem; overflow: hidden; }
 .missing-box { display: grid; justify-items: start; gap: 1rem; max-width: 34rem; padding: 2.5rem; border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); }
 .missing-box h1 { font-weight: 900; font-size: 2.5rem; letter-spacing: -.03em; color: var(--hi); }
 .err { font: .875rem var(--mono); color: var(--mut); }
@@ -268,11 +268,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
-  .proj, .opener { grid-template-columns: minmax(0, 1fr); }
+  .proj { grid-template-columns: minmax(0, 1fr); }
   .proj .op-text { padding: 0 .5rem .75rem; }
-  .op-media { min-height: 0; aspect-ratio: 16 / 10; }
-  .opener .op-text { padding-top: .5rem; }
-  .case-nav { margin-bottom: 1.5rem; }
   .intro { max-width: 62%; }
   .fly { right: -3%; top: -4%; height: 86%; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -280,6 +277,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
   /* 두 칸에서 남는 마지막 카드는 한 줄을 다 쓰고 그림 왼쪽 · 글 오른쪽으로 */
   .projects.more > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
+}
+/* 작업 상세 첫 화면은 가로 태블릿(1024)까지 그림 · 글 나란히, 그보다 좁으면 그림 위 · 글 아래 */
+@media (max-width: 56rem) {
+  .opener { grid-template-columns: minmax(0, 1fr); }
+  .op-media { min-height: 0; aspect-ratio: 16 / 10; }
+  .opener .op-text { padding-top: .5rem; }
+  .case-nav { margin-bottom: 1.5rem; }
 }
 @media (max-width: 44rem) {
   .hero-in { min-height: 0; padding-top: 3rem; }
