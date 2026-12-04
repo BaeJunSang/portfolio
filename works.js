@@ -5,6 +5,7 @@
 // - shots: log에 넣지 않은 나머지 그림. [그림 경로, 설명]. 설명은 그림에 실제로 보이는 것만 짧게 쓴다.
 // - logo(선택): 큰 이름 자리에 글자 대신 쓰는 로고 그림.
 // - big / sub: 스테이지 화면에 크게 뜨는 이름과 곁이름. title을 나눈 것이라 새 말을 만들지 않는다.
+// - tag: 제목 위 [ ]에 들어가는 작업 성격(개인 · 팀 · 의뢰 프로젝트). team과 client에서 나온 말만 쓴다.
 // - assumption(선택): 컨셉 프로젝트일 때 어떤 가정으로 설계했는지.
 const ME = {
   name: "배준상",
@@ -33,6 +34,7 @@ const ME = {
 const WORKS = [
   {
     id: "honjae",
+    tag: "팀 프로젝트",
     big: "혼재", sub: "HONJAE",
     title: "혼재 (HONJAE)",
     year: 2026,
@@ -71,6 +73,7 @@ const WORKS = [
   },
   {
     id: "media-facade-2026",
+    tag: "팀 프로젝트",
     big: "공항으로 간 학생회",
     title: "공항으로 간 학생회",
     year: 2026,
@@ -105,6 +108,7 @@ const WORKS = [
   },
   {
     id: "skwt-2026",
+    tag: "팀 프로젝트",
     big: "SKWT 2026", sub: "결승곡 비주얼",
     title: "SKWT 2026 결승곡 비주얼",
     year: 2026,
@@ -135,6 +139,7 @@ const WORKS = [
   },
   {
     id: "rhythm-game",
+    tag: "개인 프로젝트",
     big: "자작 리듬게임",
     title: "자작 리듬게임",
     year: 2025,
@@ -167,6 +172,7 @@ const WORKS = [
   },
   {
     id: "jeonho-vr",
+    tag: "의뢰 프로젝트",
     big: "전호습지", sub: "360° VR",
     title: "전호습지 360° VR",
     year: 2026,
@@ -197,6 +203,7 @@ const WORKS = [
   },
   {
     id: "subway-mapping",
+    tag: "팀 프로젝트",
     big: "전철 창밖 사계",
     title: "전철 창밖 사계",
     year: 2026,
@@ -228,6 +235,7 @@ const WORKS = [
   },
   {
     id: "bisang",
+    tag: "팀 프로젝트",
     big: "비상", sub: "飛翔",
     title: "비상(飛翔)",
     year: 2026,
@@ -256,6 +264,7 @@ const WORKS = [
   },
   {
     id: "new-wave-2022",
+    tag: "팀 프로젝트",
     big: "NEW WAVE",
     title: "NEW WAVE",
     year: 2022,

@@ -1,6 +1,7 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 작업 영상 쇼릴(이름·소개 포함) · 대표작 셋과 나머지 다섯 · 소개 · 연락. 카드에 마우스를 올리면 영상이 돌거나 제작 기록 그림이 넘어간다.
-// 작업 상세: 제목 · 대표 화면 · 정보 · 개요 · 문제에서 결과까지 · 숫자 · 제작 기록 · 다음 작업. 왼쪽 목차가 읽는 곳을 따라간다.
+// 홈: 작업 영상 쇼릴(이름·소개 포함) · 작업 목록 · 소개 · 연락.
+// 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 사용 툴과 기간.
+// 작업 상세: 여는 장 · 숫자와 문제에서 결과까지 · 제작 기록(그림 아래 굵은 소제목과 설명) · 다음 작업.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -9,7 +10,6 @@ const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
 const workURL = w => `work.html?id=${encodeURIComponent(w.id)}`;
 const N = WORKS.length;
-const FEATURED = 3; // works.js 앞의 셋이 대표작
 const ueCount = WORKS.filter(ueOf).length;
 const years = WORKS.map(w => w.year);
 const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
@@ -37,8 +37,25 @@ function scoreHTML([v, l]) {
   const m = /^([\d.]+)(\D*)$/.exec(v);
   return `<li><b${m ? "" : ' class="long"'}>${m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : esc(v)}</b><span>${esc(l)}</span></li>`;
 }
-// 카드에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
+// 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
 const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.map(s => s[0])].filter(Boolean))];
+// 역할을 줄로 나눈다. 괄호 안의 쉼표에서는 나누지 않는다
+const rolesOf = w => w.role.split(/,\s*(?![^()]*\))/);
+// 여는 장의 글 부분: 홈 목록과 작업 상세가 같이 쓴다. h = 제목 태그
+function openerText(w, i, h) {
+  const title = h === "h1" && w.logo ? `<img class="logo" src="${w.logo}" alt="${esc(w.title)}">`
+    : `${esc(w.big)}${w.sub ? ` <small>${esc(w.sub)}</small>` : ""}`;
+  return `<p class="tag"><span class="no">${pad(i + 1)}</span>[${esc(w.tag)}]</p>
+    <${h} class="op-title">${title}</${h}>
+    <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>
+    <p class="op-line">${esc(w.tagline)}</p>`;
+}
+const factsHTML = (w, full) => `<div class="op-facts">
+    <div class="op-role"><h3>역할</h3><ul>${rolesOf(w).map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
+    <div><h3>사용 툴</h3><p>${w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)).join(" · ")}</p></div>
+    <div><h3>제작 기간</h3><p>${esc(w.period)}</p></div>
+    ${full ? `<div><h3>구분</h3><p>${esc(w.client)}</p></div>` : ""}
+  </div>`;
 
 // ---------- 홈 ----------
 function renderHome() {
@@ -48,25 +65,20 @@ function renderHome() {
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
 
-  // 작업 카드: 앞의 셋(works.js 순서)은 대표작. 첫째는 크게, 둘째·셋째는 그 오른쪽에 세로로.
-  // 나머지는 한 줄에 셋. 마지막 줄이 모자라면 남은 카드를 넓혀(c-tail1·c-tail2) 빈칸 없이 끝낸다
-  const tail = (N - FEATURED) % 3;
-  const role = i => i === 0 ? "c-lead" : i < FEATURED ? "c-side" : i >= N - tail ? `c-rest c-tail${tail}` : "c-rest";
-  $(".cards").innerHTML = WORKS.map((w, i) => `
-    <li class="card ${role(i)}" id="${w.id}">
-      <a href="${workURL(w)}">
-        <span class="media"><img src="${w.hero}" alt="" ${i < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
-        <span class="card-body">
-          <span class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</span>
-          <b class="card-title">${esc(w.title)}</b>
-          <span class="card-line">${esc(w.tagline)}</span>
-        </span>
-      </a>
+  // 작업 목록: 작업마다 여는 장 하나(works.js 순서). 그림이나 제목을 누르면 작업 페이지로 간다
+  $(".projects").innerHTML = WORKS.map((w, i) => `
+    <li class="proj" id="${w.id}">
+      <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}" alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
+      <div class="op-text">
+        ${openerText(w, i, "h3").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h3>", "</a></h3>")}
+        ${factsHTML(w, false)}
+        <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
+      </div>
     </li>`).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
-  // 처음부터 도는 영상은 위의 쇼릴이 맡으므로 카드는 마우스를 올렸을 때만 움직인다
-  $$(".card").forEach((li, i) => {
+  // 처음부터 도는 영상은 위의 쇼릴이 맡으므로 목록은 마우스를 올렸을 때만 움직인다
+  $$(".proj").forEach((li, i) => {
     const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
     let t = 0, k = 0, video = null;
     const start = () => {
@@ -111,7 +123,7 @@ function renderHome() {
 
   // 작업 상세에서 돌아오면(#작업id) 그 카드로
   const back = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (back?.classList.contains("card")) { back.scrollIntoView({ block: "center" }); $("a", back).focus({ preventScroll: true }); }
+  if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
 // 첫 화면 쇼릴: 작업 영상이 차례로 돈다(영상이 없는 작업은 대표 그림을 천천히 당긴다). 한 작업에 6초(site.css --dur).
@@ -168,64 +180,54 @@ function renderCase() {
   document.title = `${w.title} — ${ME.name}`;
   const list = `index.html#${w.id}`;
   const media = w.video && !REDUCED
-    ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline autoplay controls aria-label="${esc(w.title)} 완성 영상"></video>`
+    ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video>`
     : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면">`;
-  const secs = [["overview", "개요"], ["flow", "문제에서 결과까지"], ["numbers", "숫자"], ["log", "제작 기록"], ...(w.shots.length ? [["shots", "그 밖의 기록"]] : [])];
-  const rest = w.tools.filter(t => !isUE(t));
-  const info = [["역할", esc(w.role)], ["팀", esc(w.team)], ["기간", esc(w.period)], ["클라이언트", esc(w.client)],
-    ueOf(w) && ["엔진", `<span class="ue-text">${esc(ueOf(w))}</span>`], rest.length && ["도구", rest.map(esc).join(" · ")]].filter(Boolean);
+
+  // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
+  const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
+  let run = [];
+  const runs = [];
+  recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
+  runs.push(run);
+  const figure = (r, wide) => `<figure class="rec${wide ? " wide" : ""}">
+      <a class="rec-img" href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
+      <figcaption><b>${r.no ? `<span class="no">${r.no}</span>` : ""}${esc(r.t)}</b>${r.d ? `<span>${esc(r.d)}</span>` : ""}</figcaption></figure>`;
+  const recHTML = runs.filter(g => g.length).map(g => g[0].img
+    ? g.map((r, k) => figure(r, k === 0 && g.length % 2)).join("")
+    : `<div class="rec-note"><b><span class="no">${g[0].no}</span>${esc(g[0].t)}</b><p>${esc(g[0].d)}</p></div>`).join("");
 
   $("#doc").innerHTML = `
-    <div class="case-top wrap">
-      <a class="back" href="${list}">← 작업 목록</a>
-      <p class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</p>
-      <h1>${w.logo ? `<img class="logo" src="${w.logo}" alt="${esc(w.title)}">` : esc(w.title)}</h1>
-      <p class="tagline">${esc(w.tagline)}</p>
-    </div>
-    <figure class="case-hero wrap">${media}</figure>
-    ${w.video && SYS_REDUCED ? `<p class="hero-ctl wrap"><button class="motion" type="button" hidden></button></p>` : ""}
-    <div class="case-body wrap">
-      <nav class="toc" aria-label="목차"><ol>${secs.map(([k, t]) => `<li><a href="#sec-${k}" data-id="sec-${k}">${t}</a>${k === "log"
-        ? `<ol>${w.log.map(([s], n) => `<li><a href="#step-${n + 1}" data-id="step-${n + 1}">${pad(n + 1)} ${esc(s)}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>
-      <div class="case-main">
-        <dl class="info">${info.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <section class="opener">
+      <figure class="op-media">${media}</figure>
+      <div class="op-text">
+        <a class="back" href="${list}">← 작업 목록</a>
+        ${openerText(w, i, "h1")}
+        <p class="op-desc">${esc(w.overview)}</p>
+        ${factsHTML(w, true)}
         ${w.link ? `<a class="btn primary" href="${esc(w.link[1])}" target="_blank" rel="noopener">${esc(w.link[0])}</a>` : ""}
-        <section class="block" id="sec-overview"><h2>개요</h2><p class="overview">${esc(w.overview)}</p>
-          ${w.assumption ? `<p class="assume"><b>가정</b>${esc(w.assumption)}</p>` : ""}</section>
-        <section class="block" id="sec-flow"><h2>문제에서 결과까지</h2>
-          <ol class="flow">
-            <li class="f-problem"><h3>문제</h3><p>${esc(w.problem)}</p></li>
-            <li class="f-process"><h3>과정</h3><p>${esc(w.process)}</p></li>
-            <li class="f-result"><h3>결과</h3><p>${esc(w.result)}</p></li>
-          </ol></section>
-        <section class="block" id="sec-numbers"><h2>숫자</h2><ul class="stats">${w.numbers.map(scoreHTML).join("")}</ul></section>
-        <section class="block" id="sec-log"><h2>제작 기록</h2>
-          <ol class="steps">${w.log.map(([t, d, img], k) => `<li id="step-${k + 1}"${img ? "" : ' class="text-only"'}>
-            <div class="step-text"><span class="no">${pad(k + 1)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>
-            ${img ? `<a class="step-img" href="${img}" target="_blank" rel="noopener" aria-label="${esc(t)} 그림 원본 보기 (새 탭)"><img src="${img}" alt="${esc(w.title)}: ${esc(t)}" loading="lazy" decoding="async"></a>` : ""}
-          </li>`).join("")}</ol></section>
-        ${w.shots.length ? `<section class="block" id="sec-shots"><h2>그 밖의 기록</h2><div class="shots">${w.shots.map(([s, cap]) =>
-          `<figure><a href="${s}" target="_blank" rel="noopener" aria-label="${esc(cap)} 원본 보기 (새 탭)"><img src="${s}" alt="${esc(w.title)}: ${esc(cap)}" loading="lazy" decoding="async"></a><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div></section>` : ""}
-        <nav class="pager" aria-label="이전·다음 작업">
-          <a href="${workURL(pv)}"><span>← 이전 작업</span><b>${esc(pv.title)}</b></a>
-          <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 →</span><b>${esc(nx.title)}</b></a>
-        </nav>
+        ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
       </div>
-    </div>`;
+    </section>
+    <section class="case-sec wrap" aria-labelledby="h-flow">
+      <h2 id="h-flow">문제에서 결과까지</h2>
+      <ul class="stats">${w.numbers.map(scoreHTML).join("")}</ul>
+      <ol class="flow">
+        <li><h3>문제</h3><p>${esc(w.problem)}</p></li>
+        <li><h3>과정</h3><p>${esc(w.process)}</p></li>
+        <li><h3>결과</h3><p>${esc(w.result)}</p></li>
+      </ol>
+      ${w.assumption ? `<p class="assume"><b>가정</b>${esc(w.assumption)}</p>` : ""}
+    </section>
+    <section class="case-sec wrap" aria-labelledby="h-log">
+      <h2 id="h-log">제작 기록</h2>
+      <div class="recs">${recHTML}</div>
+    </section>
+    <nav class="pager wrap" aria-label="이전·다음 작업">
+      <a href="${workURL(pv)}"><span>← 이전 작업</span><b>${esc(pv.big)}</b></a>
+      <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
+    </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
 
-  // 목차: 지금 읽는 곳을 표시한다
-  const toc = $$(".toc a");
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const sid = e.target.id;
-    toc.forEach(a => {
-      const on = a.dataset.id === sid || (sid.startsWith("step-") && a.dataset.id === "sec-log");
-      a.classList.toggle("on", on);
-      on && a.dataset.id === sid ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
-    });
-  }), { rootMargin: "-30% 0px -60% 0px" });
-  $$(".block, .steps > li").forEach(s => io.observe(s));
   addEventListener("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey || typing_(e)) return;
     if (e.key === "Escape") location.href = list;
