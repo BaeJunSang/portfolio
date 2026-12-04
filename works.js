@@ -51,20 +51,21 @@ const WORKS = [
     tools: ["Unreal Engine", "Blender", "Tripo", "Meshy"],
     numbers: [["3종", "플레이 가능한 맵"], ["18폼", "캐릭터 6명 × 세 세계"]], // 측정 필요: 전시 플레이 인원
     logo: "assets/honjae/logo.webp", // 큰 이름 자리에 로고를 쓴다
-    hero: "assets/honjae/final.webp", // 넥서스 맵
-    video: "assets/honjae/loop.mp4",
+    hero: "assets/honjae/map-nexus.webp", // 넥서스 맵
+    video: "assets/honjae/nexus-loop.mp4",
     log: [
       ["세계관", "아이디어 워크숍, RMIT 학생들과의 글로벌 워크숍, 두 번의 발표 피드백을 거치며 '마키나' 전쟁 뒤 한 사람 안에 세 세계의 자아가 겹쳐 깨어난다는 세계관을 다듬었습니다."],
       ["동선 도면", "넥서스 맵의 중앙 거점과 양쪽 진입로를 먼저 배치했습니다.", "assets/honjae/sketch.webp"],
       ["블록아웃", "구역 사이의 높이와 거리를 확인했습니다. 이 단계부터 고친 것은 대부분 맵 규모와 캐릭터 스킬 균형이었습니다.", "assets/honjae/blockout.webp"],
-      ["넥서스", "양쪽 계단이 중앙 거점으로 모이고 바깥은 옥상으로 둘러싸인 보랏빛 밤의 도시로 완성했습니다.", "assets/honjae/final.webp"],
-      ["아스트라와 수에르", "같은 과정으로 하늘이 무너지는 한낮의 거리 '아스트라'와 구름 위에 떠 있는 섬 '수에르'를 만들었습니다. 세 세계는 힘이 어디서 나오는지로 나뉘고, 맵마다 그 세계에 맞는 분위기를 입혔습니다.", "assets/honjae/astra.webp"],
+      ["넥서스", "양쪽 계단이 중앙 거점으로 모이고 바깥은 옥상으로 둘러싸인 보랏빛 밤의 도시로 완성했습니다.", "assets/honjae/map-nexus.webp"],
+      ["아스트라와 수에르", "같은 과정으로 하늘이 무너지는 한낮의 거리 '아스트라'와 구름 위에 떠 있는 섬 '수에르'를 만들었습니다. 세 세계는 힘이 어디서 나오는지로 나뉘고, 맵마다 그 세계에 맞는 분위기를 입혔습니다.", "assets/honjae/map-astra.webp"],
       ["캐릭터 18폼", "캐릭터 6명의 세계별 모습 18폼을 원화·포즈 시트, Tripo 모델 생성, Blender 리깅, 언리얼 애니메이션 순서로 옮겼습니다. AI 생성 결과를 그대로 쓰는 안은 얼굴과 비율이 컨셉 아트와 달라 접고, 캐릭터마다 얼굴과 키 비율을 다시 맞췄습니다.", "assets/honjae/characters.webp"],
       ["팀 지원", "팀원이 겪던 Unreal Engine 오류는 해결 방법을 찾아 정리해 주었습니다."],
       ["전시 동선", "전시장은 프롤로그 영상, 굿즈, 10~15분 플레이, 굿즈 이벤트 순으로 동선을 짰습니다. 기다리는 관람객이 앞사람 화면을 보며 게임을 익히도록 시연대를 열린 구조로 두었습니다."],
       ["시연 구성", "PC 6대를 유선 LAN으로 묶어 관람객 6명이 3 대 3으로 붙고, 방장 PC가 옵저버 화면을 TV로 송출하도록 구성했습니다.", "assets/honjae/play-suer.webp"],
     ],
     shots: [
+      ["assets/honjae/map-suer.webp", "구름 위 섬 수에르"],
       ["assets/honjae/play-nexus.webp", "넥서스 플레이 화면"],
     ],
   },
