@@ -128,9 +128,9 @@ function renderHome() {
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
-// 첫 화면: 공중에 누워 구름을 안은 캐릭터가 스크롤을 따라 네 곳(외벽 · 전철 창 · VR · 게임 맵)을 지나간다.
-// 프레임 그림(assets/dream/fNNN.webp)을 캔버스에 그리고, 스크롤 위치가 몇 번째 프레임인지 정한다(스크롤로 프레임 넘김).
-// 순서: 소개 문장 → 네 곳(곳마다 그곳에 놓인 작업 링크) → 지나온 장면 3×3 격자. 동작 줄이기에서는 격자와 네 곳을 멈춘 채로 보여 준다.
+// 첫 화면: 공중에 누워 구름을 안은 캐릭터가 스크롤을 따라 하늘을 떠가며 네 곳(외벽 · 전철 창 · VR · 게임 맵)을 지나간다.
+// 배경(하늘 · 구름 · 곳마다 한 장의 그림)은 index.html의 2D 그림이고, 캐릭터만 배경 없는 3D 프레임(assets/dream/fNNN.webp)을 캔버스에 그린다.
+// 스크롤 위치가 프레임과 지금 곳(.dream의 data-w: i 소개, 0~3 네 곳, e 끝)을 정한다. 동작 줄이기에서는 멈춘 그림과 목록으로 보여 준다.
 const DREAM = { n: 96, per: 24, grid: [6, 18, 30, 42, 54, 66, 78, 86, 94] };
 const dreamSrc = k => `assets/dream/f${String(k).padStart(3, "0")}.webp`;
 function dream() {
@@ -142,7 +142,7 @@ function dream() {
       <ul class="dream-works">${d.ids.map(id => byId[id]).filter(Boolean).map(w => `<li><a href="${workURL(w)}"><b>${esc(w.title)}</b><span>${esc(w.kind)} · ${w.year}</span></a></li>`).join("")}</ul>
     </li>`).join("");
   $(".dream-bar").innerHTML = worlds.map(d => `<li><i></i><span>${esc(d.place)}</span></li>`).join("");
-  $(".dream-grid").innerHTML = DREAM.grid.map(k => `<li><img src="${dreamSrc(k)}" alt="" loading="lazy" decoding="async"></li>`).join("");
+  $(".dream-grid").innerHTML = DREAM.grid.map(k => `<li data-w="${Math.floor((k - 1) / DREAM.per)}"><img src="${dreamSrc(k)}" alt="" loading="lazy" decoding="async"></li>`).join("");
   const chs = $$(".dream-ch > li"), bars = $$(".dream-bar i");
   if (REDUCED) { root.classList.add("still"); return; }
 
@@ -158,21 +158,17 @@ function dream() {
     const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr); draw(true);
   };
-  // 가장 가까운, 이미 받은 프레임을 그린다. 좁은 화면(세로)은 캐릭터가 잘리지 않게 폭을 맞추고, 남는 위아래는 같은 그림을 크게 흐리게 깐다
+  // 가장 가까운, 이미 받은 프레임을 캐릭터 자리에 그린다. 가로 화면은 오른쪽 가운데, 세로 화면은 위쪽 가운데(site.css의 .dream-first와 같은 자리)
   function draw(force) {
     let k = want;
     while (k > 1 && !(imgs[k]?.complete && imgs[k].naturalWidth)) k--;
     const im = imgs[k];
     if (!im?.naturalWidth || (!force && k === shown)) return;
     shown = k;
-    const iw = im.naturalWidth, ih = im.naturalHeight, cover = Math.max(W / iw, H / ih), fit = W / iw;
-    ctx.globalAlpha = 1;
-    ctx.drawImage(im, (W - iw * cover) / 2, (H - ih * cover) / 2, iw * cover, ih * cover);
-    if (W / H < 1.05) {   // 세로 화면
-      ctx.fillStyle = "rgb(0 0 0 / .45)"; ctx.fillRect(0, 0, W, H);
-      const s = Math.max(fit * 1.5, H * .5 / ih), dw = iw * s, dh = ih * s;
-      ctx.drawImage(im, (W - dw) / 2, H * .42 - dh / 2, dw, dh);
-    }
+    const ar = im.naturalWidth / im.naturalHeight, wide = W / H >= 1.05;
+    const dh = wide ? H * .72 : W * 1.35 / ar, dw = dh * ar, cx = wide ? W * .6 : W * .5, cy = wide ? H * .46 : H * .36;
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(im, cx - dw / 2, cy - dh / 2, dw, dh);
   }
   // 스크롤 → 단계. 0~.1 소개, .1~.82 네 곳(곳마다 .18), .86~ 격자
   const A = .1, B = .82;
@@ -181,10 +177,10 @@ function dream() {
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
     const q = Math.min(1, Math.max(0, (p - A) / (B - A)));
     want = Math.max(1, Math.min(DREAM.n, 1 + Math.floor(q * DREAM.n * .999)));
-    const w = p < A ? -1 : Math.min(3, Math.floor(q * 4));
-    root.classList.toggle("intro", p < A * .7);
-    root.classList.toggle("end", p > .86);
-    chs.forEach((li, i) => li.classList.toggle("on", i === w && p <= .86));
+    const w = p < A * .7 ? "i" : p > .86 ? "e" : String(Math.min(3, Math.floor(q * 4)));
+    if (root.dataset.w !== w) root.dataset.w = w;
+    root.style.setProperty("--p", p.toFixed(3));
+    chs.forEach((li, i) => li.classList.toggle("on", String(i) === w));
     bars.forEach((b, i) => b.style.scale = `${Math.min(1, Math.max(0, q * 4 - i))} 1`);
     draw(false);
   }
@@ -194,15 +190,11 @@ function dream() {
   size(); onScroll();
 }
 
-// 캐릭터 제작 과정: 모션 루프 4개(화면에 보일 때만 재생)와 다섯 단계
+// 캐릭터 제작 과정: 배경 없는 모션 루프 4개(움직이는 webp, 동작 줄이기에서는 멈춘 그림)를 하늘색 칸 위에, 그 아래 다섯 단계
 const LOOPS = [["float", "둥실"], ["kick", "동동"], ["snuggle", "부비적"], ["turn", "뒤척"]];
 function maker() {
-  $(".loops").innerHTML = LOOPS.map(([id, t]) => `<li><video src="assets/dream/loop-${id}.mp4" poster="assets/dream/loop-${id}.webp" muted loop playsinline preload="none" aria-label="캐릭터 모션: ${t}"></video><span>${t}</span></li>`).join("");
+  $(".loops").innerHTML = LOOPS.map(([id, t], i) => `<li data-w="${i}"><svg class="cl" aria-hidden="true"><use href="#cloud"/></svg><img src="assets/dream/loop-${id}${REDUCED ? "-still" : ""}.webp" alt="캐릭터 모션: ${t}" loading="lazy" decoding="async"><span>${t}</span></li>`).join("");
   $(".steps").innerHTML = ME.maker.map(([k, v], i) => `<li><span class="no">${pad(i + 1)}</span><h3>${esc(k)}</h3><p>${esc(v)}</p></li>`).join("");
-  const vids = $$(".loops video");
-  if (REDUCED) return;
-  const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? (e.target.preload = "auto", e.target.play().catch(() => {})) : e.target.pause(); }), { threshold: .35 });
-  vids.forEach(v => io.observe(v));
 }
 
 // ---------- 작업 상세 ----------
