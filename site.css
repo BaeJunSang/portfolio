@@ -198,7 +198,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .contact-card { display: grid; justify-items: center; max-width: 40rem; padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 5vw, 3.5rem); border: 1px solid rgb(255 255 255 / .7); border-radius: var(--r); background: rgb(255 255 255 / .84); backdrop-filter: blur(14px); text-align: center; box-shadow: var(--shadow); }
 .contact h2 { margin-bottom: .75rem; font-weight: 700; font-size: .9375rem; letter-spacing: 0; color: var(--mut); }
 .closing { margin-bottom: 1.25rem; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.625rem); color: var(--hi); }
-.mail { display: inline-block; font-weight: 800; font-size: clamp(1.5rem, 4vw, 2.75rem); line-height: 1.2; letter-spacing: -.03em; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
+.mail { display: inline-block; font-weight: 800; font-size: clamp(1.125rem, 5.6vw, 2.75rem); white-space: nowrap; line-height: 1.2; letter-spacing: -.03em; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
 .mail:hover { background-size: 100% 3px; }
 .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
 .foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.75rem 2.25rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--mut); }
@@ -245,8 +245,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec.wide figcaption { min-height: 0; max-width: 52rem; }
 .rec b, .rec-note b { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.0625rem; color: var(--hi); }
 .rec figcaption span:not(.no) { line-height: 1.75; color: var(--fg); }
-.rec-note { max-width: 52rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-left: 3px solid var(--sel); border-radius: 6px var(--r) var(--r) 6px; background: var(--card); }
-.rec-note p { margin-top: .4rem; font-size: 1.0625rem; line-height: 1.85; color: var(--fg); }
+.rec-note { padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-left: 3px solid var(--sel); border-radius: 6px var(--r) var(--r) 6px; background: var(--card); }
+.rec-note p { max-width: 52rem; margin-top: .4rem; font-size: 1.0625rem; line-height: 1.85; color: var(--fg); }
 .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; margin-top: clamp(4rem, 10vh, 7rem); }
 .pager a { position: relative; isolation: isolate; display: grid; align-content: end; gap: .2rem; min-height: 9rem; padding: 1.3rem 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); overflow: hidden; transition: translate .25s var(--out), box-shadow .25s var(--out); }
 .pager a:hover { translate: 0 -2px; box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
