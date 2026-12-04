@@ -63,7 +63,7 @@ const factsHTML = (w, full) => `<div class="op-facts">
 function renderHome() {
   // 소개: 작은 앞 문장 한 줄, 그 아래 직무와 이름을 크게(쉼표에서 줄을 바꾼다)
   $("#intro-h").innerHTML = `<span class="lead">${esc(ME.headline[0])}</span><b>${ME.headline[1].split(", ").map(esc).join(",<br>")}</b>입니다.`;
-  $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
+  $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
 
