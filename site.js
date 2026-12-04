@@ -126,7 +126,7 @@ const prefItems = () => [["효과음", () => setSound(!soundOn), { check: () => 
 
 // ---------- 함께 쓰는 조각 ----------
 // 디테일 칸: 접고 펼 수 있는 묶음과 이름 · 값 줄
-const group = (title, body) => `<details open data-cat="${esc(title)}"><summary>${esc(title)}</summary>${body}</details>`;
+const group = (title, body, closed) => `<details${closed ? "" : " open"} data-cat="${esc(title)}"><summary>${esc(title)}</summary>${body}</details>`;
 const rows = list => `<dl class="rows">${list.filter(Boolean).map(([k, v, c]) => `<div${c ? ` class="${c}"` : ""}><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 const chips = list => `<span class="chips">${list.map(t => `<span>${esc(t)}</span>`).join("")}</span>`;
 // "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다.
@@ -160,6 +160,7 @@ function renderHome() {
   ];
   const byId = id => items.find(x => x.id === id);
   let cur = null, lastWork = 0, tool = "move", realtime = !REDUCED, fpsOn = false;
+  let firstVisit = !store("seen");
   const hidden = new Set(), snap = { move: true, rot: true, scale: true };
 
   // ----- 아웃라이너 -----
@@ -192,7 +193,7 @@ function renderHome() {
   let folder = "all";
   $(".cb-tree").innerHTML = folders.map(([f, name]) => `<li class="${f === "all" ? "f0" : f === "works" ? "f1" : "f2"}"><button type="button" data-f="${esc(f)}"><i></i>${esc(name)}</button></li>`).join("");
   const thumbOf = it => it.w ? `<img src="${it.w.hero}" alt="" loading="lazy" decoding="async">` : `<b class="ph ph-${it.id}">${it.id === "top" ? esc(ME.name[0]) : it.id === "about" ? "문서" : "@"}</b>`;
-  $(".cb-grid").innerHTML = items.map(it => `<li class="${it.w ? (ueOf(it.w) ? "ue" : "etc") : "own"}" data-id="${it.id}"><button type="button" data-id="${it.id}" title="${esc(it.label)}${it.w ? " — 두 번 누르면 열림" : ""}"><span class="thumb">${thumbOf(it)}</span><span class="nm">${esc(it.label)}</span><small>${esc(it.type)}</small></button></li>`).join("");
+  $(".cb-grid").innerHTML = [...items.slice(3), ...items.slice(0, 3)].map(it => `<li class="${it.w ? (ueOf(it.w) ? "ue" : "etc") : "own"}" data-id="${it.id}"><button type="button" data-id="${it.id}" title="${esc(it.label)}${it.w ? " — 두 번 누르면 열림" : ""}"><span class="thumb">${thumbOf(it)}</span><span class="nm">${esc(it.label)}</span><small>${esc(it.type)}</small></button></li>`).join("");
   function showFolder(f) {
     folder = f;
     const q = $(".cb-find").value.trim().toLowerCase();
@@ -258,7 +259,7 @@ function renderHome() {
   function toggleGrid() { view.classList.toggle("no-grid"); }
   function toggleGame() { const on = view.classList.toggle("game"); say(`게임 뷰 ${on ? "켬 · G로 끄기" : "끔"}`); }
   function toggleMax() { const on = app.classList.toggle("max"); $(".v-max", view).setAttribute("aria-pressed", on); }
-  function resetLayout() { app.classList.remove("no-out", "no-det", "no-cb", "no-log", "max"); $(".v-max", view).setAttribute("aria-pressed", false); syncSb(); say("레이아웃을 처음대로 돌렸습니다"); }
+  function resetLayout() { app.classList.remove("no-out", "no-det", "no-cb", "no-log", "max"); app.classList.toggle("no-cb", wide.matches); $(".v-max", view).setAttribute("aria-pressed", false); syncSb(); say("레이아웃을 처음대로 돌렸습니다"); }
   let fpsRaf = 0;
   function toggleFps() {
     fpsOn = !fpsOn; fpsEl.hidden = !fpsOn; cancelAnimationFrame(fpsRaf);
@@ -303,7 +304,8 @@ function renderHome() {
     T[cur.id] = T0(); apply(); log("sys", `${cur.label}: 트랜스폼 되돌림`);
   }
   const xyz = (name, key, ro, step) => `<div class="xyz"><dt>${name}</dt><dd>${["X", "Y", "Z"].map((ax, k) => `<label class="ax ax-${ax.toLowerCase()}"><input type="number" step="${step}" data-k="${key}${k}"${ro[k] ? " readonly" : ""} aria-label="${name} ${ax}"></label>`).join("")}</dd></div>`;
-  const transformGroup = () => group("트랜스폼", `<dl class="rows tf">${xyz("위치", "l", [0, 0, 1], 10)}${xyz("회전", "r", [1, 1, 0], 10)}${xyz("스케일", "s", [0, 0, 1], 0.25)}</dl>`);
+  // 채용 담당자에게는 기본 정보가 먼저다. 트랜스폼은 맨 아래, 접힌 채로
+  const transformGroup = () => group("트랜스폼", `<dl class="rows tf">${xyz("위치", "l", [0, 0, 1], 10)}${xyz("회전", "r", [1, 1, 0], 10)}${xyz("스케일", "s", [0, 0, 1], 0.25)}</dl>`, true);
   props.addEventListener("input", e => {
     const inp = e.target.closest(".tf input"), t = T[cur?.id];
     if (!inp || !t || inp.readOnly || inp.value === "" || isNaN(+inp.value)) return;
@@ -350,6 +352,9 @@ function renderHome() {
   const drop = () => { if (drag) { drag.a.classList.remove("dragging"); drag = null; } };
   view.addEventListener("pointerup", drop); view.addEventListener("pointercancel", drop);
   view.addEventListener("dblclick", e => { if (e.target.closest(".actor.movable")) resetT(); });
+  // 메인의 작업 선반: 누르면 고르고, 두 번 누르면 연다
+  view.addEventListener("click", e => { const b = e.target.closest(".shelf button"); if (b) select(b.dataset.id, "user", true); });
+  view.addEventListener("dblclick", e => { const b = e.target.closest(".shelf button"); if (b) openWork(byId(b.dataset.id).w); });
 
   // ----- 고른 것 보여 주기 -----
   function show(it) {
@@ -363,11 +368,14 @@ function renderHome() {
       bgImg.src = talkLines[Math.max(0, said - 1)]?.[1] || talkLines[0][1];
       stage.innerHTML = `
         <div class="actor movable"><span class="tag">텍스트 렌더 액터</span><h1 class="actor-name">${esc(ME.name)}</h1><p>${esc(ME.role)}</p>${gizmo}</div>
-        <p class="hint">이름을 끌어 보세요 · <kbd>W</kbd>이동 <kbd>E</kbd>회전 <kbd>R</kbd>스케일 · 두 번 누르면 제자리</p>`;
-      props.innerHTML = transformGroup()
-        + group("기본", rows([["이름", esc(ME.name)], ["역할", esc(ME.role)], ["학교", esc(ME.school)]]))
+        <div class="shelf-box"><p class="shelf-cap">작업 ${N}개<span>누르면 크게 보고, 두 번 누르면 엽니다</span></p>
+          <ul class="shelf">${WORKS.map((o, k) => `<li class="${ueOf(o) ? "ue" : "etc"}"><button type="button" data-id="${o.id}"><span class="thumb"><img src="${o.hero}" alt="" decoding="async"></span><span class="nm">${esc(o.title)}</span><small>${pad(k + 1)} · ${esc(o.kind)}</small></button></li>`).join("")}</ul></div>
+        ${firstVisit ? `<p class="hint first">처음이세요? 아래 작업을 눌러 보세요</p>` : `<p class="hint">이름을 끌어 보세요 · <kbd>W</kbd>이동 <kbd>E</kbd>회전 <kbd>R</kbd>스케일</p>`}`;
+      if (firstVisit) { firstVisit = false; store("seen", "1"); setTimeout(() => $(".hint.first", view)?.classList.add("gone"), 6000); }
+      props.innerHTML = group("기본", rows([["이름", esc(ME.name)], ["역할", esc(ME.role)], ["학교", esc(ME.school)]]))
         + group("Unreal Engine", rows([["엔진", "Unreal Engine", "eng"], ["기술", chips(ME.unreal)], ["작업", `${N}개 중 <b class="blue">${ueCount}개</b>`]]))
-        + group("작업", rows([["분야", chips(kinds)], ["연도", `${Math.min(...years)}–${Math.max(...years)}`]]));
+        + group("작업", rows([["분야", chips(kinds)], ["연도", `${Math.min(...years)}–${Math.max(...years)}`]]))
+        + transformGroup();
     } else if (it.id === "about") {
       bgImg.src = "assets/rhythm-game/sketch.webp";
       stage.innerHTML = `
@@ -389,9 +397,9 @@ function renderHome() {
           <p>${esc(ME.role)} · ${esc(ME.school)}</p>
           <div class="acts"><a class="btn primary" href="mailto:${ME.email}">메일 보내기</a><button class="btn copy" type="button">주소 복사</button></div>${gizmo}</div>`;
       $(".copy", stage).addEventListener("click", copyMail);
-      props.innerHTML = transformGroup()
-        + group("연락", rows([["메일", `<a class="link" href="mailto:${ME.email}">${ME.email}</a>`], ["역할", esc(ME.role)], ["학교", esc(ME.school)]]))
-        + group("작업 바로 가기", `<ul class="quick">${WORKS.map((o, i) => `<li><a href="${workURL(o)}"><span>${pad(i + 1)}</span>${esc(o.title)}</a></li>`).join("")}</ul>`);
+      props.innerHTML = group("연락", rows([["메일", `<a class="link" href="mailto:${ME.email}">${ME.email}</a>`], ["역할", esc(ME.role)], ["학교", esc(ME.school)]]))
+        + group("작업 바로 가기", `<ul class="quick">${WORKS.map((o, i) => `<li><a href="${workURL(o)}"><span>${pad(i + 1)}</span>${esc(o.title)}</a></li>`).join("")}</ul>`)
+        + transformGroup();
     } else {
       lastWork = it.i;
       const shots = shotsOf(w), video = w.video && !REDUCED;
@@ -488,6 +496,7 @@ function renderHome() {
   const toggleCb = () => { app.classList.toggle("no-cb"); syncSb(); };
   const toggleLog = () => { app.classList.toggle("no-log"); syncSb(); };
   $(".sb.drawer").addEventListener("click", toggleCb);
+  app.classList.toggle("no-cb", wide.matches); syncSb();
   $(".sb.outlog").addEventListener("click", toggleLog);
 
   // ----- 메뉴바 -----

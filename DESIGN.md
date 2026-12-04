@@ -9,11 +9,11 @@ Still deliberately absent: gradient text, corner brackets, English eyebrow label
 ## Tokens
 
 - UE5 dark theme greys: window and gaps `#151515`/`#0f0f0f`, recessed `#1a1a1a`, panel `#242424`, header and hover `#2f2f2f`/`#383838`, inputs `#0f0f0f`, edges `#3d3d3d`.
-- Text `#c0c0c0`, bright `#fff`, secondary `#808080`.
+- Text `#c0c0c0`, bright `#fff`, secondary `#9a9a9a` (at least 4.5:1 on every panel; placeholders `#8a8a8a`).
 - Blue `#0070e0` (hover `#1a8cff`): primary buttons, pressed tools, focused inputs, menu hover, Unreal Engine marks. Selected list rows `#0a4f9c`.
 - Viewport selection orange `#f7a51f`: the outline around the selected actor, actor tags, history years.
 - Axis colours only for meaning: red `#e5484d`, green `#46c35a`, blue `#3b8cff` (gizmo, axis indicator, transform fields, 문제·결과 markers); green also the play icon and the project dot.
-- Type: Site Sans for everything; editor chrome 13px, viewport and documents larger. Monospace for coordinates, log tags, Cmd and number fields.
+- Type: Site Sans for everything; editor chrome 13px and never below 12px; details rows and the log 14px; viewport and documents larger. Monospace for coordinates, log tags, Cmd and number fields.
 - Icons: one-colour masks drawn from simple SVG paths (`.ic-*`), coloured by `currentColor`.
 
 ## Home (index.html)
@@ -23,12 +23,12 @@ Fixed editor layout on wide screens (no page scroll), UE5 default arrangement:
 - **Document tabs**: 메인 레벨 (a work opens as a second tab on work.html).
 - **Toolbar**: save (copies the current link), 작업 열기 dropdown, play group: 플레이 (opens the selected work), next work, stop (back to the start).
 - **Viewport** (left, large) with its own toolbar: options (실시간, 게임 뷰, 최대화, 레이아웃 초기화), projection 원근 · 상단 · 정면 (perspective floor grid or flat grid), view mode 라이팅포함 · 언릿 · 와이어프레임 (SVG edge filter) · 디테일 라이팅, 표시 (그리드, FPS, 게임 뷰); transform tools Q/W/E/R; snaps 10 · 10° · 0.25; maximize. Axis indicator bottom left, live coordinates bottom right.
-  - 메인: the name as a selected text actor with the gizmo for the current tool; drag to move, rotate or scale; double-click or Ctrl+Z resets. Background is the picture of the current log line.
+  - 메인: the name as a selected text actor with the gizmo for the current tool; drag to move, rotate or scale; double-click or Ctrl+Z resets. Below it the eight works sit in the level as a row of thumbnails (click selects, double-click opens), so the first screen already shows the work. On the first visit a short line says to press a work, then fades; later visits show the drag hint instead. Background is the picture of the current log line.
   - 소개: document sheet over the blurred blueprint. 연락: the email as a transformable actor with 메일 보내기 and 주소 복사.
   - A work: the picture whole over its blurred self, a label bottom left, up to four thumbnails bottom right; video where there is one.
 - **Outliner** (right top): search, column header, world row, actors 배준상 · 소개 · 연락, a collapsible 작업 folder with the eight works (blue = Unreal Engine), eye toggles that hide the item in the viewport, footer count.
-- **Details** (right bottom): name field with type, search that filters rows, category chips (전부 plus each group), collapsible groups. 메인 and 연락 start with 트랜스폼 (위치 · 회전 · 스케일 with red/green/blue fields, editable where meaningful).
-- **Content browser** (bottom left): folder tree 콘텐츠 > 작업 > each field, breadcrumb, search, tiles with a colour strip (blue Unreal Engine, grey other, orange own items). Click selects, double-click or Enter opens.
+- **Details** (right bottom): name field with type, search that filters rows, category chips (전부 plus each group), collapsible groups. 기본 comes first; on 메인 and 연락 the last group, closed, is 트랜스폼 (위치 · 회전 · 스케일 with red/green/blue fields, editable where meaningful).
+- **Content browser** (bottom left, closed by default on wide screens as UE5's content drawer is; the status bar button or Ctrl+Space opens it; the side column is 19rem and the dock with only the log is low, so the viewport takes about 55% of a 1440×900 screen): folder tree 콘텐츠 > 작업 > each field, breadcrumb, search, tiles with a colour strip (blue Unreal Engine, grey other, orange own items), works first. Click selects, double-click or Enter opens.
 - **Output log** (bottom right): system lines, selection lines, Cmd echoes and warnings, and the self-introduction typing itself out (2.2s pause between lines; click or Space jumps ahead).
 - **Status bar**: 콘텐츠 드로어 and 출력 로그 toggles, Cmd field (help, open, play, about, contact, mail, stat fps, show grid, clear; up/down history), status messages.
 - Keys on wide screens: up/down items, 1–8 works, Enter open, Space next log line, Q/W/E/R tools, G game view, backtick Cmd, Ctrl+S link, Ctrl+Z reset, Ctrl+Space drawer, Esc start.
