@@ -127,7 +127,7 @@ function renderHome() {
     <div><h3>이력</h3>${kv(ME.history)}</div>
     <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
   $(".about-side").innerHTML = `
-    <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
+    <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span> <span class="t">${esc(w.title)}</span> <span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
     <div><h3>도구</h3>${kv(ME.tools)}</div>`;
 
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
