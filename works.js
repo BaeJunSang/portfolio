@@ -52,7 +52,7 @@ const WORKS = [
     numbers: [["3종", "플레이 가능한 맵"], ["18폼", "캐릭터 6명 × 세 세계"]], // 측정 필요: 전시 플레이 인원
     logo: "assets/honjae/logo.webp", // 큰 이름 자리에 로고를 쓴다
     hero: "assets/honjae/map-nexus.webp", // 넥서스 맵
-    video: "assets/honjae/nexus-loop.mp4",
+    video: "assets/honjae/suer-loop.mp4", // 수에르 최종 비행 영상 8~18초 (주인이 고름)
     log: [
       ["세계관", "아이디어 워크숍, RMIT 학생들과의 글로벌 워크숍, 두 번의 발표 피드백을 거치며 '마키나' 전쟁 뒤 한 사람 안에 세 세계의 자아가 겹쳐 깨어난다는 세계관을 다듬었습니다."],
       ["동선 도면", "넥서스 맵의 중앙 거점과 양쪽 진입로를 먼저 배치했습니다.", "assets/honjae/sketch.webp"],
