@@ -335,4 +335,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top { position: static; backdrop-filter: none; }
   .skip, .nav, .motion, .vid-toggle, .pager { display: none; }
   .proj, .mini, .flow li, .rec, .contact-card { box-shadow: none; break-inside: avoid; }
+  /* 제목이 쪽 끝에 홀로 남지 않게 */
+  h2, h3, .works-head { break-after: avoid; }
 }
