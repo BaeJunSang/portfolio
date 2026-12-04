@@ -45,6 +45,10 @@ if (require.main === module) {
     console.error(errors.join("\n"));
     process.exit(1);
   }
+  // 검색 엔진용 sitemap.xml: works.js에서 매번 다시 만든다(손으로 고치지 않음)
+  const site = "https://baejunsang.github.io/portfolio/";
+  const urls = ["", ...WORKS.map(w => `work.html?id=${w.id}`)].map(u => `  <url><loc>${site}${u}</loc></url>`);
+  fs.writeFileSync(path.join(__dirname, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
   console.log(`OK: 작품 ${WORKS.length}개`);
 }
 
