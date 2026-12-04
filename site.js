@@ -84,7 +84,7 @@ function renderHome() {
   $(".cats").innerHTML = ME.cats.map((c, k) => {
     const [lead, ...rest] = WORKS.map((w, i) => ({ w, i })).filter(x => x.w.cat === c);
     return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h">
-      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}</span></h3>
+      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}<span class="sr">개</span></span></h3>
       <ol class="projects">${row(lead.w, lead.i)}</ol>
       ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true)).join("")}</ol>` : ""}
     </section>`;
@@ -149,7 +149,7 @@ function hero() {
   $(".places").innerHTML = ME.cats.map((c, k) => {
     const ws = WORKS.filter(w => w.cat === c);
     return `<li>
-      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a><span class="no">${ws.length}</span></p>
+      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a><span class="no">${ws.length}<span class="sr">개</span></span></p>
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`;
   }).join("");
