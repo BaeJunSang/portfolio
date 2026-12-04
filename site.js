@@ -226,6 +226,11 @@ function renderCase() {
       <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
+  // 제작 기록 그림: 읽히기 전에는 16:10 자리를 잡아 두고(높이 0으로 겹치지 않게), 읽히면 제 비율로
+  $$(".rec-img img").forEach(i => {
+    const ok = () => i.classList.add("ok");
+    if (i.complete && i.naturalWidth) ok(); else i.addEventListener("load", ok, { once: true });
+  });
 
   addEventListener("keydown", e => {
     if (e.altKey || e.ctrlKey || e.metaKey || typing_(e)) return;

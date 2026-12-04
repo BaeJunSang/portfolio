@@ -202,6 +202,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mail:hover { background-size: 100% 3px; }
 .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
 .foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.75rem 2.25rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--mut); }
+.foot a { padding-block: .45rem; margin-block: -.45rem; }
 .foot a:hover { color: var(--hi); }
 
 /* ---------- 작업 상세 ---------- */
@@ -210,7 +211,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .opener .op-text { align-self: center; padding-block: 1.5rem 2rem; }
 .case-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: 2.25rem; }
-.back { display: inline-block; font-weight: 700; font-size: .9375rem; color: var(--mut); transition: color .15s; }
+.back { display: inline-block; padding-block: .45rem; font-weight: 700; font-size: .9375rem; color: var(--mut); transition: color .15s; }
 /* 이 작업의 분류: 첫 화면 카드와 같은 색 점, 누르면 홈의 그 분류로 */
 .cat-link { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 700; font-size: .875rem; color: var(--hi); transition: border-color .15s; }
 .cat-link::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
@@ -238,7 +239,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec.wide, .rec-note { grid-column: 1 / -1; }
 .rec-img { display: block; cursor: zoom-in; }
 /* 그림은 제 비율 그대로(정해진 칸에 넣으면 가로로 긴 그림 위아래에 빈 띠가 생긴다) */
-.rec-img img { width: 100%; height: auto; border-radius: var(--r); transition: opacity .2s; }
+.rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); background: var(--card-hi); transition: opacity .2s; }
+.rec-img img.ok { aspect-ratio: auto; background: none; }
 .rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 44rem; border-radius: var(--r); }
 .rec-img:hover img { opacity: .88; }
 .rec figcaption { display: grid; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
