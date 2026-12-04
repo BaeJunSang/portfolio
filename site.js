@@ -1,5 +1,5 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 짧은 소개 · 대표작 셋과 나머지 다섯 · 소개 · 연락. 카드에 마우스를 올리면 영상이 돌거나 제작 기록 그림이 넘어간다.
+// 홈: 작업 영상 쇼릴(이름·소개 포함) · 대표작 셋과 나머지 다섯 · 소개 · 연락. 카드에 마우스를 올리면 영상이 돌거나 제작 기록 그림이 넘어간다.
 // 작업 상세: 제목 · 대표 화면 · 정보 · 개요 · 문제에서 결과까지 · 숫자 · 제작 기록 · 다음 작업. 왼쪽 목차가 읽는 곳을 따라간다.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -65,10 +65,9 @@ function renderHome() {
     </li>`).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
-  // 대표작 가운데 영상이 있는 것은 처음부터 소리 없이 돈다('동작 줄이기'에서는 멈춘 그림)
+  // 처음부터 도는 영상은 위의 쇼릴이 맡으므로 카드는 마우스를 올렸을 때만 움직인다
   $$(".card").forEach((li, i) => {
     const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
-    const always = i < FEATURED && w.video && !REDUCED;
     let t = 0, k = 0, video = null;
     const start = () => {
       if (w.video) {
@@ -83,16 +82,16 @@ function renderHome() {
       }
     };
     const stop = () => {
-      if (always) return;
       clearInterval(t); k = 0; img.src = w.hero; li.classList.remove("playing");
       if (video) { video.pause(); video.remove(); }
     };
-    if (always) start();
     li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
     li.addEventListener("pointerleave", stop);
     li.addEventListener("focusin", () => { if (hover.matches) start(); });
     li.addEventListener("focusout", stop);
   });
+
+  reel();
 
   // 소개
   // 왼쪽: 소개 글 · 학교 · 이력, 오른쪽: Unreal · 도구 (두 칸 길이를 비슷하게)
@@ -113,6 +112,51 @@ function renderHome() {
   // 작업 상세에서 돌아오면(#작업id) 그 카드로
   const back = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (back?.classList.contains("card")) { back.scrollIntoView({ block: "center" }); $("a", back).focus({ preventScroll: true }); }
+}
+
+// 첫 화면 쇼릴: 작업 영상이 차례로 돈다(영상이 없는 작업은 대표 그림을 천천히 당긴다). 한 작업에 6초(site.css --dur).
+// 아래 이름에 마우스를 올리면 그 작업으로 바뀌고 머무는 동안 넘어가지 않는다. 누르면 작업 페이지로 간다.
+// 주인의 결정으로 '동작 줄이기'에서도 소리 없이 돈다. 오른쪽 위 단추로 멈추고, 화면 밖으로 나가면 쉰다.
+function reel() {
+  const root = $(".reel"), stage = $(".reel-stage"), list = $(".reel-list"), now = $(".reel-now"), btn = $(".reel-pause");
+  stage.innerHTML = WORKS.map((w, i) => w.video
+    ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline preload="${i ? "none" : "auto"}"></video>`
+    : `<img src="${w.hero}" alt="" decoding="async">`).join("");
+  list.innerHTML = WORKS.map((w, i) => `<li><a href="${workURL(w)}"><i></i><span class="no">${pad(i + 1)}</span><span class="t">${esc(w.big)}</span></a></li>`).join("");
+  const layers = [...stage.children], items = $$("li", list);
+  let cur = -1, paused = false, away = false;
+  const isVideo = el => el.tagName === "VIDEO";
+  const play = () => { const v = layers[cur]; if (isVideo(v)) paused || away ? v.pause() : v.play().catch(() => {}); };
+  const go = i => {
+    if (i === cur || i < 0) return;
+    const old = layers[cur];
+    if (old) {
+      old.classList.replace("on", "prev");
+      setTimeout(() => { old.classList.remove("prev"); if (isVideo(old) && old !== layers[cur]) old.pause(); }, 900);
+      items[cur].classList.remove("on");
+    }
+    cur = i;
+    const l = layers[i], w = WORKS[i], next = layers[(i + 1) % N];
+    l.classList.remove("prev"); l.classList.add("on");
+    if (isVideo(l)) l.currentTime = 0;
+    if (isVideo(next)) next.preload = "auto";
+    play();
+    items[i].classList.add("on");
+    now.href = workURL(w);
+    now.innerHTML = `<span class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</span>
+      <b>${esc(w.title)}</b><span class="card-line">${esc(w.tagline)}</span><span class="reel-go">작업 보기</span>`;
+    $(".reel-count").innerHTML = `<b>${pad(i + 1)}</b> / ${pad(N)}`;
+  };
+  list.addEventListener("animationend", e => { if (e.animationName === "reel-fill") go((cur + 1) % N); });
+  list.addEventListener("pointerover", e => { const li = e.target.closest("li"); if (li && e.pointerType === "mouse") { root.classList.add("hold"); go(items.indexOf(li)); } });
+  list.addEventListener("pointerleave", () => root.classList.remove("hold"));
+  list.addEventListener("focusin", e => { root.classList.add("hold"); go(items.indexOf(e.target.closest("li"))); });
+  list.addEventListener("focusout", () => root.classList.remove("hold"));
+  btn.addEventListener("click", () => {
+    paused = !paused; root.classList.toggle("paused", paused); btn.textContent = paused ? "재생" : "멈춤"; play();
+  });
+  new IntersectionObserver(([e]) => { away = !e.isIntersecting; root.classList.toggle("away", away); play(); }).observe(root);
+  go(0);
 }
 
 // ---------- 작업 상세 ----------

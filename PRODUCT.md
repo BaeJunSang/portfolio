@@ -20,7 +20,7 @@ The owner asked for the site to read strongly as game and interactive content de
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Card media plays only while the pointer is on a card; under `prefers-reduced-motion: reduce` only the case page's hero video autoplay is off (the owner's own PC has that setting on and read a fully-off version as having no interaction), and a button turns it on.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. The home page opens with a full-screen showreel of the works (owner asked for a video-style first screen instead of cards right away); it autoplays muted even under reduced motion (owner's choice) with a pause button. Card media plays only while the pointer is on a card; under `prefers-reduced-motion: reduce` only the case page's hero video autoplay is off (the owner's own PC has that setting on and read a fully-off version as having no interaction), and a button turns it on.
 
 ## Capabilities and Constraints
 

@@ -62,9 +62,39 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .motion:hover { color: var(--hi); border-color: #555; }
 
 /* ---------- 홈 ---------- */
-/* 짧은 소개: 첫 화면의 대부분은 작업 카드에 남긴다 */
-.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: end; padding-top: clamp(1.25rem, 3vh, 2.25rem); padding-bottom: clamp(1.25rem, 2.5vh, 1.75rem); }
-.intro h1 { font-weight: 900; font-size: clamp(2.75rem, 5.2vw, 4.5rem); line-height: 1; letter-spacing: -.045em; color: var(--hi); }
+/* 첫 화면: 작업 영상이 화면 가득 차례로 도는 쇼릴. 영상이 없는 작업은 대표 그림을 천천히 당긴다.
+   이름·소개는 왼쪽 아래, 지금 도는 작업은 오른쪽 아래, 맨 아래 작업 이름 줄의 주황 막대가 6초씩 찬다 */
+.reel { --dur: 6s; position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; height: calc(100svh - 3.5rem); min-height: 34rem; max-height: 68rem; overflow: hidden; background: #000; }
+.reel-stage { position: absolute; inset: 0; z-index: -2; }
+.reel-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .9s var(--out); }
+.reel-stage > .on { opacity: 1; }
+.reel-stage > img:is(.on, .prev) { animation: reel-zoom calc(var(--dur) + 1s) linear forwards; }
+.reel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / .9), rgb(0 0 0 / .55) 35%, rgb(0 0 0 / 0) 65%), linear-gradient(rgb(0 0 0 / .45), rgb(0 0 0 / 0) 6rem); }
+.reel-top { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; padding-top: 1rem; }
+.reel-count { font: 600 .875rem/1 var(--mono); color: #c4c4c4; font-variant-numeric: tabular-nums; }
+.reel-count b { color: var(--hi); }
+.reel-pause { min-height: 2.25rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / .35); border-radius: 6px; background: rgb(0 0 0 / .4); font-size: .875rem; font-weight: 700; color: var(--hi); transition: border-color .15s, translate .1s; }
+.reel-pause:hover { border-color: var(--sel); }
+.reel-pause:active { translate: 0 1px; }
+.reel-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); align-items: end; gap: 2rem 3rem; padding-bottom: clamp(1.25rem, 3vh, 2rem); }
+.reel h1 { font-weight: 900; font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1; letter-spacing: -.045em; color: var(--hi); }
+.reel .role { color: var(--hi); }
+.reel .lead { margin-top: 1rem; font-size: 1.125rem; }
+.reel-now { display: grid; gap: .3rem; justify-items: start; }
+.reel-now .card-meta { color: #c4c4c4; }
+.reel-now b { font-weight: 800; font-size: 1.5rem; line-height: 1.3; letter-spacing: -.015em; color: var(--hi); }
+.reel-go { margin-top: .35rem; font-weight: 700; font-size: .9375rem; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--out); }
+.reel-now:hover .reel-go, .reel-now:focus-visible .reel-go { background-size: 100% 2px; }
+.reel-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .75rem; }
+.reel-list a { position: relative; display: flex; align-items: baseline; gap: .45rem; padding-top: .8rem; font-weight: 700; font-size: .875rem; line-height: 1.4; color: #a8a8a8; transition: color .2s; }
+.reel-list a::before, .reel-list i { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: rgb(255 255 255 / .25); }
+.reel-list i { background: var(--sel); scale: 0 1; transform-origin: left; }
+.reel-list .on i { animation: reel-fill var(--dur) linear forwards; }
+.reel-list .on a, .reel-list a:hover { color: var(--hi); }
+.reel-list .no { font-size: .75rem; }
+.reel:is(.paused, .hold, .away) .reel-list i, .reel:is(.paused, .away) .reel-stage > img { animation-play-state: paused; }
+@keyframes reel-fill { to { scale: 1 1; } }
+@keyframes reel-zoom { from { scale: 1.01; } to { scale: 1.09; } }
 .role { margin-top: .7rem; font-weight: 700; font-size: 1.0625rem; color: var(--fg); }
 .lead { max-width: 34em; font-weight: 600; font-size: 1.1875rem; line-height: 1.6; color: var(--hi); }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1rem; }
@@ -73,7 +103,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .facts li:nth-child(2) b { color: var(--ue); }
 .facts span { font-size: .875rem; color: var(--mut); }
 
-.works { padding-bottom: 2rem; }
+.works { padding-top: clamp(1.5rem, 4vh, 3rem); padding-bottom: 2rem; }
 .works-head { display: flex; align-items: baseline; gap: .9rem 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); margin-bottom: 1rem; }
 .works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em; color: var(--hi); }
 .count { margin-left: .3rem; font-weight: 600; font-size: 1rem; color: var(--mut); letter-spacing: 0; }
@@ -210,17 +240,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .c-side .media { aspect-ratio: 16 / 10; }
   .case-body { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
+  .reel-in { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .reel-list .t { display: none; } /* 좁으면 번호만, 이름은 위의 지금 도는 작업에서 */
 }
 @media (max-width: 44rem) {
-  .intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .lead { font-size: 1.0625rem; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .c-lead, .c-side, .c-rest, .card:last-child:nth-child(even) { grid-column: auto; }
   .card:last-child:nth-child(even) .media { aspect-ratio: 16 / 10; }
   .c-lead .media { aspect-ratio: 16 / 9; }
   .c-lead .card-title, .c-side .card-title { font-size: 1.375rem; }
-  .intro { padding-top: 1.25rem; padding-bottom: 1.25rem; }
-  .intro h1 { font-size: 2.5rem; }
+  .reel h1 { font-size: 2.5rem; }
+  .reel .lead { margin-top: .6rem; font-size: 1rem; }
+  .reel-now b { font-size: 1.25rem; }
+  .reel-list { gap: .4rem; }
   .role { margin-top: .4rem; font-size: 1rem; }
   .facts { flex-wrap: nowrap; gap: 1.1rem; margin-top: .6rem; }
   .facts b { font-size: 1.125rem; }
