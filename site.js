@@ -182,7 +182,8 @@ function renderCase() {
   const w = WORKS[i], nx = WORKS[(i + 1) % N], pv = WORKS[(i - 1 + N) % N];
   document.title = `${w.title} — ${ME.name}`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
-  const media = w.video && !REDUCED
+  // 데이터 절약 모드에서는 큰 영상 대신 그림
+  const media = w.video && !REDUCED && !navigator.connection?.saveData
     ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
     : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
