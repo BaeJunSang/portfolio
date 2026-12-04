@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ue-text { color: var(--ue); font-weight: 700; }
 .tag { display: flex; align-items: baseline; gap: .7rem; font-weight: 600; font-size: 1rem; color: var(--mut); }
 .op-title { margin-top: .5rem; font-weight: 800; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.1; letter-spacing: -.04em; color: var(--hi); }
-.op-title small { font-weight: 600; font-size: .45em; letter-spacing: -.01em; color: var(--mut); white-space: nowrap; }
+.op-title small { font-weight: 600; font-size: max(.45em, .8125rem); letter-spacing: -.01em; color: var(--mut); white-space: nowrap; }
 .op-title a { background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
 .op-title .logo { width: auto; max-width: 100%; height: clamp(4.5rem, 8vw, 7.5rem); }
 .op-kind { margin-top: 1rem; font-size: 1.0625rem; color: var(--mut); }
@@ -298,6 +298,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
   .rec figcaption { min-height: 0; }
+  /* 한 줄에 그림 하나: 칸 높이를 맞출 필요가 없으니 그림 제 비율로(빈 띠 없이) */
+  .rec-img img { aspect-ratio: auto; }
+  .recs { row-gap: 2.25rem; }
   .nav { gap: .9rem; }
   .contact-in { min-height: 30rem; }
 }
