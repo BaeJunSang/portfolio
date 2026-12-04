@@ -40,6 +40,8 @@ function scoreHTML([v, l]) {
   return `<li><b${m ? "" : ' class="long"'}>${m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : esc(v)}</b> <span>${esc(l)}</span></li>`;
 }
 // 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
+// 대표 그림이 좁은 틀에 들어갈 때 남길 쪽(works.js의 focus, 없으면 가운데)
+const focus = w => w.focus ? ` style="object-position: ${w.focus}"` : "";
 const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.map(s => s[0])].filter(Boolean))];
 // 역할을 줄로 나눈다. 괄호 안의 쉼표에서는 나누지 않는다
 const rolesOf = w => w.role.split(/,\s*(?![^()]*\))/);
@@ -74,7 +76,7 @@ function renderHome() {
   // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다
   const row = (w, i, mini) => `
     <li class="proj${mini ? " mini" : ""}" id="${w.id}">
-      <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}" alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
+      <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}"${focus(w)} alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h4").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h4>", "</a></h4>")}
         ${mini ? `${dots(rolesOf(w).map(esc), "op-roles")}` : factsHTML(w, false, "h5")}
@@ -189,7 +191,7 @@ function renderCase() {
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !REDUCED && !navigator.connection?.saveData
     ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
-    : `<img src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
+    : `<img src="${w.hero}"${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
   const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
