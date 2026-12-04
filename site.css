@@ -62,112 +62,33 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .motion:hover { color: var(--hi); border-color: #555; }
 
 /* ---------- 홈 ---------- */
-/* 첫 화면: 하늘을 떠가는 캐릭터. 배경은 2D(하늘색 그러데이션 · 구름 · 곳마다 한 장의 납작한 그림), 캐릭터만 3D 프레임(배경 없는 그림)을 캔버스에 그린다.
-   구역은 화면 다섯 장 높이이고 그림 판은 머리줄 아래에 붙어 있다. 스크롤 위치가 프레임과 곳(data-w: i 소개, 0~3 네 곳, e 끝)을 정한다.
-   소개 문장(왼쪽 아래) → 네 곳(곳마다 한 줄과 그곳의 작업, 아래 막대 넷이 찬다) → 지나온 장면 3×3 격자와 다음 행동 */
-@property --s1 { syntax: "<color>"; inherits: true; initial-value: #a9d4ff; }
-@property --s2 { syntax: "<color>"; inherits: true; initial-value: #ffe1ee; }
-.dream { --ink: #1c2341; --ink2: #4a5274; --s1: #a9d4ff; --s2: #ffe1ee; --p: 0; position: relative; height: 520svh; background: var(--s2); color: var(--ink2); transition: --s1 .9s var(--out), --s2 .9s var(--out); }
-.dream[data-w="0"] { --s1: #c4b6ff; --s2: #ffd5e8; }
-.dream[data-w="1"] { --s1: #ffc4ad; --s2: #fff0d0; }
-.dream[data-w="2"] { --s1: #a9ddff; --s2: #dcd4ff; }
-.dream[data-w="3"] { --s1: #93d6ff; --s2: #dcf7e4; }
-.dream[data-w="e"] { --s1: #e7efff; --s2: #fbeef8; }
-.defs { position: absolute; }
-.dream-pin { position: sticky; top: 3.5rem; height: calc(100svh - 3.5rem); min-height: 30rem; overflow: hidden; isolation: isolate; }
-.dream-stage { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.sky { position: absolute; inset: 0; background: radial-gradient(60% 50% at 70% 35%, rgb(255 255 255 / .55), transparent 70%), linear-gradient(var(--s1), var(--s2)); }
-/* 구름: 멀리 · 가까이 두 겹이 스크롤에 다르게 움직이고(--p), 제자리에서도 천천히 좌우로 흐른다 */
-.clouds { position: absolute; inset: 0; pointer-events: none; }
-.clouds.far { translate: 0 calc(var(--p) * -8vh); opacity: .9; }
-.clouds.near { translate: 0 calc(var(--p) * -30vh); }
-.cl { position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 2 / 1; height: auto; overflow: visible; animation: drift var(--d) ease-in-out infinite alternate; }
-@keyframes drift { to { translate: 7vw 0; } }
-.sparks svg { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); color: #fff; animation: twinkle 2.4s var(--t, 0s) ease-in-out infinite; }
-@keyframes twinkle { 50% { opacity: .2; scale: .6; } }
-/* 곳마다 한 장: 지금 곳만 떠오르고 나머지는 아래로 가라앉아 사라진다 */
-.scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; translate: 0 6vh; transition: opacity .7s var(--out), translate .9s var(--out); }
-.dream[data-w="0"] .s0, .dream[data-w="1"] .s1, .dream[data-w="2"] .s2, .dream[data-w="3"] .s3 { opacity: 1; translate: 0 0; }
-.scene .bob { animation: bob 5s ease-in-out infinite; }
-.scene .late { animation-delay: -2.5s; }
-@keyframes bob { 50% { translate: 0 -14px; } }
-.led rect { fill: #ffc6de; animation: led 3.2s ease-in-out infinite; }
-.led rect:nth-child(3n+1) { animation-delay: -.8s; } .led rect:nth-child(4n+2) { animation-delay: -1.6s; } .led rect:nth-child(5n+3) { animation-delay: -2.4s; }
-@keyframes led { 33% { fill: #b9d7ff; } 66% { fill: #fff0a8; } }
-.town { animation: town 9s linear infinite; }
-@keyframes town { to { translate: -400px 0; } }
-.strap { transform-box: fill-box; transform-origin: 50% 0; animation: sway 3s ease-in-out infinite alternate; }
-@keyframes sway { from { rotate: -4deg; } to { rotate: 4deg; } }
-.coin { transform-box: fill-box; transform-origin: center; animation: coin 1.6s ease-in-out infinite; }
-@keyframes coin { 50% { scale: .3 1; } }
-/* 캐릭터: 캔버스 위 그림 자리(JS의 box와 같은 비율) */
-.dream-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
-.dream-first { position: absolute; left: 60%; top: 46%; height: 72%; width: auto; max-width: none; aspect-ratio: 4 / 3; translate: -50% -50%; transition: opacity .4s; }
-.dream.ready .dream-first { opacity: 0; }
-.dream-pin::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(255 255 255 / .7), rgb(255 255 255 / 0) 42%); }
-.dream-ui { position: absolute; inset: auto 0 0; display: grid; gap: 1.5rem; padding-bottom: clamp(1.25rem, 3.5vh, 2.25rem); }
-.dream-ui > * { grid-area: 1 / 1; }
-.dream-ui > .dream-bar { grid-area: 2 / 1; }
+/* 첫 화면 한 장: 그림 배경(가운데 아래쪽, 구름 끝과 연잎이 보이는 높이) 위 오른쪽에 떠 있는 캐릭터, 왼쪽 소개 문장, 아래 네 곳.
+   글자는 흰 글씨. 아래쪽만 어둡게 눌러 글자가 읽히게 한다 */
+.hero { --sky: #0b5fb8; position: relative; display: grid; min-height: calc(100svh - 3.5rem); overflow: hidden; isolation: isolate; background: var(--sky); color: #eaf4ff; }
+.hero .paint { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 58%; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(4 34 64 / .72), rgb(4 34 64 / .2) 42%, rgb(4 34 64 / 0) 60%), linear-gradient(to right, rgb(4 34 64 / .5), rgb(4 34 64 / .18) 35%, rgb(4 34 64 / 0) 55%); }
+.fall { position: absolute; z-index: 0; right: max(2%, calc(50% - 44rem)); top: 4%; height: 74%; width: auto; aspect-ratio: 1; animation: drift 7s ease-in-out infinite; }
+@keyframes drift { 50% { translate: 0 -1.2%; rotate: -2deg; } }
+.hero-ui { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr auto; gap: 2rem; padding-block: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 3.5vh, 2.25rem); text-shadow: 0 1px 14px rgb(0 30 70 / .4); }
+.intro { align-self: center; }
 /* 한 문장 소개: 왼쪽 가는 세로줄, 이름과 직무만 굵게 */
-.dream h1 { max-width: 30em; padding-left: 1.25rem; border-left: 2px solid rgb(28 35 65 / .35); font-weight: 400; font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.5; letter-spacing: -.02em; color: var(--ink2); text-wrap: balance; }
-.dream h1 b { font-weight: 800; color: var(--ink); }
-.dream .facts b { color: var(--ink); }
-.dream .facts li:nth-child(2) b { color: #2f6fe0; }
-.dream .facts span { color: var(--ink2); }
-.dream-intro, .dream-ch > li { transition: opacity .45s var(--out), translate .6s var(--out); }
-.dream:not([data-w="i"]) .dream-intro { opacity: 0; translate: 0 -1rem; pointer-events: none; }
-.dream-hint { display: flex; align-items: center; gap: .6rem; margin-top: 1.5rem; padding-left: 1.25rem; font-size: .875rem; font-weight: 700; color: var(--ink2); }
-.dream-hint::before { content: ""; width: 2px; height: 1.6rem; border-radius: 2px; background: linear-gradient(#ff7fb5, transparent); animation: hint 1.8s var(--out) infinite; transform-origin: top; }
-@keyframes hint { from { scale: 1 0; } 60% { scale: 1 1; opacity: 1; } to { scale: 1 1; opacity: 0; } }
-.dream-ch { display: grid; }
-.dream-ch > li { grid-area: 1 / 1; align-self: end; max-width: 46rem; opacity: 0; translate: 0 1rem; pointer-events: none; }
-.dream-ch > li.on { opacity: 1; translate: 0 0; pointer-events: auto; }
-.dream-no { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: .9375rem; color: var(--ink); }
-.dream .no { color: #e2558f; }
-.dream-ch h2 { margin-top: .5rem; font-weight: 800; font-size: clamp(1.75rem, 3.4vw, 3rem); line-height: 1.25; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
-.dream-works { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.1rem; }
-.dream-works a { display: grid; gap: .1rem; min-width: 11rem; padding: .7rem 1rem; border: 1px solid rgb(255 255 255 / .9); border-radius: 14px; background: rgb(255 255 255 / .62); backdrop-filter: blur(8px); box-shadow: 0 6px 18px rgb(80 90 160 / .12); transition: border-color .15s, translate .2s var(--out), box-shadow .2s; }
-.dream-works a:hover { border-color: #ff9ec8; translate: 0 -2px; box-shadow: 0 10px 24px rgb(80 90 160 / .18); }
-.dream-works b { font-weight: 800; font-size: .9375rem; color: var(--ink); }
-.dream-works span { font-size: .8125rem; color: var(--ink2); }
-.dream-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; transition: opacity .3s; }
-.dream-bar li { position: relative; padding-top: .7rem; font-size: .8125rem; font-weight: 700; color: var(--ink2); }
-.dream-bar li::before, .dream-bar i { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: rgb(28 35 65 / .14); }
-.dream-bar i { background: #ff86b9; scale: 0 1; transform-origin: left; }
-.dream:is([data-w="i"], [data-w="e"]) .dream-bar { opacity: 0; }
-/* 끝: 지나온 장면 아홉 칸, 칸마다 그곳의 하늘색 */
-.dream-end { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-top: 10px; background: linear-gradient(var(--s1), var(--s2)); opacity: 0; visibility: hidden; transition: opacity .5s var(--out), visibility 0s .5s; }
-.dream[data-w="e"] .dream-end { opacity: 1; visibility: visible; transition: opacity .5s var(--out); }
-.dream-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; padding-inline: 10px; }
-.dream-grid li { min-height: 0; overflow: hidden; border-radius: 16px; }
-.dream-grid li[data-w="0"] { background: linear-gradient(#c4b6ff, #ffd5e8); }
-.dream-grid li[data-w="1"] { background: linear-gradient(#ffc4ad, #fff0d0); }
-.dream-grid li[data-w="2"] { background: linear-gradient(#a9ddff, #dcd4ff); }
-.dream-grid li[data-w="3"] { background: linear-gradient(#93d6ff, #dcf7e4); }
-.dream-grid img { width: 100%; height: 100%; object-fit: contain; scale: .8; opacity: 0; transition: scale .9s var(--out), opacity .6s var(--out); }
-.dream[data-w="e"] .dream-grid img { scale: 1.3; opacity: 1; }
-.dream[data-w="e"] .dream-grid li:nth-child(3n+2) img { transition-delay: .06s; }
-.dream[data-w="e"] .dream-grid li:nth-child(3n) img { transition-delay: .12s; }
-.dream-end-in { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; padding-block: clamp(1.1rem, 3vh, 1.75rem); }
-.dream-end-line { font-size: clamp(1.125rem, 1.7vw, 1.5rem); line-height: 1.45; letter-spacing: -.02em; color: var(--ink2); }
-.dream-end-line b { font-weight: 800; color: var(--ink); }
-.dream-end .acts { margin: 0; }
-.dream-end .btn:not(.primary) { border-color: #fff; background: rgb(255 255 255 / .7); color: var(--ink); }
-.dream-end .btn:not(.primary):hover { border-color: #ff9ec8; }
-/* 동작 줄이기: 스크롤 장면 없이 첫 프레임 위 소개, 그 아래 네 곳과 격자를 멈춘 채로 */
-.dream.still { height: auto; }
-.dream.still .dream-pin { position: relative; top: 0; height: auto; min-height: 0; overflow: visible; }
-.dream.still .dream-stage { position: relative; height: calc(100svh - 3.5rem); min-height: 30rem; }
-.dream.still .dream-cv, .dream.still .dream-bar, .dream.still .dream-hint, .dream.still .scene { display: none; }
-.dream.still .dream-pin::after { display: none; }
-.dream.still .dream-ui { position: relative; inset: auto; padding-top: 2rem; }
-.dream.still .dream-intro { position: absolute; bottom: calc(100% + 2rem); opacity: 1; translate: none; pointer-events: auto; }
-.dream.still .dream-ch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2rem; }
-.dream.still .dream-ch > li { grid-area: auto; opacity: 1; translate: none; pointer-events: auto; }
-.dream.still .dream-end { position: relative; opacity: 1; visibility: visible; margin-top: 2rem; }
-.dream.still .dream-grid { aspect-ratio: 16 / 10; }
-.dream.still .dream-grid img { opacity: 1; scale: 1.3; }
-@media (prefers-reduced-motion: reduce) { .dream.still * { animation: none !important; } }
+.hero h1 { max-width: 22em; padding-left: 1.25rem; border-left: 2px solid rgb(255 255 255 / .7); font-weight: 400; font-size: clamp(1.375rem, 2.2vw, 2.125rem); line-height: 1.5; letter-spacing: -.02em; color: #eaf4ff; text-wrap: balance; }
+.hero h1 b { font-weight: 800; color: #fff; }
+.hero .facts b { color: #fff; }
+.hero .facts li:nth-child(2) b { color: #bfe6ff; }
+.hero .facts span { color: #d6e8f7; }
+/* 네 곳: 곳 이름 · 한 줄 · 그곳의 작업 링크 */
+.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.places > li { display: grid; grid-template-rows: auto 1fr auto; gap: .35rem; padding: 1rem 1.1rem 1.1rem; border: 1px solid rgb(255 255 255 / .32); border-radius: 14px; background: rgb(8 40 80 / .28); backdrop-filter: blur(12px); }
+.place-no { display: flex; align-items: baseline; gap: .55rem; font-weight: 800; font-size: .9375rem; color: #fff; }
+.hero .no { color: #ffe3a3; }
+.places h2 { font-weight: 600; font-size: .9375rem; line-height: 1.5; color: #dbeaf7; text-wrap: pretty; }
+.place-works { display: grid; gap: .3rem; margin-top: .4rem; text-shadow: none; }
+.place-works a { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .5rem .7rem; border-radius: 9px; background: rgb(255 255 255 / .14); transition: background-color .15s, translate .2s var(--out); }
+.place-works a::after { content: "→"; color: #dbeaf7; transition: translate .2s var(--out); }
+.place-works a:hover { background: rgb(255 255 255 / .26); }
+.place-works a:hover::after { translate: 3px 0; }
+.place-works b { font-weight: 800; font-size: .9375rem; color: #fff; }
 .facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.25rem; padding-left: 1.25rem; }
 .facts li { display: flex; align-items: baseline; gap: .45rem; }
 .facts b { font-weight: 800; font-size: 1.375rem; color: var(--hi); font-variant-numeric: tabular-nums; }
@@ -178,25 +99,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .works-head { display: flex; align-items: baseline; gap: .9rem 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 .works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em; color: var(--hi); }
 .count { margin-left: .3rem; font-weight: 600; font-size: 1rem; color: var(--mut); letter-spacing: 0; }
-
-/* 첫 화면 캐릭터: 모션 루프 넷(화면에 보일 때만 돈다)과 만든 다섯 단계 */
-.maker { padding-block: clamp(3rem, 8vh, 5rem) 1rem; }
-.maker-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.maker h2 { font-weight: 900; font-size: 1.5rem; letter-spacing: -.02em; color: var(--hi); }
-.maker-lead { color: var(--mut); }
-.loops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.loops li { position: relative; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: linear-gradient(#a9d4ff, #ffe1ee); }
-.loops li[data-w="0"] { background: linear-gradient(#c4b6ff, #ffd5e8); }
-.loops li[data-w="1"] { background: linear-gradient(#ffc4ad, #fff0d0); }
-.loops li[data-w="2"] { background: linear-gradient(#a9ddff, #dcd4ff); }
-.loops li[data-w="3"] { background: linear-gradient(#93d6ff, #dcf7e4); }
-.loops .cl { --x: -8%; --y: 70%; --w: 70%; --d: 18s; opacity: .95; }
-.loops img { position: relative; width: 100%; height: 100%; object-fit: contain; scale: 1.35; translate: 4% -2%; }
-.loops span { position: absolute; left: .8rem; bottom: .7rem; padding: .25rem .7rem; border-radius: 999px; background: rgb(255 255 255 / .8); font-weight: 800; font-size: .875rem; color: #1c2341; }
-.steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; counter-reset: s; }
-.steps li { display: grid; align-content: start; gap: .35rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-.steps h3 { font-weight: 800; font-size: 1.0625rem; color: var(--hi); }
-.steps p { font-size: .9375rem; line-height: 1.6; }
 
 /* 여는 장: 홈 작업 목록과 작업 상세 첫 화면이 같이 쓴다.
    왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · (상세는 개요) · 역할 · 사용 툴 · 제작 기간 */
@@ -313,25 +215,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-media { min-height: 0; aspect-ratio: 16 / 10; }
   .opener .op-text { padding-top: 1.75rem; }
   .back { margin-bottom: 1.5rem; }
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fall { opacity: .9; }
 }
 @media (max-width: 44rem) {
-  .dream h1 { padding-left: 1rem; font-size: 1.25rem; }
-  .facts, .dream-hint { padding-left: 1rem; }
-  .dream-bar span { display: none; }
-  .dream-first { left: 50%; top: 36%; width: 135%; height: auto; }
-  .dream-works a { min-width: 0; flex: 1 1 9rem; }
-  .dream.still .dream-ch { grid-template-columns: minmax(0, 1fr); }
+  .hero .paint { object-position: 50% 52%; }
+  .hero::after { background: linear-gradient(to bottom, rgb(4 34 64 / 0) 26%, rgb(4 34 64 / .66) 40%, rgb(4 34 64 / .5) 70%, rgb(4 34 64 / .7)); }
+  .hero-ui { grid-template-rows: auto auto; padding-top: calc(78vw + 1rem); }
+  .fall { right: auto; left: 7vw; top: 0; height: auto; width: 86vw; opacity: 1; }
+  .hero h1 { padding-left: 1rem; font-size: 1.25rem; }
+  .hero .facts { padding-left: 1rem; }
+  .places { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  .places > li { padding: .8rem .9rem .9rem; }
   .facts { flex-wrap: nowrap; gap: 1.1rem; margin-top: .6rem; }
   .facts b { font-size: 1.125rem; }
   .op-title { font-size: 2.25rem; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
   .op-facts > div:nth-child(3) { text-align: left; }
-  .flow, .recs, .about-grid, .pager, .steps { grid-template-columns: minmax(0, 1fr); }
-  .loops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
   .rec figcaption { min-height: 0; }
   .nav { gap: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .fall { animation: none; }
 }

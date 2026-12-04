@@ -1,5 +1,5 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 스크롤로 넘기는 캐릭터 장면(이름·소개 포함) · 작업 목록 · 첫 화면 캐릭터 제작 과정 · 소개 · 연락.
+// 홈: 첫 화면 한 장(그림 배경 · 떠 있는 캐릭터 · 소개 문장 · 작업이 놓인 네 곳) · 작업 목록 · 소개 · 연락.
 // 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 사용 툴과 기간.
 // 작업 상세: 여는 장 · 숫자와 문제에서 결과까지 · 제작 기록(그림 아래 굵은 소제목과 설명) · 다음 작업.
 const $ = (s, r = document) => r.querySelector(s);
@@ -102,8 +102,7 @@ function renderHome() {
     li.addEventListener("focusout", stop);
   });
 
-  dream();
-  maker();
+  hero();
 
   // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · 도구, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · Unreal Engine
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -128,73 +127,15 @@ function renderHome() {
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
-// 첫 화면: 공중에 누워 구름을 안은 캐릭터가 스크롤을 따라 하늘을 떠가며 네 곳(외벽 · 전철 창 · VR · 게임 맵)을 지나간다.
-// 배경(하늘 · 구름 · 곳마다 한 장의 그림)은 index.html의 2D 그림이고, 캐릭터만 배경 없는 3D 프레임(assets/dream/fNNN.webp)을 캔버스에 그린다.
-// 스크롤 위치가 프레임과 지금 곳(.dream의 data-w: i 소개, 0~3 네 곳, e 끝)을 정한다. 동작 줄이기에서는 멈춘 그림과 목록으로 보여 준다.
-const DREAM = { n: 96, per: 24, grid: [6, 18, 30, 42, 54, 66, 78, 86, 94] };
-const dreamSrc = k => `assets/dream/f${String(k).padStart(3, "0")}.webp`;
-function dream() {
-  const root = $(".dream"), cv = $(".dream-cv"), ctx = cv.getContext("2d"), worlds = ME.worlds;
+// 첫 화면: 네 곳(ME.worlds)마다 한 줄과 그곳의 작업 링크. 캐릭터는 움직이는 webp 루프, 동작 줄이기에서는 멈춘 그림 그대로
+function hero() {
   const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
-  $(".dream-ch").innerHTML = worlds.map((d, i) => `<li>
-      <p class="dream-no"><span class="no">${pad(i + 1)}</span>${esc(d.place)}</p>
+  $(".places").innerHTML = ME.worlds.map((d, i) => `<li>
+      <p class="place-no"><span class="no">${pad(i + 1)}</span>${esc(d.place)}</p>
       <h2>${esc(d.line)}</h2>
-      <ul class="dream-works">${d.ids.map(id => byId[id]).filter(Boolean).map(w => `<li><a href="${workURL(w)}"><b>${esc(w.title)}</b><span>${esc(w.kind)} · ${w.year}</span></a></li>`).join("")}</ul>
+      <div class="place-works">${d.ids.map(id => byId[id]).filter(Boolean).map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`).join("");
-  $(".dream-bar").innerHTML = worlds.map(d => `<li><i></i><span>${esc(d.place)}</span></li>`).join("");
-  $(".dream-grid").innerHTML = DREAM.grid.map(k => `<li data-w="${Math.floor((k - 1) / DREAM.per)}"><img src="${dreamSrc(k)}" alt="" loading="lazy" decoding="async"></li>`).join("");
-  const chs = $$(".dream-ch > li"), bars = $$(".dream-bar i");
-  if (REDUCED) { root.classList.add("still"); return; }
-
-  // 프레임: 첫 장은 바로, 나머지는 첫 화면이 그려진 뒤 차례로 받는다
-  let want = 1, shown = 0, W = 0, H = 0;
-  const imgs = [];
-  const load = k => { const im = new Image(); im.decoding = "async"; im.src = dreamSrc(k); imgs[k] = im; return im; };
-  load(1).onload = () => { draw(true); root.classList.add("ready"); };
-  const rest = () => { for (let k = 2; k <= DREAM.n; k++) load(k).onload = () => { if (k === want) draw(true); }; };
-  "requestIdleCallback" in window ? requestIdleCallback(rest, { timeout: 1500 }) : setTimeout(rest, 300);
-
-  const size = () => {
-    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr); draw(true);
-  };
-  // 가장 가까운, 이미 받은 프레임을 캐릭터 자리에 그린다. 가로 화면은 오른쪽 가운데, 세로 화면은 위쪽 가운데(site.css의 .dream-first와 같은 자리)
-  function draw(force) {
-    let k = want;
-    while (k > 1 && !(imgs[k]?.complete && imgs[k].naturalWidth)) k--;
-    const im = imgs[k];
-    if (!im?.naturalWidth || (!force && k === shown)) return;
-    shown = k;
-    const ar = im.naturalWidth / im.naturalHeight, wide = W / H >= 1.05;
-    const dh = wide ? H * .72 : W * 1.35 / ar, dw = dh * ar, cx = wide ? W * .6 : W * .5, cy = wide ? H * .46 : H * .36;
-    ctx.clearRect(0, 0, W, H);
-    ctx.drawImage(im, cx - dw / 2, cy - dh / 2, dw, dh);
-  }
-  // 스크롤 → 단계. 0~.1 소개, .1~.82 네 곳(곳마다 .18), .86~ 격자
-  const A = .1, B = .82;
-  function onScroll() {
-    const r = root.getBoundingClientRect(), span = r.height - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
-    const q = Math.min(1, Math.max(0, (p - A) / (B - A)));
-    want = Math.max(1, Math.min(DREAM.n, 1 + Math.floor(q * DREAM.n * .999)));
-    const w = p < A * .7 ? "i" : p > .86 ? "e" : String(Math.min(3, Math.floor(q * 4)));
-    if (root.dataset.w !== w) root.dataset.w = w;
-    root.style.setProperty("--p", p.toFixed(3));
-    chs.forEach((li, i) => li.classList.toggle("on", String(i) === w));
-    bars.forEach((b, i) => b.style.scale = `${Math.min(1, Math.max(0, q * 4 - i))} 1`);
-    draw(false);
-  }
-  let raf = 0;
-  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
-  addEventListener("resize", () => { size(); onScroll(); });
-  size(); onScroll();
-}
-
-// 캐릭터 제작 과정: 배경 없는 모션 루프 4개(움직이는 webp, 동작 줄이기에서는 멈춘 그림)를 하늘색 칸 위에, 그 아래 다섯 단계
-const LOOPS = [["float", "둥실"], ["kick", "동동"], ["snuggle", "부비적"], ["turn", "뒤척"]];
-function maker() {
-  $(".loops").innerHTML = LOOPS.map(([id, t], i) => `<li data-w="${i}"><svg class="cl" aria-hidden="true"><use href="#cloud"/></svg><img src="assets/dream/loop-${id}${REDUCED ? "-still" : ""}.webp" alt="캐릭터 모션: ${t}" loading="lazy" decoding="async"><span>${t}</span></li>`).join("");
-  $(".steps").innerHTML = ME.maker.map(([k, v], i) => `<li><span class="no">${pad(i + 1)}</span><h3>${esc(k)}</h3><p>${esc(v)}</p></li>`).join("");
+  if (!REDUCED) $(".fall").src = "assets/dream/fall.webp";
 }
 
 // ---------- 작업 상세 ----------
