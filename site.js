@@ -5,6 +5,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
+const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`);
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -117,7 +119,7 @@ function renderHome() {
   hero();
 
   // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · Unreal Engine, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · 도구
-  const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : esc(v).replace(/\w+-\w+/g, m => `<span class="nw">${m}</span>`)}</dd></div>`).join("")}</dl>`; // V-CON처럼 - 든 말은 한 줄에
+  const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
   $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p>
     <div><h3>학력</h3><p>${esc(ME.school)}</p></div>
@@ -196,10 +198,10 @@ function renderCase() {
   runs.push(run);
   const figure = (r, wide) => `<figure class="rec${wide ? " wide" : ""}">
       <a class="rec-img" href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
-      <figcaption><b>${r.no ? `<span class="no">${r.no}</span>` : ""}${esc(r.t)}</b>${r.d ? `<span>${esc(r.d)}</span>` : ""}</figcaption></figure>`;
+      <figcaption><b>${r.no ? `<span class="no">${r.no}</span>` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const recHTML = runs.filter(g => g.length).map(g => g[0].img
     ? g.map((r, k) => figure(r, k === 0 && g.length % 2)).join("")
-    : `<div class="rec-note"><b><span class="no">${g[0].no}</span>${esc(g[0].t)}</b><p>${esc(g[0].d)}</p></div>`).join("");
+    : `<div class="rec-note"><b><span class="no">${g[0].no}</span>${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`).join("");
 
   $("#doc").innerHTML = `
     <section class="opener">
@@ -207,7 +209,7 @@ function renderCase() {
       <div class="op-text">
         <p class="case-nav"><a class="back" href="${list}">← 작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
         ${openerText(w, i, "h1")}
-        <p class="op-desc">${esc(w.overview)}</p>
+        <p class="op-desc">${tx(w.overview)}</p>
         ${factsHTML(w, true)}
         ${w.link ? `<a class="btn primary" href="${esc(w.link[1])}" target="_blank" rel="noopener">${esc(w.link[0])}</a>` : ""}
         ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
@@ -217,9 +219,9 @@ function renderCase() {
       <h2 id="h-flow">문제에서 결과까지</h2>
       <ul class="stats">${w.numbers.map(scoreHTML).join("")}</ul>
       <ol class="flow">
-        <li><h3>문제</h3><p>${esc(w.problem)}</p></li>
-        <li><h3>과정</h3><p>${esc(w.process)}</p></li>
-        <li><h3>결과</h3><p>${esc(w.result)}</p></li>
+        <li><h3>문제</h3><p>${tx(w.problem)}</p></li>
+        <li><h3>과정</h3><p>${tx(w.process)}</p></li>
+        <li><h3>결과</h3><p>${tx(w.result)}</p></li>
       </ol>
       ${w.assumption ? `<p class="assume"><b>가정</b>${esc(w.assumption)}</p>` : ""}
     </section>
