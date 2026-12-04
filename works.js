@@ -51,7 +51,8 @@ const WORKS = [
     tools: ["Unreal Engine", "Blender", "Tripo", "Meshy"],
     numbers: [["3종", "플레이 가능한 맵"], ["18폼", "캐릭터 6명 × 세 세계"]], // 측정 필요: 전시 플레이 인원
     logo: "assets/honjae/logo.webp", // 큰 이름 자리에 로고를 쓴다
-    hero: "assets/honjae/suer.webp", // 수에르 맵
+    hero: "assets/honjae/final.webp", // 넥서스 맵
+    video: "assets/honjae/loop.mp4",
     log: [
       ["세계관", "아이디어 워크숍, RMIT 학생들과의 글로벌 워크숍, 두 번의 발표 피드백을 거치며 '마키나' 전쟁 뒤 한 사람 안에 세 세계의 자아가 겹쳐 깨어난다는 세계관을 다듬었습니다."],
       ["동선 도면", "넥서스 맵의 중앙 거점과 양쪽 진입로를 먼저 배치했습니다.", "assets/honjae/sketch.webp"],
@@ -86,7 +87,7 @@ const WORKS = [
     team: "15인 중 팀장",
     tools: ["Unreal Engine", "Blender", "MadMapper", "Photoshop", "Premiere Pro", "After Effects"],
     numbers: [["15명", "팀원 (3개 파트)"], ["2580×1080", "실측한 외벽 한 면"]],
-    hero: "assets/media-facade-2026/final.webp",
+    hero: "assets/media-facade-2026/cover.webp", // 영상 속 관제탑, 비행기가 지나가는 장면
     video: "assets/media-facade-2026/loop.mp4",
     log: [
       ["스토리보드", "수하물 레인에서 출발해 기내를 지나 구름 위로 날아오르고 입국 스탬프로 끝나는 5단계 스토리보드를 짰습니다. 무채색을 빼고 골든아워 색감으로 톤을 맞췄습니다.", "assets/media-facade-2026/baggage.webp"],
@@ -119,7 +120,7 @@ const WORKS = [
     team: "7인 디자인팀",
     tools: ["Unreal Engine", "Photoshop"],
     numbers: [["2점", "앨범 커버"], ["7명", "디자인팀"]], // 측정 필요: 쇼케이스 영상 조회 수
-    hero: "assets/skwt-2026/main.webp", // 대회 로고 화면
+    hero: "assets/skwt-2026/cover.webp", // 「Dance with Glass Shards」 커버에서 제목을 뺀 부분
     log: [
       ["결승곡 두 곡", "대회 결승곡 두 곡, Diarin의 「Snowy Rush!!」와 Labyrinth의 「Dance with Glass Shards」에 얼굴을 입히는 일이었습니다. 곡을 반복해 들으며 분위기를 해석하고 곡마다 커버 방향을 정했습니다."],
       ["「Snowy Rush!!」 커버", "눈 결정과 눈 내리는 숲을 바탕으로 한 「Snowy Rush!!」 앨범 커버입니다.", "assets/skwt-2026/snowy-rush.webp"],
@@ -150,7 +151,7 @@ const WORKS = [
     team: "1인",
     tools: ["Unreal Engine", "C++", "osu! 에디터"],
     numbers: [["1인", "기획부터 배포까지"], ["4단계", "입력 판정"]], // 측정 필요: 고밀도 구간 프레임(고치기 전 → 후), 스토브 인디 플레이 수
-    hero: "assets/rhythm-game/final.webp",
+    hero: "assets/rhythm-game/cover.webp", // 플레이 영상의 한 장면
     video: "assets/rhythm-game/loop.mp4",
     log: [
       ["레퍼런스 분석", "DEEMO, CHUNITHM의 노트 디자인과 판정 UI를 분석해 레인 구조와 화면 구성을 정했습니다."],
@@ -182,7 +183,7 @@ const WORKS = [
     team: "1인",
     tools: ["Unreal Engine 5", "OpenXR", "Meta Quest 3", "Real-ESRGAN"],
     numbers: [["219곳", "탐방 지점"], ["1.29km", "탐방 경로"]], // 측정 필요: 축제 체험 인원
-    hero: "assets/jeonho-vr/final.webp",
+    hero: "assets/jeonho-vr/cover.webp", // 360 사진 가운데
     log: [
       ["촬영", "산책로가 지도 서비스에 없어 9월 22일 360° 카메라를 들고 34분 동안 7680×3840 영상 8개를 찍었습니다. GPS 기록 2.62km에서 되돌아온 구간을 빼고 1.29km를 탐방 경로로 썼습니다.", "assets/jeonho-vr/sketch.webp"],
       ["지점 간격", "처음 만든 88지점 시험판은 버튼 한 번에 약 15m씩 건너뛰어 걷는 느낌이 나지 않았습니다. 간격을 약 6m로 줄여 219지점으로 늘렸습니다.", "assets/jeonho-vr/map.webp"],
@@ -212,7 +213,7 @@ const WORKS = [
     team: "4인",
     tools: ["MadMapper", "ChatGPT 이미지 생성", "프로젝터 2대"],
     numbers: [["10장면", "6초씩 1분"], ["2대", "프로젝터"]], // 측정 필요: 관람 인원
-    hero: "assets/subway-mapping/final.webp",
+    hero: "assets/subway-mapping/cover.webp", // 불꽃놀이 창 쪽으로 좁힌 사진
     log: [
       ["장소", "덕성관 2층 라운지를 답사해 긴 의자와 벽면 구조가 전철 한쪽 면과 닮은 점을 확인하고 장소로 정했습니다."],
       ["장면 구성", "10장면 × 6초, 1분짜리 흐름을 짰습니다. 창밖 배경과 전철 내부를 별개 에셋으로 나눠 장면마다 창밖만 바꿀 수 있게 하고, 승객 위치는 장면마다 겹치지 않게 했습니다.", "assets/subway-mapping/scenes.webp"],
@@ -243,7 +244,7 @@ const WORKS = [
     team: "2인 (공동 기획 김윤서)",
     tools: ["Unreal Engine", "Blueprint", "Niagara", "Sequencer"],
     numbers: [["1분", "러닝타임"], ["4번", "공간 전환"]], // 측정 필요: 출품 뒤 심사 결과
-    hero: "assets/bisang/final.webp",
+    hero: "assets/bisang/building.webp",
     log: [
       ["공간과 템포", "병풍, 잔디밭, 지하철, 빌딩 외벽, 밤의 옥상으로 공간 흐름을 잡고, 느리게 시작해 점점 빨라지다 클라이맥스 뒤 다시 느려지는 템포를 설계했습니다.", "assets/bisang/meadow.webp"],
       ["나비와 빛", "나비의 움직임은 블루프린트로 만들고, 나비가 지나간 자리에 남는 빛의 흔적은 나이아가라 파티클로 만들었습니다.", "assets/bisang/subway.webp"],
@@ -270,7 +271,7 @@ const WORKS = [
     team: "과동아리 V-CON 협업",
     tools: ["Premiere Pro", "After Effects", "Photoshop", "Illustrator"],
     numbers: [["2일", "외벽 송출"], ["3편", "무드 영상"]], // 측정 필요: 관람 인원
-    hero: "assets/new-wave-2022/final.webp",
+    hero: "assets/new-wave-2022/whale.webp",
     log: [
       ["외벽에 맞춘 재구성", "무드 영상 3편(파도, 사슴, 고래)과 타이틀 매핑을 외벽의 창과 기둥 사이 면에 맞춰 다시 구성했습니다.", "assets/new-wave-2022/whale.webp"],
       ["송출", "10월 6일과 7일 오후 7시부터 송출하며 현장 촬영과 아카이빙을 맡았습니다.", "assets/new-wave-2022/deer.webp"],
