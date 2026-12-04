@@ -59,7 +59,7 @@ const factsHTML = (w, full) => `<div class="op-facts">
 
 // ---------- 홈 ----------
 function renderHome() {
-  $("#intro-h").innerHTML = `${esc(ME.headline[0])}<br><b>${esc(ME.headline[1])}</b>입니다.`;
+  $("#intro-h").innerHTML = `${esc(ME.headline[0])} <br><b>${esc(ME.headline[1])}</b>입니다.`;
   $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
