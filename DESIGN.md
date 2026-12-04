@@ -11,7 +11,7 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 - Ground `#111`, cards `#191919` (hover `#202020`), lines `#262626`.
 - Text `#d4d4d4`, bright `#fff`, secondary `#9a9a9a` (about 6:1 or more on ground and cards).
 - Orange `#f7a51f`: hover and focus outline, the card you came back from, work numbers, primary button, the email underline, the 목차 marker.
-- Blue `#4d9bff`: Unreal Engine only (badge on cards, the 엔진 field, the Unreal Engine filter and skills).
+- Blue `#4d9bff`: Unreal Engine only (the engine name in card and case meta, the 엔진 field, the skills, the count in the introduction).
 - Red `#e5484d`, orange, green `#46c35a`: only the dots on 문제 · 과정 · 결과.
 - Type: Site Sans for everything, 16px body, nothing under 12px; work numbers in monospace.
 - Radius 8px on cards and panels, 6px on buttons, pill filters.
@@ -20,13 +20,13 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 
 One scrolling page under a sticky header (mark and name; 작업 · 소개 · 연락).
 - **Introduction**: name large, role, one sentence (ME.intro), three facts from the data (작업 수, Unreal Engine 작업 수, 작업 연도). Kept short so the cards start about a third of the way down.
-- **Works**: heading with the count, filters 전부 · each field · Unreal Engine (with counts), three columns of cards (two under 64rem, one under 44rem). A card is the hero picture (16:10), number · field · year · Unreal Engine badge, title and one line. On a 1440×900 screen the cards cover about 56% of the first screen. Hovering (or focusing) a card plays its video if it has one, otherwise steps through its production pictures every 1.1s; leaving restores the hero. Coming back from a case page (`index.html#id`) scrolls to that card and outlines it.
-- **소개**: ME.intro large, ME.about, school; beside it Unreal Engine skills, tools and history.
+- **Works**: heading with the count, no filters (eight works fit in one look; five of seven fields had a single work). A six-column grid: the first three works in `works.js` are the owner's picks (혼재, 공항으로 간 학생회, SKWT 2026). 혼재 is the lead card (half the width, two rows tall, its wide picture barely cropped); the other two sit beside it as horizontal cards (picture 2:1 on the left, text on the right). The other five follow three to a row, and a 연락 card (the email, opens mail) fills the last slot so the grid ends without a hole. A card shows number · field · year · Unreal Engine in blue text, title and one line. On 1440×900 the cards cover about 55% of the first screen. Hovering (or focusing) a card plays its video if it has one, otherwise steps through its production pictures every 1.1s; a featured work with a video plays from the start unless reduced motion is on. Coming back from a case page (`index.html#id`) scrolls to that card and outlines it. Two columns under 64rem (lead full width), one under 44rem, where the introduction is compressed so the first picture shows whole.
+- **소개**: ME.about (not the intro sentence again), school; beside it Unreal Engine skills, tools and history.
 - **연락**: the email large with a drawn underline, 메일 보내기 and 주소 복사.
 
 ## Case study (work.html)
 
-Same header. ← 작업 목록 (back to the card), number · field · year · badge, title (or the work's logo), one line; the hero picture or video whole (contain, up to 80vh); then a 목차 column (sticky, follows the section being read, hidden under 64rem) beside the document: an info grid (역할 · 팀 · 기간 · 클라이언트 · 엔진 · 도구) and the external link, 개요, 문제에서 결과까지 (three panels), 숫자, 제작 기록 (text beside picture, alternating; text-only steps with an orange edge), 그 밖의 기록, and 이전 / 다음 작업 cards. Esc goes back to the list, left and right arrows move between works.
+Same header. ← 작업 목록 (back to the card), number · field · year · badge, title (or the work's logo), one line; the hero picture or video whole (contain, up to 80vh); then a 목차 column (sticky, follows the section being read, hidden under 64rem) beside the document: an info grid (역할 · 팀 · 기간 · 클라이언트 · 엔진 · 도구) and the external link, 개요, 문제에서 결과까지 (three stacked rows, label left), 숫자, 제작 기록 (text beside picture, alternating; text-only steps with an orange edge), 그 밖의 기록, and 이전 / 다음 작업 cards. Esc goes back to the list, left and right arrows move between works.
 
 ## Motion
 

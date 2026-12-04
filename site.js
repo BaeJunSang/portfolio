@@ -1,5 +1,5 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 짧은 소개 · 분야 거르기 · 작업 카드 8개 · 소개 · 연락. 카드에 마우스를 올리면 영상이 돌거나 제작 기록 그림이 넘어간다.
+// 홈: 짧은 소개 · 대표작 셋과 나머지 다섯 · 소개 · 연락. 카드에 마우스를 올리면 영상이 돌거나 제작 기록 그림이 넘어간다.
 // 작업 상세: 제목 · 대표 화면 · 정보 · 개요 · 문제에서 결과까지 · 숫자 · 제작 기록 · 다음 작업. 왼쪽 목차가 읽는 곳을 따라간다.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,8 +9,8 @@ const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
 const workURL = w => `work.html?id=${encodeURIComponent(w.id)}`;
 const N = WORKS.length;
+const FEATURED = 3; // works.js 앞의 셋이 대표작
 const ueCount = WORKS.filter(ueOf).length;
-const kinds = [...new Set(WORKS.map(w => w.kind))];
 const years = WORKS.map(w => w.year);
 const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 const typing_ = e => e.target.closest?.("input, textarea, select, video");
@@ -32,7 +32,6 @@ async function copy(text, btn, done) {
   try { await navigator.clipboard.writeText(text); btn.textContent = done; } catch { btn.textContent = "복사하지 못했습니다"; }
   setTimeout(() => { btn.textContent = was; }, 2000);
 }
-const ueBadge = w => ueOf(w) ? `<span class="ue">${esc(ueOf(w))}</span>` : "";
 // "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다
 function scoreHTML([v, l]) {
   const m = /^([\d.]+)(\D*)$/.exec(v);
@@ -45,28 +44,35 @@ const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.m
 function renderHome() {
   $(".role").textContent = ME.role;
   $(".lead").textContent = ME.intro;
-  $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, "작업 연도"]]
-    .map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join("");
+  $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
+    .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
+  $(".count").textContent = `${N}개`;
 
-  // 작업 카드
+  // 작업 카드: 앞의 셋(works.js 순서)은 대표작. 첫째는 크게, 둘째·셋째는 그 옆에 가로로.
+  // 나머지 다섯 뒤에 연락 카드를 붙여 3열이 빈칸 없이 끝나게 한다
+  const role = i => i === 0 ? "c-lead" : i < FEATURED ? "c-side" : "c-rest";
   $(".cards").innerHTML = WORKS.map((w, i) => `
-    <li class="card${ueOf(w) ? " is-ue" : ""}" id="${w.id}" data-kind="${esc(w.kind)}">
+    <li class="card ${role(i)}" id="${w.id}">
       <a href="${workURL(w)}">
-        <span class="media"><img src="${w.hero}" alt="" ${i < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
+        <span class="media"><img src="${w.hero}" alt="" ${i < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></span>
         <span class="card-body">
-          <span class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueBadge(w)}</span>
+          <span class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</span>
           <b class="card-title">${esc(w.title)}</b>
           <span class="card-line">${esc(w.tagline)}</span>
         </span>
       </a>
-    </li>`).join("");
+    </li>`).join("") + `
+    <li class="card c-mail"><a href="mailto:${ME.email}"><span class="card-body">
+      <span class="card-meta">연락</span><b class="card-title">${esc(ME.email)}</b><span class="card-line">누르면 메일 쓰기 창이 열립니다</span>
+    </span></a></li>`;
 
-  // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다
-  $$(".card").forEach((li, i) => {
+  // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
+  // 대표작 가운데 영상이 있는 것은 처음부터 소리 없이 돈다('동작 줄이기'에서는 멈춘 그림)
+  $$(".card:not(.c-mail)").forEach((li, i) => {
     const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
+    const always = i < FEATURED && w.video && !REDUCED;
     let t = 0, k = 0, video = null;
     const start = () => {
-
       if (w.video) {
         video ||= Object.assign(document.createElement("video"), { src: w.video, muted: true, loop: true, playsInline: true, preload: "auto" });
         video.setAttribute("aria-hidden", "true");
@@ -79,29 +85,19 @@ function renderHome() {
       }
     };
     const stop = () => {
+      if (always) return;
       clearInterval(t); k = 0; img.src = w.hero; li.classList.remove("playing");
       if (video) { video.pause(); video.remove(); }
     };
+    if (always) start();
     li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
     li.addEventListener("pointerleave", stop);
     li.addEventListener("focusin", () => { if (hover.matches) start(); });
     li.addEventListener("focusout", stop);
   });
 
-  // 분야 거르기
-  const counts = k => WORKS.filter(w => k === "all" || (k === "ue" ? ueOf(w) : w.kind === k)).length;
-  const keys = [["all", "전부"], ...kinds.map(k => [k, k]), ["ue", "Unreal Engine"]];
-  $(".filters").innerHTML = keys.map(([k, l], j) => `<button type="button" data-k="${esc(k)}" aria-pressed="${!j}"${k === "ue" ? ' class="f-ue"' : ""}>${esc(l)}<span>${counts(k)}</span></button>`).join("");
-  const setFilter = k => {
-    $$(".filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
-    $$(".card").forEach((li, i) => { li.hidden = !(k === "all" || (k === "ue" ? ueOf(WORKS[i]) : WORKS[i].kind === k)); });
-    $(".count").textContent = `${counts(k)}개`;
-  };
-  $(".filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.k); });
-  setFilter("all");
-
   // 소개
-  $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.intro)}</p><p>${esc(ME.about)}</p><p class="school">${esc(ME.school)}</p>`;
+  $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p><p class="school">${esc(ME.school)}</p>`;
   $(".about-side").innerHTML = `
     <div><h3>Unreal Engine</h3><p class="chips">${ME.unreal.map(t => `<span>${esc(t)}</span>`).join("")}</p></div>
     <div><h3>도구</h3><dl class="kv">${ME.tools.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
@@ -135,7 +131,7 @@ function renderCase() {
   $("#doc").innerHTML = `
     <div class="case-top wrap">
       <a class="back" href="${list}">← 작업 목록</a>
-      <p class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueBadge(w)}</p>
+      <p class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</p>
       <h1>${w.logo ? `<img class="logo" src="${w.logo}" alt="${esc(w.title)}">` : esc(w.title)}</h1>
       <p class="tagline">${esc(w.tagline)}</p>
     </div>
