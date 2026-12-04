@@ -216,7 +216,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .opener .op-text { padding-top: 1.75rem; }
   .back { margin-bottom: 1.5rem; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fall { opacity: .9; }
+  .fall { top: 1%; right: 0; height: min(50%, 48vw); }
+  .hero h1 { max-width: 16em; }
 }
 @media (max-width: 44rem) {
   .hero .paint { object-position: 50% 52%; }
