@@ -329,3 +329,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .paint, .fly { transition: none; }
   .proj, .pager a, .paint, .media img, .rec-img img { transition: none; }
 }
+
+/* 인쇄·PDF 저장: 위 고정 줄과 단추는 빼고, 카드는 쪽 사이에서 잘리지 않게 */
+@media print {
+  .top { position: static; backdrop-filter: none; }
+  .skip, .nav, .motion, .vid-toggle, .pager { display: none; }
+  .proj, .mini, .flow li, .rec, .contact-card { box-shadow: none; break-inside: avoid; }
+}
