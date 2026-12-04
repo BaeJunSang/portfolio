@@ -8,8 +8,8 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 
 ## Tokens
 
-- Ground `#111`, cards `#191919` (hover `#202020`), lines `#262626`.
-- Text `#d4d4d4`, bright `#fff`, secondary `#9a9a9a` (about 6:1 or more on ground and cards).
+- Ground `#1a1a1a`, cards `#212121` (hover `#292929`), lines `#2e2e2e` (a softer charcoal, after the owner's PDF reference).
+- Text `#c4c4c4` at weight 400, bright `#fff` for titles and labels at 800, secondary `#9a9a9a` (about 6:1 on ground, 5.8:1 on cards).
 - Orange `#f7a51f`: hover and focus outline, the card you came back from, work numbers, primary button, the email underline, the 목차 marker.
 - Blue `#4d9bff`: Unreal Engine only (the engine name in card and case meta, the 엔진 field, the skills, the count in the introduction).
 - Red `#e5484d`, orange, green `#46c35a`: only the dots on 문제 · 과정 · 결과.
@@ -18,11 +18,11 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 
 ## Home (index.html)
 
-One scrolling page under a sticky header (mark and name; 작업 · 소개 · 연락). On the home page the header name stays hidden while the big 배준상 in the introduction is on screen, so the name never shows twice.
-- **Showreel (first screen)**: the owner said seeing cards right away felt flat and asked for a video-style interaction. The first screen (100svh minus the header) is a full-bleed reel of the eight works in `works.js` order, 6s each (`--dur`), crossfading: works with a video play it muted (혼재 수에르 fly-through (owner chose 수에르 for the video), 공항으로 간 학생회, 리듬게임), the others show their hero picture slowly zooming. A dark gradient at the bottom carries the text: bottom left the name large, role, ME.intro and the three facts; bottom right the current work (number · field · year · Unreal Engine, title, one line, 작업 보기); along the bottom the eight names (`big`), each with a thin track whose orange bar fills over the 6s. Hovering or focusing a name switches to that work and holds it; clicking opens the case page. Top right: `01 / 08` and a 멈춤/재생 button. The reel rests while off screen. Per the owner's choice it autoplays even under reduced motion, with the pause button. Under 64rem the two text blocks stack and the names show numbers only.
+One scrolling page under a sticky header (mark and name; 작업 · 소개 · 연락). On the home page the header name stays hidden while the introduction sentence (which ends in the name) is on screen, so the name never shows twice.
+- **Showreel (first screen)**: (text: one sentence, ME.headline, with a thin white rule at its left and the role and name in bold, then the three facts; it replaced the large name, role and lead after the owner's PDF reference) the owner said seeing cards right away felt flat and asked for a video-style interaction. The first screen (100svh minus the header) is a full-bleed reel of the eight works in `works.js` order, 6s each (`--dur`), crossfading: works with a video play it muted (혼재 수에르 fly-through (owner chose 수에르 for the video), 공항으로 간 학생회, 리듬게임), the others show their hero picture slowly zooming. A dark gradient at the bottom carries the text: bottom left the name large, role, ME.intro and the three facts; bottom right the current work (number · field · year · Unreal Engine, title, one line, 작업 보기); along the bottom the eight names (`big`), each with a thin track whose orange bar fills over the 6s. Hovering or focusing a name switches to that work and holds it; clicking opens the case page. Top right: `01 / 08` and a 멈춤/재생 button. The reel rests while off screen. Per the owner's choice it autoplays even under reduced motion, with the pause button. Under 64rem the two text blocks stack and the names show numbers only.
 - **Works**: the owner disliked the card grid and pointed to a PDF portfolio where every project opens with one spread, so the title lands at once. Each work is one row in `works.js` order: picture left (7fr, 16:10), text right (5fr): number and `[tag]` (개인 · 팀 · 의뢰 프로젝트), the name large (`big`, with `sub` small and grey), field in bold · team · year, the one line in white, then 역할 (one per line), 사용 툴 (Unreal Engine in blue) and 제작 기간 at the right, and 작업 보기 →. Hovering plays the video or steps through production pictures; the title underlines. Coming back from a case page scrolls to that row. One column under 64rem.
-- **소개**: left: ME.about (not the intro sentence again), school, history; right: Unreal Engine skills and tools. The two columns end at about the same height.
-- **연락**: the email large with a drawn underline, 메일 보내기 and 주소 복사.
+- **소개** (profile, as in the reference): left: ME.about, 학력, 이력, 도구 (label grey, value light, no rules); right: 작업 — every work by year, newest first (year in mono, title linking to the case page, field in grey) — and the Unreal Engine skills in blue text.
+- **연락**: a centered closing: small 연락 label, one courtesy line (끝까지 봐 주셔서 감사합니다.), the email large with a drawn underline, 메일 보내기 and 주소 복사.
 
 ## Case study (work.html)
 

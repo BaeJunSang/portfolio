@@ -11,6 +11,8 @@ const ME = {
   name: "배준상",
   role: "인터랙티브 콘텐츠 디자이너",
   intro: "Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만듭니다.",
+  // 첫 화면 한 문장: [앞부분, 굵게 쓸 부분]. 뒤에 "입니다."가 붙는다. intro와 role을 이은 말이다
+  headline: ["Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만드는", "인터랙티브 콘텐츠 디자이너, 배준상"],
   email: "tkstka4242@gmail.com",
   school: "동아방송예술대학교 뉴미디어콘텐츠과 (졸업 예정)",
   about:
