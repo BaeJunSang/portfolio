@@ -241,15 +241,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .assume b { margin-right: .8em; color: var(--sel); }
 .recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .rec.wide, .rec-note { grid-column: 1 / -1; }
-.rec-img { display: block; cursor: zoom-in; }
+.rec-img { display: block; overflow: hidden; border-radius: var(--r); cursor: zoom-in; }
 /* 넓은 그림은 제 폭만큼만 링크로: 키보드 focus 링이 그림 테두리를 그대로 따른다 */
 .rec.wide .rec-img { width: fit-content; max-width: 100%; }
 .rec-img:focus-visible { border-radius: var(--r); }
 /* 그림은 제 비율 그대로(정해진 칸에 넣으면 가로로 긴 그림 위아래에 빈 띠가 생긴다) */
-.rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); background: var(--card-hi); transition: opacity .2s; }
-.rec-img img.ok { aspect-ratio: auto; background: none; }
+.rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); background: var(--card-hi); transition: scale .5s var(--out); }
+.rec-img img.ok { aspect-ratio: auto; }
 .rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 44rem; border-radius: var(--r); }
-.rec-img:hover img { opacity: .88; }
+.rec-img:hover img { scale: 1.03; }
 .rec figcaption { display: grid; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
 .rec.wide figcaption { min-height: 0; max-width: 52rem; }
 .rec b, .rec-note b { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.0625rem; color: var(--hi); }
@@ -325,5 +325,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
   html { scroll-behavior: auto; }
   .frame, .paint, .fly, .fall, .intro > *, .places > li { animation: none; }
   .paint, .fly { transition: none; }
-  .proj, .pager a, .paint, .media img { transition: none; }
+  .proj, .pager a, .paint, .media img, .rec-img img { transition: none; }
 }
