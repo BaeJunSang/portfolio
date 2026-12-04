@@ -26,9 +26,9 @@ One scrolling page under a sticky header (mark and name; 작업 · 소개 · 연
 
 ## Case study (work.html)
 
-Same header. ← 작업 목록 (back to the card), number · field · year · badge, title (or the work's logo), one line; the hero picture or video whole (contain, up to 80vh); then a 목차 column (sticky, follows the section being read, hidden under 64rem) beside the document: an info grid (역할 · 팀 · 기간 · 클라이언트 · 엔진 · 도구) and the external link, 개요, 문제에서 결과까지 (three stacked rows, label left), 숫자, 제작 기록 (text beside picture, alternating; text-only steps with an orange edge), 그 밖의 기록, and 이전 / 다음 작업 cards. Esc goes back to the list, left and right arrows move between works.
+Same header. ← 작업 목록 (back to the card), number · field · year · badge, title (or the work's logo), one line; the hero picture or video whole (contain, up to 80vh); then a 목차 column (sticky, follows the section being read, hidden under 64rem) beside the document: an info grid (역할 · 팀 · 기간 · 클라이언트 · 엔진 · 도구; three columns, two on phones, a short last row stretched so no cell is empty) and the external link, 개요, 문제에서 결과까지 (three stacked rows, label left), 숫자, 제작 기록 (text beside picture at 2:3, so the process pictures are wider than the text; the document runs to the hero's right edge, long text keeps a 54rem measure; text-only steps with an orange edge), 그 밖의 기록, and 이전 / 다음 작업 cards. Esc goes back to the list, left and right arrows move between works.
 
 ## Motion
 
 - Cards lift 3px with an orange outline and the picture zooms 1.03; nav links and the email draw an underline; buttons press 1px; production pictures zoom and outline on hover.
-- Card media plays only while the pointer is on the card (visitor-started), so it stays on under `prefers-reduced-motion`. Under that setting the case page's hero video does not autoplay (a 움직임 켜기 button in the case page header turns it on) and smooth scrolling is off.
+- Card media plays only while the pointer is on the card (visitor-started), so it stays on under `prefers-reduced-motion`. Under that setting the case page's hero video does not autoplay (a 움직임 켜기 button right under the hero video, shown only on works with a video, turns it on) and smooth scrolling is off.

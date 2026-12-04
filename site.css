@@ -139,9 +139,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toc ol ol a { padding-left: 1.5rem; font-size: .8125rem; }
 .toc a:hover { color: var(--hi); }
 .toc a.on { border-left-color: var(--sel); color: var(--hi); }
-.case-main { max-width: 54rem; min-width: 0; }
-.info { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--line); overflow: hidden; }
+.case-main { min-width: 0; }
+.overview, .assume, .flow { max-width: 54rem; }
+.hero-ctl { display: flex; justify-content: flex-end; margin-top: .6rem; }
+.info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--line); overflow: hidden; }
 .info div { padding: .85rem 1rem; background: var(--card); }
+.info div:last-child:nth-child(3n + 2) { grid-column: span 2; } /* 항목이 5개나 4개여도 빈칸 없이 */
+.info div:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
 .info dt { font-size: .8125rem; color: var(--mut); }
 .info dd { margin-top: .15rem; font-weight: 600; color: var(--hi); }
 .case-main > .btn { margin-top: 1rem; }
@@ -164,7 +168,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats b i { margin-left: .15rem; font-size: .45em; font-style: normal; color: var(--mut); }
 .stats b.long { font-size: 1.25rem; line-height: 1.5; }
 .stats span { display: block; margin-top: .3rem; font-size: .875rem; color: var(--mut); }
-.steps li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.2rem clamp(1.5rem, 3vw, 2.5rem); align-items: center; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
+.steps li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.2rem clamp(1.5rem, 3vw, 2.5rem); align-items: center; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 5rem; }
 .steps li:first-child { border-top: 0; padding-top: .25rem; }
 .steps li.text-only { grid-template-columns: minmax(0, 1fr); }
 .steps li.text-only .step-text { max-width: 42rem; padding: 1rem 1.2rem; border-left: 2px solid var(--sel); background: var(--card); }
@@ -223,6 +227,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .flow li { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
       .about-grid, .shots, .steps li, .pager { grid-template-columns: minmax(0, 1fr); }
   .nav { gap: .9rem; }
+  .info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info div:last-child:nth-child(n) { grid-column: auto; }
+  .info div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .case-hero { padding-inline: 0; }
   .case-hero > * { border-radius: 0; }
 }

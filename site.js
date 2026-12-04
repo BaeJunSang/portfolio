@@ -139,6 +139,7 @@ function renderCase() {
       <p class="tagline">${esc(w.tagline)}</p>
     </div>
     <figure class="case-hero wrap">${media}</figure>
+    ${w.video && SYS_REDUCED ? `<p class="hero-ctl wrap"><button class="motion" type="button" hidden></button></p>` : ""}
     <div class="case-body wrap">
       <nav class="toc" aria-label="목차"><ol>${secs.map(([k, t]) => `<li><a href="#sec-${k}" data-id="sec-${k}">${t}</a>${k === "log"
         ? `<ol>${w.log.map(([s], n) => `<li><a href="#step-${n + 1}" data-id="step-${n + 1}">${pad(n + 1)} ${esc(s)}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol></nav>
@@ -189,5 +190,5 @@ function renderCase() {
   });
 }
 
-motionToggle();
 ({ home: renderHome, work: renderCase })[document.body.dataset.page]?.();
+motionToggle();
