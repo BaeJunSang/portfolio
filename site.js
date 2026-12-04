@@ -157,12 +157,12 @@ function hero() {
   }).join("");
   const stage = $(".stage"), fall = $(".fall");
   const LOOP = "assets/dream/fall.webp?v=5", STILL = "assets/dream/fall-still.webp?v=5";
-  // 1.6MB 루프는 페이지를 다 읽은 뒤에 받는다(그동안 27KB 정지 그림이 보임)
-  const go = () => { if (fall.src.includes("still") && !fall.dataset.held) fall.src = LOOP; };
+  // 1.6MB 루프는 페이지를 다 읽은 뒤에 받는다(그동안 27KB 정지 그림이 보임). 데이터 절약 모드면 누를 때까지 정지 그림
+  const go = () => { if (fall.src.includes("still") && !fall.dataset.held && !navigator.connection?.saveData) fall.src = LOOP; };
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
   // 동작 줄이기를 켠 기기(Windows 애니메이션 효과 해제 포함)에서도 제자리 루프는 보여 준다. 누르면 멈추고 다시 누르면 움직인다
   if (REDUCED) return fall.addEventListener("click", () => { fall.dataset.held = 1; fall.src = fall.src.includes("still") ? LOOP : STILL; });
-  fall.addEventListener("click", () => { fall.classList.remove("spin"); void fall.offsetWidth; fall.classList.add("spin"); });
+  fall.addEventListener("click", () => { if (fall.src.includes("still")) fall.src = LOOP; fall.classList.remove("spin"); void fall.offsetWidth; fall.classList.add("spin"); });
   fall.addEventListener("animationend", e => { if (e.animationName === "spin") fall.classList.remove("spin"); });
   if (!hover.matches) return;
   let raf = 0;
