@@ -58,8 +58,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand-name { transition: opacity .25s var(--out); }
 .top.hide-name .brand-name { opacity: 0; }
 .nav { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); font-size: .9375rem; font-weight: 600; }
-.nav a { position: relative; color: var(--fg); padding-block: .3rem; transition: color .15s; }
-.nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--sel); scale: 0 1; transform-origin: left; transition: scale .25s var(--out); }
+/* 누르는 면적은 넓히고(padding) 자리는 그대로(음수 margin) */
+.nav a { position: relative; color: var(--fg); padding: .6rem .4rem; margin: -.3rem -.4rem; transition: color .15s; }
+.nav a::after { content: ""; position: absolute; left: .4rem; right: .4rem; bottom: .3rem; height: 2px; border-radius: 2px; background: var(--sel); scale: 0 1; transform-origin: left; transition: scale .25s var(--out); }
 .nav a:hover { color: var(--hi); }
 .nav a:hover::after { scale: 1 1; }
 .motion { height: 1.9rem; padding: 0 .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--mut); font-size: .8125rem; font-weight: 700; }
@@ -103,7 +104,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .places > li:nth-child(4) { --c: var(--leaf); animation-delay: .84s; }
 .place-no { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1rem; color: var(--hi); }
 .place-no::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
-.place-no a { background: linear-gradient(var(--c), var(--c)) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--out); }
+.place-no a { padding-block: .45rem; margin-block: -.45rem; background: linear-gradient(var(--c), var(--c)) 0 calc(100% - .45rem) / 0 2px no-repeat; transition: background-size .3s var(--out); }
 .place-no a:hover { background-size: 100% 2px; }
 .places .no { margin-left: auto; color: var(--c); }
 .place-works { display: grid; gap: .25rem; }
@@ -159,7 +160,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .proj:hover .op-title a, .op-title a:focus-visible, .proj:target .op-title a { background-size: 100% 3px; }
 .proj .op-text { padding-right: clamp(0rem, 1.5vw, 1.5rem); }
 .proj .op-facts { margin-top: 1.75rem; }
-.op-go { display: inline-block; margin-top: 1.5rem; font-weight: 700; font-size: .9375rem; color: var(--sel); }
+.op-go { display: inline-block; margin-top: 1rem; margin-bottom: -.5rem; padding-block: .5rem; font-weight: 700; font-size: .9375rem; color: var(--sel); }
 .op-go::after { content: " →"; display: inline-block; transition: translate .2s var(--out); }
 .proj:hover .op-go::after { translate: 3px 0; }
 /* 분류마다 대표작 하나는 위의 여는 장으로 크게, 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽) */
@@ -171,7 +172,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mini .op-kind { margin-top: .6rem; font-size: .9375rem; }
 .mini .op-line { font-size: 1.0625rem; }
 .op-roles { margin-top: .75rem; font-size: .9375rem; line-height: 1.7; color: var(--mut); }
-.mini .op-go { margin-top: 1rem; }
+.mini .op-go { margin-top: .5rem; }
 
 /* 소개(프로필) · 연락(맺음) */
 .about { padding-top: clamp(4rem, 10vh, 6rem); }
