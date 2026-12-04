@@ -35,7 +35,8 @@ if (require.main === module) {
   const { ME, WORKS } = require("./works.js");
   const errors = validate(WORKS, f => fs.existsSync(path.join(__dirname, f)));
   // 첫 화면 대화창에 나올 말
-  if (!ME.talk?.length || ME.talk.some(t => typeof t !== "string" || !t.trim())) errors.push("ME.talk 없음 또는 빈 줄");
+  if (!ME.talk?.length || ME.talk.some(t => !Array.isArray(t) || typeof t[0] !== "string" || !t[0].trim() || !t[1])) errors.push("ME.talk는 [말, 배경 그림] 목록이어야 함");
+  else for (const [, bg] of ME.talk) if (!fs.existsSync(path.join(__dirname, bg))) errors.push(`ME.talk: 파일 없음 ${bg}`);
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
   const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
   const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));

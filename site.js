@@ -63,6 +63,9 @@ function scoreHTML([v, l]) {
 }
 const secHead = (ko, tag = "h2") => `<${tag} class="sec-head">${ko}</${tag}>`;
 const ueCount = WORKS.filter(w => w.tools.some(isUE)).length;
+const talkLines = ME.talk.map(([t, bg]) => [t.replace("{n}", N).replace("{ue}", ueCount), bg]);
+const kinds = [...new Set(WORKS.map(w => w.kind))];
+const years = WORKS.map(w => w.year);
 const engineOf = w => w.tools.find(isUE);
 const metaRows = w => [engineOf(w) ? ["엔진", engineOf(w)] : ["도구", w.tools[0]], ["역할", w.role], ["팀", w.team], ["기간", w.period]];
 // 보기 창에 넣을 그림: 대표 그림과 제작 기록의 마지막 그림 셋
@@ -73,14 +76,16 @@ function shotsOf(w) {
 
 // ---------- 홈 ----------
 function renderHome() {
-  // 1. 메인: 이름과 대화창. 작업 그림은 쓰지 않는다.
+  // 1. 메인: 이름과 대화창. 대화가 넘어갈 때마다 배경(만드는 과정 그림)이 바뀐다.
   $("#top").innerHTML = `
-  <div class="title-card">
+  <div class="scene" aria-hidden="true">${talkLines.map(([, bg], k) => `<img src="${bg}" alt=""${k ? ' loading="lazy"' : ""} decoding="async">`).join("")}</div>
+  <div class="shade"></div>
+  <div class="title-card" data-enter>
     <p class="role">${esc(ME.role)}</p>
     <h1 class="name">${esc(ME.name)}</h1>
     <p class="school">${esc(ME.school)}</p>
   </div>
-  <div class="talk">
+  <div class="talk" data-enter>
     <p class="talk-who">${esc(ME.name)}</p>
     <p class="talk-line"><span class="sr" aria-live="polite"></span><span class="typed" aria-hidden="true"></span><i class="caret" aria-hidden="true"></i></p>
     <div class="talk-choices" hidden>
@@ -89,7 +94,7 @@ function renderHome() {
       <a class="btn" href="mailto:${ME.email}">메일 보내기</a>
     </div>
     <div class="talk-bar">
-      <span class="talk-count"></span>
+      <span class="pips" aria-hidden="true">${talkLines.map(() => "<i></i>").join("")}</span><span class="talk-count"></span>
       <button class="talk-skip" type="button">건너뛰기</button>
       <button class="talk-next" type="button">다음</button>
     </div>
@@ -102,15 +107,20 @@ function renderHome() {
   <div class="about-body">
     <div>
       <p class="lead">${esc(ME.intro)}</p><p class="about-text">${esc(ME.about)}</p>
-      <div class="ue"><h3>Unreal Engine</h3><p class="ue-list">${ME.unreal.map(esc).join(" · ")}</p>
-        <p class="ue-count">작업 ${N}개 가운데 <b>${ueCount}개</b>를 Unreal Engine으로 만들었습니다.</p></div>
+      <div class="ue"><h3>Unreal Engine</h3><p class="ue-list">${ME.unreal.map(esc).join(" · ")}</p></div>
     </div>
     <div class="facts">
       <section><h3>이력</h3><ul class="rows">${ME.history.map(([y, t]) => `<li><span class="tag">${y}</span><span>${esc(t)}</span></li>`).join("")}
         <li><span class="tag">학교</span><span>${esc(ME.school)}</span></li></ul></section>
       <section><h3>도구</h3><ul class="rows">${ME.tools.map(([k, v]) => `<li><span class="tag">${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul></section>
     </div>
-  </div>`;
+  </div>
+  <ul class="stats">
+    <li><b>${N}</b><span>작업</span></li>
+    <li class="ue-stat"><b>${ueCount}</b><span>Unreal Engine으로 만든 작업</span></li>
+    <li><b>${kinds.length}</b><span>${kinds.map(esc).join(" · ")}</span></li>
+    <li><b>${Math.min(...years)}–${Math.max(...years)}</b><span>작업 연도</span></li>
+  </ul>`;
 
   // 4. 연락
   $("#contact").innerHTML = `
@@ -121,7 +131,7 @@ function renderHome() {
     <p class="contact-note">${esc(ME.role)} · ${esc(ME.school)}</p>
     <a class="btn primary" href="mailto:${ME.email}">메일 보내기</a>
   </div>
-  <ul class="sitemap">${WORKS.map((w, i) => `<li><a href="${workURL(w)}"><span>${pad(i + 1)}</span>${esc(w.title)}</a></li>`).join("")}</ul>
+  <ul class="tiles">${WORKS.map((w, i) => `<li><a href="${workURL(w)}"><img src="${w.hero}" alt="" loading="lazy" decoding="async"><span class="no">${pad(i + 1)}</span><span class="t">${esc(w.title)}</span></a></li>`).join("")}</ul>
   <footer class="foot"><span>© ${new Date().getFullYear()} ${esc(ME.name)}</span><a href="#top">맨 위로</a></footer>`;
 
   // 3. 작업
@@ -170,12 +180,10 @@ function renderHome() {
     // 보기 창: 그림 비율을 그대로 두고(잘리지 않게), 남는 자리는 같은 그림을 흐리게 깔아 채운다
     const shots = shotsOf(w);
     panels.innerHTML = `<a class="view" href="${workURL(w)}" tabindex="-1" aria-hidden="true">
-        <img class="view-bg" src="${shots[0][0]}" alt=""><img class="view-img" src="${shots[0][0]}" alt="" decoding="async"><span class="view-cap">${esc(shots[0][1])}</span></a>
+        <img class="view-img" src="${shots[0][0]}" alt="" decoding="async"></a>
       <div class="thumbs">${shots.map(([p, t], k) => `<button type="button"${k ? "" : ' aria-current="true"'} aria-label="${esc(t)} 보기"><img src="${p}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>`;
     const show = k => {
-      const [p, t] = shots[k];
-      $(".view-bg", panels).src = $(".view-img", panels).src = p;
-      $(".view-cap", panels).textContent = t;
+      $(".view-img", panels).src = img.src = shots[k][0];
       $$(".thumbs button", panels).forEach((b, j) => b.setAttribute("aria-current", j === k));
     };
     $$(".thumbs button", panels).forEach((b, k) => {
@@ -220,7 +228,7 @@ function renderHome() {
 function talk(host) {
   const box = $(".talk", host), sr = $(".sr", box), typed = $(".typed", box), count = $(".talk-count", box);
   const choices = $(".talk-choices", box), next = $(".talk-next", box), skip = $(".talk-skip", box);
-  const lines = [...ME.talk, `작업 ${N}개 가운데 ${ueCount}개를 Unreal Engine으로 만들었습니다.`, "어디부터 보시겠어요?"];
+  const lines = talkLines.map(l => l[0]), scene = $$(".scene img", host), pips = $$(".pips i", box);
   const last = lines.length - 1;
   let k = 0, shown = 0, timer = 0;
   function finish() {
@@ -236,6 +244,8 @@ function talk(host) {
     box.classList.remove("done");
     sr.textContent = lines[k];
     count.textContent = `${k + 1} / ${lines.length}`;
+    scene.forEach((im, j) => im.classList.toggle("on", j === k));
+    pips.forEach((p, j) => p.classList.toggle("on", j <= k));
     choices.hidden = true; next.hidden = false;
     if (REDUCED) return finish();
     const chars = [...lines[k]];
