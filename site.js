@@ -37,7 +37,7 @@ async function copy(text, btn, done) {
 // "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다
 function scoreHTML([v, l]) {
   const m = /^([\d.]+)(\D*)$/.exec(v);
-  return `<li><b${m ? "" : ' class="long"'}>${m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : esc(v)}</b><span>${esc(l)}</span></li>`;
+  return `<li><b${m ? "" : ' class="long"'}>${m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : esc(v)}</b> <span>${esc(l)}</span></li>`;
 }
 // 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
 const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.map(s => s[0])].filter(Boolean))];
@@ -149,7 +149,7 @@ function hero() {
   $(".places").innerHTML = ME.cats.map((c, k) => {
     const ws = WORKS.filter(w => w.cat === c);
     return `<li>
-      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a><span class="no">${ws.length}<span class="sr">개</span></span></p>
+      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length}<span class="sr">개</span></span></p>
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`;
   }).join("");
@@ -231,8 +231,8 @@ function renderCase() {
       <div class="recs">${recHTML}</div>
     </section>
     <nav class="pager wrap" aria-label="이전·다음 작업">
-      <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span><span aria-hidden="true">← </span>이전 작업</span><b>${esc(pv.big)}</b></a>
-      <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span><b>${esc(nx.big)}</b></a>
+      <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span><span aria-hidden="true">← </span>이전 작업</span> <b>${esc(pv.big)}</b></a>
+      <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span> <b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
   // 저절로 도는 영상은 멈출 수 있어야 한다(WCAG 2.2.2)
