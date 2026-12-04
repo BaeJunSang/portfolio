@@ -162,7 +162,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .proj .op-text { padding-right: clamp(0rem, 1.5vw, 1.5rem); }
 .proj .op-facts { margin-top: 1.75rem; }
 .op-go { display: inline-block; margin-top: 1rem; margin-bottom: -.5rem; padding-block: .5rem; font-weight: 700; font-size: .9375rem; color: var(--sel); }
-.op-go::after { content: " →"; display: inline-block; transition: translate .2s var(--out); }
+.op-go::after { content: "→"; display: inline-block; margin-left: .3em; transition: translate .2s var(--out); }
 .proj:hover .op-go::after { translate: 3px 0; }
 /* 분류마다 대표작 하나는 위의 여는 장으로 크게, 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽) */
 .projects.more { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 1.25rem; }
