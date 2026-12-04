@@ -80,7 +80,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
 .c-lead { grid-column: span 4; grid-row: span 2; }
 .c-side { grid-column: span 2; }
-.c-rest, .c-mail { grid-column: span 2; }
+.c-rest { grid-column: span 2; }
+.c-tail2 { grid-column: span 3; }
+.c-tail1 { grid-column: span 6; }
+.c-tail2 .media, .c-tail1 .media { aspect-ratio: 2.4 / 1; }
+.c-tail2 .media img, .c-tail1 .media img { object-position: 50% 10%; } /* 남은 두 작업은 그림 위쪽에 주인공(나비, 고래)이 있다 */
 .card a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--card); overflow: hidden; outline: 2px solid transparent; outline-offset: -1px; transition: translate .2s var(--out), outline-color .15s, background-color .15s; }
 .card a:hover, .card a:focus-visible, .card:target a { translate: 0 -3px; outline-color: var(--sel); background: var(--card-hi); }
 .media { position: relative; display: block; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
@@ -97,10 +101,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .c-lead .card-line { font-size: 1.0625rem; }
 .c-side .media { aspect-ratio: 2.4 / 1; }
 .c-side .card-title { font-size: 1.375rem; }
-.c-mail a { justify-content: flex-end; min-height: 12rem; }
-.c-mail .card-meta { color: var(--sel); font-weight: 700; }
-.c-mail .card-title { font-size: 1.375rem; word-break: break-all; }
-.c-mail a:hover .card-title { color: var(--sel); }
 
 /* 소개 · 연락 */
 .about, .contact { padding-top: 4.5rem; }
@@ -196,7 +196,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .c-lead { grid-column: span 2; grid-row: auto; }
   .c-lead .media { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
-  .c-side, .c-rest, .c-mail { grid-column: span 1; }
+  .c-side, .c-rest { grid-column: span 1; }
+  .c-tail2 .media, .c-tail1 .media { aspect-ratio: 16 / 10; }
+  .card:last-child:nth-child(even) { grid-column: span 2; }
+  .card:last-child:nth-child(even) .media { aspect-ratio: 2.4 / 1; }
   .c-side .media { aspect-ratio: 16 / 10; }
   .case-body { grid-template-columns: minmax(0, 1fr); }
   .toc { display: none; }
@@ -205,10 +208,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .lead { font-size: 1.0625rem; }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-  .c-lead, .c-side, .c-rest, .c-mail { grid-column: auto; }
+  .c-lead, .c-side, .c-rest, .card:last-child:nth-child(even) { grid-column: auto; }
+  .card:last-child:nth-child(even) .media { aspect-ratio: 16 / 10; }
   .c-lead .media { aspect-ratio: 16 / 9; }
   .c-lead .card-title, .c-side .card-title { font-size: 1.375rem; }
-  .c-mail a { min-height: 0; }
   .intro { padding-top: 1.25rem; padding-bottom: 1.25rem; }
   .intro h1 { font-size: 2.5rem; }
   .role { margin-top: .4rem; font-size: 1rem; }

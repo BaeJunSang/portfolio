@@ -17,8 +17,8 @@ const ME = {
   unreal: ["Blueprint", "C++", "Niagara", "Sequencer"],
   history: [
     ["2026", "NPS 니콘 프로페셔널 서비스 회원"],
-    ["2025", "초경량비행장치 조종자 4종"],
     ["2023", "뉴미디어콘텐츠과 과동아리 V-CON 회장"],
+    ["2021", "1종 운전면허"],
   ],
   tools: [
     ["3D", "Unreal Engine · Blender"],
@@ -123,7 +123,7 @@ const WORKS = [
     numbers: [["2점", "앨범 커버"], ["7명", "디자인팀"]], // 측정 필요: 쇼케이스 영상 조회 수
     hero: "assets/skwt-2026/cover.webp", // 「Dance with Glass Shards」 커버에서 제목을 뺀 부분
     log: [
-      ["결승곡 두 곡", "대회 결승곡 두 곡, Diarin의 「Snowy Rush!!」와 Labyrinth의 「Dance with Glass Shards」에 얼굴을 입히는 일이었습니다. 곡을 반복해 들으며 분위기를 해석하고 곡마다 커버 방향을 정했습니다."],
+      ["결승곡 두 곡", "대회 결승곡 두 곡, 「Snowy Rush!!」와 「Dance with Glass Shards」에 얼굴을 입히는 일이었습니다. 곡을 반복해 들으며 분위기를 해석하고 곡마다 커버 방향을 정했습니다."],
       ["「Snowy Rush!!」 커버", "눈 결정과 눈 내리는 숲을 바탕으로 한 「Snowy Rush!!」 앨범 커버입니다.", "assets/skwt-2026/snowy-rush.webp"],
       ["「Dance with Glass Shards」 커버", "깨진 유리 조각과 촛불 사이에 후드를 쓴 인물이 선 「Dance with Glass Shards」 커버입니다.", "assets/skwt-2026/final.webp"],
       ["팀 협업", "해외 디자이너가 섞인 7인 팀과 온라인으로 시안을 공유하고 피드백을 주고받으며, 곡마다 다른 분위기를 하나의 대회 톤으로 맞췄습니다. 정해진 가이드 없이 해외 팀원들과 방향을 맞춰 간 첫 협업이었습니다."],
@@ -242,7 +242,7 @@ const WORKS = [
     client: "자체 기획 (DMAF 2026 출품)",
     role: "공동 기획, 영상 제작(블루프린트 · 나이아가라 · 시퀀서)",
     period: "2026.03–2026.06",
-    team: "2인 (공동 기획 김윤서)",
+    team: "2인",
     tools: ["Unreal Engine", "Blueprint", "Niagara", "Sequencer"],
     numbers: [["1분", "러닝타임"], ["4번", "공간 전환"]], // 측정 필요: 출품 뒤 심사 결과
     hero: "assets/bisang/building.webp",
@@ -250,7 +250,7 @@ const WORKS = [
       ["공간과 템포", "병풍, 잔디밭, 지하철, 빌딩 외벽, 밤의 옥상으로 공간 흐름을 잡고, 느리게 시작해 점점 빨라지다 클라이맥스 뒤 다시 느려지는 템포를 설계했습니다.", "assets/bisang/meadow.webp"],
       ["나비와 빛", "나비의 움직임은 블루프린트로 만들고, 나비가 지나간 자리에 남는 빛의 흔적은 나이아가라 파티클로 만들었습니다.", "assets/bisang/subway.webp"],
       ["전환", "공간이 바뀌는 네 번의 전환을 시퀀서 카메라로 이어 한 번의 비행처럼 보이게 했습니다.", "assets/bisang/building.webp"],
-      ["출품", "1분 영상을 완성해 DMAF 2026에 출품했습니다. 기획은 김윤서와 함께했고 블루프린트, 나이아가라, 시퀀서 제작은 직접 맡았습니다.", "assets/bisang/rooftop.webp"],
+      ["출품", "1분 영상을 완성해 DMAF 2026에 출품했습니다. 기획은 2인이 함께했고 블루프린트, 나이아가라, 시퀀서 제작은 직접 맡았습니다.", "assets/bisang/rooftop.webp"],
     ],
     shots: [],
   },

@@ -48,9 +48,10 @@ function renderHome() {
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
 
-  // 작업 카드: 앞의 셋(works.js 순서)은 대표작. 첫째는 크게, 둘째·셋째는 그 옆에 가로로.
-  // 나머지 다섯 뒤에 연락 카드를 붙여 3열이 빈칸 없이 끝나게 한다
-  const role = i => i === 0 ? "c-lead" : i < FEATURED ? "c-side" : "c-rest";
+  // 작업 카드: 앞의 셋(works.js 순서)은 대표작. 첫째는 크게, 둘째·셋째는 그 오른쪽에 세로로.
+  // 나머지는 한 줄에 셋. 마지막 줄이 모자라면 남은 카드를 넓혀(c-tail1·c-tail2) 빈칸 없이 끝낸다
+  const tail = (N - FEATURED) % 3;
+  const role = i => i === 0 ? "c-lead" : i < FEATURED ? "c-side" : i >= N - tail ? `c-rest c-tail${tail}` : "c-rest";
   $(".cards").innerHTML = WORKS.map((w, i) => `
     <li class="card ${role(i)}" id="${w.id}">
       <a href="${workURL(w)}">
@@ -61,14 +62,11 @@ function renderHome() {
           <span class="card-line">${esc(w.tagline)}</span>
         </span>
       </a>
-    </li>`).join("") + `
-    <li class="card c-mail"><a href="mailto:${ME.email}"><span class="card-body">
-      <span class="card-meta">연락</span><b class="card-title">${esc(ME.email)}</b><span class="card-line">누르면 메일 쓰기 창이 열립니다</span>
-    </span></a></li>`;
+    </li>`).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
   // 대표작 가운데 영상이 있는 것은 처음부터 소리 없이 돈다('동작 줄이기'에서는 멈춘 그림)
-  $$(".card:not(.c-mail)").forEach((li, i) => {
+  $$(".card").forEach((li, i) => {
     const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
     const always = i < FEATURED && w.video && !REDUCED;
     let t = 0, k = 0, video = null;
