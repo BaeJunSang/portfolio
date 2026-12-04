@@ -269,8 +269,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
-  .proj { grid-template-columns: minmax(0, 1fr); }
-  .proj .op-text { padding: 0 .5rem .75rem; }
   .intro { max-width: 62%; }
   .fly { right: -3%; top: -4%; height: 86%; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -279,8 +277,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   /* 두 칸에서 남는 마지막 카드는 한 줄을 다 쓰고 그림 왼쪽 · 글 오른쪽으로 */
   .projects.more > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
 }
-/* 작업 상세 첫 화면은 가로 태블릿(1024)까지 그림 · 글 나란히, 그보다 좁으면 그림 위 · 글 아래 */
+/* 홈 대표 카드와 작업 상세 첫 화면은 가로 태블릿(1024)까지 그림 · 글 나란히, 그보다 좁으면 그림 위 · 글 아래 */
 @media (max-width: 56rem) {
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .proj .op-text { padding: 0 .5rem .75rem; }
   .opener { grid-template-columns: minmax(0, 1fr); }
   .op-media { min-height: 0; aspect-ratio: 16 / 10; }
   .opener .op-text { padding-top: .5rem; }
