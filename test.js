@@ -3,7 +3,7 @@ const assert = require("assert");
 const { validate } = require("./check.js");
 
 const ok = {
-  id: "x", big: "X", title: "t", year: 2025, kind: "게임", tagline: "t", overview: "o", problem: "p", process: "p", result: "r",
+  id: "x", cat: "디자인", big: "X", title: "t", year: 2025, kind: "게임", tagline: "t", overview: "o", problem: "p", process: "p", result: "r",
   client: "c", role: "r", period: "2025.01", team: "1인", tools: ["a"], numbers: [["1", "a"], ["2", "b"]],
   hero: "h.webp", log: [["단계", "설명", "l.webp"], ["단계", "설명"]], shots: [["s.webp", "설명"]],
 };

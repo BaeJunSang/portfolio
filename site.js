@@ -1,5 +1,5 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 첫 화면 한 장(그림 배경 · 떠 있는 캐릭터 · 소개 문장 · 작업이 놓인 네 곳) · 작업 목록 · 소개 · 연락.
+// 홈: 첫 화면 한 장(그림 액자 · 떠 있는 캐릭터 · 큰 소개 · 작업 분류 넷) · 작업 목록 · 소개 · 연락.
 // 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 사용 툴과 기간.
 // 작업 상세: 여는 장 · 숫자와 문제에서 결과까지 · 제작 기록(그림 아래 굵은 소제목과 설명) · 다음 작업.
 const $ = (s, r = document) => r.querySelector(s);
@@ -59,13 +59,14 @@ const factsHTML = (w, full) => `<div class="op-facts">
 
 // ---------- 홈 ----------
 function renderHome() {
-  $("#intro-h").innerHTML = `${esc(ME.headline[0])} <br><b>${esc(ME.headline[1])}</b>입니다.`;
+  // 소개: 작은 앞 문장 한 줄, 그 아래 직무와 이름을 크게(쉼표에서 줄을 바꾼다)
+  $("#intro-h").innerHTML = `<span class="lead">${esc(ME.headline[0])}</span><b>${ME.headline[1].split(", ").map(esc).join(",<br>")}</b>입니다.`;
   $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
 
-  // 작업 목록: 작업마다 여는 장 하나(works.js 순서). 그림이나 제목을 누르면 작업 페이지로 간다
-  $(".projects").innerHTML = WORKS.map((w, i) => `
+  // 작업 목록: 분류(ME.cats)마다 제목과 그 분류의 작업들. 작업마다 여는 장 하나(works.js 순서). 그림이나 제목을 누르면 작업 페이지로 간다
+  const row = (w, i) => `
     <li class="proj" id="${w.id}">
       <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}" alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
@@ -73,12 +74,19 @@ function renderHome() {
         ${factsHTML(w, false)}
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
-    </li>`).join("");
+    </li>`;
+  $(".cats").innerHTML = ME.cats.map((c, k) => {
+    const ws = WORKS.map((w, i) => ({ w, i })).filter(x => x.w.cat === c);
+    return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h">
+      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${ws.length}</span></h3>
+      <ol class="projects">${ws.map(x => row(x.w, x.i)).join("")}</ol>
+    </section>`;
+  }).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
   // 목록은 마우스를 올렸을 때만 움직인다
-  $$(".proj").forEach((li, i) => {
-    const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
+  $$(".proj").forEach(li => {
+    const w = WORKS.find(x => x.id === li.id), media = $(".media", li), img = $("img", media), frames = framesOf(w);
     let t = 0, k = 0, video = null;
     const start = () => {
       if (w.video) {
@@ -127,15 +135,33 @@ function renderHome() {
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
-// 첫 화면: 네 곳(ME.worlds)마다 한 줄과 그곳의 작업 링크. 캐릭터는 움직이는 webp 루프, 동작 줄이기에서는 멈춘 그림 그대로
+// 첫 화면: 작업 분류 넷(ME.cats)마다 분류 이름(누르면 그 분류 목록으로), 작업 수, 그 분류의 작업 링크.
+// 캐릭터는 움직이는 webp 루프, 동작 줄이기에서는 멈춘 그림 그대로.
+// 마우스가 있는 화면에서는 커서를 따라 그림과 캐릭터가 서로 반대로 조금 움직이고(--mx, --my: -1~1), 캐릭터를 누르면 한 바퀴 돈다
 function hero() {
-  const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
-  $(".places").innerHTML = ME.worlds.map((d, i) => `<li>
-      <p class="place-no"><span class="no">${pad(i + 1)}</span>${esc(d.place)}</p>
-      <h2>${esc(d.line)}</h2>
-      <div class="place-works">${d.ids.map(id => byId[id]).filter(Boolean).map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
-    </li>`).join("");
-  if (!REDUCED) $(".fall").src = "assets/dream/fall.webp";
+  $(".places").innerHTML = ME.cats.map((c, k) => {
+    const ws = WORKS.filter(w => w.cat === c);
+    return `<li>
+      <h2 class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a><span class="no">${ws.length}</span></h2>
+      <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
+    </li>`;
+  }).join("");
+  if (REDUCED) return;
+  const stage = $(".stage"), fall = $(".fall");
+  fall.src = "assets/dream/fall.webp?v=4";
+  fall.addEventListener("click", () => { fall.classList.remove("spin"); void fall.offsetWidth; fall.classList.add("spin"); });
+  fall.addEventListener("animationend", e => { if (e.animationName === "spin") fall.classList.remove("spin"); });
+  if (!hover.matches) return;
+  let raf = 0;
+  stage.addEventListener("pointermove", e => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = stage.getBoundingClientRect();
+      stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+      stage.style.setProperty("--my", ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+    });
+  });
+  stage.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
 }
 
 // ---------- 작업 상세 ----------

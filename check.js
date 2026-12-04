@@ -2,7 +2,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const REQUIRED = ["id", "big", "title", "year", "kind", "tagline", "overview", "problem", "process", "result",
+const REQUIRED = ["id", "cat", "big", "title", "year", "kind", "tagline", "overview", "problem", "process", "result",
   "client", "role", "period", "team", "tools", "numbers", "hero", "log", "shots"];
 
 function validate(works, exists) {
@@ -34,6 +34,7 @@ function validate(works, exists) {
 if (require.main === module) {
   const { ME, WORKS } = require("./works.js");
   const errors = validate(WORKS, f => fs.existsSync(path.join(__dirname, f)));
+  for (const w of WORKS) if (!ME.cats.includes(w.cat)) errors.push(`${w.id}: cat은 ME.cats 중 하나여야 함 (${w.cat})`);
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
   const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
   const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));
