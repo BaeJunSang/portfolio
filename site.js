@@ -95,11 +95,16 @@ function renderHome() {
   });
 
   // 소개
-  $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p><p class="school">${esc(ME.school)}</p>`;
+  // 왼쪽: 소개 글 · 학교 · 이력, 오른쪽: Unreal · 도구 (두 칸 길이를 비슷하게)
+  const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+  $(".about-text").innerHTML = `<p class="about-lead">${esc(ME.about)}</p><p class="school">${esc(ME.school)}</p>
+    <div class="about-history"><h3>이력</h3>${kv(ME.history)}</div>`;
   $(".about-side").innerHTML = `
     <div><h3>Unreal Engine</h3><p class="chips">${ME.unreal.map(t => `<span>${esc(t)}</span>`).join("")}</p></div>
-    <div><h3>도구</h3><dl class="kv">${ME.tools.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
-    <div><h3>이력</h3><dl class="kv">${ME.history.map(([y, t]) => `<div><dt>${esc(y)}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></div>`;
+    <div><h3>도구</h3>${kv(ME.tools)}</div>`;
+
+  // 첫 화면의 큰 이름이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
+  new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));
 
   // 연락
   $(".copy").addEventListener("click", e => copy(ME.email, e.currentTarget, "복사했습니다"));
