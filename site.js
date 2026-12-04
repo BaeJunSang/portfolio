@@ -202,10 +202,10 @@ function renderCase() {
   const ar = f => { const d = self.SIZES?.[f]; return d ? ` style="--ar: ${d[0]} / ${d[1]}; --w: ${d[0]}px"` : ""; };
   const figure = (r, wide) => `<figure class="rec${wide ? " wide" : ""}">
       <a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
-      <figcaption><b>${r.no ? `<span class="no">${r.no}</span>` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
+      <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const recHTML = runs.filter(g => g.length).map(g => g[0].img
     ? g.map((r, k) => figure(r, k === 0 && g.length % 2)).join("")
-    : `<div class="rec-note"><b><span class="no">${g[0].no}</span>${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`).join("");
+    : `<div class="rec-note"><b><span class="no">${g[0].no}</span> ${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`).join("");
 
   $("#doc").innerHTML = `
     <section class="opener">
