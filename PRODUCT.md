@@ -16,11 +16,11 @@ A personal recruiting portfolio for 배준상, an interactive content designer (
 
 ## Positioning
 
-The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. The portfolio is built like a game's official website (the owner pointed at the Wuthering Waves Korean site as the model): full screens turned one at a time — main (the owner first, over the works' key images), profile, works (picked from a vertical icon rail), contact. Each stage is a short case study (one-line tagline, overview, problem, process, result, info, two figures).
+The owner asked for the site to read strongly as game and interactive content design, with Unreal Engine emphasised. After rejecting a game-official-site version (it looked unfinished and lacked interaction), the owner picked, from three drafts, a site built like the Unreal Editor: an outliner listing the owner, 소개, 연락 and the eight works; a viewport where the owner's name is a selected, draggable actor and works are shown whole; a details panel with collapsible groups; an output log where the self-introduction types itself out. Each work is a short case study in the same frame (table of contents, document, details).
 
 ## Operating Context
 
-Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Under `prefers-reduced-motion: reduce` the dialogue's typing, fades and video autoplay are off (click and key interactions still work), and a button lets the visitor turn motion on.
+Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in `works.js`; `check.js` and `test.js` validate it. No WebGL or animation libraries. Under `prefers-reduced-motion: reduce` only the pointer-following background and video autoplay are off; selecting, dragging, typing and hover answers stay (the owner's own PC has that setting on and read the fully-off version as having no interaction). A button lets the visitor turn the rest on.
 
 ## Capabilities and Constraints
 
@@ -45,7 +45,7 @@ Real screenshots, renders, blueprints, and storyboards under `assets/<project-id
 
 ## Product Principles
 
-1. The work's own footage is the screen; thin gold UI sits on top of it.
-2. The site should feel like a game's official site: full screens, a menu that marks where you are, controls that respond.
+1. The work's own footage fills the viewport; the editor chrome around it stays quiet and grey.
+2. The site should feel like the tool the owner works in: things you select, drag and open respond at once.
 3. Every claim traceable to a real file, date, or link.
 4. Honest about team size, AI use, and what did not ship.
