@@ -61,7 +61,7 @@ const WORKS = [
     team: "4인 중 팀장",
     tools: ["Unreal Engine", "Blender", "Tripo", "Meshy"],
     numbers: [["3종", "플레이 가능한 맵"], ["18폼", "캐릭터 6명 × 세 세계"]], // 측정 필요: 전시 플레이 인원
-    logo: "assets/honjae/logo.webp", // 큰 이름 자리에 로고를 쓴다
+    logo: "assets/honjae/logo-ink.webp", // 큰 이름 자리에 로고를 쓴다
     hero: "assets/honjae/key-visual.webp", // 게임 메인 이미지: 캐릭터 여섯 키비주얼 (주인이 고름)
     video: "assets/honjae/suer-loop.mp4", // 수에르 최종 비행 영상 8~18초 (주인이 고름)
     log: [
