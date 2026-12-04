@@ -1,5 +1,5 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
-// 홈: 작업 영상 쇼릴(이름·소개 포함) · 작업 목록 · 소개 · 연락.
+// 홈: 스크롤로 넘기는 캐릭터 장면(이름·소개 포함) · 작업 목록 · 첫 화면 캐릭터 제작 과정 · 소개 · 연락.
 // 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 사용 툴과 기간.
 // 작업 상세: 여는 장 · 숫자와 문제에서 결과까지 · 제작 기록(그림 아래 굵은 소제목과 설명) · 다음 작업.
 const $ = (s, r = document) => r.querySelector(s);
@@ -76,7 +76,7 @@ function renderHome() {
     </li>`).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
-  // 처음부터 도는 영상은 위의 쇼릴이 맡으므로 목록은 마우스를 올렸을 때만 움직인다
+  // 목록은 마우스를 올렸을 때만 움직인다
   $$(".proj").forEach((li, i) => {
     const w = WORKS[i], media = $(".media", li), img = $("img", media), frames = framesOf(w);
     let t = 0, k = 0, video = null;
@@ -102,7 +102,8 @@ function renderHome() {
     li.addEventListener("focusout", stop);
   });
 
-  reel();
+  dream();
+  maker();
 
   // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · 도구, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · Unreal Engine
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
@@ -115,7 +116,7 @@ function renderHome() {
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span><span class="t">${esc(w.title)}</span><span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
     <div><h3>Unreal Engine</h3><p class="skills">${ME.unreal.map(esc).join(" · ")}</p></div>`;
 
-  // 첫 화면의 큰 이름이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
+  // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
   new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));
 
   // 연락
@@ -127,49 +128,81 @@ function renderHome() {
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
-// 첫 화면 쇼릴: 작업 영상이 차례로 돈다(영상이 없는 작업은 대표 그림을 천천히 당긴다). 한 작업에 6초(site.css --dur).
-// 아래 이름에 마우스를 올리면 그 작업으로 바뀌고 머무는 동안 넘어가지 않는다. 누르면 작업 페이지로 간다.
-// 주인의 결정으로 '동작 줄이기'에서도 소리 없이 돈다. 오른쪽 위 단추로 멈추고, 화면 밖으로 나가면 쉰다.
-function reel() {
-  const root = $(".reel"), stage = $(".reel-stage"), list = $(".reel-list"), now = $(".reel-now"), btn = $(".reel-pause");
-  stage.innerHTML = WORKS.map((w, i) => w.video
-    ? `<video src="${w.video}" poster="${w.hero}" muted loop playsinline preload="${i ? "none" : "auto"}"></video>`
-    : `<img src="${w.hero}" alt="" decoding="async">`).join("");
-  list.innerHTML = WORKS.map((w, i) => `<li><a href="${workURL(w)}"><i></i><span class="no">${pad(i + 1)}</span><span class="t">${esc(w.big)}</span></a></li>`).join("");
-  const layers = [...stage.children], items = $$("li", list);
-  let cur = -1, paused = false, away = false;
-  const isVideo = el => el.tagName === "VIDEO";
-  const play = () => { const v = layers[cur]; if (isVideo(v)) paused || away ? v.pause() : v.play().catch(() => {}); };
-  const go = i => {
-    if (i === cur || i < 0) return;
-    const old = layers[cur];
-    if (old) {
-      old.classList.replace("on", "prev");
-      setTimeout(() => { old.classList.remove("prev"); if (isVideo(old) && old !== layers[cur]) old.pause(); }, 900);
-      items[cur].classList.remove("on");
-    }
-    cur = i;
-    const l = layers[i], w = WORKS[i], next = layers[(i + 1) % N];
-    l.classList.remove("prev"); l.classList.add("on");
-    if (isVideo(l)) l.currentTime = 0;
-    if (isVideo(next)) next.preload = "auto";
-    play();
-    items[i].classList.add("on");
-    now.href = workURL(w);
-    now.innerHTML = `<span class="card-meta"><span class="no">${pad(i + 1)}</span>${esc(w.kind)} · ${w.year}${ueOf(w) ? ` · <span class="ue-text">${esc(ueOf(w))}</span>` : ""}</span>
-      <b>${esc(w.title)}</b><span class="card-line">${esc(w.tagline)}</span><span class="reel-go">작업 보기</span>`;
-    $(".reel-count").innerHTML = `<b>${pad(i + 1)}</b> / ${pad(N)}`;
+// 첫 화면: 공중에 누워 구름을 안은 캐릭터가 스크롤을 따라 네 곳(외벽 · 전철 창 · VR · 게임 맵)을 지나간다.
+// 프레임 그림(assets/dream/fNNN.webp)을 캔버스에 그리고, 스크롤 위치가 몇 번째 프레임인지 정한다(스크롤로 프레임 넘김).
+// 순서: 소개 문장 → 네 곳(곳마다 그곳에 놓인 작업 링크) → 지나온 장면 3×3 격자. 동작 줄이기에서는 격자와 네 곳을 멈춘 채로 보여 준다.
+const DREAM = { n: 96, per: 24, grid: [6, 18, 30, 42, 54, 66, 78, 86, 94] };
+const dreamSrc = k => `assets/dream/f${String(k).padStart(3, "0")}.webp`;
+function dream() {
+  const root = $(".dream"), cv = $(".dream-cv"), ctx = cv.getContext("2d"), worlds = ME.worlds;
+  const byId = Object.fromEntries(WORKS.map(w => [w.id, w]));
+  $(".dream-ch").innerHTML = worlds.map((d, i) => `<li>
+      <p class="dream-no"><span class="no">${pad(i + 1)}</span>${esc(d.place)}</p>
+      <h2>${esc(d.line)}</h2>
+      <ul class="dream-works">${d.ids.map(id => byId[id]).filter(Boolean).map(w => `<li><a href="${workURL(w)}"><b>${esc(w.title)}</b><span>${esc(w.kind)} · ${w.year}</span></a></li>`).join("")}</ul>
+    </li>`).join("");
+  $(".dream-bar").innerHTML = worlds.map(d => `<li><i></i><span>${esc(d.place)}</span></li>`).join("");
+  $(".dream-grid").innerHTML = DREAM.grid.map(k => `<li><img src="${dreamSrc(k)}" alt="" loading="lazy" decoding="async"></li>`).join("");
+  const chs = $$(".dream-ch > li"), bars = $$(".dream-bar i");
+  if (REDUCED) { root.classList.add("still"); return; }
+
+  // 프레임: 첫 장은 바로, 나머지는 첫 화면이 그려진 뒤 차례로 받는다
+  let want = 1, shown = 0, W = 0, H = 0;
+  const imgs = [];
+  const load = k => { const im = new Image(); im.decoding = "async"; im.src = dreamSrc(k); imgs[k] = im; return im; };
+  load(1).onload = () => { draw(true); root.classList.add("ready"); };
+  const rest = () => { for (let k = 2; k <= DREAM.n; k++) load(k).onload = () => { if (k === want) draw(true); }; };
+  "requestIdleCallback" in window ? requestIdleCallback(rest, { timeout: 1500 }) : setTimeout(rest, 300);
+
+  const size = () => {
+    const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr); draw(true);
   };
-  list.addEventListener("animationend", e => { if (e.animationName === "reel-fill") go((cur + 1) % N); });
-  list.addEventListener("pointerover", e => { const li = e.target.closest("li"); if (li && e.pointerType === "mouse") { root.classList.add("hold"); go(items.indexOf(li)); } });
-  list.addEventListener("pointerleave", () => root.classList.remove("hold"));
-  list.addEventListener("focusin", e => { root.classList.add("hold"); go(items.indexOf(e.target.closest("li"))); });
-  list.addEventListener("focusout", () => root.classList.remove("hold"));
-  btn.addEventListener("click", () => {
-    paused = !paused; root.classList.toggle("paused", paused); btn.textContent = paused ? "재생" : "멈춤"; play();
-  });
-  new IntersectionObserver(([e]) => { away = !e.isIntersecting; root.classList.toggle("away", away); play(); }).observe(root);
-  go(0);
+  // 가장 가까운, 이미 받은 프레임을 그린다. 좁은 화면(세로)은 캐릭터가 잘리지 않게 폭을 맞추고, 남는 위아래는 같은 그림을 크게 흐리게 깐다
+  function draw(force) {
+    let k = want;
+    while (k > 1 && !(imgs[k]?.complete && imgs[k].naturalWidth)) k--;
+    const im = imgs[k];
+    if (!im?.naturalWidth || (!force && k === shown)) return;
+    shown = k;
+    const iw = im.naturalWidth, ih = im.naturalHeight, cover = Math.max(W / iw, H / ih), fit = W / iw;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(im, (W - iw * cover) / 2, (H - ih * cover) / 2, iw * cover, ih * cover);
+    if (W / H < 1.05) {   // 세로 화면
+      ctx.fillStyle = "rgb(0 0 0 / .45)"; ctx.fillRect(0, 0, W, H);
+      const s = Math.max(fit * 1.5, H * .5 / ih), dw = iw * s, dh = ih * s;
+      ctx.drawImage(im, (W - dw) / 2, H * .42 - dh / 2, dw, dh);
+    }
+  }
+  // 스크롤 → 단계. 0~.1 소개, .1~.82 네 곳(곳마다 .18), .86~ 격자
+  const A = .1, B = .82;
+  function onScroll() {
+    const r = root.getBoundingClientRect(), span = r.height - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+    const q = Math.min(1, Math.max(0, (p - A) / (B - A)));
+    want = Math.max(1, Math.min(DREAM.n, 1 + Math.floor(q * DREAM.n * .999)));
+    const w = p < A ? -1 : Math.min(3, Math.floor(q * 4));
+    root.classList.toggle("intro", p < A * .7);
+    root.classList.toggle("end", p > .86);
+    chs.forEach((li, i) => li.classList.toggle("on", i === w && p <= .86));
+    bars.forEach((b, i) => b.style.scale = `${Math.min(1, Math.max(0, q * 4 - i))} 1`);
+    draw(false);
+  }
+  let raf = 0;
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+  addEventListener("resize", () => { size(); onScroll(); });
+  size(); onScroll();
+}
+
+// 캐릭터 제작 과정: 모션 루프 4개(화면에 보일 때만 재생)와 다섯 단계
+const LOOPS = [["float", "둥실"], ["kick", "동동"], ["snuggle", "부비적"], ["turn", "뒤척"]];
+function maker() {
+  $(".loops").innerHTML = LOOPS.map(([id, t]) => `<li><video src="assets/dream/loop-${id}.mp4" poster="assets/dream/loop-${id}.webp" muted loop playsinline preload="none" aria-label="캐릭터 모션: ${t}"></video><span>${t}</span></li>`).join("");
+  $(".steps").innerHTML = ME.maker.map(([k, v], i) => `<li><span class="no">${pad(i + 1)}</span><h3>${esc(k)}</h3><p>${esc(v)}</p></li>`).join("");
+  const vids = $$(".loops video");
+  if (REDUCED) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? (e.target.preload = "auto", e.target.play().catch(() => {})) : e.target.pause(); }), { threshold: .35 });
+  vids.forEach(v => io.observe(v));
 }
 
 // ---------- 작업 상세 ----------
