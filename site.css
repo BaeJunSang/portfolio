@@ -392,7 +392,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top { position: static; backdrop-filter: none; }
   .skip, .nav, .vid-toggle, .pager, body::before { display: none; }
   .proj .media, .flow li, .rec, .contact-card { box-shadow: none; }
-  .proj, .flow li, .rec, .contact-card { break-inside: avoid; }
+  /* 인쇄: 첫 화면 그림은 화면 높이 대신 한 쪽 일부만, 분류 카드는 그 아래 같은 쪽에 */
+  .hero-in { min-height: 0; }
+  .stage { min-height: 28rem; }
+  .places > li, .proj.mini, .proj .media, .proj .op-text, .flow li, .rec, .rec-note, .stats, .contact-card { break-inside: avoid; }
+  /* 큰 첫 작업은 한 쪽보다 길어 통째로 넘기면 앞 쪽이 비므로 그림과 글 사이에서만 나눈다 */
+  .proj:not(.mini) { break-inside: auto; }
   /* 제목이 쪽 끝에 홀로 남지 않게 */
   h2, h3, h4, .works-head { break-after: avoid; }
 }
