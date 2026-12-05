@@ -266,7 +266,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opener .op-links .btn { flex: 1 1 auto; margin-top: 0; }
 .case-sec { padding-top: clamp(4rem, 10vh, 7rem); }
 .case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 900; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; color: var(--hi); }
-.stats { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
+.stats { display: flex; flex-wrap: wrap; align-items: flex-end;   /* 긴 숫자(작은 글씨)와 짧은 숫자의 설명 줄이 같은 높이에 */ gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .stats b { display: block; font-weight: 800; font-size: clamp(2.5rem, 4vw, 3.25rem); line-height: 1.1; color: var(--sel); font-variant-numeric: tabular-nums; }
 .stats b i { margin-left: .15rem; font-size: .45em; font-style: normal; color: var(--mut); }
 .stats b.long { font-size: clamp(1.75rem, 3vw, 2.25rem); }
