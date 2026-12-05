@@ -186,12 +186,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 소개(프로필) · 연락(맺음) */
 .about { padding-top: clamp(4rem, 10vh, 6rem); }
-.about h2 { margin-bottom: 1.75rem; }
-.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
-.about-text, .about-side { display: grid; align-content: start; gap: 2rem; padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); }
+.about h2 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+/* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·이력·UE / 작업 연표 / 도구) */
+.about .about-lead { max-width: 26em; margin-bottom: clamp(3rem, 8vh, 5rem); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+.about-side { display: contents; }
+.about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.about-side > div { gap: 0; }
 /* 왼쪽 판: 소개 문장은 위, 학력·이력·UE는 아래로 붙여 오른쪽 판과 바닥을 맞춘다 */
-.about-text { display: flex; flex-direction: column; }
-.about-lead { max-width: 30em; margin-bottom: auto; font-size: clamp(1.25rem, 1.6vw, 1.5rem); line-height: 1.75; color: var(--hi); }
 .about h3 { margin-bottom: .5rem; font-weight: 800; font-size: .875rem; color: var(--mut); }
 .about p { color: var(--fg); }
 .kv div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding: .2rem 0; }
@@ -301,6 +303,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* 두 칸에서 남는 마지막 카드는 한 줄을 다 쓰고 그림 왼쪽 · 글 오른쪽으로 */
   .projects.more > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
 }
