@@ -280,7 +280,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .flow p { line-height: 1.8; color: var(--fg); }
 .assume { margin-top: 1.5rem; color: var(--mut); }
 .assume b { margin-right: .8em; color: var(--sel); }
-.recs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.recs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.rec { grid-column: span 6; }
+.rec.tall { grid-column: span 4; }
+.rec.by-tall { grid-column: span 8; }
 .rec.wide, .rec-note { grid-column: 1 / -1; }
 .rec-img { display: block; overflow: hidden; border-radius: var(--r); cursor: zoom-in; }
 /* 넓은 그림은 제 폭만큼만 링크로: 키보드 focus 링이 그림 테두리를 그대로 따른다 */
@@ -364,6 +367,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
   .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
+  .recs > :is(.rec, .rec-note) { grid-column: 1 / -1; }
   .rec figcaption { min-height: 0; }
   .recs { row-gap: 2.25rem; }
   .nav { gap: .9rem; }
