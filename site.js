@@ -156,7 +156,7 @@ function hero() {
     </li>`;
   }).join("");
   const stage = $(".stage"), fall = $(".fall");
-  const LOOP = "assets/dream/fall.webp?v=7", STILL = "assets/dream/fall-still.webp?v=7";
+  const LOOP = "assets/dream/fall.webp?v=8", STILL = "assets/dream/fall-still.webp?v=8";
   // 1.6MB 루프는 페이지를 다 읽은 뒤에 받는다(그동안 27KB 정지 그림이 보임). 데이터 절약 모드면 누를 때까지 정지 그림
   const go = () => { if (fall.src.includes("still") && !fall.dataset.held && !navigator.connection?.saveData) fall.src = LOOP; };
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
