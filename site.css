@@ -292,7 +292,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec.wide .rec-img[style] { width: min(100%, 52rem * var(--ar), var(--w) * 1.1); }
 .rec.wide .rec-img[style] img { width: 100%; max-height: none; }
 .rec-img:hover img { scale: 1.03; }
-.rec figcaption { display: grid; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
+.rec figcaption { display: grid; align-content: start; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
 .rec.wide figcaption { min-height: 0; max-width: 52rem; }
 .rec b, .rec-note b { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.1875rem; color: var(--hi); }
 .rec figcaption span:not(.no) { line-height: 1.75; color: var(--fg); }
