@@ -334,6 +334,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .nav { gap: .9rem; }
   .contact-in { min-height: 30rem; }
 }
+/* 좁은 폰(제목이 한 줄 더 감기는 폭): 그림을 조금 길게, 캐릭터를 조금 위로 — 신발이 첫 줄 글을 가리지 않게 */
+@media (max-width: 26rem) {
+  .stage { aspect-ratio: 3 / 4.6; }
+  .fly { top: -10%; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .frame, .paint, .fly, .fall, .intro > *, .places > li { animation: none; }
