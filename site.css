@@ -75,7 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
    마우스를 움직이면 그림과 캐릭터가 서로 반대로 조금 움직이고(깊이), 캐릭터를 누르면 한 바퀴 돈다 */
 .hero-in { display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); padding-bottom: 1.1rem; }
 /* 글과 캐릭터는 그림 가장자리가 아니라 글 폭(.wrap) 가장자리에 맞춘다 */
-.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: 30rem; container-type: inline-size; }
+/* 그림은 화면 높이에서 머리줄과 분류 카드가 보일 만큼(8rem)만 빼고 채운다 */
+.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: max(30rem, calc(100svh - 11.5rem)); container-type: inline-size; }
 .frame { position: absolute; inset: 0; overflow: hidden; background: #1f63c4; animation: frame-in 1.1s var(--out) both; }
 .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgb(10 62 160 / .8), rgb(10 62 160 / .45) 36%, rgb(10 62 160 / 0) 62%); }
 .paint { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 24%; scale: 1.06; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0); transition: transform .8s var(--out); animation: paint-in 2.2s var(--out) both; }
@@ -102,7 +103,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } }
 /* 작업 분류 넷: 분류마다 그림 속 색 하나(하늘 · 연꽃 · 물 · 연잎) */
 /* 그림 아래쪽에 걸쳐 올라온다(그림과 아래 목록을 잇는다) */
-.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: -3.5rem; }
+.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .75rem; margin-top: -3.5rem; }
+.places > li.many { grid-column: span 2; }
+.many .place-works { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
 .places > li { --c: var(--sel); display: grid; align-content: start; gap: .5rem; padding: .85rem .85rem .9rem 1.05rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
 .places > li:nth-child(2) { --c: var(--lotus); animation-delay: .68s; }
 .places > li:nth-child(3) { --c: var(--pond); animation-delay: .76s; }
@@ -313,6 +316,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .intro { width: calc(56cqw + var(--edge)); }
   .fly { right: 1%; top: 3%; height: min(90%, 52cqw); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .places > li.many { grid-column: auto; }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
   .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -343,6 +347,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .facts b { font-size: 1.125rem; }
   .fly { right: auto; left: 4%; top: 1%; width: 92%; height: auto; }
   .places { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .many .place-works { grid-template-columns: minmax(0, 1fr); }
   .projects.more, .one .proj.mini, .projects.more > .proj:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
   .op-title { font-size: 2.25rem; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }

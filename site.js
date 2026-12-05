@@ -148,9 +148,12 @@ function renderHome() {
 // 캐릭터는 움직이는 webp 루프, 동작 줄이기에서는 멈춘 그림 그대로.
 // 마우스가 있는 화면에서는 커서를 따라 그림과 캐릭터가 서로 반대로 조금 움직이고(--mx, --my: -1~1), 캐릭터를 누르면 한 바퀴 돈다
 function hero() {
+  // 작업이 셋 이상인 분류는 두 칸을 쓰고 링크를 두 줄로 나눈다(카드 높이를 맞춰 아래가 비지 않게)
+  const many = c => WORKS.filter(w => w.cat === c).length > 2;
+  $(".places").style.setProperty("--cols", ME.cats.length + ME.cats.filter(many).length);
   $(".places").innerHTML = ME.cats.map((c, k) => {
     const ws = WORKS.filter(w => w.cat === c);
-    return `<li>
+    return `<li${many(c) ? ' class="many"' : ""}>
       <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length}<span class="sr">개</span></span></p>
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`;
