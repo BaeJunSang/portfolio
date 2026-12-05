@@ -262,6 +262,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat-link:hover { border-color: var(--c); }
 .back:hover { color: var(--sel); }
 .opener .btn { margin-top: 2rem; }
+/* 바깥 링크 버튼: 줄이 넘어가도 세로 간격은 gap 하나, 버튼이 한 줄을 나눠 채워 혼자 남은 버튼이 짧게 걸리지 않는다 */
+.opener .op-links .btn { flex: 1 1 auto; margin-top: 0; }
 .case-sec { padding-top: clamp(4rem, 10vh, 7rem); }
 .case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 900; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; color: var(--hi); }
 .stats { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
@@ -341,6 +343,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-aside .op-facts { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 }
 @media (max-width: 44rem) {
+  .op-links .btn { padding: 0 .9rem; }
   .hero-in { min-height: 0; }
   .stage { flex: none; min-height: 0; aspect-ratio: 3 / 4.6; }
   .frame::after { background: linear-gradient(to top, rgb(40 62 112 / .88), rgb(40 62 112 / .6) 40%, rgb(40 62 112 / 0) 64%); }
