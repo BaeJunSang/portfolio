@@ -313,7 +313,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 404 */
 .missing { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; padding: 2rem; overflow: hidden; }
-.missing-box { display: grid; justify-items: start; gap: 1rem; max-width: 34rem; padding: 2.5rem; border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); }
+.missing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(244 246 251 / .35); }
+.missing-box { display: grid; justify-items: start; gap: 1rem; max-width: 34rem; padding: 2.5rem; border: 1px solid rgb(255 255 255 / .8); border-radius: calc(var(--r) + 6px); background: rgb(255 255 255 / .72); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); }
 .missing-box h1 { font-weight: 900; font-size: 2.5rem; letter-spacing: -.03em; color: var(--hi); }
 .err { font: .875rem var(--mono); color: var(--mut); }
 .err b { margin-right: .5rem; color: var(--sel); }
