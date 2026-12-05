@@ -14,20 +14,12 @@ const workURL = w => `work.html?id=${encodeURIComponent(w.id)}`;
 const N = WORKS.length;
 const ueCount = WORKS.filter(ueOf).length;
 const years = WORKS.map(w => w.year);
-const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
 const typing_ = e => e.target.closest?.("input, textarea, select, video");
 const hover = matchMedia("(hover: hover) and (pointer: fine)");
 
-// 기기의 '동작 줄이기'를 켠 방문자에게는 작업 상세의 영상 자동 재생만 끈다. 카드는 마우스를 올렸을 때만 움직이므로 그대로 둔다. "움직임 켜기"로 다시 켠다.
+// 기기의 '동작 줄이기'를 켠 방문자에게는 작업 상세의 영상을 멈춘 채로 둔다(그림 위 '재생'으로 튼다). 카드는 마우스를 올렸을 때만 움직이므로 그대로 둔다.
 const SYS_REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const REDUCED = SYS_REDUCED && store("motion") !== "on";
-function motionToggle() {
-  const b = $("button.motion");
-  if (!b || !SYS_REDUCED) return;
-  b.hidden = false;
-  b.textContent = REDUCED ? "움직임 켜기" : "움직임 끄기";
-  b.addEventListener("click", () => { store("motion", REDUCED ? "on" : null); location.reload(); });
-}
+const REDUCED = SYS_REDUCED;
 // 복사: 누른 단추의 글자로 결과를 알린다
 async function copy(text, btn, done) {
   const was = btn.textContent;
@@ -193,8 +185,8 @@ function renderCase() {
   $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   // 데이터 절약 모드에서는 큰 영상 대신 그림
-  const media = w.video && !REDUCED && !navigator.connection?.saveData
-    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
+  const media = w.video && !navigator.connection?.saveData
+    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">${REDUCED ? "재생" : "일시정지"}</button>`
     : `<img src="${w.hero}"${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
@@ -225,7 +217,6 @@ function renderCase() {
         <div class="op-aside">
           ${factsHTML(w, true)}
           ${w.links || w.link ? `<div class="op-links">${(w.links || [w.link]).map(([t, u], k) => `<a class="btn${k ? "" : " primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}
-          ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
         </div>
       </div>
     </section>
@@ -266,4 +257,3 @@ function renderCase() {
 }
 
 ({ home: renderHome, work: renderCase })[document.body.dataset.page]?.();
-motionToggle();
