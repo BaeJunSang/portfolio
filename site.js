@@ -211,14 +211,18 @@ function renderCase() {
 
   $("#doc").innerHTML = `
     <section class="opener">
+      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
       <figure class="op-media">${media}</figure>
       <div class="op-text">
-        <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
-        ${openerText(w, i, "h1")}
-        <p class="op-desc">${tx(w.overview)}</p>
-        ${factsHTML(w, true)}
-        ${w.link ? `<a class="btn primary" href="${esc(w.link[1])}" target="_blank" rel="noopener">${esc(w.link[0])}</a>` : ""}
-        ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
+        <div class="op-main">
+          ${openerText(w, i, "h1")}
+          <p class="op-desc">${tx(w.overview)}</p>
+        </div>
+        <div class="op-aside">
+          ${factsHTML(w, true)}
+          ${w.link ? `<a class="btn primary" href="${esc(w.link[1])}" target="_blank" rel="noopener">${esc(w.link[0])}</a>` : ""}
+          ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
+        </div>
       </div>
     </section>
     <section class="case-sec wrap" aria-labelledby="h-flow">
