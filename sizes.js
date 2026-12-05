@@ -1,6 +1,6 @@
 // node check.js가 만든다(손으로 고치지 않음)
 var SIZES = {"assets/media-facade-2026/baggage.webp":[1600,670],
- "assets/media-facade-2026/sketch.webp":[1129,705],
+ "assets/media-facade-2026/sketch.webp":[1126,390],
  "assets/media-facade-2026/windows.webp":[1600,670],
  "assets/media-facade-2026/cabin.webp":[1600,670],
  "assets/media-facade-2026/flight.webp":[1600,670],
