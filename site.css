@@ -69,16 +69,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .motion:hover { color: var(--hi); border-color: #c3cfdf; }
 
 /* ---------- 홈 ---------- */
-/* 첫 화면 한 장: 화면을 거의 채우는 둥근 액자 속 그림(여름 하늘과 연못)이 키 아트.
-   왼쪽 하늘 위에 흰 글씨로 큰 소개, 오른쪽에 액자 위로 튀어나온 캐릭터, 아래 작업 분류 넷.
+/* 첫 화면 한 장: 화면 폭을 꽉 채운 그림(여름 하늘과 연못)이 키 아트(액자 바깥 빈 여백 없이).
+   왼쪽 하늘 위에 흰 글씨로 큰 소개(글 폭 가장자리에 맞춤), 오른쪽에 캐릭터, 그림 아래쪽에 걸친 작업 분류 넷.
    처음 열 때 한 번: 액자가 열리고 그림이 가라앉고 캐릭터가 떨어져 들어오고 글이 올라온다.
    마우스를 움직이면 그림과 캐릭터가 서로 반대로 조금 움직이고(깊이), 캐릭터를 누르면 한 바퀴 돈다 */
-.hero-in { display: flex; flex-direction: column; gap: .9rem; min-height: calc(100svh - 3.5rem); padding-block: clamp(2.5rem, 7vh, 4.5rem) 1.1rem; }
-.stage { --mx: 0; --my: 0; position: relative; flex: 1; display: flex; min-height: 25rem; container-type: inline-size; }
-.frame { position: absolute; inset: 0; border-radius: calc(var(--r) + 8px); overflow: hidden; background: #1f63c4; box-shadow: 0 2px 4px rgb(15 39 71 / .06), 0 24px 60px -24px rgb(15 39 71 / .35); animation: frame-in 1.1s var(--out) both; }
+.hero-in { display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); padding-bottom: 1.1rem; }
+/* 글과 캐릭터는 그림 가장자리가 아니라 글 폭(.wrap) 가장자리에 맞춘다 */
+.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: 30rem; container-type: inline-size; }
+.frame { position: absolute; inset: 0; overflow: hidden; background: #1f63c4; animation: frame-in 1.1s var(--out) both; }
 .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgb(10 62 160 / .8), rgb(10 62 160 / .45) 36%, rgb(10 62 160 / 0) 62%); }
 .paint { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 24%; scale: 1.06; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0); transition: transform .8s var(--out); animation: paint-in 2.2s var(--out) both; }
-.intro { position: relative; z-index: 2; align-self: center; max-width: min(44rem, 58%); padding: clamp(1.75rem, 4vh, 3rem) clamp(1.75rem, 4vw, 3.5rem); color: #fff; text-shadow: 0 2px 24px rgb(6 40 110 / .3); }
+.intro { position: relative; z-index: 2; align-self: center; width: calc(min(44rem, 54cqw) + var(--edge)); padding: clamp(2rem, 5vh, 3.5rem) 0 clamp(4.5rem, 10vh, 6rem) var(--edge); color: #fff; text-shadow: 0 2px 24px rgb(6 40 110 / .3); }
 .hero h1 { font-weight: 800; font-size: clamp(2.25rem, 3.9vw, 4rem); line-height: 1.16; letter-spacing: -.045em; text-wrap: balance; }
 .hero h1 .lead { display: block; max-width: 27em; margin-bottom: 1.1rem; font-weight: 600; font-size: clamp(.9375rem, 1.15vw, 1.125rem); line-height: 1.65; letter-spacing: -.01em; color: #fff; text-wrap: pretty; }
 .hero h1 b { font-weight: 900; }
@@ -90,7 +91,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro h1 { animation-delay: .3s; }
 .intro .facts { animation-delay: .5s; }
 /* 캐릭터 크기는 그림 높이를 따르되 그림 폭의 60%까지(세로로 긴 태블릿·큰 모니터에서 제목을 덮지 않게) */
-.fly { position: absolute; z-index: 3; right: clamp(0rem, 3vw, 4rem); top: max(-16%, -8cqw); height: min(116%, 60cqw); aspect-ratio: 1; pointer-events: none; transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotate(calc(var(--mx) * 3deg)); transition: transform .8s var(--out); animation: drop-in 1.6s cubic-bezier(.22, 1.3, .36, 1) .2s both; }
+.fly { position: absolute; z-index: 3; right: calc(var(--edge) - 1rem); top: 2%; height: min(92%, 50cqw, 44rem); aspect-ratio: 1; pointer-events: none; transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotate(calc(var(--mx) * 3deg)); transition: transform .8s var(--out); animation: drop-in 1.6s cubic-bezier(.22, 1.3, .36, 1) .2s both; }
 .fall { width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 22px 26px rgb(10 40 90 / .22)); animation: drift 7s ease-in-out infinite; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fall.spin { animation: spin 1.1s cubic-bezier(.3, 1.35, .5, 1); }
 @keyframes drift { 50% { translate: 0 -1.5%; rotate: -1.5deg; } }
@@ -100,7 +101,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes drop-in { from { opacity: 0; translate: 5% -40%; rotate: 16deg; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } }
 /* 작업 분류 넷: 분류마다 그림 속 색 하나(하늘 · 연꽃 · 물 · 연잎) */
-.places { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+/* 그림 아래쪽에 걸쳐 올라온다(그림과 아래 목록을 잇는다) */
+.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-top: -3.5rem; }
 .places > li { --c: var(--sel); display: grid; align-content: start; gap: .5rem; padding: .85rem .85rem .9rem 1.05rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
 .places > li:nth-child(2) { --c: var(--lotus); animation-delay: .68s; }
 .places > li:nth-child(3) { --c: var(--pond); animation-delay: .76s; }
@@ -206,17 +208,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timeline .k { font-size: .875rem; line-height: 1.9; color: var(--mut); }
 .timeline a:hover .t, .timeline a:focus-visible .t { background-size: 100% 2px; }
 .skills { color: var(--ue) !important; font-weight: 700; }
-/* 맺음: 첫 화면과 같은 그림의 아래쪽(연못)을 같은 액자에 담고, 그 위 흰 카드에 메일 */
-.contact { padding-top: clamp(4rem, 10vh, 6rem); }
-.contact-in { position: relative; display: grid; place-items: center; min-height: clamp(26rem, 62vh, 36rem); padding: 2rem 1rem; border-radius: calc(var(--r) + 6px); overflow: hidden; box-shadow: var(--shadow); isolation: isolate; }
-.pond { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 97%; }
-.contact-card { display: grid; justify-items: center; max-width: 40rem; padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 5vw, 3.5rem); border: 1px solid rgb(255 255 255 / .7); border-radius: var(--r); background: rgb(255 255 255 / .84); backdrop-filter: blur(14px); text-align: center; box-shadow: var(--shadow); }
-.contact h2 { margin-bottom: .75rem; font-weight: 700; font-size: .9375rem; letter-spacing: 0; color: var(--mut); }
-.closing { margin-bottom: 1.25rem; font-weight: 600; font-size: clamp(1.25rem, 2.2vw, 1.625rem); color: var(--hi); }
+/* 맺음: 첫 화면과 같은 그림의 아래쪽(연못)을 화면 폭 가득. 왼쪽을 첫 화면과 같은 파랑으로 덮고 그 위에 흰 글로 큰 연락과 메일 */
+.contact { margin-top: clamp(5rem, 12vh, 8rem); }
+.contact-in { position: relative; display: grid; align-items: center; min-height: clamp(30rem, 78vh, 46rem); padding-block: clamp(3.5rem, 9vh, 6rem); overflow: hidden; isolation: isolate; }
+.contact-in::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(10 50 130 / .9), rgb(10 50 130 / .66) 38%, rgb(10 50 130 / 0) 72%); }
+.pond { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 97%; }
+.contact-card { display: grid; justify-items: start; color: #fff; text-shadow: 0 2px 24px rgb(6 40 110 / .3); }
+.contact .contact-card h2 { margin-bottom: 1.5rem; color: #fff; }
+.closing { margin-bottom: .75rem; font-weight: 600; font-size: clamp(1.125rem, 1.8vw, 1.5rem); color: #dce8ff; }
 .nw { white-space: nowrap; }
-.mail { display: inline-block; font-weight: 800; font-size: clamp(1.125rem, 5.6vw, 2.75rem); white-space: nowrap; line-height: 1.2; letter-spacing: -.03em; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
+.mail { display: inline-block; font-weight: 800; font-size: clamp(1.375rem, 4.2vw, 3.5rem); white-space: nowrap; line-height: 1.2; letter-spacing: -.035em; color: #fff; background: linear-gradient(#fff, #fff) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
 .mail:hover { background-size: 100% 3px; }
-.acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+.acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; text-shadow: none; }
+/* 파란 그림 위: 메일 보내기는 흰 단추, 주소 복사는 흰 테두리 */
+.contact .btn.primary { border-color: #fff; background: #fff; color: var(--hi); }
+.contact .btn.primary:hover { border-color: #e6eefb; background: #e6eefb; }
+.contact .btn.copy { border-color: rgb(255 255 255 / .7); background: rgb(255 255 255 / .08); color: #fff; box-shadow: none; }
+.contact .btn.copy:hover { border-color: #fff; background: rgb(255 255 255 / .18); }
 .foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.75rem 2.25rem; font-size: .875rem; color: var(--mut);
   /* 위 가는 선은 글 폭만큼(양옆 여백까지 긋지 않게) */
   background: linear-gradient(var(--line), var(--line)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px no-repeat; }
@@ -301,8 +309,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
-  .intro { max-width: 62%; }
-  .fly { right: -3%; top: -4%; height: min(86%, 60cqw); }
+  .intro { width: calc(56cqw + var(--edge)); }
+  .fly { right: 1%; top: 3%; height: min(90%, 52cqw); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
@@ -320,16 +328,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-aside .op-facts { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 }
 @media (max-width: 44rem) {
-  .hero-in { min-height: 0; padding-top: 3rem; }
-  .stage { flex: none; min-height: 0; aspect-ratio: 3 / 4.2; }
+  .hero-in { min-height: 0; }
+  .stage { flex: none; min-height: 0; aspect-ratio: 3 / 4.6; }
   .frame::after { background: linear-gradient(to top, rgb(10 62 160 / .9), rgb(10 62 160 / .62) 40%, rgb(10 62 160 / 0) 64%); }
+  .contact-in { align-items: end; }
+  .contact-in::after { background: linear-gradient(to top, rgb(10 50 130 / .92), rgb(10 50 130 / .7) 55%, rgb(10 50 130 / .1)); }
+  .places { margin-top: 1rem; }
   .paint { object-position: 50% 34%; }
-  .intro { align-self: flex-end; max-width: none; padding: 1.5rem 1.25rem 1.35rem; }
+  .intro { align-self: flex-end; width: auto; padding: 1.5rem var(--pad) 1.6rem; }
   .hero h1 { font-size: 2.125rem; }
   .hero h1 .lead { margin-bottom: .6rem; font-size: .875rem; }
   .facts { gap: .3rem 1.1rem; margin-top: .9rem; }
   .facts b { font-size: 1.125rem; }
-  .fly { right: auto; left: 4%; top: -7%; width: 92%; height: auto; }
+  .fly { right: auto; left: 4%; top: 1%; width: 92%; height: auto; }
   .places { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .projects.more, .one .proj.mini, .projects.more > .proj:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
   .op-title { font-size: 2.25rem; }
@@ -339,12 +350,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .rec figcaption { min-height: 0; }
   .recs { row-gap: 2.25rem; }
   .nav { gap: .9rem; }
-  .contact-in { min-height: 30rem; }
 }
 /* 좁은 폰(제목이 한 줄 더 감기는 폭): 그림을 조금 길게, 캐릭터를 조금 위로 — 신발이 첫 줄 글을 가리지 않게 */
 @media (max-width: 26rem) {
-  .stage { aspect-ratio: 3 / 4.6; }
-  .fly { top: -10%; }
+  .stage { aspect-ratio: 3 / 5; }
+  .fly { top: 0; }
 }
 @media (max-width: 21rem) {
   .fly { left: 9%; width: 82%; }
