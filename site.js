@@ -152,8 +152,10 @@ function hero() {
     </li>`;
   }).join("");
   const stage = $(".stage"), fall = $(".fall");
-  const LOOP = "assets/dream/fall.webp?v=8", STILL = "assets/dream/fall-still.webp?v=8";
-  // 1.6MB 루프는 페이지를 다 읽은 뒤에 받는다(그동안 27KB 정지 그림이 보임). 데이터 절약 모드면 누를 때까지 정지 그림
+  // 1600px로 렌더해 줄인 루프. 넓은 화면에서 캐릭터가 880 화소보다 크게 그려지면 1200px 판을 쓴다(작은 화면은 데이터를 아끼려 800px)
+  const HD = fall.offsetWidth > 480 && fall.offsetWidth * devicePixelRatio > 880 ? "-hd" : "";
+  const LOOP = `assets/dream/fall${HD}.webp?v=9`, STILL = `assets/dream/fall${HD}-still.webp?v=9`;
+  // 2MB 넘는 루프는 페이지를 다 읽은 뒤에 받는다(그동안 36KB 정지 그림이 보임). 데이터 절약 모드면 누를 때까지 정지 그림
   const go = () => { if (fall.src.includes("still") && !fall.dataset.held && !navigator.connection?.saveData) fall.src = LOOP; };
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
   // 동작 줄이기를 켠 기기(Windows 애니메이션 효과 해제 포함)에서도 제자리 루프는 보여 준다. 누르면 멈추고 다시 누르면 움직인다
