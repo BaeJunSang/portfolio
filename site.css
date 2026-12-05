@@ -118,9 +118,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .place-works b { font-weight: 700; font-size: .875rem; color: var(--hi); }
 
 /* 작업 목록: 분류마다 제목(첫 화면 카드와 같은 색 점) */
-.cat { padding-top: 2.5rem; scroll-margin-top: 3.5rem; }
-.cat-h { display: flex; align-items: baseline; gap: .55rem; font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; color: var(--hi); }
-.cat-h::before { content: ""; align-self: center; width: .6rem; height: .6rem; border-radius: 50%; background: var(--sel); }
+.cat { padding-top: clamp(3.5rem, 9vh, 6rem); scroll-margin-top: 3.5rem; }
+.cat:first-child { padding-top: clamp(2rem, 5vh, 3rem); }
+.cat-h { display: flex; align-items: baseline; gap: .7rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 800; font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -.03em; color: var(--hi); }
+.cat-h::before { content: ""; align-self: center; width: .7rem; height: .7rem; border-radius: 50%; background: var(--sel); }
 .cat:nth-child(2) .cat-h::before { background: var(--lotus); }
 .cat:nth-child(3) .cat-h::before { background: var(--pond); }
 .cat:nth-child(4) .cat-h::before { background: var(--leaf); }
@@ -128,7 +129,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .works { padding-top: clamp(3rem, 8vh, 5rem); padding-bottom: 2rem; }
 .works-head { display: flex; align-items: baseline; gap: .9rem 1.5rem; }
-.works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: 1.75rem; letter-spacing: -.03em; color: var(--hi); }
+.works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.05em; color: var(--hi); }
+.works-head .count { font-size: clamp(1rem, 1.4vw, 1.25rem); letter-spacing: 0; }
 .count { margin-left: .3rem; font-weight: 600; font-size: 1rem; color: var(--mut); letter-spacing: 0; }
 
 /* 여는 장: 홈 작업 목록과 작업 상세 첫 화면이 같이 쓴다.
@@ -153,27 +155,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op-facts > div:nth-child(3) { text-align: right; }
 .op-facts > div:nth-child(4) { grid-column: 1 / -1; }
 
-/* 홈 작업 목록 */
-.projects { display: grid; gap: 1.25rem; margin-top: 1.1rem; }
-.proj { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: center; padding: clamp(1rem, 1.6vw, 1.5rem); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 4.5rem; transition: translate .3s var(--out), box-shadow .3s var(--out); }
-.proj:focus-within { box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
-.proj:hover { translate: 0 -2px; box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
-.proj .media { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: #dfe7f2; overflow: hidden; }
-.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--out); }
-.proj:hover .media img { scale: 1.03; }
+/* 홈 작업 목록: 흰 카드 없이 바탕 위에 바로. 대표작은 그림을 글 폭 전체로 크게(2:1), 그 아래 왼쪽 제목 · 오른쪽 역할과 툴.
+   나머지는 그림 위 · 글 아래로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽) */
+.projects { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+.proj { position: relative; display: grid; gap: 1.5rem; scroll-margin-top: 4.5rem; }
+.proj .media { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: #dfe7f2; overflow: hidden; box-shadow: var(--shadow); }
+.proj:not(.mini) .media { aspect-ratio: 2 / 1; border-radius: calc(var(--r) + 6px); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--out); }
+.proj:hover .media img, .proj:hover .media video { scale: 1.03; }
+.proj:focus-within .media { outline: 2px solid var(--sel); outline-offset: 3px; }
 .proj:hover .op-title a, .op-title a:focus-visible, .proj:target .op-title a { background-size: 100% 3px; }
-.proj .op-text { padding-right: clamp(0rem, 1.5vw, 1.5rem); }
+.proj:not(.mini) .op-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.proj:not(.mini) .op-text > :not(.op-facts) { grid-column: 1; }
+.proj:not(.mini) .op-facts { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; padding-top: .3rem; border-top: 0; }
+.proj:not(.mini) .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 /* 카드 어디를 눌러도 작업으로(제목 링크를 카드 전체로 늘림) */
 .proj .op-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.proj .op-facts { margin-top: 1.75rem; }
+.proj .op-title a:focus-visible { outline: 0; }
 .op-go { display: inline-block; margin-top: 1rem; margin-bottom: -.5rem; padding-block: .5rem; font-weight: 700; font-size: .9375rem; color: var(--sel); }
 .op-go::after { content: "→"; display: inline-block; margin-left: .3em; transition: translate .2s var(--out); }
 .proj:hover .op-go::after { translate: 3px 0; }
-/* 분류마다 대표작 하나는 위의 여는 장으로 크게, 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽) */
-.projects.more { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-top: 1.25rem; }
+.projects.more { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
 .proj.mini { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 1.1rem; }
 .one .proj.mini { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
-.proj.mini .op-text { padding: 0 .4rem .4rem; }
 .mini .op-title { font-size: clamp(1.625rem, 2.2vw, 2.125rem); }
 .mini .op-kind { margin-top: .6rem; font-size: .9375rem; }
 .mini .op-line { font-size: 1.0625rem; }
@@ -216,7 +220,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot a:hover { color: var(--hi); }
 
 /* ---------- 작업 상세 ---------- */
-.opener { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 3vw, 3rem); min-height: min(calc(100svh - 3.5rem), 60rem); padding: 1rem var(--pad) 1.5rem; max-width: 100rem; margin-inline: auto; }
+.opener { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1.5rem, 3vw, 3rem); min-height: min(calc(100svh - 3.5rem), 60rem); padding: 1rem var(--pad) 1.5rem; max-width: 88rem; margin-inline: auto; }
 .op-media { position: relative; min-height: 30rem; border-radius: calc(var(--r) + 6px); background: #dfe7f2; overflow: hidden; box-shadow: var(--shadow); }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .op-media > .vid-toggle { inset: auto .9rem .9rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
@@ -232,18 +236,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opener .btn { margin-top: 2rem; }
 .opener .motion { display: block; margin-top: 1rem; }
 .case-sec { padding-top: clamp(4rem, 10vh, 7rem); }
-.case-sec > h2 { margin-bottom: 2.5rem; text-align: center; font-weight: 900; font-size: 1.75rem; letter-spacing: -.03em; color: var(--hi); }
-.stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: 3rem; text-align: center; }
+.case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 900; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; color: var(--hi); }
+.stats { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .stats b { display: block; font-weight: 800; font-size: clamp(2.5rem, 4vw, 3.25rem); line-height: 1.1; color: var(--sel); font-variant-numeric: tabular-nums; }
 .stats b i { margin-left: .15rem; font-size: .45em; font-style: normal; color: var(--mut); }
 .stats b.long { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .stats span { display: block; margin-top: .3rem; font-size: .9375rem; color: var(--mut); }
-.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.flow li { --c: var(--lotus); padding: 1.5rem 1.6rem 1.75rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+/* 문제 · 과정 · 결과: 카드 대신 위에 제 색 굵은 선 하나 */
+.flow li { --c: var(--lotus); padding-top: 1.1rem; border-top: 3px solid var(--c); }
 .flow li:nth-child(2) { --c: var(--sel); }
 .flow li:nth-child(3) { --c: var(--pond); }
-.flow h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; font-weight: 800; font-size: 1.0625rem; color: var(--hi); }
-.flow h3::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
+.flow h3 { margin-bottom: .6rem; font-weight: 800; font-size: 1.25rem; color: var(--hi); }
 .flow p { line-height: 1.8; color: var(--fg); }
 .assume { margin-top: 1.5rem; color: var(--mut); }
 .assume b { margin-right: .8em; color: var(--sel); }
@@ -298,16 +302,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
   /* 두 칸에서 남는 마지막 카드는 한 줄을 다 쓰고 그림 왼쪽 · 글 오른쪽으로 */
-  /* 대표 카드: 글 칸이 좁아 카드가 높아지면 그림도 카드 높이만큼(위아래로 뜨지 않게) */
-  .proj:not(.mini) .media { align-self: stretch; aspect-ratio: auto; min-height: 18rem; }
   .projects.more > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
 }
 /* 홈 대표 카드와 작업 상세 첫 화면은 가로 태블릿(1024)까지 그림 · 글 나란히, 그보다 좁으면 그림 위 · 글 아래 */
 @media (max-width: 56rem) {
-  .proj { grid-template-columns: minmax(0, 1fr); }
-  .proj .op-text { padding: 0 .5rem .75rem; }
-  .proj:not(.mini) .media { aspect-ratio: 16 / 10; min-height: 0; }
-  .opener { grid-template-columns: minmax(0, 1fr); }
+  .proj:not(.mini) .media { aspect-ratio: 16 / 10; }
+  .proj:not(.mini) .op-text { grid-template-columns: minmax(0, 1fr); }
+  .proj:not(.mini) .op-facts { grid-column: 1; grid-row: auto; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .opener { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .op-media { min-height: 0; aspect-ratio: 16 / 10; }
   .opener .op-text { padding-top: .5rem; }
   .case-nav { margin-bottom: 1.5rem; }
@@ -325,7 +327,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .fly { right: auto; left: 4%; top: -7%; width: 92%; height: auto; }
   .places { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .projects.more, .one .proj.mini, .projects.more > .proj:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
-  .one .proj.mini .op-text { padding: 0 .4rem .4rem; }
   .op-title { font-size: 2.25rem; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
   .op-facts > div:nth-child(3) { text-align: left; }
@@ -347,14 +348,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   html { scroll-behavior: auto; }
   .frame, .paint, .fly, .fall, .intro > *, .places > li { animation: none; }
   .paint, .fly { transition: none; }
-  .proj, .pager a, .paint, .media img, .rec-img img { transition: none; }
+  .pager a, .paint, .media img, .rec-img img { transition: none; }
 }
 
 /* 인쇄·PDF 저장: 위 고정 줄과 단추는 빼고, 카드는 쪽 사이에서 잘리지 않게 */
 @media print {
   .top { position: static; backdrop-filter: none; }
   .skip, .nav, .motion, .vid-toggle, .pager { display: none; }
-  .proj, .mini, .flow li, .rec, .contact-card { box-shadow: none; break-inside: avoid; }
+  .proj .media, .flow li, .rec, .contact-card { box-shadow: none; }
+  .proj, .flow li, .rec, .contact-card { break-inside: avoid; }
   /* 제목이 쪽 끝에 홀로 남지 않게 */
   h2, h3, h4, .works-head { break-after: avoid; }
 }
