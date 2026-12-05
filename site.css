@@ -250,7 +250,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .op-media > .vid-toggle { inset: auto var(--pad) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
 .op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
-.opener .op-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 1.5rem; }
+.opener .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 1.5rem; }
 .opener .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 .op-aside .op-facts { margin-top: 0; padding-top: .3rem; border-top: 0; }
 .op-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
