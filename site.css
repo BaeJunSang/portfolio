@@ -217,7 +217,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mail { display: inline-block; font-weight: 800; font-size: clamp(1.125rem, 5.6vw, 2.75rem); white-space: nowrap; line-height: 1.2; letter-spacing: -.03em; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
 .mail:hover { background-size: 100% 3px; }
 .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
-.foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.75rem 2.25rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--mut); }
+.foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-block: 1.75rem 2.25rem; font-size: .875rem; color: var(--mut);
+  /* 위 가는 선은 글 폭만큼(양옆 여백까지 긋지 않게) */
+  background: linear-gradient(var(--line), var(--line)) var(--pad) 0 / calc(100% - 2 * var(--pad)) 1px no-repeat; }
 .foot a { padding-block: .45rem; margin-block: -.45rem; }
 .foot a:hover { color: var(--hi); }
 
@@ -278,21 +280,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 글만 있는 기록: 카드 대신 왼쪽 파란 선 하나 */
 .rec-note { padding: .2rem 0 .3rem 1.5rem; border-left: 3px solid var(--sel); }
 .rec-note p { max-width: 52rem; margin-top: .4rem; font-size: 1.0625rem; line-height: 1.85; color: var(--fg); }
-.pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 1rem; margin-top: clamp(4rem, 10vh, 7rem); }
-.pager a { position: relative; isolation: isolate; display: grid; align-content: end; gap: .2rem; min-height: 9rem; padding: 1.3rem 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: var(--card); box-shadow: var(--shadow); overflow: hidden; transition: translate .25s var(--out), box-shadow .25s var(--out); }
+.pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: clamp(4rem, 10vh, 7rem); }
+/* 이전 · 다음 작업: 둘 다 그 작업의 그림 위에 흰 글(흰 카드 없이), 이전은 왼쪽 정렬 · 다음은 오른쪽 정렬 */
+.pager a { position: relative; isolation: isolate; display: grid; align-content: end; gap: .2rem; min-height: clamp(12rem, 22vw, 18rem); padding: 1.4rem 1.6rem; border-radius: calc(var(--r) + 6px); background: var(--hi); box-shadow: var(--shadow); overflow: hidden; transition: translate .25s var(--out), box-shadow .25s var(--out); }
 .pager a:hover { translate: 0 -2px; box-shadow: 0 1px 2px rgb(15 39 71 / .05), 0 20px 40px -16px rgb(15 39 71 / .24); }
-.pager span { font-size: .9375rem; color: var(--mut); }
-.pager b { font-weight: 800; font-size: 1.375rem; color: var(--hi); }
-/* 이전 작업: 빈 흰 판 대신 왼쪽 위에 작은 그림, 글은 아래 */
-.pager .pv { grid-template-rows: 1fr auto auto; align-content: stretch; }
-.pager .pv img { align-self: start; width: min(9rem, 60%); aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--r) - 8px); margin-bottom: 1rem; }
-.pager .nx { min-height: 15rem; border: 0; }
-.pager .nx img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--out); }
-.pager .nx::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 30 60 / .85), rgb(10 30 60 / .3) 75%); }
-.pager .nx:hover img { scale: 1.03; }
-.pager .nx span { font-weight: 600; color: #fff; }
-.pager .nx span, .pager .nx b { text-shadow: 0 1px 12px rgb(6 20 45 / .45); }
-.pager .nx b { font-size: clamp(2rem, 3.6vw, 3rem); letter-spacing: -.03em; color: #fff; }
+.pager img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--out); }
+.pager a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 30 60 / .9), rgb(10 30 60 / .55) 35%, rgb(10 30 60 / .15) 80%); }
+.pager a:hover img { scale: 1.03; }
+.pager .nx { justify-items: end; text-align: right; }
+.pager span { font-size: .9375rem; font-weight: 600; color: #fff; }
+.pager b { font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.15; letter-spacing: -.03em; color: #fff; }
+.pager span, .pager b { text-shadow: 0 1px 12px rgb(6 20 45 / .45); }
 
 /* 404 */
 .missing { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100vh; padding: 2rem; overflow: hidden; }
