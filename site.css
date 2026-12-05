@@ -201,7 +201,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about h2 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
 /* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·이력·UE / 작업 연표 / 도구) */
 .about .about-lead { max-width: 26em; margin-bottom: clamp(3rem, 8vh, 5rem); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
-.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.5fr) minmax(0, 3.5fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
 .about-side { display: contents; }
 .about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .about-side > div { gap: 0; }
