@@ -25,8 +25,8 @@ Static GitHub Pages site (HTML/CSS/vanilla JS, no build step). Content lives in 
 ## Capabilities and Constraints
 
 - Korean only.
-- Works: 8 projects (rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 전철 창밖 사계 projection mapping, DMAF submission 비상, osu! tournament visuals SKWT 2026, 2022 NEW WAVE facade). XRchieve was removed at the owner's request.
-- 전철 창밖 사계: the owner's role (scene videos, MadMapper mapping, on-site recording) and the 4-person team are inferred from the source files on the owner's PC and the XRchieve team page, not yet confirmed by the owner.
+- Works: 9 projects (「눈, 눈, 눈」 AR postcard for 경기아트센터, rhythm game prototype on STOVE Indie, 2026 campus media facade, graduation 3v3 game 혼재, 전호습지 360° VR, 덕성관 라운지 projection mapping (전철 창밖 사계), DMAF submission 비상, osu! tournament visuals SKWT 2026, 2022 NEW WAVE facade). XRchieve was removed at the owner's request.
+- 덕성관 라운지 (전철 창밖 사계): the owner's role (scene videos, MadMapper mapping, on-site recording) and the 4-person team are inferred from the source files on the owner's PC and the XRchieve team page, not yet confirmed by the owner.
 - 혼재 shows its own logo. Every work's cover is its most striking picture (the owner found the earlier covers unattractive): 혼재 the game's main image (the six-character key visual, `key-visual.webp`, owner's choice), SKWT 2026 the 「Dance with Glass Shards」 cover. Covers made from the owner's files are `cover.webp` (a video frame or a crop). 혼재's three map pictures (넥서스, 아스트라, 수에르) and its loop (수에르, 8–18s, the owner's choice) come from the last-made fly-throughs (`Documents/Unreal Projects/_QualityPass/videos/*_flythrough_v2.mp4`, 2026-12-03), not older captures (owner's request).
 - Each work carries a step-by-step production log so a reviewer can understand it in detail (owner's request).
 - No visitor numbers, awards, or metrics exist; none may be invented.
