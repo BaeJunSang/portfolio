@@ -23,6 +23,8 @@ assert.ok(has(validate([{ ...ok, shots: ["s.webp"] }], yes), "shots"));
 assert.ok(has(validate([{ ...ok, log: [["제목만"]] }], yes), "log"));
 assert.ok(has(validate([{ ...ok, log: [] }], yes), "log"));
 assert.ok(has(validate([{ ...ok, link: "https://example.com" }], yes), "link"));
+assert.ok(has(validate([{ ...ok, links: [["a"]] }], yes), "links"));
+assert.ok(!has(validate([{ ...ok, links: [["a", "https://example.com"]] }], yes), "links"));
 assert.ok(has(validate([{ ...ok, id: "Bad ID" }], yes), "id"));
 
 console.log("test OK");

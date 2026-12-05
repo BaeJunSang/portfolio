@@ -127,7 +127,8 @@ function renderHome() {
   $(".about-lead").textContent = ME.about;
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
-    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
+    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>
+    <div><h3>좋아하는 것</h3>${kv(ME.likes)}</div>`;
   $(".about-side").innerHTML = `
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}"><span class="y">${w.year}</span> <span class="t">${esc(w.title)}</span> <span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
     <div><h3>도구</h3>${kv(ME.tools)}</div>`;
@@ -223,7 +224,7 @@ function renderCase() {
         </div>
         <div class="op-aside">
           ${factsHTML(w, true)}
-          ${w.link ? `<a class="btn primary" href="${esc(w.link[1])}" target="_blank" rel="noopener">${esc(w.link[0])}</a>` : ""}
+          ${w.links || w.link ? `<div class="op-links">${(w.links || [w.link]).map(([t, u], k) => `<a class="btn${k ? "" : " primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}
           ${w.video && SYS_REDUCED ? `<button class="motion" type="button" hidden></button>` : ""}
         </div>
       </div>

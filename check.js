@@ -25,6 +25,7 @@ function validate(works, exists) {
     if (w.log !== undefined && !logOk) errors.push(`${name}: log는 [제목, 설명, 그림 경로(선택)] 목록이어야 함`);
     if (w.shots !== undefined && !pairs(w.shots)) errors.push(`${name}: shots는 [그림 경로, 설명] 목록이어야 함`);
     if (w.link !== undefined && !(Array.isArray(w.link) && w.link.length === 2)) errors.push(`${name}: link는 [글자, 주소]여야 함`);
+    if (w.links !== undefined && !(pairs(w.links) && w.links.length > 0)) errors.push(`${name}: links는 [[글자, 주소], ...]여야 함`);
     const files = [w.hero, w.video, w.logo, ...(logOk ? w.log.map(l => l[2]) : []), ...(pairs(w.shots) ? w.shots.map(s => s[0]) : [])].filter(Boolean);
     for (const f of files) if (!exists(f)) errors.push(`${name}: 파일 없음 ${f}`);
   });
