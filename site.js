@@ -34,6 +34,9 @@ function scoreHTML([v, l]) {
 // 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
 // 대표 그림이 좁은 틀에 들어갈 때 남길 쪽(works.js의 focus, 없으면 가운데)
 const focus = w => w.focus ? ` style="object-position: ${w.focus}"` : "";
+// 대표 그림과 Real-ESRGAN으로 두 배 키운 판(@2x). 크기는 check.js가 sizes.js에 적고, 둘 다 있을 때만 srcset
+const heroHD = w => { const hd = w.hero.replace(/\.webp$/, "@2x.webp"), a = self.SIZES?.[w.hero], b = self.SIZES?.[hd]; return a && b ? { hd, a, b } : null; };
+const heroSet = (w, sizes) => { const h = heroHD(w); return h ? ` srcset="${w.hero} ${h.a[0]}w, ${h.hd} ${h.b[0]}w" sizes="${sizes}"` : ""; };
 const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.map(s => s[0])].filter(Boolean))];
 // 역할을 줄로 나눈다. 괄호 안의 쉼표에서는 나누지 않는다
 const rolesOf = w => w.role.split(/,\s*(?![^()]*\))/);
@@ -68,7 +71,7 @@ function renderHome() {
   // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다
   const row = (w, i, mini) => `
     <li class="proj${mini ? " mini" : ""}" id="${w.id}">
-      <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}"${focus(w)} alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
+      <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}"${heroSet(w, mini ? "(min-width: 56rem) 60vw, 100vw" : "(min-width: 88rem) 84rem, 100vw")}${focus(w)} alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h4").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h4>", "</a></h4>")}
         ${mini ? `${dots(rolesOf(w).map(esc), "op-roles")}` : factsHTML(w, false, "h5")}
@@ -89,6 +92,7 @@ function renderHome() {
   $$(".proj").forEach(li => {
     const w = WORKS.find(x => x.id === li.id), media = $(".media", li), img = $("img", media), frames = framesOf(w);
     let t = 0, k = 0, video = null;
+    const set = img.getAttribute("srcset");   // 그림을 넘기는 동안은 srcset을 빼 둔다(있으면 src를 무시한다)
     const start = () => {
       if (w.video) {
         video ||= Object.assign(document.createElement("video"), { src: w.video, muted: true, loop: true, playsInline: true, preload: "auto" });
@@ -96,13 +100,13 @@ function renderHome() {
         media.append(video); video.play().catch(() => {}); li.classList.add("playing");
       } else if (frames.length > 1) {
         frames.slice(1).forEach(f => { new Image().src = f; });
-        clearInterval(t);
+        clearInterval(t); img.removeAttribute("srcset");
         t = setInterval(() => { k = (k + 1) % frames.length; img.src = frames[k]; }, 1100);
         li.classList.add("playing");
       }
     };
     const stop = () => {
-      clearInterval(t); k = 0; img.src = w.hero; li.classList.remove("playing");
+      clearInterval(t); k = 0; img.src = w.hero; if (set) img.srcset = set; li.classList.remove("playing");
       if (video) { video.pause(); video.remove(); }
     };
     li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") start(); });
@@ -187,13 +191,11 @@ function renderCase() {
   $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
   // 넓은 화면에는 Real-ESRGAN으로 두 배 키운 판(@2x). 크기는 check.js가 sizes.js에 적는다
-  const hd = w.hero.replace(/\.webp$/, "@2x.webp"), s1 = self.SIZES?.[w.hero], s2 = self.SIZES?.[hd];
-  const srcset = s1 && s2 ? ` srcset="${w.hero} ${s1[0]}w, ${hd} ${s2[0]}w" sizes="100vw"` : "";
-  const poster = s2 && innerWidth * devicePixelRatio > s1[0] ? hd : w.hero;
+  const h2 = heroHD(w), poster = h2 && innerWidth * devicePixelRatio > h2.a[0] ? h2.hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
     ? `<video src="${w.video}" poster="${poster}" preload="metadata" muted loop playsinline${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">${REDUCED ? "재생" : "일시정지"}</button>`
-    : `<img src="${w.hero}"${srcset}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
+    : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
   const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
