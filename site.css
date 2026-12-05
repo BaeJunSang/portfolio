@@ -287,9 +287,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 그림은 제 비율 그대로(정해진 칸에 넣으면 가로로 긴 그림 위아래에 빈 띠가 생긴다) */
 .rec-img img { width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: var(--r); background: var(--card-hi); transition: scale .5s var(--out); }
 .rec-img img.ok { aspect-ratio: auto; }
-.rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 52rem; border-radius: var(--r); }
-/* 넓은 그림: 가로·세로를 아는 경우 읽히기 전부터 폭을 정해 둔다(높이 52rem — 1440에서 16:10 그림도 글 폭을 다 채움, 원본 폭의 1.1배 안) */
-.rec.wide .rec-img[style] { width: min(100%, 52rem * var(--ar), var(--w) * 1.1); }
+.rec.wide .rec-img img { aspect-ratio: auto; width: auto; max-width: 100%; max-height: 40rem; border-radius: var(--r); }
+/* 넓은 그림: 가로·세로를 아는 경우 읽히기 전부터 폭을 정해 둔다(높이 40rem — 1440에서 한 화면 안, 원본 폭의 1.1배 안) */
+.rec.wide .rec-img[style] { width: min(100%, 40rem * var(--ar), var(--w) * 1.1); }
 .rec.wide .rec-img[style] img { width: 100%; max-height: none; }
 .rec-img:hover img { scale: 1.03; }
 .rec figcaption { display: grid; align-content: start; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
