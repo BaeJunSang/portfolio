@@ -177,7 +177,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .proj:hover .media img, .proj:hover .media video { scale: 1.03; }
 .proj:focus-within .media { outline: 2px solid var(--sel); outline-offset: 3px; }
 .proj:hover .op-title a, .op-title a:focus-visible, .proj:target .op-title a { background-size: 100% 3px; }
-.proj:not(.mini) .op-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.proj:not(.mini) .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .proj:not(.mini) .op-text > :not(.op-facts) { grid-column: 1; }
 .proj:not(.mini) .op-facts { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; padding-top: .3rem; border-top: 0; }
 .proj:not(.mini) .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
