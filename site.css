@@ -232,12 +232,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot a:hover { color: var(--hi); }
 
 /* ---------- 작업 상세 ---------- */
-/* 작업 상세 첫 화면: 홈 대표작과 같은 짜임. 위에 작업 목록 · 분류, 그림은 글 폭 전체로 크게(2:1, 첫 화면에 제목이 걸리게 높이를 줄임),
-   그 아래 왼쪽 제목 · 한 줄 · 개요, 오른쪽 역할 · 툴 · 기간 · 구분 */
-.opener { max-width: 88rem; margin-inline: auto; padding: .75rem var(--pad) 0; }
-.op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 20rem)); margin: 0; border-radius: calc(var(--r) + 6px); background: #dfe7f2; overflow: hidden; box-shadow: var(--shadow); }
+/* 작업 상세 첫 화면: 홈 첫 화면처럼 그림이 화면 끝까지(액자·여백 없이). 위에 작업 목록 · 분류,
+   그림은 2:1(첫 화면에 제목이 걸리게 높이를 줄임), 그 아래 글 폭 안에 왼쪽 제목 · 한 줄 · 개요, 오른쪽 역할 · 툴 · 기간 · 구분 */
+.opener { padding-top: .75rem; }
+.opener > .case-nav, .opener > .op-text { max-width: 88rem; margin-inline: auto; padding-inline: var(--pad); }
+.op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 20rem)); margin: 0; background: #dfe7f2; overflow: hidden; }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.op-media > .vid-toggle { inset: auto .9rem .9rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
+.op-media > .vid-toggle { inset: auto var(--pad) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
 .op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
 .opener .op-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 1.5rem; }
 .opener .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
