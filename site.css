@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    처음 열 때 한 번: 액자가 열리고 그림이 가라앉고 캐릭터가 떨어져 들어오고 글이 올라온다.
    마우스를 움직이면 그림과 캐릭터가 서로 반대로 조금 움직이고(깊이), 캐릭터를 누르면 한 바퀴 돈다 */
 .hero-in { display: flex; flex-direction: column; gap: .9rem; min-height: calc(100svh - 3.5rem); padding-block: clamp(2.5rem, 7vh, 4.5rem) 1.1rem; }
-.stage { --mx: 0; --my: 0; position: relative; flex: 1; display: flex; min-height: 25rem; }
+.stage { --mx: 0; --my: 0; position: relative; flex: 1; display: flex; min-height: 25rem; container-type: inline-size; }
 .frame { position: absolute; inset: 0; border-radius: calc(var(--r) + 8px); overflow: hidden; background: #1f63c4; box-shadow: 0 2px 4px rgb(15 39 71 / .06), 0 24px 60px -24px rgb(15 39 71 / .35); animation: frame-in 1.1s var(--out) both; }
 .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgb(10 62 160 / .8), rgb(10 62 160 / .45) 36%, rgb(10 62 160 / 0) 62%); }
 .paint { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 24%; scale: 1.06; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0); transition: transform .8s var(--out); animation: paint-in 2.2s var(--out) both; }
@@ -89,7 +89,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro > * { animation: rise .9s var(--out) both; }
 .intro h1 { animation-delay: .3s; }
 .intro .facts { animation-delay: .5s; }
-.fly { position: absolute; z-index: 3; right: clamp(0rem, 3vw, 4rem); top: -16%; height: 116%; aspect-ratio: 1; pointer-events: none; transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotate(calc(var(--mx) * 3deg)); transition: transform .8s var(--out); animation: drop-in 1.6s cubic-bezier(.22, 1.3, .36, 1) .2s both; }
+/* 캐릭터 크기는 그림 높이를 따르되 그림 폭의 60%까지(세로로 긴 태블릿·큰 모니터에서 제목을 덮지 않게) */
+.fly { position: absolute; z-index: 3; right: clamp(0rem, 3vw, 4rem); top: max(-16%, -8cqw); height: min(116%, 60cqw); aspect-ratio: 1; pointer-events: none; transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotate(calc(var(--mx) * 3deg)); transition: transform .8s var(--out); animation: drop-in 1.6s cubic-bezier(.22, 1.3, .36, 1) .2s both; }
 .fall { width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 22px 26px rgb(10 40 90 / .22)); animation: drift 7s ease-in-out infinite; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fall.spin { animation: spin 1.1s cubic-bezier(.3, 1.35, .5, 1); }
 @keyframes drift { 50% { translate: 0 -1.5%; rotate: -1.5deg; } }
@@ -292,7 +293,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
   .intro { max-width: 62%; }
-  .fly { right: -3%; top: -4%; height: 86%; }
+  .fly { right: -3%; top: -4%; height: min(86%, 60cqw); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects.more.one { grid-template-columns: minmax(0, 1fr); }
@@ -338,6 +339,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 26rem) {
   .stage { aspect-ratio: 3 / 4.6; }
   .fly { top: -10%; }
+}
+@media (max-width: 21rem) {
+  .fly { left: 9%; width: 82%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
