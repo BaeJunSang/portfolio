@@ -60,6 +60,8 @@ if (require.main === module) {
   };
   const recImgs = [...new Set(WORKS.flatMap(w => [...w.log.map(l => l[2]), ...w.shots.map(s => s[0])]).filter(Boolean))];
   const sizes = Object.fromEntries(recImgs.map(f => [f, webpSize(f)]));
+  // 대표 그림과, 있으면 Real-ESRGAN으로 두 배 키운 판(@2x): 작업 상세 첫 그림의 srcset에 쓴다
+  for (const w of WORKS) for (const f of [w.hero, w.hero.replace(/\.webp$/, "@2x.webp")]) if (fs.existsSync(path.join(__dirname, f))) sizes[f] = webpSize(f);
   fs.writeFileSync(path.join(__dirname, "sizes.js"), `// node check.js가 만든다(손으로 고치지 않음)\nvar SIZES = ${JSON.stringify(sizes).replace(/\],/g, "],\n ")};\n`);
   console.log(`OK: 작품 ${WORKS.length}개`);
 }

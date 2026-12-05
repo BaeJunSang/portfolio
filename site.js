@@ -186,10 +186,14 @@ function renderCase() {
   document.title = `${w.title} — ${ME.name}`;
   $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
   const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
+  // 넓은 화면에는 Real-ESRGAN으로 두 배 키운 판(@2x). 크기는 check.js가 sizes.js에 적는다
+  const hd = w.hero.replace(/\.webp$/, "@2x.webp"), s1 = self.SIZES?.[w.hero], s2 = self.SIZES?.[hd];
+  const srcset = s1 && s2 ? ` srcset="${w.hero} ${s1[0]}w, ${hd} ${s2[0]}w" sizes="100vw"` : "";
+  const poster = s2 && innerWidth * devicePixelRatio > s1[0] ? hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
-    ? `<video src="${w.video}" poster="${w.hero}" preload="metadata" muted loop playsinline${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">${REDUCED ? "재생" : "일시정지"}</button>`
-    : `<img src="${w.hero}"${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
+    ? `<video src="${w.video}" poster="${poster}" preload="metadata" muted loop playsinline${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">${REDUCED ? "재생" : "일시정지"}</button>`
+    : `<img src="${w.hero}"${srcset}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
   const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
