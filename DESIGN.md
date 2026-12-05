@@ -20,7 +20,7 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 - The four work categories (`ME.cats`), one colour each, only as a dot, the number and the arrow: 미디어파사드 sky `#1457b8`, 프로젝션 맵핑 lotus `#b0365b`, 언리얼 엔진 pond `#0d6e68`, 디자인 leaf `#566c12` (about 6:1 on white and still over 5:1 on the frosted category cards). 문제 · 과정 · 결과 rules reuse lotus · sky · pond.
 - Type: Site Sans for everything, 16px body, nothing under 12px; work numbers in monospace.
 - Radius 22px on cards and pictures, 28px on the big frames (work rows); the two paintings (first screen, 연락) and the case opener picture run edge to edge with no radius, pill buttons. One soft navy-tinted shadow.
-- Favicon, touch icon and share card (`assets/og.jpg`) use the same sky blue, navy and painting.
+- Favicon, touch icon and share card (`assets/og.jpg`) use the same sky blue, navy and painting; the share card is toned down like the first-screen painting (saturation 60%, brightness 105%).
 
 ## Words
 
