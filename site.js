@@ -51,8 +51,8 @@ function openerText(w, i, h) {
     : `${esc(w.big)}${w.sub ? ` <small>${esc(w.sub)}</small>` : ""}`;
   return `<p class="tag"><span class="no">${pad(i + 1)}</span>[${esc(w.tag)}]</p>
     <${h} class="op-title">${title}</${h}>
-    <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>
-    <p class="op-line">${esc(w.tagline)}</p>`;
+    <p class="op-line">${esc(w.tagline)}</p>
+    <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>`;
 }
 // 점으로 나눈 목록(항목은 이미 esc된 HTML). 줄이 넘어가도 줄 끝에 점이 남지 않게 CSS가 처리한다
 const dots = (items, cls = "") => `<ul class="dots${cls ? " " + cls : ""}">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
