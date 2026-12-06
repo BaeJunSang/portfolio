@@ -11,6 +11,9 @@ const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
 const workURL = w => `work.html?id=${encodeURIComponent(w.id)}`;
+// 작업의 분류(여럿일 수 있다, 첫째가 주 분류)
+const catsOf = w => [].concat(w.cat);
+const inCat = c => WORKS.map((w, i) => ({ w, i, main: catsOf(w)[0] === c })).filter(x => catsOf(x.w).includes(c)).sort((a, b) => b.main - a.main);
 const N = WORKS.length;
 const ueCount = WORKS.filter(ueOf).length;
 const years = WORKS.map(w => w.year);
@@ -68,9 +71,10 @@ function renderHome() {
   $(".count").textContent = `${N}개`;
 
   // 작업 목록: 분류(ME.cats)마다 제목, 그 분류의 대표작(works.js 순서로 첫 작업)은 여는 장 하나로 크게,
-  // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다
-  const row = (w, i, mini) => `
-    <li class="proj${mini ? " mini" : ""}" id="${w.id}">
+  // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다.
+  // 여러 분류에 걸친 작업은 주 분류가 아닌 곳에서는 뒤쪽 작은 카드로 한 번 더 나온다
+  const row = (w, i, mini, main = true) => `
+    <li class="proj${mini ? " mini" : ""}"${main ? ` id="${w.id}"` : ""} data-id="${w.id}">
       <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}"${heroSet(w, mini ? "(min-width: 56rem) 60vw, 100vw" : "(min-width: 88rem) 84rem, 100vw")}${focus(w)} alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h4").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h4>", "</a></h4>")}
@@ -79,18 +83,18 @@ function renderHome() {
       </div>
     </li>`;
   $(".cats").innerHTML = ME.cats.map((c, k) => {
-    const [lead, ...rest] = WORKS.map((w, i) => ({ w, i })).filter(x => x.w.cat === c);
+    const [lead, ...rest] = inCat(c);
     return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h">
       <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}<span class="sr">개</span></span></h3>
       <ol class="projects">${row(lead.w, lead.i)}</ol>
-      ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true)).join("")}</ol>` : ""}
+      ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true, x.main)).join("")}</ol>` : ""}
     </section>`;
   }).join("");
 
   // 마우스를 올리면(방문자가 시작한 움직임): 영상이 있으면 영상, 없으면 그림을 차례로 넘긴다. 키보드로 왔을 때도 같다.
   // 목록은 마우스를 올렸을 때만 움직인다
   $$(".proj").forEach(li => {
-    const w = WORKS.find(x => x.id === li.id), media = $(".media", li), img = $("img", media), frames = framesOf(w);
+    const w = WORKS.find(x => x.id === li.dataset.id), media = $(".media", li), img = $("img", media), frames = framesOf(w);
     let t = 0, k = 0, video = null;
     const set = img.getAttribute("srcset");   // 그림을 넘기는 동안은 srcset을 빼 둔다(있으면 src를 무시한다)
     const start = () => {
@@ -146,10 +150,10 @@ function renderHome() {
 // 마우스가 있는 화면에서는 커서를 따라 그림과 캐릭터가 서로 반대로 조금 움직이고(--mx, --my: -1~1), 캐릭터를 누르면 한 바퀴 돈다
 function hero() {
   // 작업이 셋 이상인 분류는 두 칸을 쓰고 링크를 두 줄로 나눈다(카드 높이를 맞춰 아래가 비지 않게)
-  const many = c => WORKS.filter(w => w.cat === c).length > 2;
+  const many = c => inCat(c).length > 2;
   $(".places").style.setProperty("--cols", ME.cats.length + ME.cats.filter(many).length);
   $(".places").innerHTML = ME.cats.map((c, k) => {
-    const ws = WORKS.filter(w => w.cat === c);
+    const ws = inCat(c).map(x => x.w);
     return `<li${many(c) ? ' class="many"' : ""}>
       <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length}<span class="sr">개</span></span></p>
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
@@ -189,7 +193,7 @@ function renderCase() {
   const w = WORKS[i], nx = WORKS[(i + 1) % N], pv = WORKS[(i - 1 + N) % N];
   document.title = `${w.title} — ${ME.name}`;
   $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
-  const list = `index.html#${w.id}`, ck = ME.cats.indexOf(w.cat);
+  const list = `index.html#${w.id}`;
   // 넓은 화면에는 Real-ESRGAN으로 두 배 키운 판(@2x). 크기는 check.js가 sizes.js에 적는다
   const h2 = heroHD(w), poster = h2 && innerWidth * devicePixelRatio > h2.a[0] ? h2.hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림
@@ -218,7 +222,7 @@ function renderCase() {
 
   $("#doc").innerHTML = `
     <section class="opener">
-      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(w.cat)}</a></p>
+      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><span class="cat-links">${catsOf(w).map(c => { const ck = ME.cats.indexOf(c); return `<a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(c)}</a>`; }).join("")}</span></p>
       <figure class="op-media">${media}</figure>
       <div class="op-text">
         <div class="op-main">

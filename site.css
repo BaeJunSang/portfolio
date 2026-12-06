@@ -257,6 +257,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .case-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: .75rem; }
 .back { display: inline-block; padding-block: .45rem; font-weight: 700; font-size: .9375rem; color: var(--mut); transition: color .15s; }
 /* 이 작업의 분류: 첫 화면 카드와 같은 색 점, 누르면 홈의 그 분류로 */
+.cat-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cat-link { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border: 1px solid rgb(255 255 255 / .8); border-radius: 999px; background: rgb(255 255 255 / .62); backdrop-filter: blur(16px); font-weight: 700; font-size: .875rem; color: var(--hi); transition: border-color .15s; }
 .cat-link::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
 .cat-link:hover { border-color: var(--c); }
