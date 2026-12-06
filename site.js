@@ -183,8 +183,7 @@ function renderHome() {
   popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
-    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>
-    <div><h3>좋아하는 것</h3>${kv(ME.likes)}</div>`;
+    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
   $(".about-side").innerHTML = `
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}" style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]}); --t: var(${CAT_T[ME.cats.indexOf(catsOf(w)[0])]})"><span class="y">${w.year}</span> <span class="t">${esc(w.title)}</span> <span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
     <div><h3>도구</h3>${kv(ME.tools)}</div>`;
