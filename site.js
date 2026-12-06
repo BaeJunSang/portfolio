@@ -138,12 +138,17 @@ function renderHome() {
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
   $(".about-lead").textContent = ME.about;
-  // 소개 제목: 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다)
-  const aboutH = $("#about-h");
-  aboutH.innerHTML = `<span class="sr">소개</span><span aria-hidden="true">${pop("소개", { n: 0 })}</span>`;
-  aboutH.classList.add("wait");
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { aboutH.classList.remove("wait"); io.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" });
-  io.observe(aboutH);
+  // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
+  // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  $$("#works-h, #about-h, #contact-h").forEach(h => {
+    const t = h.firstChild, word = t.textContent.trim();
+    const box = document.createElement("span");
+    box.innerHTML = `<span class="sr">${esc(word)}</span><span aria-hidden="true">${pop(word, { n: 0 })}</span> `;
+    h.replaceChild(box, t);
+    h.classList.add("wait");
+    io.observe(h);
+  });
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
     <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>
