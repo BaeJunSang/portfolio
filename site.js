@@ -182,13 +182,14 @@ function renderHome() {
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
   // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
-  const MARKS = [["오래 남는 표현", "--lotus"], ["미디어파사드", "--sel"], ["관람객이 직접 마주하는 전시", "--pond"]];
+  const MARKS = [["게임 2편", "--pond"], ["미디어파사드 2편", "--sel"], ["프로젝션 맵핑 2편", "--lotus"]];
   $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--m: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.about));
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
   // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
   popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
-    <div><h3>이력</h3>${kv(ME.history)}</div>
+    <div><h3>경험</h3>${kv(ME.career)}</div>
+    <div><h3>자격 · 회원</h3>${kv(ME.history)}</div>
     <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
   $(".about-side").innerHTML = `
     <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}" style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]}); --t: var(${CAT_T[ME.cats.indexOf(catsOf(w)[0])]})"><span class="y">${w.year}</span> <span class="t">${esc(w.title)}</span> <span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
