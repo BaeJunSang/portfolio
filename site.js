@@ -65,7 +65,14 @@ const factsHTML = (w, full, h = "h2") => `<div class="op-facts">
 // ---------- 홈 ----------
 function renderHome() {
   // 소개: 작은 앞 문장 한 줄, 그 아래 직무와 이름을 크게(쉼표에서 줄을 바꾼다)
-  $("#intro-h").innerHTML = `<span class="lead">${esc(ME.headline[0])}</span><b>${ME.headline[1].split(", ").map(esc).join(",<br>")}</b>입니다.`;
+  // 처음 들어올 때: 앞 문장은 낱말씩 떠오르고, 큰 글씨는 글자 하나씩 통통 튀어 오른다.
+  // 화면 낭독기는 쪼갠 글자 대신 숨긴 온전한 문장(.sr)을 읽는다
+  let n = 0;
+  const pop = s => s.split(" ").map(w => `<span class="wd">${[...w].map(c => `<span class="ch" style="--i: ${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ");
+  const [role, who] = ME.headline[1].split(", ");
+  $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
+    + `<span class="lead">${ME.headline[0].split(" ").map((w, k) => `<span class="w" style="--i: ${k}">${esc(w)}</span>`).join(" ")}</span>`
+    + `<b>${pop(role + ",")}<br>${pop(who)}</b>${pop("입니다.")}</span>`;
   $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
