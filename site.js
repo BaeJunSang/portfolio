@@ -24,10 +24,39 @@ const hover = matchMedia("(hover: hover) and (pointer: fine)");
 const SYS_REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const REDUCED = SYS_REDUCED;
 // 복사: 누른 단추의 글자로 결과를 알린다
+// 복사되면 단추가 말랑하게 눌렸다 펴지고, 연락 캐릭터가 깡충 뛰며 머리 위 구름도 튀어 오른다
 async function copy(text, btn, done) {
-  const was = btn.textContent;
-  try { await navigator.clipboard.writeText(text); btn.textContent = done; } catch { btn.textContent = "복사하지 못했습니다"; }
-  setTimeout(() => { btn.textContent = was; }, 2000);
+  const was = btn.textContent, perch = document.querySelector(".perch");
+  try { await navigator.clipboard.writeText(text); btn.textContent = done; btn.classList.add("ok"); perch?.classList.add("cheer"); }
+  catch { btn.textContent = "복사하지 못했습니다"; }
+  setTimeout(() => { btn.textContent = was; btn.classList.remove("ok"); perch?.classList.remove("cheer"); }, 2000);
+}
+// 화면에 처음 들어올 때 한 번(홈 · 작업 상세 공용): 숨겨 둔(wait) 등장을 틀고 "seen"을 알린다
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.remove("wait"); e.target.dispatchEvent(new Event("seen")); io.unobserve(e.target); }
+}), { rootMargin: "0px 0px -12% 0px" });
+const reveal = (el, k = 0) => { if (!el) return; el.classList.add("rv", "wait"); el.style.setProperty("--k", k); io.observe(el); };
+// 큰 제목: 첫 글 마디를 글자 하나씩 튀어 오르는 글자로(화면 낭독기는 숨긴 온전한 낱말을 읽는다). cloud면 끝에 작은 구름이 톡 떠오른다
+function popHead(h, cloud) {
+  const t = h.firstChild, word = t.textContent.trim();
+  const box = document.createElement("span");
+  box.innerHTML = `<span class="sr">${esc(word)}</span><span aria-hidden="true">${pop(word, { n: 0 })}`
+    + `${cloud ? '<img class="h-cloud" src="assets/dream/cloud.webp" alt="" width="48" height="34">' : ""}</span> `;
+  h.replaceChild(box, t);
+  h.classList.add("wait");
+  io.observe(h);
+}
+// 숫자 세기: 정수만, 0에서 끝 값까지 0.9초 동안 빠르게 늘다 천천히 멈춘다
+function countUp(b, delay = 0) {
+  const t = b?.firstChild;
+  if (!t || t.nodeType !== 3 || !/^\d+$/.test(t.data) || +t.data < 3) return;
+  const n = +t.data;
+  t.data = "0";
+  setTimeout(() => {
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 900); t.data = String(Math.round(n * (1 - (1 - p) ** 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }, delay);
 }
 // "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다
 function scoreHTML([v, l]) {
@@ -89,6 +118,7 @@ function renderHome() {
     + `<b>${pop(role + ",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
   $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
+  $$(".facts b").forEach(b => countUp(b, 1750));
   $(".count").textContent = `${N}개`;
 
   // 작업 목록: 분류(ME.cats)마다 제목, 그 분류의 대표작(works.js 순서로 첫 작업)은 여는 장 하나로 크게,
@@ -145,18 +175,12 @@ function renderHome() {
   // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · Unreal Engine, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · 도구
   const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
-  $(".about-lead").textContent = ME.about;
+  // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
+  const MARKS = [["오래 남는 표현", "--lotus"], ["미디어파사드", "--sel"], ["관람객이 직접 마주하는 전시", "--pond"]];
+  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--m: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.about));
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
   // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("wait"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-  $$("#works-h, #about-h, #contact-h").forEach(h => {
-    const t = h.firstChild, word = t.textContent.trim();
-    const box = document.createElement("span");
-    box.innerHTML = `<span class="sr">${esc(word)}</span><span aria-hidden="true">${pop(word, { n: 0 })}</span> `;
-    h.replaceChild(box, t);
-    h.classList.add("wait");
-    io.observe(h);
-  });
+  popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
     <div><h3>이력</h3>${kv(ME.history)}</div>
     <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>
@@ -173,8 +197,7 @@ function renderHome() {
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
 
   // 화면에 처음 들어올 때: 분류 제목, 작업 카드(같은 줄은 차례로), 소개 칸, 연락 글은 튀어 오르고 연락 캐릭터는 떨어져 들어온다.
-  // 큰 제목과 같은 감시(io)를 써서 들어오면 wait를 뺀다
-  const reveal = (el, k = 0) => { el.classList.add("rv", "wait"); el.style.setProperty("--k", k); io.observe(el); };
+  // 큰 제목과 같은 감시(io)를 써서 들어오면 wait를 뺀다. 머리 위 구름은 따로, 발밑에는 연못 물결
   $$(".cat-h").forEach(h => reveal(h));
   $$(".projects").forEach(ol => [...ol.children].forEach((li, k) => reveal(li, k)));
   reveal($(".about-lead"));
@@ -301,6 +324,11 @@ function renderCase() {
       <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span> <b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
+  // 홈처럼 화면에 들어올 때 한 번: 구역 제목은 글자가 튀어 오르고, 숫자는 세어 올라가며, 문제 · 과정 · 결과와 기록, 이전 · 다음은 차례로 튀어 오른다
+  $$(".case-sec > h2").forEach(h => popHead(h));
+  $$(".stats li").forEach((li, k) => { reveal(li, k); li.addEventListener("seen", () => countUp($("b", li), 150 + k * 110), { once: true }); });
+  [$(".flow"), $(".recs"), $(".pager")].forEach(g => g && [...g.children].forEach((el, k) => reveal(el, k % 3)));
+  reveal($(".assume"));
   // 저절로 도는 영상은 멈출 수 있어야 한다(WCAG 2.2.2)
   const vt = $(".vid-toggle");
   if (vt) vt.addEventListener("click", () => { const v = $(".op-media video"); v.paused ? v.play() : v.pause(); vt.textContent = v.paused ? "재생" : "일시정지"; });
