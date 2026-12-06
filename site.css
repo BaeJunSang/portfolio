@@ -432,11 +432,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
    한 번뿐이고 짧아서 '동작 줄이기'에서도 보인다(주인의 PC가 그 설정이다). 다 나온 뒤 마우스를 올린 글자는 살짝 뛴다 */
 .intro h1 { animation: none; }
 .hero h1 .w { display: inline-block; animation: word-in .8s var(--out) backwards; animation-delay: calc(.35s + var(--i) * 60ms); }
-:is(.hero h1, .opener .op-title) .wd { display: inline-block; white-space: nowrap; }
-:is(.hero h1, .opener .op-title) .ch { display: inline-block; animation: pop-in .9s var(--bounce) backwards; animation-delay: calc(var(--d, .75s) + var(--i) * 42ms); transition: translate .35s var(--bounce); }
-:is(.hero h1, .opener .op-title) .ch:hover { translate: 0 -.14em; }
+:is(.hero h1, .opener .op-title, .about h2) .wd { display: inline-block; white-space: nowrap; }
+:is(.hero h1, .opener .op-title, .about h2) .ch { display: inline-block; animation: pop-in .9s var(--bounce) backwards; animation-delay: calc(var(--d, .75s) + var(--i) * 42ms); transition: translate .35s var(--bounce); }
+:is(.hero h1, .opener .op-title, .about h2) .ch:hover { translate: 0 -.14em; }
 /* 작업 상세 제목: 같은 등장, 그림이 보이자마자 시작. 곁이름은 제목 글자 뒤를 이어 낱말씩 떠오르고, 로고(혼재)는 통째로 튀어 오른다 */
 .opener .op-title { --d: .2s; }
+/* 소개 제목: 화면에 들어오면(wait가 빠지면) 바로 */
+.about h2 { --d: 0s; }
+.about h2.wait .ch { opacity: 0; animation: none; }
 .opener .op-title .w { display: inline-block; animation: word-in .8s var(--out) backwards; animation-delay: calc(var(--d) + var(--i) * 42ms + .15s); }
 .opener .op-title .logo { animation: pop-in .9s var(--bounce) .2s backwards; }
 .intro .facts { animation: rise .9s var(--out) 1.7s both; }
