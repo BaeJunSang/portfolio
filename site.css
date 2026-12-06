@@ -403,9 +403,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 연락 캐릭터: 연못 위에 서서 보는 사람에게 손을 흔든다(wave.webp 루프). 작은 구름은 따로 머리 위에 둥둥 */
 .perch { position: absolute; z-index: -1; right: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); inset-block: 0; margin-block: auto; height: min(70%, 30rem); aspect-ratio: 1; filter: drop-shadow(0 20px 24px rgb(10 40 90 / .25)); pointer-events: none; }
 /* 발밑 그림자: 연못 잎 위에 서 있는 느낌 */
-.perch::before { content: ""; position: absolute; left: 34%; width: 34%; top: 88%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 44 86 / .38), rgb(16 44 86 / 0)); }
+.perch::before { content: ""; position: absolute; left: 31%; width: 31%; top: 88%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 44 86 / .38), rgb(16 44 86 / 0)); }
 .perch-kid { position: absolute; inset: 0; width: 100%; height: 100%; }
-.perch-cloud { position: absolute; left: var(--cloud-x, 38%); top: var(--cloud-y, -18%); width: 34%; height: auto; animation: bob 3.6s ease-in-out infinite; }
+.perch-cloud { position: absolute; left: var(--cloud-x, 30%); top: var(--cloud-y, -18%); width: 34%; height: auto; animation: bob 3.6s ease-in-out infinite; }
 @keyframes bob { 50% { translate: 0 -12%; rotate: 3deg; } }
 .mail { font-size: clamp(1.375rem, 4vw, 3.25rem); }
 
