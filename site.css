@@ -396,9 +396,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 소개 */
 .about-lead { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.6; letter-spacing: -.02em; }
 .about h3, .op-facts :is(h2, h5) { font-size: .9375rem; color: var(--sel); }
-.timeline .y { display: inline-grid; place-items: center; height: 1.6rem; align-self: center; border-radius: 999px; background: var(--sel-t); color: var(--sel); font-size: .8125rem; line-height: 1; }
+/* 소개의 작업 목록: 해마다 그 작업의 분류 색 알약, 마우스를 올리면 제 색으로 차고 살짝 통통 */
+.timeline .y { display: inline-grid; place-items: center; height: 1.6rem; align-self: center; border-radius: 999px; background: var(--t, var(--sel-t)); color: var(--c, var(--sel)); font-size: .8125rem; line-height: 1; transition: background-color .2s, color .2s, scale .35s var(--bounce); }
 .timeline a { align-items: center; padding: .6rem 0; }
-.timeline a:hover .y { background: var(--sel); color: #fff; }
+.timeline a:is(:hover, :focus-visible) .y { background: var(--c, var(--sel)); color: #fff; scale: 1.08; }
+.timeline .t { background-image: linear-gradient(var(--c, var(--sel)), var(--c, var(--sel))); }
 
 /* 연락: 첫 화면의 캐릭터가 연못 위에 한 번 더(좌우를 뒤집어 글 쪽으로 손을 뻗게) */
 /* 연락 캐릭터: 연못 위에 서서 보는 사람에게 손을 흔든다(wave.webp 루프). 작은 구름은 따로 머리 위에 둥둥 */
