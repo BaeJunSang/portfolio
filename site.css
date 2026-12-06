@@ -144,6 +144,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .place-works img { flex: none; width: 2.125rem; height: 2.125rem; border-radius: 10px; object-fit: cover; background: var(--t); box-shadow: 0 0 0 2px #fff, 0 3px 8px -3px rgb(15 39 71 / .4); }
 .place-works a::after { content: "→"; margin-left: auto; color: var(--c); transition: translate .2s var(--out); }
 .place-works a:hover { background: #fff; }
+/* 경험: 작업 페이지가 없는 줄. 누를 수 없고 화살표 대신 작은 경험 꼬리표, 한 톤 옅게 */
+.place-works .exp { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .3rem .6rem .3rem .3rem; border-radius: 14px; background: rgb(255 255 255 / .42); }
+.place-works .exp b { font-weight: 600; }
+.place-works .exp i { flex: none; margin-left: auto; padding: .18rem .5rem; border-radius: 999px; background: var(--t); color: var(--c); font: 700 .75rem/1.2 var(--round); }
+.place-no a:not([href]):hover { translate: none; }
 .place-works a:hover::after { translate: 3px 0; }
 .place-works b { min-width: 0; font-weight: 700; font-size: .9375rem; line-height: 1.3; color: var(--hi); text-wrap: balance; }
 

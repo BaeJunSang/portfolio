@@ -15,6 +15,7 @@ const workURL = w => `work.html?id=${encodeURIComponent(w.id)}`;
 const catsOf = w => [].concat(w.cat);
 const inCat = c => WORKS.map((w, i) => ({ w, i, main: catsOf(w)[0] === c })).filter(x => catsOf(x.w).includes(c)).sort((a, b) => b.main - a.main);
 const N = WORKS.length;
+const ALL = N + (ME.exp || []).length;   // 첫 화면 숫자와 작업 수: 경험도 작업으로 센다(주인 요청)
 const ueCount = WORKS.filter(ueOf).length;
 const years = WORKS.map(w => w.year);
 const typing_ = e => e.target.closest?.("input, textarea, select, video");
@@ -116,10 +117,10 @@ function renderHome() {
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
     + `<span class="lead">${leadHTML(ME.headline[0])}</span>`
     + `<b>${pop(role + ",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
-  $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
+  $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
-  $(".count").textContent = `${N}개`;
+  $(".count").textContent = `${ALL}개`;
 
   // 작업 목록: 분류(ME.cats)마다 제목, 그 분류의 대표작(works.js 순서로 첫 작업)은 여는 장 하나로 크게,
   // 나머지는 그림 위 · 글 아래의 작은 카드로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽). 그림이나 제목을 누르면 작업 페이지로 간다.
@@ -133,9 +134,11 @@ function renderHome() {
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
     </li>`;
+  // 경험만 있는 분류(작업 페이지가 없음)는 목록에 넣지 않는다. 색 · 아이콘은 순서가 아니라 분류를 따라간다
   $(".cats").innerHTML = ME.cats.map((c, k) => {
     const [lead, ...rest] = inCat(c);
-    return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h">
+    if (!lead) return "";
+    return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
       <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}<span class="sr">개</span></span></h3>
       <ol class="projects">${row(lead.w, lead.i)}</ol>
       ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true, x.main)).join("")}</ol>` : ""}
@@ -215,13 +218,15 @@ function renderHome() {
 // 마우스가 있는 화면에서는 커서를 따라 그림과 캐릭터가 서로 반대로 조금 움직이고(--mx, --my: -1~1), 캐릭터를 누르면 한 바퀴 돈다
 function hero() {
   // 작업이 셋 이상인 분류는 두 칸을 쓰고 링크를 두 줄로 나눈다(카드 높이를 맞춰 아래가 비지 않게)
-  const many = c => inCat(c).length > 2;
+  // 경험(ME.exp)은 그 분류 작업들 맨 아래에 이름만(작업 페이지 없음, 누를 수 없음)
+  const expOf = c => (ME.exp || []).filter(e => e[1] === c);
+  const many = c => inCat(c).length + expOf(c).length > 2;
   $(".places").style.setProperty("--cols", ME.cats.length + ME.cats.filter(many).length);
   $(".places").innerHTML = ME.cats.map((c, k) => {
-    const ws = inCat(c).map(x => x.w);
-    return `<li${many(c) ? ' class="many"' : ""}>
-      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length}<span class="sr">개</span></span></p>
-      <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="34" height="34"><b>${esc(w.title)}</b></a>`).join("")}</div>
+    const ws = inCat(c).map(x => x.w), ex = expOf(c);
+    return `<li${many(c) ? ' class="many"' : ""} style="${catStyle(k)}">
+      <p class="place-no"><a${ws.length ? ` href="#cat-${k + 1}"` : ""}>${esc(c)}</a> <span class="no">${ws.length + ex.length}<span class="sr">개</span></span></p>
+      <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="34" height="34"><b>${esc(w.title)}</b></a>`).join("")}${ex.map(([t, , img]) => `<span class="exp"><img src="${img}" alt="" width="34" height="34"><b>${esc(t)}</b><i>경험</i></span>`).join("")}</div>
     </li>`;
   }).join("");
   const stage = $(".stage"), fall = $(".fall");
@@ -253,6 +258,7 @@ function hero() {
 const CAT_C = ["--pond", "--sel", "--lotus", "--leaf"];
 const CAT_T = ["--pond-t", "--sel-t", "--lotus-t", "--leaf-t"];
 const CAT_I = [3, 1, 2, 4];   // site.css의 --ico-N(1 미디어파사드 · 2 프로젝션 맵핑 · 3 언리얼 엔진 · 4 디자인)
+const catStyle = k => `--c: var(${CAT_C[k]}); --t: var(${CAT_T[k]}); --ico: var(--ico-${CAT_I[k]})`;
 function renderCase() {
   const id = new URLSearchParams(location.search).get("id");
   const i = WORKS.findIndex(w => w.id === id);
