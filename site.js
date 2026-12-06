@@ -186,6 +186,7 @@ function hero() {
 // ---------- 작업 상세 ----------
 // 분류 색(첫 화면 카드 · 목록 제목과 같은 순서)
 const CAT_C = ["--sel", "--lotus", "--pond", "--leaf"];
+const CAT_T = ["--sel-t", "--lotus-t", "--pond-t", "--leaf-t"];
 function renderCase() {
   const id = new URLSearchParams(location.search).get("id");
   const i = WORKS.findIndex(w => w.id === id);
@@ -193,7 +194,10 @@ function renderCase() {
   const w = WORKS[i], nx = WORKS[(i + 1) % N], pv = WORKS[(i - 1 + N) % N];
   document.title = `${w.title} — ${ME.name}`;
   $('meta[name="description"]').content = `${w.title}: ${w.tagline}. ${ME.name}의 작업.`;
-  const list = `index.html#${w.id}`;
+  const list = `index.html#${w.id}`, ck0 = ME.cats.indexOf(catsOf(w)[0]);
+  // 이 작업의 주 분류 색을 페이지 색으로(숫자 · 기록 번호 · 말풍선)
+  document.documentElement.style.setProperty("--c", `var(${CAT_C[ck0]})`);
+  document.documentElement.style.setProperty("--t", `var(${CAT_T[ck0]})`);
   // 넓은 화면에는 Real-ESRGAN으로 두 배 키운 판(@2x). 크기는 check.js가 sizes.js에 적는다
   const h2 = heroHD(w), poster = h2 && innerWidth * devicePixelRatio > h2.a[0] ? h2.hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림

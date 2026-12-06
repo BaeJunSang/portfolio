@@ -10,6 +10,8 @@ The owner then said the cover lacked a hook and the model looked low quality. So
 
 The owner then asked for a more dreamlike feel overall. So the ground became that haze, the bottom of the first-screen painting and the pond under 연락 (top and bottom) melt into it instead of ending in a hard edge, and both paintings lost their loud azure (saturation down to about 60%, the gradient behind the white text a dusky blue instead of a vivid one). The lead pictures in the works list were tried edge to edge too, but then every category looked as big as the first screen and the order of importance broke, so they went back to the rounded frame inside the content width.
 
+The owner then said the site felt flat: cute on the first screen but neither cute nor serious below it. So the cuteness now runs through the whole site, inside the same painted world. Every display line (the introduction, 작업 · 소개 · 연락, work titles, category names, numbers, buttons, labels) is set in Site Round, a subset of 카페24 써라운드 (free for all users including commercial use, fonts.cafe24.com) built by `make-font.py` from the copy installed on the owner's PC; body text stays in Site Sans. Pictures sit in a white sticker border (6px, 8px on lead works) with a shadow tinted by the category colour, and lift with a small spring on hover. Category headings are pills filled with their colour, the count in a white bubble. 작업 보기, the case page category links and the record numbers are pills in the category tint. 문제 · 과정 · 결과 and text-only records are pastel tinted panels instead of coloured rules. Thin rules became stitched dotted lines. Buttons are squishy pills (an inner bottom shade, a spring on hover, a squash on press). The header mark is the character's face in a round badge (`assets/dream/face.webp`, cropped from the site's own still), and the character appears a second time over the pond under 연락, mirrored so it reaches toward the text. A case page takes its main category's colour for its numbers, record numbers and tinted panels.
+
 Deliberately absent: gradient text, corner brackets, English eyebrow labels, emblems, glows, count-up numbers, auto-advancing carousels, particle effects, WebGL backgrounds, serif display type, editor chrome, a dark theme next to the painting.
 
 ## Tokens
@@ -19,7 +21,7 @@ Deliberately absent: gradient text, corner brackets, English eyebrow labels, emb
 - Sky blue `#1457b8`: focus ring, underlines, work numbers, primary button, stat numbers, Unreal Engine (6.3:1 on the ground).
 - The four work categories (`ME.cats`), one colour each, only as a dot, the number and the arrow: 미디어파사드 sky `#1457b8`, 프로젝션 맵핑 lotus `#b0365b`, 언리얼 엔진 pond `#0d6e68`, 디자인 leaf `#566c12` (about 6:1 on white and still over 5:1 on the frosted category cards). 문제 · 과정 · 결과 rules reuse lotus · sky · pond.
 - Type: Site Sans for everything, 16px body, nothing under 12px; work numbers in monospace.
-- Radius 22px on cards and pictures, 28px on the big frames (work rows); the two paintings (first screen, 연락) and the case opener picture run edge to edge with no radius, pill buttons. One soft navy-tinted shadow.
+- Radius 26px on cards and pictures, 28px on the big frames (work rows); the two paintings (first screen, 연락) and the case opener picture run edge to edge with no radius, pill buttons. One soft navy-tinted shadow.
 - Favicon, touch icon and share card (`assets/og.jpg`) use the same sky blue, navy and painting; the share card is toned down like the first-screen painting (saturation 60%, brightness 105%).
 
 ## Words
