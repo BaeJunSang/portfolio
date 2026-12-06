@@ -188,7 +188,7 @@ function renderHome() {
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
 }
 
-// 첫 화면: 작업 분류 넷(ME.cats)마다(제목이 아니라 목록 — 목차의 첫 h2는 "작업") 분류 이름(누르면 그 분류 목록으로), 작업 수, 그 분류의 작업 링크.
+// 첫 화면: 작업 분류 넷(ME.cats)마다(제목이 아니라 목록 — 목차의 첫 h2는 "작업") 분류 이름(누르면 그 분류 목록으로), 작업 수, 그 분류의 작업 링크(작은 대표 그림: make-thumbs.py).
 // 캐릭터는 움직이는 webp 루프, 동작 줄이기에서는 멈춘 그림 그대로.
 // 마우스가 있는 화면에서는 커서를 따라 그림과 캐릭터가 서로 반대로 조금 움직이고(--mx, --my: -1~1), 캐릭터를 누르면 한 바퀴 돈다
 function hero() {
@@ -199,7 +199,7 @@ function hero() {
     const ws = inCat(c).map(x => x.w);
     return `<li${many(c) ? ' class="many"' : ""}>
       <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length}<span class="sr">개</span></span></p>
-      <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><b>${esc(w.title)}</b></a>`).join("")}</div>
+      <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="34" height="34"><b>${esc(w.title)}</b></a>`).join("")}</div>
     </li>`;
   }).join("");
   const stage = $(".stage"), fall = $(".fall");

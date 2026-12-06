@@ -87,10 +87,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
    왼쪽 하늘 위에 흰 글씨로 큰 소개(글 폭 가장자리에 맞춤), 오른쪽에 캐릭터, 그림 아래쪽에 걸친 작업 분류 넷.
    처음 열 때 한 번: 액자가 열리고 그림이 가라앉고 캐릭터가 떨어져 들어오고 글이 올라온다.
    마우스를 움직이면 그림과 캐릭터가 서로 반대로 조금 움직이고(깊이), 캐릭터를 누르면 한 바퀴 돈다 */
-.hero-in { display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); padding-bottom: 1.1rem; }
+.hero-in { display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); padding-bottom: clamp(1.25rem, 4.5vh, 2.75rem); }
 /* 글과 캐릭터는 그림 가장자리가 아니라 글 폭(.wrap) 가장자리에 맞춘다 */
 /* 그림은 화면 높이에서 머리줄과 분류 카드가 보일 만큼(8rem)만 빼고 채운다 */
-.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: max(30rem, calc(100svh - 11.5rem)); container-type: inline-size; }
+.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: max(26rem, calc(100svh - 18rem)); container-type: inline-size; }
 .frame { position: absolute; inset: 0; overflow: hidden; background: #7d93bd; animation: frame-in 1.1s var(--out) both; }
 /* 첫 화면 그림의 아랫단과 연락 그림의 윗단은 칼로 자르지 않고 안개로 스며들게 */
 @media (min-width: 44.01rem) { .frame { -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
@@ -123,24 +123,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } }
 /* 작업 분류 넷: 분류마다 그림 속 색 하나(하늘 · 연꽃 · 물 · 연잎) */
 /* 그림 아래쪽에 걸쳐 올라온다(그림과 아래 목록을 잇는다) */
-.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .75rem; margin-top: -3.5rem; }
+.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .75rem; margin-top: -4.5rem; }
 .places > li.many { grid-column: span 2; }
 .many .place-works { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
-.places > li { --c: var(--sel); display: grid; align-content: start; gap: .5rem; padding: .85rem .85rem .9rem 1.05rem; border: 1px solid rgb(255 255 255 / .8); border-radius: var(--r); background: rgb(255 255 255 / .62); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
+.places > li { --c: var(--sel); display: grid; align-content: start; gap: .7rem; padding: .9rem; border: 1px solid rgb(255 255 255 / .85); border-radius: var(--r); background: rgb(255 255 255 / .7); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
 .places > li:nth-child(2) { --c: var(--lotus); animation-delay: .68s; }
 .places > li:nth-child(3) { --c: var(--pond); animation-delay: .76s; }
 .places > li:nth-child(4) { --c: var(--leaf); animation-delay: .84s; }
-.place-no { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1rem; color: var(--hi); }
-.place-no::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
-.place-no a { padding-block: .45rem; margin-block: -.45rem; background: linear-gradient(var(--c), var(--c)) 0 calc(100% - .45rem) / 0 2px no-repeat; transition: background-size .3s var(--out); }
-.place-no a:hover { background-size: 100% 2px; }
-.places .no { margin-left: auto; color: var(--c); }
-.place-works { display: grid; gap: .25rem; }
-.place-works a { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .4rem .7rem; border-radius: 10px; background: rgb(255 255 255 / .6); transition: background-color .15s; }
-.place-works a::after { content: "→"; color: var(--c); transition: translate .2s var(--out); }
-.place-works a:hover { background: var(--card); }
+/* 칸 머리: 분류 이름은 아래 분류 제목(.cat-h)과 같은 제 색 알약, 작업 수는 연한 제 색 동그라미 */
+.place-no { display: flex; align-items: center; gap: .5rem; color: var(--hi); }
+.place-no a { display: inline-flex; align-items: center; gap: .45rem; padding: .32rem .8rem .34rem .65rem; border-radius: 999px; background: var(--c); color: #fff; font-size: 1rem; line-height: 1.2; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .14), 0 8px 16px -10px var(--c); transition: translate .35s var(--bounce); }
+.place-no a::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #fff; }
+.place-no a:hover { translate: 0 -2px; }
+.places .no { display: inline-grid; place-items: center; min-width: 1.85rem; height: 1.85rem; margin-left: auto; padding: 0 .4rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .9375rem; line-height: 1; }
+/* 작업 줄: 작은 대표 그림(흰 테두리 스티커) · 제목(줄바꿈 허용) · 화살표 */
+/* 작업이 적은 칸도 아래가 비지 않게 줄이 높이를 나눠 갖는다 */
+.places > li { grid-template-rows: auto 1fr; }
+.place-works { display: grid; grid-auto-rows: 1fr; gap: .3rem; }
+.place-works a { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .3rem .75rem .3rem .3rem; border-radius: 14px; background: rgb(255 255 255 / .72); transition: background-color .15s; }
+.place-works img { flex: none; width: 2.125rem; height: 2.125rem; border-radius: 10px; object-fit: cover; background: var(--t); box-shadow: 0 0 0 2px #fff, 0 3px 8px -3px rgb(15 39 71 / .4); }
+.place-works a::after { content: "→"; margin-left: auto; color: var(--c); transition: translate .2s var(--out); }
+.place-works a:hover { background: #fff; }
 .place-works a:hover::after { translate: 3px 0; }
-.place-works b { font-weight: 700; font-size: .875rem; color: var(--hi); }
+.place-works b { min-width: 0; font-weight: 700; font-size: .9375rem; line-height: 1.3; color: var(--hi); text-wrap: balance; }
 
 /* 작업 목록: 분류마다 제목(첫 화면 카드와 같은 색 점) */
 .cat { padding-top: clamp(3.5rem, 9vh, 6rem); scroll-margin-top: 3.5rem; }
@@ -360,8 +365,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat:nth-child(2), .places > li:nth-child(2) { --c: var(--lotus); --t: var(--lotus-t); }
 .cat:nth-child(3), .places > li:nth-child(3) { --c: var(--pond); --t: var(--pond-t); }
 .cat:nth-child(4), .places > li:nth-child(4) { --c: var(--leaf); --t: var(--leaf-t); }
-.place-no { font-size: 1.125rem; }
-.place-no::before { width: .7rem; height: .7rem; box-shadow: 0 0 0 3px #fff; }
 .place-works a { transition: background-color .15s, translate .35s var(--bounce); }
 .place-works a:hover { translate: 3px 0; }
 
@@ -467,6 +470,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 64rem) {
   .intro { width: calc(56cqw + var(--edge)); }
   .fly { right: 1%; top: 3%; height: min(90%, 52cqw); }
+  /* 작업 칸이 두 줄이 되면 첫 화면에 다 들어갈 수 없으니 그림을 넉넉히 두고 칸은 스크롤로 */
+  .stage { min-height: max(30rem, calc(100svh - 11.5rem)); }
   .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .places > li.many { grid-column: auto; }
   .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -493,6 +498,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .perch { top: 5.5rem; bottom: auto; margin: 0; right: var(--pad); height: 13rem; }
   .contact-in::after { background: linear-gradient(to top, rgb(40 62 112 / .92), rgb(40 62 112 / .7) 55%, rgb(40 62 112 / .1)); }
   .places { margin-top: 1rem; }
+  .hero-in { padding-bottom: 1.1rem; }
   .paint { object-position: 50% 34%; }
   .intro { align-self: flex-end; width: auto; padding: 1.5rem var(--pad) 1.6rem; }
   .hero h1 { font-size: 2.125rem; }

@@ -35,6 +35,7 @@ function validate(works, exists) {
 if (require.main === module) {
   const { ME, WORKS } = require("./works.js");
   const errors = validate(WORKS, f => fs.existsSync(path.join(__dirname, f)));
+  for (const w of WORKS) if (!fs.existsSync(path.join(__dirname, `assets/thumbs/${w.id}.webp`))) errors.push(`${w.id}: 첫 화면 작은 그림 없음 assets/thumbs/${w.id}.webp (python make-thumbs.py)`);
   for (const w of WORKS) for (const c of [].concat(w.cat)) if (!ME.cats.includes(c)) errors.push(`${w.id}: cat은 ME.cats 중에서 골라야 함 (${c})`);
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
   const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
