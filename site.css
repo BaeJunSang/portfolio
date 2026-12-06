@@ -527,6 +527,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 :is(.place-no a, .cat-link, .chip, .cat-h):hover::before { animation: wiggle .7s var(--bounce); }
 @keyframes wiggle { 25% { rotate: -16deg; scale: 1.18; } 55% { rotate: 10deg; } }
 
+/* 다른 분류에도 속한 작업: 제 분류에서 크게 나오므로 여기서는 작은 그림 알약 줄(같은 그림이 연달아 크게 반복되지 않게) */
+.also { margin-top: clamp(2.5rem, 6vh, 3.5rem); padding-top: 1.25rem; background: var(--dots); }
+.also-h { margin-bottom: .8rem; font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
+.also-list { display: flex; flex-wrap: wrap; gap: .75rem; }
+.also-list a { display: flex; align-items: center; gap: .8rem; padding: .4rem 1.25rem .4rem .4rem; border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; background: rgb(255 255 255 / .72); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--c) 70%, transparent); transition: translate .35s var(--bounce), background-color .15s; }
+.also-list a:hover { translate: 0 -2px; background: #fff; }
+.also-list img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+.also-list b { display: block; font-weight: 800; font-size: 1rem; line-height: 1.25; color: var(--hi); }
+.also-list small { display: inline-block; margin-top: .2rem; padding: .1rem .5rem; border-radius: 999px; background: var(--t); color: var(--c); font: 700 .75rem/1.3 var(--round); }
+.also-list a::after { content: "→"; margin-left: .25rem; color: var(--c); transition: translate .2s var(--out); }
+.also-list a:hover::after { translate: 3px 0; }
+/* 작업 상세 숫자: 흰 스티커 카드가 살짝 기울어 붙는다(분류 색 숫자) */
+.stats { align-items: stretch; gap: 1rem; }
+.stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-end; }
+.stats li:nth-child(even) { rotate: 1deg; }
+@media (max-width: 44rem) { .stats li { flex: 1 1 9rem; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats b.long { font-size: 1.3rem; white-space: nowrap; } }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
   .intro { width: calc(56cqw + var(--edge)); }

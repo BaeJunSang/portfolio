@@ -138,10 +138,13 @@ function renderHome() {
   $(".cats").innerHTML = ME.cats.map((c, k) => {
     const [lead, ...rest] = inCat(c);
     if (!lead) return "";
+    // 이 분류가 주 분류인 작업은 그림 카드로, 다른 분류가 주인 작업(바로 아래 제 분류에서 크게 나온다)은 그림이 겹치지 않게 작은 알약 줄로
+    const mains = rest.filter(x => x.main), cross = rest.filter(x => !x.main);
     return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
       <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}<span class="sr">개</span></span></h3>
       <ol class="projects">${row(lead.w, lead.i)}</ol>
-      ${rest.length ? `<ol class="projects more${rest.length === 1 ? " one" : ""}" style="--n: ${Math.min(rest.length, 3)}">${rest.map(x => row(x.w, x.i, true, x.main)).join("")}</ol>` : ""}
+      ${mains.length ? `<ol class="projects more${mains.length === 1 ? " one" : ""}" style="--n: ${Math.min(mains.length, 3)}">${mains.map(x => row(x.w, x.i, true)).join("")}</ol>` : ""}
+      ${cross.length ? `<div class="also"><p class="also-h">${esc(c)}에도 속한 작업</p><ul class="also-list">${cross.map(({ w }) => { const ck = ME.cats.indexOf(catsOf(w)[0]); return `<li><a href="${workURL(w)}" style="${catStyle(ck)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="44" height="44" loading="lazy"><span><b>${esc(w.title)}</b><small>${esc(catsOf(w)[0])}</small></span></a></li>`; }).join("")}</ul></div>` : ""}
     </section>`;
   }).join("");
 
