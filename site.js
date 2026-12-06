@@ -164,6 +164,17 @@ function renderHome() {
   $(".copy").addEventListener("click", e => copy(ME.email, e.currentTarget, "복사했습니다"));
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
 
+  // 화면에 처음 들어올 때: 분류 제목, 작업 카드(같은 줄은 차례로), 소개 칸, 연락 글은 튀어 오르고 연락 캐릭터는 떨어져 들어온다.
+  // 큰 제목과 같은 감시(io)를 써서 들어오면 wait를 뺀다
+  const reveal = (el, k = 0) => { el.classList.add("rv", "wait"); el.style.setProperty("--k", k); io.observe(el); };
+  $$(".cat-h").forEach(h => reveal(h));
+  $$(".projects").forEach(ol => [...ol.children].forEach((li, k) => reveal(li, k)));
+  reveal($(".about-lead"));
+  [$(".about-text"), ...$$(".about-side > div")].forEach((el, k) => reveal(el, k));
+  [...$(".contact-card").children].filter(el => el.tagName !== "H2").forEach((el, k) => reveal(el, k + 1));
+  const perch = $(".perch");
+  perch.classList.add("wait"); io.observe(perch);
+
   // 작업 상세에서 돌아오면(#작업id) 그 카드로
   const back = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (back?.classList.contains("proj")) { back.scrollIntoView({ block: "center" }); $(".op-title a", back).focus({ preventScroll: true }); }
