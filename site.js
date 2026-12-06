@@ -98,6 +98,7 @@ function openerText(w, i, h) {
     <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>`;
 }
 // 점으로 나눈 목록(항목은 이미 esc된 HTML). 줄이 넘어가도 줄 끝에 점이 남지 않게 CSS가 처리한다
+const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
 const dots = (items, cls = "") => `<ul class="dots${cls ? " " + cls : ""}">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 // 제목 단계: 홈 카드(분류 h3 → 작업 h4 → h5), 상세(작업 h1 → h2)
 const factsHTML = (w, full, h = "h2") => `<div class="op-facts">
@@ -179,7 +180,6 @@ function renderHome() {
   hero();
 
   // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · Unreal Engine, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · 도구
-  const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
   // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
   const MARKS = [["게임 2편", "--pond"], ["미디어파사드 2편", "--sel"], ["프로젝션 맵핑 2편", "--lotus"]];
@@ -187,7 +187,7 @@ function renderHome() {
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
   // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
   popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
-  $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
+  $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p><p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p></div>
     <div><h3>경험</h3>${kv(ME.career)}</div>
     <div><h3>자격 · 회원</h3>${kv(ME.history)}</div>
     <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
@@ -282,7 +282,7 @@ function renderCase() {
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
-  const recs = [...w.log.map(([t, d, img], k) => ({ t, d, img, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
+  const recs = [...w.log.map(([t, d, img, vid], k) => ({ t, d, img, vid, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
   let run = [];
   const runs = [];
   recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
@@ -292,8 +292,10 @@ function renderCase() {
   const ar = f => { const d = self.SIZES?.[f]; return d ? ` style="--ar: ${d[0]} / ${d[1]}; --w: ${d[0]}px"` : ""; };
   // 세로로 긴 그림(SIZES 기준)이 들어간 두 칸 줄: 긴 그림은 좁은 칸, 옆 그림은 넓은 칸 — 한쪽 아래가 크게 비지 않게
   const tall = f => { const d = self.SIZES?.[f]; return d && d[1] > d[0] * 1.05; };
+  // 영상 기록: 소리 없이 저절로 돌고(동작 줄이기면 멈춘 채), 아래 막대로 멈추거나 넘긴다
   const figure = (r, wide, cls = "") => `<figure class="rec${wide ? " wide" : ""}${cls}">
-      <a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>
+      ${r.vid ? `<div class="rec-img rec-vid"${ar(r.img)}><video src="${r.vid}" poster="${r.img}" ${dims(r.img)}muted loop playsinline controls preload="${REDUCED ? "none" : "metadata"}"${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)}: ${esc(r.t)} 영상"></video></div>`
+      : `<a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>`}
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const recHTML = runs.filter(g => g.length).map(g => g[0].img
     ? g.map((r, k) => { const o = g.length % 2, j = k - o, mate = g[o + (j ^ 1)];
@@ -356,4 +358,34 @@ function renderCase() {
   });
 }
 
-({ home: renderHome, work: renderCase })[document.body.dataset.page]?.();
+// 이력서: works.js의 ME와 WORKS만으로 그린다(사실이 사이트와 같게). 인쇄하면 A4 두 쪽 안팎
+function renderResume() {
+  const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
+  const site = "https://baejunsang.github.io/portfolio/";
+  $("#doc").innerHTML = `
+    <header class="cv-head">
+      <div>
+        <h1>${esc(ME.name)}</h1>
+        <p class="cv-role">${esc(ME.role)}</p>
+        <p class="cv-intro">${tx(ME.intro)}</p>
+      </div>
+      <div class="cv-contact">
+        <a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>
+        <a href="index.html">${site.replace("https://", "")}</a>
+        <button class="btn primary cv-print" type="button">PDF로 저장</button>
+      </div>
+    </header>
+    <section class="cv-sec"><h2>학력 · 병역</h2>${kv([...ME.edu, ["병역", ME.military]])}</section>
+    <section class="cv-sec"><h2>작업 <span class="cv-n">${N}</span></h2>
+      <ol class="cv-works">${byYear.map(({ w }) => `<li style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]})">
+        <span class="y">${esc(w.period || w.year)}</span>
+        <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
+        <p>${tx(w.tagline)}</p><p class="r">${tx(w.role)}</p></div></li>`).join("")}</ol></section>
+    <section class="cv-sec"><h2>경험</h2>${kv(ME.career)}</section>
+    <section class="cv-sec"><h2>자격 · 회원</h2>${kv(ME.history)}</section>
+    <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;
+  $(".cv-print").addEventListener("click", () => print());
+  $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
+}
+
+({ home: renderHome, work: renderCase, resume: renderResume })[document.body.dataset.page]?.();

@@ -17,7 +17,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]  # check.js의 GLYPH_SOURCES와 같게
+SOURCES = ["works.js", "site.js", "index.html", "work.html", "resume.html", "404.html"]  # check.js의 GLYPH_SOURCES와 같게
 SRC_URL = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2"
 OUT = os.path.join(ROOT, "assets", "fonts", "site-sans.woff2")
 LIST = os.path.join(ROOT, "assets", "fonts", "site-sans.txt")  # 만들 때 쓰인 글자 목록: check.js가 지금 글자와 비교한다

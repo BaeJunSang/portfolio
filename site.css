@@ -320,6 +320,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec.wide .rec-img[style] { width: min(100%, 40rem * var(--ar), var(--w) * 1.1); }
 .rec.wide .rec-img[style] img { width: 100%; max-height: none; }
 .rec-img:hover img { scale: 1.03; }
+/* 기록 영상: 세로 녹화는 화면 높이 안에, 끌어다 넘길 수 있게 확대 커서와 흔들림 없이 */
+.rec-vid { cursor: auto; background: #0b0c10; }
+.rec-vid video { display: block; width: 100%; height: auto; max-height: 82svh; margin-inline: auto; object-fit: contain; }
+.rec-vid:hover { translate: none; }
 .rec figcaption { display: grid; align-content: start; gap: .3rem; margin-top: .9rem; min-height: 5.5rem; }
 .rec.wide figcaption { min-height: 0; max-width: 52rem; }
 .rec b, .rec-note b { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.1875rem; color: var(--hi); }
@@ -610,11 +614,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .pager a, .paint, .media img, .rec-img img { transition: none; }
 }
 
+/* 이력서: 흰 종이 한 장. 이름은 둥근 글꼴로 크게, 칸마다 왼쪽에 작은 제목 */
+.resume { max-width: 60rem; padding-block: clamp(2rem, 6vh, 4rem) clamp(3rem, 8vh, 5rem); }
+.resume > * { padding: clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 4vw, 2.75rem); background: var(--card); }
+.resume > :first-child { border-radius: var(--r) var(--r) 0 0; }
+.resume > :last-child { border-radius: 0 0 var(--r) var(--r); }
+.resume > * + * { background-image: var(--dots); background-repeat: repeat-x; background-color: var(--card); }
+.cv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; }
+.cv-head h1 { font: 400 clamp(2.25rem, 5vw, 3.25rem)/1.1 var(--round); letter-spacing: -.03em; color: var(--hi); }
+.cv-role { margin-top: .35rem; font-weight: 800; font-size: 1.125rem; color: var(--sel); }
+.cv-intro { margin-top: .75rem; max-width: 30em; color: var(--fg); }
+.cv-contact { display: grid; justify-items: start; gap: .35rem; font-weight: 700; color: var(--hi); }
+.cv-contact a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.cv-print { margin-top: .5rem; }
+.cv-sec { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem 2rem; }
+.cv-sec h2 { font: 400 1.125rem/1.6 var(--round); color: var(--hi); }
+.cv-n { margin-left: .2em; padding: .1em .5em; border-radius: 999px; background: color-mix(in srgb, var(--sel) 13%, white); color: var(--sel); font-size: .875rem; }
+.cv-sec .kv div { grid-template-columns: 8.5rem minmax(0, 1fr); }
+.cv-works { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.cv-works li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; break-inside: avoid; }
+.cv-works .y { font: 600 .8125rem/1.9 var(--mono); color: var(--mut); }
+.cv-works a b { color: var(--hi); background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 2px no-repeat; }
+.cv-works .k { margin-left: .35rem; font-size: .8125rem; color: var(--mut); }
+.cv-works p { margin-top: .15rem; color: var(--fg); }
+.cv-works .r { font-size: .875rem; color: var(--mut); }
+.cv-link { margin-top: .75rem; }
+@media (max-width: 40rem) {
+  .cv-sec, .cv-works li, .cv-sec .kv div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .cv-sec { gap: .75rem; }
+  .cv-works li { gap: 0; }
+}
+
 /* 인쇄·PDF 저장: 위 고정 줄과 단추는 빼고, 카드는 쪽 사이에서 잘리지 않게 */
 @media print {
   .wait, .wait .ch { opacity: 1 !important; }
   .top { position: static; backdrop-filter: none; }
-  .skip, .nav, .vid-toggle, .pager, body::before { display: none; }
+  .skip, .nav, .vid-toggle, .pager, body::before, .cv-print, .cv-link { display: none; }
+  body[data-page="resume"] .top, body[data-page="resume"] .foot { display: none; }
+  .resume { padding-block: 0; }
+  .resume > * { padding-inline: 0; }
+  .cv-sec { break-inside: avoid; }
   .proj .media, .flow li, .rec, .contact-card { box-shadow: none; }
   /* 인쇄: 첫 화면 그림은 화면 높이 대신 한 쪽 일부만, 분류 카드는 그 아래 같은 쪽에 */
   .hero-in { min-height: 0; }

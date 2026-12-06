@@ -21,12 +21,12 @@ function validate(works, exists) {
     if (w.tools !== undefined && !Array.isArray(w.tools)) errors.push(`${name}: tools는 배열이어야 함`);
     const pairs = v => Array.isArray(v) && v.every(m => Array.isArray(m) && m.length === 2 && m[0] && m[1]);
     if (w.numbers !== undefined && !(pairs(w.numbers) && w.numbers.length === 2)) errors.push(`${name}: numbers는 [값, 설명] 2개여야 함`);
-    const logOk = Array.isArray(w.log) && w.log.every(l => Array.isArray(l) && (l.length === 2 || l.length === 3) && l[0] && l[1]);
-    if (w.log !== undefined && !logOk) errors.push(`${name}: log는 [제목, 설명, 그림 경로(선택)] 목록이어야 함`);
+    const logOk = Array.isArray(w.log) && w.log.every(l => Array.isArray(l) && l.length >= 2 && l.length <= 4 && l[0] && l[1] && (l.length < 4 || l[2]));
+    if (w.log !== undefined && !logOk) errors.push(`${name}: log는 [제목, 설명, 그림 경로(선택), 영상 경로(선택, 그림이 있어야 함)] 목록이어야 함`);
     if (w.shots !== undefined && !pairs(w.shots)) errors.push(`${name}: shots는 [그림 경로, 설명] 목록이어야 함`);
     if (w.link !== undefined && !(Array.isArray(w.link) && w.link.length === 2)) errors.push(`${name}: link는 [글자, 주소]여야 함`);
     if (w.links !== undefined && !(pairs(w.links) && w.links.length > 0)) errors.push(`${name}: links는 [[글자, 주소], ...]여야 함`);
-    const files = [w.hero, w.video, w.logo, ...(logOk ? w.log.map(l => l[2]) : []), ...(pairs(w.shots) ? w.shots.map(s => s[0]) : [])].filter(Boolean);
+    const files = [w.hero, w.video, w.logo, ...(logOk ? w.log.flatMap(l => l.slice(2)) : []), ...(pairs(w.shots) ? w.shots.map(s => s[0]) : [])].filter(Boolean);
     for (const f of files) if (!exists(f)) errors.push(`${name}: 파일 없음 ${f}`);
   });
   return errors;
@@ -39,7 +39,7 @@ if (require.main === module) {
   for (const w of WORKS) for (const c of [].concat(w.cat)) if (!ME.cats.includes(c)) errors.push(`${w.id}: cat은 ME.cats 중에서 골라야 함 (${c})`);
   for (const [t, c, img] of ME.exp || []) { if (!ME.cats.includes(c)) errors.push(`경험 ${t}: 분류는 ME.cats 중에서 (${c})`); if (!fs.existsSync(path.join(__dirname, img))) errors.push(`경험 ${t}: 그림 없음 ${img}`); }
   // 본문 글꼴(make-font.py)을 만든 뒤 새로 생긴 글자: 깨지지는 않지만(CDN 글꼴로 채움) 더 무거워진다
-  const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "404.html"]; // make-font.py의 SOURCES와 같게
+  const GLYPH_SOURCES = ["works.js", "site.js", "index.html", "work.html", "resume.html", "404.html"]; // make-font.py의 SOURCES와 같게
   const listed = new Set(fs.readFileSync(path.join(__dirname, "assets/fonts/site-sans.txt"), "utf8"));
   const fresh = [...new Set(GLYPH_SOURCES.map(f => fs.readFileSync(path.join(__dirname, f), "utf8")).join(""))]
     .filter(c => c.codePointAt(0) > 0x7e && !/\s/.test(c) && !listed.has(c));
