@@ -400,7 +400,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .timeline a:hover .y { background: var(--sel); color: #fff; }
 
 /* 연락: 첫 화면의 캐릭터가 연못 위에 한 번 더(좌우를 뒤집어 글 쪽으로 손을 뻗게) */
-.perch { position: absolute; z-index: -1; right: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); inset-block: 0; margin-block: auto; height: min(78%, 34rem); width: auto; aspect-ratio: 1; scale: -1 1; filter: drop-shadow(0 20px 24px rgb(10 40 90 / .25)); animation: drift 7s ease-in-out infinite; pointer-events: none; }
+/* 연락 캐릭터: 연못 위에 서서 보는 사람에게 손을 흔든다(wave.webp 루프). 작은 구름은 따로 머리 위에 둥둥 */
+.perch { position: absolute; z-index: -1; right: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); inset-block: 0; margin-block: auto; height: min(70%, 30rem); aspect-ratio: 1; filter: drop-shadow(0 20px 24px rgb(10 40 90 / .25)); pointer-events: none; }
+/* 발밑 그림자: 연못 잎 위에 서 있는 느낌 */
+.perch::before { content: ""; position: absolute; left: 34%; width: 34%; top: 88%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 44 86 / .38), rgb(16 44 86 / 0)); }
+.perch-kid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.perch-cloud { position: absolute; left: var(--cloud-x, 38%); top: var(--cloud-y, -18%); width: 34%; height: auto; animation: bob 3.6s ease-in-out infinite; }
+@keyframes bob { 50% { translate: 0 -12%; rotate: 3deg; } }
 .mail { font-size: clamp(1.375rem, 4vw, 3.25rem); }
 
 /* ---------- 작업 상세 ---------- */
@@ -453,9 +459,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
    연락의 캐릭터는 첫 화면 캐릭터처럼 위에서 떨어져 들어온 뒤 둥실거린다. 들어오기 전(wait)에는 숨겨 둔다 */
 .rv { animation: reveal .85s var(--bounce) backwards; animation-delay: calc(var(--k, 0) * 110ms); }
 .rv.wait, .perch.wait { opacity: 0; animation: none; }
-.perch:not(.wait) { animation: perch-in 1.5s cubic-bezier(.22, 1.3, .36, 1) .25s backwards, drift 7s ease-in-out 1.75s infinite; }
+.perch:not(.wait) { animation: perch-in 1s var(--bounce) .2s backwards; }
+.perch:not(.wait) .perch-cloud { animation: cloud-in 1.2s cubic-bezier(.22, 1.3, .36, 1) .7s backwards, bob 3.6s ease-in-out 1.9s infinite; }
 @keyframes reveal { from { opacity: 0; translate: 0 40px; scale: .94; } 45% { opacity: 1; } }
-@keyframes perch-in { from { opacity: 0; translate: -6% -45%; rotate: -16deg; } }
+@keyframes perch-in { from { opacity: 0; translate: 0 18%; scale: .8; } }
+@keyframes cloud-in { from { opacity: 0; translate: 0 -120%; } }
 
 /* 첫 화면 소개 문장: 흰 글 한 가지로 밋밋하지 않게. 앞 문장의 분야는 분류 색 점이 붙은 흰 알약 스티커,
    이름은 살짝 기울어진 흰 이름표 위에 남색으로(이름표가 먼저 톡 붙고 글자가 튀어 오른다) */
@@ -512,7 +520,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .stage { flex: none; min-height: 0; aspect-ratio: 3 / 4.6; }
   .frame::after { background: linear-gradient(to top, rgb(40 62 112 / .88), rgb(40 62 112 / .6) 40%, rgb(40 62 112 / 0) 64%); }
   .contact-in { align-items: end; padding-top: 19rem; }
-  .perch { top: 5.5rem; bottom: auto; margin: 0; right: var(--pad); height: 13rem; }
+  .perch { top: 6.5rem; bottom: auto; margin: 0; right: var(--pad); height: 12rem; }
   .contact-in::after { background: linear-gradient(to top, rgb(40 62 112 / .92), rgb(40 62 112 / .7) 55%, rgb(40 62 112 / .1)); }
   .places { margin-top: 1rem; }
   .hero-in { padding-bottom: 1.1rem; }
