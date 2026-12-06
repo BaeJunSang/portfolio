@@ -45,6 +45,14 @@ const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.m
 const rolesOf = w => w.role.split(/,\s*(?![^()]*\))/);
 // 글자 하나씩 통통 튀어 오르는 글(첫 화면 소개 · 작업 상세 제목). 순번 c.n을 이어 가며 매긴다(애니메이션 순서)
 const pop = (s, c) => s.split(" ").map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--i: ${c.n++}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
+// 첫 화면 앞 문장: 만드는 분야(게임 · 미디어파사드 · VR)는 분류 색 점이 붙은 흰 알약, Unreal Engine은 굵게. 낱말씩 떠오른다
+const LEAD_CHIP = { "게임": "--pond", "미디어파사드": "--sel", "VR": "--lotus" };
+const leadHTML = s => s.split(" ").map((w, k) => {
+  const [, word, tail] = /^(.*?)([,.]?)$/.exec(w);
+  const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word]})">${esc(word)}</span>${tail}`
+    : esc(w).replace(/^(Unreal|Engine)/, "<strong>$1</strong>");
+  return `<span class="w" style="--i: ${k}">${inner}</span>`;
+}).join(" ");
 // 낱말씩 떠오르는 글
 const rise = (s, c) => s.split(" ").map(w => `<span class="w" style="--i: ${c.n++}">${esc(w)}</span>`).join(" ");
 // 여는 장의 글 부분: 홈 목록과 작업 상세가 같이 쓴다. h = 제목 태그
@@ -74,11 +82,11 @@ function renderHome() {
   // 소개: 작은 앞 문장 한 줄, 그 아래 직무와 이름을 크게(쉼표에서 줄을 바꾼다)
   // 처음 들어올 때: 앞 문장은 낱말씩 떠오르고, 큰 글씨는 글자 하나씩 통통 튀어 오른다.
   // 화면 낭독기는 쪼갠 글자 대신 숨긴 온전한 문장(.sr)을 읽는다
-  const c = { n: 0 }, l = { n: 0 };
+  const c = { n: 0 };
   const [role, who] = ME.headline[1].split(", ");
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
-    + `<span class="lead">${rise(ME.headline[0], l)}</span>`
-    + `<b>${pop(role + ",", c)}<br>${pop(who, c)}</b>${pop("입니다.", c)}</span>`;
+    + `<span class="lead">${leadHTML(ME.headline[0])}</span>`
+    + `<b>${pop(role + ",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
   $(".facts").innerHTML = [[`${N}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $(".count").textContent = `${N}개`;
