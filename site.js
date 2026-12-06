@@ -278,7 +278,7 @@ function renderCase() {
   const h2 = heroHD(w), poster = h2 && innerWidth * devicePixelRatio > h2.a[0] ? h2.hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
-    ? `<video src="${w.video}" poster="${poster}" preload="metadata" muted loop playsinline${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">${REDUCED ? "재생" : "일시정지"}</button>`
+    ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
@@ -294,7 +294,7 @@ function renderCase() {
   const tall = f => { const d = self.SIZES?.[f]; return d && d[1] > d[0] * 1.05; };
   // 영상 기록: 소리 없이 저절로 돌고(동작 줄이기면 멈춘 채), 아래 막대로 멈추거나 넘긴다
   const figure = (r, wide, cls = "") => `<figure class="rec${wide ? " wide" : ""}${cls}">
-      ${r.vid ? `<div class="rec-img rec-vid"${ar(r.img)}><video src="${r.vid}" poster="${r.img}" ${dims(r.img)}muted loop playsinline controls preload="${REDUCED ? "none" : "metadata"}"${REDUCED ? "" : " autoplay"} aria-label="${esc(w.title)}: ${esc(r.t)} 영상"></video></div>`
+      ${r.vid ? `<div class="rec-img rec-vid"${ar(r.img)}><video src="${r.vid}" poster="${r.img}" ${dims(r.img)}muted loop playsinline controls preload="auto" autoplay aria-label="${esc(w.title)}: ${esc(r.t)} 영상"></video></div>`
       : `<a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>`}
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const recHTML = runs.filter(g => g.length).map(g => g[0].img
@@ -341,7 +341,9 @@ function renderCase() {
   $$(".stats li").forEach((li, k) => { reveal(li, k); li.addEventListener("seen", () => countUp($("b", li), 150 + k * 110), { once: true }); });
   [$(".flow"), $(".recs"), $(".pager")].forEach(g => g && [...g.children].forEach((el, k) => reveal(el, k % 3)));
   reveal($(".assume"));
-  // 저절로 도는 영상은 멈출 수 있어야 한다(WCAG 2.2.2)
+  // 영상은 주인 요청으로 늘 소리 없이 저절로 돈다(동작 줄이기 설정이어도). 브라우저가 autoplay 속성을 놓쳐도 한 번 더 튼다.
+  // 멈추는 길은 남긴다: 첫 영상은 일시정지 단추, 기록 영상은 아래 막대(WCAG 2.2.2)
+  $$("video[autoplay]").forEach(v => { v.muted = true; v.play().catch(() => {}); });
   const vt = $(".vid-toggle");
   if (vt) vt.addEventListener("click", () => { const v = $(".op-media video"); v.paused ? v.play() : v.pause(); vt.textContent = v.paused ? "재생" : "일시정지"; });
   // 제작 기록 그림: 읽히기 전에는 16:10 자리를 잡아 두고(높이 0으로 겹치지 않게), 읽히면 제 비율로
