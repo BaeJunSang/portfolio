@@ -16,6 +16,8 @@ The owner then found the first-screen sentence monotonous (all one white). So in
 
 The owner then said the category cards under the painting sat too low (at 1440×900 they ran off the bottom of the screen). So the painting now fills only what is left of the first screen after the cards and a small bottom gap, and the cards sit about 75px higher, fully inside the first screen on a desktop. Inside each card the category name is a pill in its colour like the category headings below, the count a bubble in the category tint, and each work link carries a small square of its lead picture in a white sticker border (`assets/thumbs/<id>.webp`, 96px, made by `make-thumbs.py`, which honours `focus`; `check.js` flags a missing one).
 
+The owner then asked for an icon beside every category and field name. So the dot in each pill (category cards, category headings, the case page category links, and the 게임 · 미디어파사드 · VR stickers in the lead line) became a small line icon in the same colour: a lit building for 미디어파사드, a projector casting a beam for 프로젝션 맵핑, a cube for 언리얼 엔진 (real-time 3D; never the Unreal or Epic logo), a pen nib for 디자인, a gamepad for 게임 and a headset for VR. They are inline SVG data URIs used as CSS masks (`--ico-*` in site.css), so they take the pill's text colour and need no extra files.
+
 Deliberately absent: gradient text, corner brackets, English eyebrow labels, emblems, glows, count-up numbers, auto-advancing carousels, particle effects, WebGL backgrounds, serif display type, editor chrome, a dark theme next to the painting.
 
 ## Tokens

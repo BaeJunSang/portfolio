@@ -45,11 +45,11 @@ const framesOf = w => [...new Set([w.hero, ...w.log.map(l => l[2]), ...w.shots.m
 const rolesOf = w => w.role.split(/,\s*(?![^()]*\))/);
 // 글자 하나씩 통통 튀어 오르는 글(첫 화면 소개 · 작업 상세 제목). 순번 c.n을 이어 가며 매긴다(애니메이션 순서)
 const pop = (s, c) => s.split(" ").map(w => `<span class="wd">${[...w].map(ch => `<span class="ch" style="--i: ${c.n++}">${esc(ch)}</span>`).join("")}</span>`).join(" ");
-// 첫 화면 앞 문장: 만드는 분야(게임 · 미디어파사드 · VR)는 분류 색 점이 붙은 흰 알약, Unreal Engine은 굵게. 낱말씩 떠오른다
-const LEAD_CHIP = { "게임": "--pond", "미디어파사드": "--sel", "VR": "--lotus" };
+// 첫 화면 앞 문장: 만드는 분야(게임 · 미디어파사드 · VR)는 분류 색 아이콘이 붙은 흰 알약, Unreal Engine은 굵게. 낱말씩 떠오른다
+const LEAD_CHIP = { "게임": ["--pond", "--ico-game"], "미디어파사드": ["--sel", "--ico-1"], "VR": ["--lotus", "--ico-vr"] };
 const leadHTML = s => s.split(" ").map((w, k) => {
   const [, word, tail] = /^(.*?)([,.]?)$/.exec(w);
-  const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word]})">${esc(word)}</span>${tail}`
+  const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word][0]}); --ico: var(${LEAD_CHIP[word][1]})">${esc(word)}</span>${tail}`
     : esc(w).replace(/^(Unreal|Engine)/, "<strong>$1</strong>");
   return `<span class="w" style="--i: ${k}">${inner}</span>`;
 }).join(" ");
@@ -269,7 +269,7 @@ function renderCase() {
 
   $("#doc").innerHTML = `
     <section class="opener">
-      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><span class="cat-links">${catsOf(w).map(c => { const ck = ME.cats.indexOf(c); return `<a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]})">${esc(c)}</a>`; }).join("")}</span></p>
+      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><span class="cat-links">${catsOf(w).map(c => { const ck = ME.cats.indexOf(c); return `<a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]}); --ico: var(--ico-${ck + 1})">${esc(c)}</a>`; }).join("")}</span></p>
       <figure class="op-media">${media}</figure>
       <div class="op-text">
         <div class="op-main">

@@ -466,6 +466,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero h1 .name { display: inline-block; margin: .08em .1em 0 -.04em; padding: .02em .24em .08em; border-radius: .26em; background: #fff; color: var(--hi); text-shadow: none; rotate: -3deg; box-shadow: inset 0 -.07em 0 rgb(15 39 71 / .1), 0 14px 28px -12px rgb(6 30 80 / .6); animation: stick-in .75s var(--bounce) backwards; animation-delay: calc(.63s + var(--i) * 42ms); }
 @keyframes stick-in { from { opacity: 0; scale: 0; rotate: -26deg; } }
 
+/* 분류 아이콘: 분류 알약(첫 화면 작업 칸 · 분류 제목 · 작업 상세)과 첫 화면 소개의 분야 알약에서 점 대신 그 분류의 선 아이콘.
+   미디어파사드 건물, 프로젝션 맵핑 프로젝터, 언리얼 엔진 정육면체(로고는 쓰지 않음), 디자인 펜 촉, 게임 게임패드, VR 헤드셋 */
+:root {
+  --ico-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8.5 7.5h1M14.5 7.5h1M8.5 12h1M14.5 12h1M8.5 16.5h1M14.5 16.5h1'/%3E%3C/svg%3E");
+  --ico-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='11' width='11' height='8' rx='2'/%3E%3Ccircle cx='8' cy='15' r='1.8'/%3E%3Cpath d='M13 13l8-7M13 17l8 4M21 6v15'/%3E%3C/svg%3E");
+  --ico-3: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z'/%3E%3Cpath d='M3.5 7.25L12 12l8.5-4.75M12 12v9.5'/%3E%3C/svg%3E");
+  --ico-4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l6 7-3 8H9l-3-8z'/%3E%3Cpath d='M12 2.5v7'/%3E%3Ccircle cx='12' cy='11' r='1.5'/%3E%3Cpath d='M9 21h6'/%3E%3C/svg%3E");
+  --ico-game: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.3A3 3 0 0 1 2 13.5V12a5 5 0 0 1 5-5z'/%3E%3Cpath d='M7 9.5v3M5.5 11h3M15.5 10h.01M17.5 12h.01'/%3E%3C/svg%3E");
+  --ico-vr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5h17a1.5 1.5 0 0 1 1.5 1.5v6a2 2 0 0 1-2 2h-4.5L13.5 14h-3L8.5 17H4a2 2 0 0 1-2-2V9a1.5 1.5 0 0 1 1.5-1.5z'/%3E%3C/svg%3E");
+}
+.cat:nth-child(1), .places > li:nth-child(1) { --ico: var(--ico-1); }
+.cat:nth-child(2), .places > li:nth-child(2) { --ico: var(--ico-2); }
+.cat:nth-child(3), .places > li:nth-child(3) { --ico: var(--ico-3); }
+.cat:nth-child(4), .places > li:nth-child(4) { --ico: var(--ico-4); }
+.cat-h::before, .cat:nth-child(n) .cat-h::before, .place-no a::before, .cat-link::before, .chip::before { flex: none; width: 1.15em; height: 1.15em; border-radius: 0; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
+.cat-h::before, .cat:nth-child(n) .cat-h::before { width: .95em; height: .95em; }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
   .intro { width: calc(56cqw + var(--edge)); }
