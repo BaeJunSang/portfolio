@@ -121,14 +121,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes paint-in { from { scale: 1.24; } }
 @keyframes drop-in { from { opacity: 0; translate: 5% -40%; rotate: 16deg; } to { opacity: 1; } }
 @keyframes rise { from { opacity: 0; translate: 0 22px; } }
-/* 작업 분류 넷: 분류마다 그림 속 색 하나(하늘 · 연꽃 · 물 · 연잎) */
+/* 작업 분류 넷(언리얼 엔진 · 미디어파사드 · 프로젝션 맵핑 · 디자인): 분류마다 그림 속 색 하나(물 · 하늘 · 연꽃 · 연잎) */
 /* 그림 아래쪽에 걸쳐 올라온다(그림과 아래 목록을 잇는다) */
 .places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .75rem; margin-top: -4.5rem; }
 .places > li.many { grid-column: span 2; }
 .many .place-works { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
-.places > li { --c: var(--sel); display: grid; align-content: start; gap: .7rem; padding: .9rem; border: 1px solid rgb(255 255 255 / .85); border-radius: var(--r); background: rgb(255 255 255 / .7); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
-.places > li:nth-child(2) { --c: var(--lotus); animation-delay: .68s; }
-.places > li:nth-child(3) { --c: var(--pond); animation-delay: .76s; }
+.places > li { --c: var(--pond); display: grid; align-content: start; gap: .7rem; padding: .9rem; border: 1px solid rgb(255 255 255 / .85); border-radius: var(--r); background: rgb(255 255 255 / .7); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
+.places > li:nth-child(2) { --c: var(--sel); animation-delay: .68s; }
+.places > li:nth-child(3) { --c: var(--lotus); animation-delay: .76s; }
 .places > li:nth-child(4) { --c: var(--leaf); animation-delay: .84s; }
 /* 칸 머리: 분류 이름은 아래 분류 제목(.cat-h)과 같은 제 색 알약, 작업 수는 연한 제 색 동그라미 */
 .place-no { display: flex; align-items: center; gap: .5rem; color: var(--hi); }
@@ -152,8 +152,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat:first-child { padding-top: clamp(2rem, 5vh, 3rem); }
 .cat-h { display: flex; align-items: baseline; gap: .7rem; padding-top: 1.25rem; background: var(--dots); font-weight: 800; font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -.03em; color: var(--hi); }
 .cat-h::before { content: ""; align-self: center; width: .7rem; height: .7rem; border-radius: 50%; background: var(--sel); }
-.cat:nth-child(2) .cat-h::before { background: var(--lotus); }
-.cat:nth-child(3) .cat-h::before { background: var(--pond); }
+.cat:nth-child(2) .cat-h::before { background: var(--sel); }
+.cat:nth-child(3) .cat-h::before { background: var(--lotus); }
 .cat:nth-child(4) .cat-h::before { background: var(--leaf); }
 .cat-h .count { margin-left: 0; }
 
@@ -360,9 +360,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand-name { font-size: 1.0625rem; }
 
 /* 분류마다 제 색 */
-.cat:nth-child(1), .places > li:nth-child(1) { --c: var(--sel); --t: var(--sel-t); }
-.cat:nth-child(2), .places > li:nth-child(2) { --c: var(--lotus); --t: var(--lotus-t); }
-.cat:nth-child(3), .places > li:nth-child(3) { --c: var(--pond); --t: var(--pond-t); }
+.cat:nth-child(1), .places > li:nth-child(1) { --c: var(--pond); --t: var(--pond-t); }
+.cat:nth-child(2), .places > li:nth-child(2) { --c: var(--sel); --t: var(--sel-t); }
+.cat:nth-child(3), .places > li:nth-child(3) { --c: var(--lotus); --t: var(--lotus-t); }
 .cat:nth-child(4), .places > li:nth-child(4) { --c: var(--leaf); --t: var(--leaf-t); }
 .place-works a { transition: background-color .15s, translate .35s var(--bounce); }
 .place-works a:hover { translate: 3px 0; }
@@ -487,9 +487,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   --ico-game: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.3A3 3 0 0 1 2 13.5V12a5 5 0 0 1 5-5z'/%3E%3Cpath d='M7 9.5v3M5.5 11h3M15.5 10h.01M17.5 12h.01'/%3E%3C/svg%3E");
   --ico-vr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5h17a1.5 1.5 0 0 1 1.5 1.5v6a2 2 0 0 1-2 2h-4.5L13.5 14h-3L8.5 17H4a2 2 0 0 1-2-2V9a1.5 1.5 0 0 1 1.5-1.5z'/%3E%3C/svg%3E");
 }
-.cat:nth-child(1), .places > li:nth-child(1) { --ico: var(--ico-1); }
-.cat:nth-child(2), .places > li:nth-child(2) { --ico: var(--ico-2); }
-.cat:nth-child(3), .places > li:nth-child(3) { --ico: var(--ico-3); }
+/* ico-N은 아이콘 이름표(1 미디어파사드 · 2 프로젝션 맵핑 · 3 언리얼 엔진 · 4 디자인), 분류 순서는 언리얼 엔진이 먼저 */
+.cat:nth-child(1), .places > li:nth-child(1) { --ico: var(--ico-3); }
+.cat:nth-child(2), .places > li:nth-child(2) { --ico: var(--ico-1); }
+.cat:nth-child(3), .places > li:nth-child(3) { --ico: var(--ico-2); }
 .cat:nth-child(4), .places > li:nth-child(4) { --ico: var(--ico-4); }
 .cat-h::before, .cat:nth-child(n) .cat-h::before, .place-no a::before, .cat-link::before, .chip::before { flex: none; width: 1.15em; height: 1.15em; border-radius: 0; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .cat-h::before, .cat:nth-child(n) .cat-h::before { width: .95em; height: .95em; }

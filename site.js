@@ -250,8 +250,9 @@ function hero() {
 
 // ---------- 작업 상세 ----------
 // 분류 색(첫 화면 카드 · 목록 제목과 같은 순서)
-const CAT_C = ["--sel", "--lotus", "--pond", "--leaf"];
-const CAT_T = ["--sel-t", "--lotus-t", "--pond-t", "--leaf-t"];
+const CAT_C = ["--pond", "--sel", "--lotus", "--leaf"];
+const CAT_T = ["--pond-t", "--sel-t", "--lotus-t", "--leaf-t"];
+const CAT_I = [3, 1, 2, 4];   // site.css의 --ico-N(1 미디어파사드 · 2 프로젝션 맵핑 · 3 언리얼 엔진 · 4 디자인)
 function renderCase() {
   const id = new URLSearchParams(location.search).get("id");
   const i = WORKS.findIndex(w => w.id === id);
@@ -291,7 +292,7 @@ function renderCase() {
 
   $("#doc").innerHTML = `
     <section class="opener">
-      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><span class="cat-links">${catsOf(w).map(c => { const ck = ME.cats.indexOf(c); return `<a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]}); --ico: var(--ico-${ck + 1})">${esc(c)}</a>`; }).join("")}</span></p>
+      <p class="case-nav"><a class="back" href="${list}"><span aria-hidden="true">← </span>작업 목록</a><span class="cat-links">${catsOf(w).map(c => { const ck = ME.cats.indexOf(c); return `<a class="cat-link" href="index.html#cat-${ck + 1}" style="--c: var(${CAT_C[ck]}); --ico: var(--ico-${CAT_I[ck]})">${esc(c)}</a>`; }).join("")}</span></p>
       <figure class="op-media">${media}</figure>
       <div class="op-text">
         <div class="op-main">
