@@ -161,9 +161,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat:nth-child(4) .cat-h::before { background: var(--leaf); }
 .cat-h .count { margin-left: 0; }
 
-.works { padding-top: clamp(3rem, 8vh, 5rem); padding-bottom: 2rem; }
+.works { padding-top: clamp(6rem, 15vh, 10rem); padding-bottom: 2rem; }
 .works-head { display: flex; align-items: baseline; gap: .9rem 1.5rem; }
-.works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.05em; color: var(--hi); }
+.works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1; letter-spacing: -.05em; color: var(--hi); }
 .works-head .count { font-size: clamp(1rem, 1.4vw, 1.25rem); letter-spacing: 0; }
 .count { margin-left: .3rem; font-weight: 600; font-size: 1rem; color: var(--mut); letter-spacing: 0; }
 
@@ -203,7 +203,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .proj:not(.mini) .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .proj:not(.mini) .op-text > :not(.op-facts) { grid-column: 1; }
 .proj:not(.mini) .op-facts { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; padding-top: .3rem; border-top: 0; }
-.proj:not(.mini) .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.proj:not(.mini) .op-title { font-size: clamp(2.25rem, 3.9vw, 3.5rem); }
 /* 카드 어디를 눌러도 작업으로(제목 링크를 카드 전체로 늘림) */
 .proj .op-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .proj .op-title a:focus-visible { outline: 0; }
@@ -222,24 +222,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 소개(프로필) · 연락(맺음) */
 .about { padding-top: clamp(4rem, 10vh, 6rem); }
 .about h2 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
-/* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·이력·UE / 작업 연표 / 도구) */
-.about .about-lead { max-width: 26em; margin-bottom: clamp(3rem, 8vh, 5rem); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
-.about-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.5fr) minmax(0, 3.5fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
+/* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·자격 / 경험 / 도구·언리얼 기술) */
+.about .about-lead { max-width: 26em; margin-bottom: 1.25rem; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
+.about .about-sum { max-width: 44em; margin-bottom: clamp(3rem, 8vh, 5rem); font-size: 1.0625rem; color: var(--mut); }
+.about-grid { display: grid; grid-template-columns: minmax(0, 3.5fr) minmax(0, 5fr) minmax(0, 3.5fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
 .about-side { display: contents; }
 .about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; background: var(--dots); }
 .about-side > div { gap: 0; }
+.about-side > div:last-child { gap: 2rem; }
 /* 왼쪽 판: 소개 문장은 위, 학력·이력·UE는 아래로 붙여 오른쪽 판과 바닥을 맞춘다 */
 .about h3 { margin-bottom: .5rem; font-weight: 800; font-size: .875rem; color: var(--mut); }
 .about p { color: var(--fg); }
 .kv div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding: .2rem 0; }
 .kv dt { color: var(--mut); }
 .kv dd { color: var(--fg); }
-.timeline a { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr) auto; gap: 1rem; padding: .5rem 0; background: var(--dots); background-position: 0 100%; transition: color .15s; }
-.timeline li:last-child a { border-bottom: 0; }
-.timeline .y { font: 600 .875rem/1.9 var(--mono); color: var(--mut); }
-.timeline .t { font-weight: 700; color: var(--hi); background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 2px no-repeat; transition: background-size .3s var(--out); justify-self: start; }
-.timeline .k { font-size: .875rem; line-height: 1.9; color: var(--mut); }
-.timeline a:hover .t, .timeline a:focus-visible .t { background-size: 100% 2px; }
 .skills { color: var(--ue) !important; font-weight: 700; }
 /* 맺음: 첫 화면과 같은 그림의 아래쪽(연못)을 화면 폭 가득. 왼쪽을 첫 화면과 같은 파랑으로 덮고 그 위에 흰 글로 큰 연락과 메일 */
 .contact { margin-top: clamp(5rem, 12vh, 8rem); }
@@ -288,9 +284,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 바깥 링크 버튼: 줄이 넘어가도 세로 간격은 gap 하나, 버튼이 한 줄을 나눠 채워 혼자 남은 버튼이 짧게 걸리지 않는다 */
 .opener .op-links .btn { flex: 1 1 auto; margin-top: 0; }
 .case-sec { padding-top: clamp(4rem, 10vh, 7rem); }
-.case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; background: var(--dots); font-weight: 900; font-size: clamp(2.25rem, 4.5vw, 4rem); line-height: 1.05; letter-spacing: -.05em; color: var(--hi); }
+.case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; background: var(--dots); font-weight: 900; font-size: clamp(1.625rem, 2.6vw, 2.375rem); line-height: 1.1; letter-spacing: -.05em; color: var(--hi); }
 .stats { display: flex; flex-wrap: wrap; align-items: flex-end;   /* 긴 숫자(작은 글씨)와 짧은 숫자의 설명 줄이 같은 높이에 */ gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
-.stats b { display: block; font-weight: 800; font-size: clamp(2.5rem, 4vw, 3.25rem); line-height: 1.1; color: var(--sel); font-variant-numeric: tabular-nums; }
+.stats b { display: block; font-weight: 800; font-size: clamp(2rem, 3.1vw, 2.75rem); line-height: 1.1; color: var(--sel); font-variant-numeric: tabular-nums; }
 .stats b i { margin-left: .15rem; font-size: .45em; font-style: normal; color: var(--mut); }
 .stats b.long { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .stats span { display: block; margin-top: .3rem; font-size: .9375rem; color: var(--mut); }
@@ -356,7 +352,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    분류는 제 색으로 꽉 찬 알약, 글 상자는 파스텔 말풍선, 단추는 눌리는 젤리. 움직임은 살짝 튄다 */
 .brand-name, .nav, .hero h1 b, .facts b, .place-no, .works-head h2, .about h2, .contact h2, .cat-h, .op-title, .no, .tag,
 .stats b, .flow h3, .case-sec > h2, .rec b, .rec-note b, .pager b, .mail, .btn, .op-go, .cat-link, .about h3, .op-facts :is(h2, h5),
-.about-lead, .timeline .y, .back, .missing-box h1 { font-family: var(--round); font-weight: 400; }
+.about-lead, .back, .missing-box h1 { font-family: var(--round); font-weight: 400; }
 .hero h1 b, .works-head h2, .about h2, .contact h2, .op-title, .case-sec > h2, .pager b, .mail { letter-spacing: -.025em; }
 .hero h1 { line-height: 1.22; }
 .nav { font-size: 1rem; }
@@ -405,10 +401,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about-lead { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.6; letter-spacing: -.02em; }
 .about h3, .op-facts :is(h2, h5) { font-size: .9375rem; color: var(--sel); }
 /* 소개의 작업 목록: 해마다 그 작업의 분류 색 알약, 마우스를 올리면 제 색으로 차고 살짝 통통 */
-.timeline .y { display: inline-grid; place-items: center; height: 1.6rem; align-self: center; border-radius: 999px; background: var(--t, var(--sel-t)); color: var(--c, var(--sel)); font-size: .8125rem; line-height: 1; transition: background-color .2s, color .2s, scale .35s var(--bounce); }
-.timeline a { align-items: center; padding: .6rem 0; }
-.timeline a:is(:hover, :focus-visible) .y { background: var(--c, var(--sel)); color: #fff; scale: 1.08; }
-.timeline .t { background-image: linear-gradient(var(--c, var(--sel)), var(--c, var(--sel))); }
 
 /* 연락: 첫 화면의 캐릭터가 연못 위에 한 번 더(좌우를 뒤집어 글 쪽으로 손을 뻗게) */
 /* 연락 캐릭터: 연못 위에 서서 보는 사람에게 손을 흔든다(wave.webp 루프). 작은 구름은 따로 머리 위에 둥둥 */
@@ -445,7 +437,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec-note p { color: var(--hi); }
 .pager a { border: 6px solid #fff; border-radius: 36px; transition: translate .5s var(--bounce), box-shadow .3s; }
 .pager a:hover { translate: 0 -5px; }
-.timeline li:last-child a { background: none; }
 .missing-box h1 { font-size: 2.75rem; }
 
 /* 소개 문구 등장: 앞 문장은 낱말씩 흐림에서 떠오르고, 큰 글씨는 글자 하나씩 작게 기울어 있다가 통통 튀어 오른다.
@@ -478,7 +469,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 첫 화면 소개 문장: 흰 글 한 가지로 밋밋하지 않게. 앞 문장의 분야는 분류 색 점이 붙은 흰 알약 스티커,
    이름은 살짝 기울어진 흰 이름표 위에 남색으로(이름표가 먼저 톡 붙고 글자가 튀어 오른다) */
-.hero h1 .lead { max-width: 30em; font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.95; }
+.hero h1 .lead { max-width: none; font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.95; text-wrap: nowrap; }
 .hero h1 .lead strong { font-weight: 800; }
 .chip { display: inline-flex; align-items: center; gap: .38em; padding: .08em .62em .1em .5em; border-radius: 999px; background: #fff; color: var(--hi); font: 400 .95em/1.35 var(--round); letter-spacing: 0; text-shadow: none; box-shadow: inset 0 -2px 0 rgb(15 39 71 / .1), 0 6px 14px -6px rgb(6 30 80 / .55); }
 .chip::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--c); }
@@ -591,7 +582,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .places { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
   .many .place-works { grid-template-columns: minmax(0, 1fr); }
   .projects.more, .one .proj.mini, .projects.more > .proj:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
-  .op-title { font-size: 2.25rem; }
+  .op-title { font-size: 1.5rem; }
+  .proj:not(.mini) .op-title { font-size: 1.875rem; }
+  .opener .op-title { font-size: 2.5rem; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
   .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
@@ -664,3 +657,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   /* 제목이 쪽 끝에 홀로 남지 않게 */
   h2, h3, h4, .works-head { break-after: avoid; }
 }
+
+/* 첫 화면 직무 글자: 하늘 파랑 형광펜이 1.3초 뒤 왼쪽부터 그어진다. 끝이 둥글고, 줄이 바뀌면 줄마다 그어진다.
+   흰 테두리 글자 스티커는 주인이 촌스럽다고 해 뺐다(12-07) */
+.hero h1 .role { padding: 0 .1em; margin: 0 -.06em; border-radius: .35em; background: linear-gradient(transparent 50%, color-mix(in srgb, #5fb4ff 58%, transparent) 50% 97%, transparent 97%) 0 0 / 0 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: role-mark .9s var(--out) 1.3s forwards; }
+@keyframes role-mark { to { background-size: 100% 100%; } }
+.hero h1 .rb-m { display: none; }
+@media (max-width: 44rem) { .hero h1 .rb-m { display: inline; } }

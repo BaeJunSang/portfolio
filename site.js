@@ -81,7 +81,7 @@ const leadHTML = s => s.split(" ").map((w, k) => {
   const [, word, tail] = /^(.*?)([,.]?)$/.exec(w);
   const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word][0]}); --ico: var(${LEAD_CHIP[word][1]})">${esc(word)}</span>${tail}`
     : esc(w).replace(/^(Unreal|Engine)/, "<strong>$1</strong>");
-  return `<span class="w" style="--i: ${k}">${inner}</span>`;
+  return `<span class="w" style="--i: ${k}">${inner}</span>${word === "콘텐츠를" ? '<br class="lb">' : word === "Engine으로" ? '<br class="lb-m">' : ""}`;
 }).join(" ");
 // 낱말씩 떠오르는 글
 const rise = (s, c) => s.split(" ").map(w => `<span class="w" style="--i: ${c.n++}">${esc(w)}</span>`).join(" ");
@@ -117,7 +117,8 @@ function renderHome() {
   const [role, who] = ME.headline[1].split(", ");
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
     + `<span class="lead">${leadHTML(ME.headline[0])}</span>`
-    + `<b>${pop(role + ",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
+    // 직무는 형광펜(site.css .role), 이름은 흰 라벨 스티커
+    + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" ") + ",", c)}</span><br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
   $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
@@ -179,21 +180,21 @@ function renderHome() {
 
   hero();
 
-  // 소개(프로필): 왼쪽 소개 글 · 학력 · 이력 · Unreal Engine, 오른쪽 작업 연표(최근 순, 누르면 작업 페이지) · 도구
-  const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
+  // 소개(프로필): 큰 소개 글 아래 세 칸. 학력 · 자격 / 경험 / 도구 · 언리얼 기술(도구끼리 한 칸에).
+  // 작업 연표는 두지 않는다: 바로 아래 작업 목록과 첫 화면 분류 카드에 같은 작업이 이미 있다
   // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
-  const MARKS = [["게임 2편", "--pond"], ["미디어파사드 2편", "--sel"], ["프로젝션 맵핑 2편", "--lotus"]];
-  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--m: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.about));
+  const MARKS = [["짧은 순간", "--pond"], ["강한 경험", "--sel"]];
+  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--m: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.drive));
+  // '영상·비주얼'처럼 가운데 점으로 이은 낱말은 한 줄에
+  $(".about-sum").innerHTML = esc(ME.about).replace(/(\S+·\S+)/g, '<span style="white-space: nowrap">$1</span>');
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
   // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
   popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
   $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p><p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p></div>
-    <div><h3>경험</h3>${kv(ME.career)}</div>
-    <div><h3>자격 · 회원</h3>${kv(ME.history)}</div>
-    <div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div>`;
+    <div><h3>자격</h3>${kv(ME.history)}</div>`;
   $(".about-side").innerHTML = `
-    <div><h3>작업</h3><ol class="timeline">${byYear.map(({ w }) => `<li><a href="${workURL(w)}" style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]}); --t: var(${CAT_T[ME.cats.indexOf(catsOf(w)[0])]})"><span class="y">${w.year}</span> <span class="t">${esc(w.title)}</span> <span class="k">${esc(w.kind)}</span></a></li>`).join("")}</ol></div>
-    <div><h3>도구</h3>${kv(ME.tools)}</div>`;
+    <div><h3>경험</h3>${kv(ME.career)}</div>
+    <div><div><h3>도구</h3>${kv(ME.tools)}</div><div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div></div>`;
 
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
   new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));
@@ -384,7 +385,7 @@ function renderResume() {
         <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
         <p>${tx(w.tagline)}</p><p class="r">${tx(w.role)}</p></div></li>`).join("")}</ol></section>
     <section class="cv-sec"><h2>경험</h2>${kv(ME.career)}</section>
-    <section class="cv-sec"><h2>자격 · 회원</h2>${kv(ME.history)}</section>
+    <section class="cv-sec"><h2>자격</h2>${kv(ME.history)}</section>
     <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;
   $(".cv-print").addEventListener("click", () => print());
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
