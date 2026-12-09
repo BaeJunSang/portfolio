@@ -6,7 +6,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
-const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`);
+// "3 대 3"은 한 줄에
+const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -50,7 +51,7 @@ function popHead(h, cloud) {
 // 숫자 세기: 정수만, 0에서 끝 값까지 0.9초 동안 빠르게 늘다 천천히 멈춘다
 function countUp(b, delay = 0) {
   const t = b?.firstChild;
-  if (!t || t.nodeType !== 3 || !/^\d+$/.test(t.data) || +t.data < 3) return;
+  if (!t || b.classList.contains("ba") || t.nodeType !== 3 || !/^\d+$/.test(t.data) || +t.data < 3) return;
   const n = +t.data;
   t.data = "0";
   setTimeout(() => {
@@ -60,9 +61,12 @@ function countUp(b, delay = 0) {
   }, delay);
 }
 // "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다
+// 숫자 카드: "3종"은 숫자 크게 · 단위 작게. "172m → 78m"처럼 전후가 있으면 양쪽에 같은 규칙, 가운데 작은 화살표(세어 올라가지 않는다)
 function scoreHTML([v, l]) {
-  const m = /^([\d.]+)(\D*)$/.exec(v);
-  return `<li><b${m ? "" : ' class="long"'}>${m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : esc(v)}</b> <span>${esc(l)}</span></li>`;
+  const part = x => { const m = /^([\d.]+)(\D*)$/.exec(x); return m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : null; };
+  const ba = v.split(" → "), parts = ba.map(part);
+  const html = parts.every(Boolean) ? parts.join('<span class="to">→</span>') : null;
+  return `<li><b${html ? (ba.length > 1 ? ' class="ba"' : "") : ' class="long"'}>${html ?? esc(v)}</b> <span>${esc(l)}</span></li>`;
 }
 // 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
 // 대표 그림이 좁은 틀에 들어갈 때 남길 쪽(works.js의 focus, 없으면 가운데)
