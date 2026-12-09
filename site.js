@@ -199,7 +199,7 @@ function renderHome() {
     <div><h3>자격</h3>${kv(ME.history)}</div>
     <p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p>`;
   $(".about-side").innerHTML = `
-    <div><h3>경험</h3>${kv(ME.career)}</div>
+    <div><h3>경험</h3>${kv(ME.career.filter(c => c[2] !== "cv"))}</div>
     <div><div><h3>도구</h3>${kv(ME.tools)}</div><div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div></div>`;
 
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
@@ -400,7 +400,7 @@ function renderResume() {
         <span class="y">${esc(w.period || w.year)}</span>
         <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
         <p>${tx(w.tagline)}</p><p class="r">${tx(w.role)}</p></div></li>`).join("")}</ol></section>
-    <section class="cv-sec"><h2>경험</h2>${kv(ME.career)}</section>
+    <section class="cv-sec"><h2>경험</h2>${kv(ME.career.map(([y, t]) => [y, t]))}</section>
     <section class="cv-sec"><h2>자격</h2>${kv(ME.history)}</section>
     <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;
   $(".cv-print").addEventListener("click", () => print());
