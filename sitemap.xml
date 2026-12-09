@@ -1,13 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://baejunsang.github.io/portfolio/</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/resume.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/honjae.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/jeonho-vr.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/bisang.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/rhythm-game.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/new-wave-2022.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/media-facade-2026.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/nunnunnun-ar.html</loc></url>
-  <url><loc>https://baejunsang.github.io/portfolio/works/skwt-2026.html</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=honjae</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=jeonho-vr</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=bisang</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=rhythm-game</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=media-facade-2026</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=new-wave-2022</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=nunnunnun-ar</loc></url>
+  <url><loc>https://baejunsang.github.io/portfolio/work.html?id=skwt-2026</loc></url>
 </urlset>
