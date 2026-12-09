@@ -1,12 +1,12 @@
-@font-face { font-family: "Site Sans"; src: url(assets/fonts/site-sans.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Site Sans"; src: url(assets/fonts/site-sans.woff2?v=portfolio-work-first) format("woff2"); font-weight: 400 900; font-display: swap; }
 /* 제목 글꼴: 카페24 써라운드(make-font.py가 쓰인 글자만 뽑아 만든다). 굵기가 하나뿐이라 가짜 굵게가 생기지 않게 굵기 범위를 다 맡긴다 */
-@font-face { font-family: "Site Round"; src: url(assets/fonts/site-round.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Site Round"; src: url(assets/fonts/site-round.woff2?v=portfolio-work-first) format("woff2"); font-weight: 400 900; font-display: swap; }
 
 /* 첫 화면 그림(여름 하늘과 연못) 한 장에서 색을 가져와 사이트 전체에 쓴다.
    바탕은 구름의 흰색, 글은 하늘의 짙은 남색, 고른 것·번호·Unreal Engine은 하늘 파랑(--sel).
    네 곳에는 그림 속 네 색(하늘 · 연꽃 · 물 · 연잎)을 하나씩. 그림과 카드는 모두 같은 둥근 액자(--r). */
 :root {
-  --bg: #f4f6fb;
+  --bg: #f6f8fb;
   --card: #fff;
   --card-hi: #eef3fa;
   --line: rgb(15 39 71 / .13);
@@ -18,7 +18,7 @@
   --lotus: #b0365b;
   --pond: #0d6e68;
   --leaf: #566c12;
-  --r: 26px;
+  --r: 18px;
   /* 분류 색의 옅은 판(말풍선·칩 바탕) */
   --sel-t: #e2ecfb;
   --lotus-t: #fbe3eb;
@@ -42,7 +42,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 4.5rem; overflow-x: clip; }
 /* 바탕: 하늘 · 연꽃 · 연잎에서 딴 파스텔 세 빛, 스크롤해도 제자리 */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(55% 45% at 12% 8%, #dcf0ff, transparent), radial-gradient(45% 40% at 92% 35%, #d9f3ff, transparent), radial-gradient(60% 45% at 40% 100%, #e6f7dd, transparent), #f3f8fe; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(#eff5fb, #f6f8fb 55%); }
 body { margin: 0; font: 400 1rem/1.65 var(--sans); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--sel); color: #fff; }
 a { color: inherit; text-decoration: none; }
@@ -53,8 +53,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 .wrap { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: var(--pad); }
-/* 화면에는 안 보이고 화면 낭독기만 읽는 글(예: 분류 숫자 뒤 "개") */
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: .5rem; top: -3rem; z-index: 60; padding: .5rem .9rem; border-radius: 8px; background: var(--sel); color: #fff; font-weight: 700; }
 .skip:focus { top: .5rem; }
 .noscript { padding-block: 2rem; }
@@ -68,166 +66,217 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.primary:hover { border-color: #0f4a9e; background: #0f4a9e; }
 
 /* 머리줄: 구름색 반투명 */
-.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgb(255 255 255 / .6); background: rgb(244 246 251 / .6); backdrop-filter: blur(12px) saturate(1.2); }
+.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgb(255 255 255 / .6); background: rgb(248 250 253 / .88); backdrop-filter: blur(12px) saturate(1.2); }
 .top-in { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
 .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--hi); }
-.mark { display: grid; place-items: center; width: 1.85rem; height: 1.85rem; border-radius: 50%; background: var(--sel); color: #fff; font-weight: 900; font-size: .8125rem; line-height: 1; transition: background-color .15s, rotate .4s var(--out); }
+.mark { display: grid; place-items: center; width: 2.125rem; height: 2.125rem; border-radius: 50%; background: url(assets/dream/face.webp) center / cover; color: transparent; font-size: 0; line-height: 1; transition: background-color .15s, rotate .4s var(--out); }
 .brand:hover .mark { rotate: -12deg; }
-.brand-name { transition: opacity .25s var(--out); }
-.top.hide-name .brand-name { opacity: 0; }
 .nav { display: flex; align-items: center; gap: clamp(.9rem, 2.5vw, 2rem); font-size: .9375rem; font-weight: 600; }
-/* 누르는 면적은 넓히고(padding) 자리는 그대로(음수 margin) */
-.nav a { position: relative; color: var(--fg); padding: .6rem .4rem; margin: -.3rem -.4rem; transition: color .15s; }
+.nav a { position: relative; color: var(--fg); display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .25rem; transition: color .15s; }
 .nav a::after { content: ""; position: absolute; left: .4rem; right: .4rem; bottom: .3rem; height: 2px; border-radius: 2px; background: var(--sel); scale: 0 1; transform-origin: left; transition: scale .25s var(--out); }
 .nav a:hover { color: var(--hi); }
 .nav a:hover::after { scale: 1 1; }
 
-/* ---------- 홈 ---------- */
-/* 첫 화면 한 장: 화면 폭을 꽉 채운 그림(여름 하늘과 연못)이 키 아트(액자 바깥 빈 여백 없이).
-   왼쪽 하늘 위에 흰 글씨로 큰 소개(글 폭 가장자리에 맞춤), 오른쪽에 캐릭터, 그림 아래쪽에 걸친 작업 분류 넷.
-   처음 열 때 한 번: 액자가 열리고 그림이 가라앉고 캐릭터가 떨어져 들어오고 글이 올라온다.
-   마우스를 움직이면 그림과 캐릭터가 서로 반대로 조금 움직이고(깊이), 캐릭터를 누르면 한 바퀴 돈다 */
-.hero-in { display: flex; flex-direction: column; min-height: calc(100svh - 3.5rem); padding-bottom: clamp(1.25rem, 4.5vh, 2.75rem); }
-/* 글과 캐릭터는 그림 가장자리가 아니라 글 폭(.wrap) 가장자리에 맞춘다 */
-/* 그림은 화면 높이에서 머리줄과 분류 카드가 보일 만큼(8rem)만 빼고 채운다 */
-.stage { --mx: 0; --my: 0; --edge: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); position: relative; flex: 1; display: flex; min-height: max(26rem, calc(100svh - 18rem)); container-type: inline-size; }
-.frame { position: absolute; inset: 0; overflow: hidden; background: #c6e7ff; animation: frame-in 1.1s var(--out) both; }
-/* 첫 화면 그림의 아랫단과 연락 그림의 윗단은 칼로 자르지 않고 안개로 스며들게 */
-@media (min-width: 44.01rem) { .frame { -webkit-mask-image: linear-gradient(#000 76%, transparent); mask-image: linear-gradient(#000 76%, transparent); }
-  .op-media { background: none; }
-  .op-media > :is(img, video) { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); } }
-.frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, rgb(255 255 255 / .62), rgb(255 255 255 / .3) 38%, rgb(255 255 255 / 0) 60%); }
-/* 몽환: 그림의 쨍한 하늘색을 눌러 옅고 부드럽게 */
-.paint { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; scale: 1.06; transform: translate3d(calc(var(--mx) * -18px), calc(var(--my) * -12px), 0); transition: transform .8s var(--out); animation: paint-in 2.2s var(--out) both; }
-.intro { position: relative; z-index: 2; align-self: center; width: calc(min(44rem, 54cqw) + var(--edge)); padding: clamp(2rem, 5vh, 3.5rem) 0 clamp(4.5rem, 10vh, 6rem) var(--edge); color: var(--hi); }
-.hero h1 { font-weight: 800; font-size: clamp(2.25rem, 3.9vw, 4rem); line-height: 1.16; letter-spacing: -.045em; text-wrap: balance; }
-.hero h1 .lead { display: block; max-width: 27em; margin-bottom: 1.1rem; font-weight: 600; font-size: clamp(.9375rem, 1.15vw, 1.125rem); line-height: 1.65; letter-spacing: -.01em; color: var(--hi); text-wrap: balance; }
-.hero h1 b { font-weight: 900; }
-.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.6rem; }
-.facts li { display: flex; align-items: baseline; gap: .45rem; }
-.facts b { font-weight: 800; font-size: 1.375rem; color: var(--hi); font-variant-numeric: tabular-nums; }
-.facts span { font-size: .875rem; color: var(--mut); }
-.intro > * { animation: rise .9s var(--out) both; }
-.intro h1 { animation-delay: .3s; }
-.intro .facts { animation-delay: .5s; }
-/* 캐릭터 크기는 그림 높이를 따르되 그림 폭의 60%까지(세로로 긴 태블릿·큰 모니터에서 제목을 덮지 않게) */
-.fly { position: absolute; z-index: 3; right: calc(var(--edge) - 1rem); top: 2%; height: min(92%, 50cqw, 44rem); aspect-ratio: 1; pointer-events: none; transform: translate3d(calc(var(--mx) * 26px), calc(var(--my) * 18px), 0) rotate(calc(var(--mx) * 3deg)); transition: transform .8s var(--out); animation: drop-in 1.6s cubic-bezier(.22, 1.3, .36, 1) .2s both; }
-.fall { width: 100%; height: 100%; max-width: none; filter: drop-shadow(0 22px 26px rgb(10 40 90 / .22)); animation: drift 7s ease-in-out infinite; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.fall.spin { animation: spin 1.1s cubic-bezier(.3, 1.35, .5, 1); }
-@keyframes drift { 50% { translate: 0 -1.5%; rotate: -1.5deg; } }
-@keyframes spin { 40% { scale: 1.07; } to { rotate: -360deg; } }
-@keyframes frame-in { from { opacity: 0; clip-path: inset(5% 3% round 40px); } to { opacity: 1; clip-path: inset(0 round 0); } }
-@keyframes paint-in { from { scale: 1.24; } }
-@keyframes drop-in { from { opacity: 0; translate: 5% -40%; rotate: 16deg; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; translate: 0 22px; } }
-/* 작업 분류 넷(언리얼 엔진 · 미디어파사드 · 프로젝션 맵핑 · 디자인): 분류마다 그림 속 색 하나(물 · 하늘 · 연꽃 · 연잎) */
-/* 그림 아래쪽에 걸쳐 올라온다(그림과 아래 목록을 잇는다) */
-.places { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: .75rem; margin-top: -4.5rem; }
-.places > li.many { grid-column: span 2; }
-.many .place-works { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .5rem; }
-.places > li { --c: var(--pond); display: grid; align-content: start; gap: .7rem; padding: .9rem; border: 1px solid rgb(255 255 255 / .85); border-radius: var(--r); background: rgb(255 255 255 / .7); backdrop-filter: blur(20px) saturate(1.15); box-shadow: var(--shadow); animation: rise .8s var(--out) both; animation-delay: .6s; }
-.places > li:nth-child(2) { --c: var(--sel); animation-delay: .68s; }
-.places > li:nth-child(3) { --c: var(--lotus); animation-delay: .76s; }
-.places > li:nth-child(4) { --c: var(--leaf); animation-delay: .84s; }
-/* 칸 머리: 분류 이름은 아래 분류 제목(.cat-h)과 같은 제 색 알약, 작업 수는 연한 제 색 동그라미 */
-.place-no { display: flex; align-items: center; gap: .5rem; color: var(--hi); }
-.place-no a { display: inline-flex; align-items: center; gap: .45rem; padding: .32rem .8rem .34rem .65rem; border-radius: 999px; background: var(--c); color: #fff; font-size: 1rem; line-height: 1.2; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .14), 0 8px 16px -10px var(--c); transition: translate .35s var(--bounce); }
-.place-no a::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #fff; }
-.place-no a:hover { translate: 0 -2px; }
-.places .no { display: inline-grid; place-items: center; min-width: 1.85rem; height: 1.85rem; margin-left: auto; padding: 0 .4rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .9375rem; line-height: 1; }
-/* 작업 줄: 작은 대표 그림(흰 테두리 스티커) · 제목(줄바꿈 허용) · 화살표 */
-/* 작업이 적은 칸도 아래가 비지 않게 줄이 높이를 나눠 갖는다 */
-.places > li { grid-template-rows: auto 1fr; }
-.place-works { display: grid; grid-auto-rows: 1fr; gap: .3rem; }
-.place-works a { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .3rem .75rem .3rem .3rem; border-radius: 14px; background: rgb(255 255 255 / .72); transition: background-color .15s; }
-.place-works img { flex: none; width: 2.125rem; height: 2.125rem; border-radius: 10px; object-fit: cover; background: var(--t); box-shadow: 0 0 0 2px #fff, 0 3px 8px -3px rgb(15 39 71 / .4); }
-.place-works a::after { content: "→"; margin-left: auto; color: var(--c); transition: translate .2s var(--out); }
-.place-works a:hover { background: #fff; }
-/* 경험: 작업 페이지가 없는 줄. 누를 수 없고 화살표 대신 작은 경험 꼬리표, 한 톤 옅게 */
-.place-works .exp { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; padding: .3rem .6rem .3rem .3rem; border-radius: 14px; background: rgb(255 255 255 / .42); }
-.place-works .exp b { font-weight: 600; }
-.place-works .exp i { flex: none; margin-left: auto; padding: .18rem .5rem; border-radius: 999px; background: var(--t); color: var(--c); font: 700 .75rem/1.2 var(--round); }
-.place-no a:not([href]):hover { translate: none; }
-.place-works a:hover::after { translate: 3px 0; }
-.place-works b { min-width: 0; font-weight: 700; font-size: .9375rem; line-height: 1.3; color: var(--hi); text-wrap: balance; }
 
-/* 작업 목록: 분류마다 제목(첫 화면 카드와 같은 색 점) */
-.cat { padding-top: clamp(3.5rem, 9vh, 6rem); scroll-margin-top: 3.5rem; }
-.cat:first-child { padding-top: clamp(2rem, 5vh, 3rem); }
-.cat-h { display: flex; align-items: baseline; gap: .7rem; padding-top: 1.25rem; background: var(--dots); font-weight: 800; font-size: clamp(1.375rem, 2vw, 1.75rem); letter-spacing: -.03em; color: var(--hi); }
-.cat-h::before { content: ""; align-self: center; width: .7rem; height: .7rem; border-radius: 50%; background: var(--sel); }
-.cat:nth-child(2) .cat-h::before { background: var(--sel); }
-.cat:nth-child(3) .cat-h::before { background: var(--lotus); }
-.cat:nth-child(4) .cat-h::before { background: var(--leaf); }
-.cat-h .count { margin-left: 0; }
+.hero { position: relative; isolation: isolate; background: #eef5fb; }
+.hero-in { padding-bottom: clamp(1.75rem, 4vw, 3.75rem); }
+.stage { position: relative; display: grid; min-height: clamp(29rem, 57vh, 36rem); overflow: hidden; }
+.frame, .paint, .frame::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame { pointer-events: none; }
+.paint { object-fit: cover; object-position: 50% 54%; }
+.frame::after {
+  content: "";
+  background:
+    linear-gradient(0deg, #eef5fb 1%, transparent 30%),
+    linear-gradient(90deg, rgb(240 248 255 / .88), rgb(240 248 255 / .60) 40%, transparent 75%);
+}
+.hero-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: 2rem 4.5rem;
+}
+.intro h1 { color: var(--hi); font: 400 clamp(4.375rem, 8.2vw, 7.5rem)/1.03 var(--round); letter-spacing: -.045em; }
+.intro h1 > span { display: block; margin-bottom: .5rem; font: 700 clamp(1rem, 1.6vw, 1.375rem)/1.35 var(--sans); letter-spacing: -.02em; }
+.intro > p { max-width: 26em; margin-top: 1.1rem; color: var(--hi); font-size: clamp(1.0625rem, 1.7vw, 1.4375rem); line-height: 1.55; text-wrap: pretty; }
+.hero-action { gap: 1.2rem; margin-top: 1.5rem; min-height: 3rem; }
+.fly { min-width: 0; justify-self: center; width: min(100%, 27rem); }
+.fall { width: 100%; height: auto; filter: drop-shadow(0 22px 24px rgb(22 56 96 / .22)); }
+.hero .intro { animation: intro-in .65s var(--out) both; }
+.hero .fly { animation: character-in .95s var(--out) both; }
+@keyframes intro-in { from { opacity: 0; translate: 0 16px; } }
+@keyframes character-in { from { opacity: 0; translate: 0 -26px; rotate: 5deg; } }
 
-.works { padding-top: clamp(6rem, 15vh, 10rem); padding-bottom: 2rem; }
-.works-head { display: flex; align-items: baseline; gap: .9rem 1.5rem; }
-.works-head h2, .about h2, .contact h2 { font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1; letter-spacing: -.05em; color: var(--hi); }
-.works-head .count { font-size: clamp(1rem, 1.4vw, 1.25rem); letter-spacing: 0; }
-.count { margin-left: .3rem; font-weight: 600; font-size: 1rem; color: var(--mut); letter-spacing: 0; }
+.featured { position: relative; margin-top: -2.9rem; }
+.featured h2 { margin-bottom: .65rem; color: var(--hi); font-weight: 800; font-size: .9375rem; }
+.featured-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); }
+.feature {
+  display: grid;
+  grid-template-columns: clamp(6.75rem, 13vw, 12rem) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.75rem, 1.6vw, 1.4rem);
+  height: 100%;
+  padding: .65rem 1rem .65rem .65rem;
+  border: 1px solid #fff;
+  border-radius: var(--r);
+  background: rgb(255 255 255 / .94);
+  box-shadow: var(--shadow);
+  transition: translate .2s var(--out), box-shadow .2s;
+}
+.feature > img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: calc(var(--r) - 7px); }
+.feature-type, .tag { display: block; color: var(--mut); font-size: .8125rem; font-weight: 700; }
+.feature h3 { margin: .15rem 0 .3rem; color: var(--hi); font-weight: 800; font-size: clamp(1.0625rem, 2vw, 1.45rem); line-height: 1.28; letter-spacing: -.03em; }
+.feature p { line-height: 1.4; }
+.feature p b { color: var(--pond); font-size: clamp(.9375rem, 1.6vw, 1.2rem); font-variant-numeric: tabular-nums; }
+.feature p span { display: block; margin-top: .15rem; color: var(--mut); font-size: .8125rem; }
+.feature-arrow, .card-arrow { color: var(--sel); font-size: 1.25rem; line-height: 1; transition: translate .2s var(--out); }
+.feature:hover { translate: 0 -3px; box-shadow: 0 15px 30px -16px rgb(15 39 71 / .38); }
+.feature:hover .feature-arrow, .proj:hover .card-arrow { translate: 3px 0; }
 
-/* 여는 장: 홈 작업 목록과 작업 상세 첫 화면이 같이 쓴다.
-   왼쪽 큰 그림(둥근 액자), 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · (상세는 개요) · 역할 · 사용 툴 · 제작 기간 */
+.works { padding-block: clamp(4rem, 8.8vw, 7.5rem) 2rem; }
+.works-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.25rem; }
+.works-head h2, .about h2, .contact h2 {
+  color: var(--hi);
+  font: 400 clamp(2.25rem, 4vw, 3.25rem)/1.08 var(--round);
+  letter-spacing: -.035em;
+}
+.work-count { color: var(--mut); font-size: .9375rem; font-weight: 600; }
+.work-types { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.5rem; }
+.work-types a, .case-type { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--hi); font-size: .875rem; font-weight: 700; }
+.work-types a:hover, .case-type:hover { border-color: var(--sel); color: var(--sel); }
+.cat { margin-top: clamp(2.5rem, 5vw, 4.5rem); padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.cat-h { display: flex; align-items: center; gap: .65rem; color: var(--hi); font-weight: 800; font-size: clamp(1.375rem, 2.2vw, 1.8rem); letter-spacing: -.025em; }
+.cat-h::before { content: ""; flex: none; width: .48rem; height: .48rem; border-radius: 50%; background: var(--c); }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 1.9vw, 1.5rem); margin-top: 1rem; }
+.projects:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.proj { position: relative; isolation: isolate; min-width: 0; border: 1px solid var(--line); border-radius: var(--r); background: #fff; transition: translate .2s var(--out), box-shadow .2s; }
+.proj .media { position: relative; overflow: hidden; border-radius: calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0; aspect-ratio: 16 / 9; background: var(--t); }
+.proj .media :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .5s var(--out); }
+.proj .op-text { padding: 1rem 1.15rem 1.2rem; }
+.proj .op-title { margin-block: .2rem .45rem; padding-right: 1.1rem; }
+.proj .op-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.proj:focus-within { outline: 2px solid var(--sel); outline-offset: 3px; }
+.proj .op-title a:focus-visible { outline: none; }
+.proj:target { border-color: var(--sel); }
+.proj:hover { translate: 0 -3px; box-shadow: var(--shadow); }
+.proj:hover .media :is(img, video) { scale: 1.025; }
+.op-title { color: var(--hi); font-size: clamp(1.0625rem, 1.65vw, 1.375rem); font-weight: 800; line-height: 1.25; letter-spacing: -.028em; }
+.op-line { color: var(--hi); font-size: .9375rem; line-height: 1.5; }
+.card-role { margin-top: .5rem; color: var(--mut); font-size: .875rem; line-height: 1.45; }
+.card-arrow { position: absolute; right: 1rem; bottom: 1rem; }
+.engine-label, .work-status { width: fit-content; margin-top: .75rem; border-radius: .35rem; padding: .18rem .45rem; color: var(--c); background: var(--t); font-size: .8125rem; font-weight: 700; }
+.engine-label { color: var(--ue); background: #edf3fc; }
+.work-status { margin-right: 1.25rem; }
+.fieldwork { --c: var(--lotus); }
+.field-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.25rem; margin-top: 1rem; }
+.field-list li { display: flex; align-items: center; gap: .95rem; padding: .75rem; border: 1px solid var(--line); border-radius: 14px; }
+.field-list img { width: 3rem; height: 3rem; object-fit: cover; border-radius: 8px; }
+.field-list p { color: var(--mut); font-size: .8125rem; }
+.field-list b { color: var(--hi); }
 .ue-text { color: var(--ue); font-weight: 700; }
-.tag { display: flex; align-items: baseline; gap: .7rem; font-weight: 600; font-size: 1rem; color: var(--mut); }
-.op-title { margin-top: .5rem; font-weight: 800; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: 1.1; letter-spacing: -.04em; color: var(--hi); }
-.op-title small { font-weight: 600; font-size: max(.45em, .8125rem); letter-spacing: -.01em; color: var(--mut); white-space: nowrap; }
-.op-title a { background: linear-gradient(var(--sel), var(--sel)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
-.op-title .logo { width: auto; max-width: 100%; height: clamp(4.5rem, 8vw, 7.5rem); }
-.op-kind { margin-top: .6rem; font-size: 1rem; color: var(--mut); }
-.op-kind b { font-weight: 700; color: var(--hi); }
-/* 제목 바로 밑: 이 작업이 무엇인지 한 줄(꾸밈 없이). 그 아래 분야 · 인원 · 해 */
-.op-line { margin-top: .9rem; font-weight: 700; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.45; letter-spacing: -.02em; color: var(--hi); text-wrap: balance; }
-.op-desc { margin-top: .9rem; max-width: 34em; line-height: 1.8; color: var(--fg); }
-.op-facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.4rem 2.5rem; margin-top: 2.25rem; padding-top: 1.5rem; background: var(--dots); }
-.op-facts :is(h2, h5) { margin-bottom: .35rem; font-weight: 800; font-size: .875rem; color: var(--mut); }
-.op-facts p, .op-facts li { line-height: 1.7; color: var(--fg); }
-.op-role { grid-column: 1 / -1; }
-/* 점 목록: 점을 각 항목 앞에 두고, 줄 첫 항목의 점은 왼쪽 밖으로 밀어 잘라 낸다(줄 끝에 점이 남지 않게) */
-.dots { display: flex; flex-wrap: wrap; margin-left: -1.2em; clip-path: inset(0 0 0 1.2em); }
-.dots li::before { content: "·"; display: inline-block; width: 1.2em; text-align: center; font-weight: 400; color: var(--mut); }
-.op-facts > div:nth-child(3) { text-align: right; }
-.op-facts > div:nth-child(4) { grid-column: 1 / -1; }
+.dots { display: flex; flex-wrap: wrap; margin-left: -1.15em; clip-path: inset(0 0 0 1.15em); }
+.dots li::before { content: "·"; display: inline-block; width: 1.15em; text-align: center; color: var(--mut); }
 
-/* 홈 작업 목록: 흰 카드 없이 바탕 위에 바로. 대표작은 그림을 글 폭 전체로 크게(2:1), 그 아래 왼쪽 제목 · 오른쪽 역할과 툴.
-   나머지는 그림 위 · 글 아래로 옆에 이어(하나만 있으면 그림 왼쪽 · 글 오른쪽) */
-.projects { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
-.proj { position: relative; display: grid; gap: 1.5rem; scroll-margin-top: 4.5rem; }
-.proj .media { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: #dfe7f2; overflow: hidden; box-shadow: var(--shadow); }
-.proj:not(.mini) .media { aspect-ratio: 2 / 1; border-radius: calc(var(--r) + 6px); }
-.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .6s var(--out); }
-.proj:hover .media img, .proj:hover .media video { scale: 1.03; }
-.proj:focus-within .media { outline: 2px solid var(--sel); outline-offset: 3px; }
-.proj:hover .op-title a, .op-title a:focus-visible, .proj:target .op-title a { background-size: 100% 3px; }
-.proj:not(.mini) .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-.proj:not(.mini) .op-text > :not(.op-facts) { grid-column: 1; }
-.proj:not(.mini) .op-facts { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; padding-top: .3rem; border-top: 0; }
-.proj:not(.mini) .op-title { font-size: clamp(2.25rem, 3.9vw, 3.5rem); }
-/* 카드 어디를 눌러도 작업으로(제목 링크를 카드 전체로 늘림) */
-.proj .op-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.proj .op-title a:focus-visible { outline: 0; }
-.op-go { display: inline-block; margin-top: 1rem; margin-bottom: -.5rem; padding-block: .5rem; font-weight: 700; font-size: .9375rem; color: var(--sel); }
-.op-go::after { content: "→"; display: inline-block; margin-left: .3em; transition: translate .2s var(--out); }
-.proj:hover .op-go::after { translate: 3px 0; }
-.projects.more { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); margin-top: clamp(2.5rem, 6vh, 4rem); }
-.proj.mini { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; gap: 1.1rem; }
-.one .proj.mini { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
-.mini .op-title { font-size: clamp(1.625rem, 2.2vw, 2.125rem); }
-.mini .op-kind { margin-top: .45rem; font-size: .9375rem; }
-.mini .op-line { margin-top: .6rem; font-size: 1.125rem; }
-.op-roles { margin-top: .75rem; font-size: .9375rem; line-height: 1.7; color: var(--mut); }
-.mini .op-go { margin-top: .5rem; }
+.case-lead { padding-top: .9rem; }
+.case-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-bottom: clamp(1.75rem, 5vw, 3.5rem); }
+.case-nav .back { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--hi); font-weight: 750; }
+.case-nav .back:hover { color: var(--sel); }
+.case-type { border-color: transparent; color: var(--c); background: var(--t); }
+.case-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(2rem, 5.5vw, 5rem); }
+.case-intro h1 { margin-block: .6rem .9rem; font: 400 clamp(2.2rem, 4.1vw, 4rem)/1.12 var(--round); text-wrap: balance; }
+.case-deck { max-width: 31em; color: var(--fg); font-size: clamp(1.0625rem, 1.6vw, 1.35rem); line-height: 1.48; }
+.case-role { margin-top: 1.45rem; color: var(--hi); font-size: .9375rem; }
+.case-role > span, .case-facts dt { display: block; margin-bottom: .3rem; color: var(--c); font-size: .8125rem; font-weight: 800; }
+.case-result { margin-top: 1.5rem; padding: .9rem 1.1rem; border-left: 3px solid var(--c); border-radius: 0 12px 12px 0; background: var(--t); }
+.case-result strong { display: block; color: var(--c); font-size: clamp(1.25rem, 2.4vw, 2.1rem); line-height: 1.25; letter-spacing: -.02em; }
+.case-result p { margin-top: .3rem; color: var(--hi); font-size: .9375rem; line-height: 1.55; }
+.case-frame { position: relative; overflow: hidden; border-radius: var(--r); background: #111e30; box-shadow: var(--shadow); }
+.case-frame :is(img, video) { width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.case-frame img { object-fit: cover; }
+.case-frame video { object-fit: contain; }
+.case-visual.portrait .case-frame { display: grid; justify-items: center; background: radial-gradient(ellipse at 50% 48%, #303c54, #141d2c 72%); }
+.case-visual.portrait :is(.video-poster, video) { width: auto; max-width: 100%; height: clamp(19rem, 52vh, 32rem); aspect-ratio: 9 / 16; }
+.play-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 3.125rem;
+  padding: .5rem 1rem;
+  white-space: nowrap;
+  border: 1px solid rgb(255 255 255 / .75);
+  border-radius: 999px;
+  background: #102748;
+  color: #fff;
+  font-weight: 750;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .35);
+}
+.play-video::before { content: ""; border-block: .36rem solid transparent; border-left: .58rem solid currentColor; }
+.play-video:hover { background: #1d4f8f; }
+.play-video:focus-visible { outline-color: #fff; }
+.case-frame video:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.case-visual figcaption { margin-top: .55rem; color: var(--mut); font-size: .875rem; }
+.proof, .case-overview { margin-top: clamp(2.5rem, 6vw, 5rem); }
+.proof > h2, .case-overview h2 { margin-bottom: .9rem; color: var(--hi); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.5rem); letter-spacing: -.02em; }
+.proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 1.8vw, 1.5rem); }
+.proof-grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.proof-grid a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.proof-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #172231; }
+.proof-grid a > span { display: flex; align-items: center; justify-content: space-between; gap: .4rem; min-height: 2.75rem; padding: .45rem .7rem; color: var(--hi); font-size: .875rem; font-weight: 700; }
+.proof-grid a:hover { border-color: var(--sel); }
+.case-overview { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); }
+.case-overview > div { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.case-overview p { max-width: 46em; }
+.case-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem 1.25rem; font-size: .9375rem; }
+.case-facts > div:first-child { grid-column: 1 / -1; }
+.op-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.measurement { margin: -1rem 0 1.6rem; max-width: 57em; color: var(--mut); font-size: .875rem; }
+
+@media (max-width: 68rem) {
+  .projects:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 57rem) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .case-nav { margin-bottom: 1.35rem; }
+}
+@media (max-width: 44rem) {
+  .stage { min-height: 0; }
+  .frame::after { background: linear-gradient(to top, #eef5fb 4%, rgb(238 245 251 / .94) 45%, rgb(238 245 251 / .15) 90%); }
+  .hero-wrap { display: block; padding-block: 9rem 1.05rem; }
+  .intro h1 { position: relative; z-index: 1; font-size: clamp(3rem, 12vw, 4.45rem); }
+  .intro h1 > span { margin-bottom: .3rem; font-size: .9375rem; }
+  .intro > p { margin-top: .6rem; font-size: 1rem; }
+  .hero-action { margin-top: .85rem; min-height: 2.75rem; }
+  .fly { position: absolute; top: -.55rem; right: clamp(.4rem, 4vw, 1.5rem); width: clamp(10.75rem, 45vw, 14.5rem); pointer-events: none; }
+  .featured { margin-top: 0; }
+  .featured-list { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  .feature { grid-template-columns: clamp(4.15rem, 22vw, 6.75rem) minmax(0, 1fr) auto; gap: .6rem; padding: .5rem .65rem .5rem .5rem; }
+  .feature h3 { font-size: 1.0625rem; }
+  .feature-type, .feature p span { font-size: .75rem; }
+  .feature > img { aspect-ratio: 5 / 4; }
+  .feature-arrow { font-size: 1rem; }
+  .case-overview, .proof-grid:has(> :nth-child(3)), .field-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .projects, .projects:has(> :nth-child(4)) { grid-template-columns: minmax(0, 1fr); }
+  .proof-grid { grid-template-columns: minmax(0, 1fr); }
+  .nav { gap: .6rem; font-size: .875rem; }
+  .brand { gap: .35rem; font-size: .9rem; }
+}
 
 /* 소개(프로필) · 연락(맺음) */
-.about { padding-top: clamp(4rem, 10vh, 6rem); }
+.about { padding-top: clamp(3rem, 8vw, 6rem); }
 .about h2 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
 /* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·자격 / 경험 / 도구·언리얼 기술) */
 .about .about-lead { max-width: 26em; margin-bottom: 1.25rem; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
-.about .about-sum { max-width: 44em; margin-bottom: clamp(3rem, 8vh, 5rem); font-size: 1.0625rem; color: var(--mut); }
+.about .about-sum { max-width: 44em; margin-bottom: clamp(2rem, 5vw, 3.5rem); font-size: 1.0625rem; color: var(--mut); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 3.5fr) minmax(0, 5fr) minmax(0, 3.5fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
 .about-side { display: contents; }
-.about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; background: var(--dots); }
+.about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .about-side > div { gap: 0; }
 .about-side > div:last-child { gap: 2rem; }
 /* 왼쪽 판: 소개 문장은 위, 학력·이력·UE는 아래로 붙여 오른쪽 판과 바닥을 맞춘다 */
@@ -244,7 +293,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pond { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
 .contact-card { display: grid; justify-items: start; color: var(--hi); }
 .contact .contact-card h2 { margin-bottom: 1.5rem; color: var(--hi); }
-.closing { margin-bottom: .75rem; font-weight: 600; font-size: clamp(1.125rem, 1.8vw, 1.5rem); color: #dce8ff; }
 .nw { white-space: nowrap; }
 .mail { display: inline-block; font-weight: 800; font-size: clamp(1.375rem, 4.2vw, 3.5rem); white-space: nowrap; line-height: 1.2; letter-spacing: -.035em; color: var(--hi); background: linear-gradient(var(--hi), var(--hi)) 0 100% / 0 3px no-repeat; transition: background-size .35s var(--out); }
 .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; text-shadow: none; }
@@ -259,52 +307,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .foot a { padding-block: .45rem; margin-block: -.45rem; }
 .foot a:hover { color: var(--hi); }
 
-/* ---------- 작업 상세 ---------- */
-/* 작업 상세 첫 화면: 홈 첫 화면처럼 그림이 화면 끝까지(액자·여백 없이). 위에 작업 목록 · 분류,
-   그림은 2:1(첫 화면에 제목이 걸리게 높이를 줄임), 그 아래 글 폭 안에 왼쪽 제목 · 한 줄 · 개요, 오른쪽 역할 · 툴 · 기간 · 구분 */
-.opener { padding-top: .75rem; }
-.opener > .case-nav, .opener > .op-text { max-width: 88rem; margin-inline: auto; padding-inline: var(--pad); }
-.op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 20rem)); margin: 0; background: #dfe7f2; overflow: hidden; }
-.op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.op-media > .vid-toggle { inset: auto var(--pad) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
-.op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
-.opener .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 1.5rem; }
-.opener .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
-.op-aside .op-facts { margin-top: 0; padding-top: .3rem; border-top: 0; }
-.op-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.75rem; }
-.case-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-bottom: .75rem; }
-.back { display: inline-block; padding-block: .45rem; font-weight: 700; font-size: .9375rem; color: var(--mut); transition: color .15s; }
-/* 이 작업의 분류: 첫 화면 카드와 같은 색 점, 누르면 홈의 그 분류로 */
-.cat-links { display: flex; flex-wrap: wrap; gap: .5rem; }
-.cat-link { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem; border: 1px solid rgb(255 255 255 / .8); border-radius: 999px; background: rgb(255 255 255 / .62); backdrop-filter: blur(16px); font-weight: 700; font-size: .875rem; color: var(--hi); transition: border-color .15s; }
-.cat-link::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
-.cat-link:hover { border-color: var(--c); }
-.back:hover { color: var(--sel); }
-.opener .btn { margin-top: 2rem; }
-/* 바깥 링크 버튼: 줄이 넘어가도 세로 간격은 gap 하나, 버튼이 한 줄을 나눠 채워 혼자 남은 버튼이 짧게 걸리지 않는다 */
-.opener .op-links .btn { flex: 1 1 auto; margin-top: 0; }
+
 .case-sec { padding-top: clamp(4rem, 10vh, 7rem); }
-.case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; background: var(--dots); font-weight: 900; font-size: clamp(1.625rem, 2.6vw, 2.375rem); line-height: 1.1; letter-spacing: -.05em; color: var(--hi); }
-.stats { display: flex; flex-wrap: wrap; align-items: flex-end;   /* 긴 숫자(작은 글씨)와 짧은 숫자의 설명 줄이 같은 높이에 */ gap: 1.5rem clamp(3rem, 8vw, 7rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
+.case-sec > h2 { margin-bottom: clamp(2rem, 5vh, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); font-weight: 900; font-size: clamp(1.625rem, 2.6vw, 2.375rem); line-height: 1.1; letter-spacing: -.05em; color: var(--hi); }
+.stats { display: flex; flex-wrap: wrap; align-items: flex-end;   /* 긴 숫자(작은 글씨)와 짧은 숫자의 설명 줄이 같은 높이에 */ gap: .8rem clamp(1.6rem, 5vw, 4rem); margin-bottom: clamp(2.5rem, 6vh, 4rem); }
 .stats b { display: block; font-weight: 800; font-size: clamp(2rem, 3.1vw, 2.75rem); line-height: 1.1; color: var(--sel); font-variant-numeric: tabular-nums; }
 .stats b i { margin-left: .15rem; font-size: .45em; font-style: normal; color: var(--mut); }
 .stats b.long { font-size: clamp(1.75rem, 3vw, 2.25rem); }
 .stats span { display: block; margin-top: .3rem; font-size: .9375rem; color: var(--mut); }
-.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem clamp(.85rem, 2vw, 1.5rem); }
 /* 문제 · 과정 · 결과: 카드 대신 위에 제 색 굵은 선 하나 */
-.flow li { --c: var(--lotus); padding-top: 1.1rem; border-top: 3px solid var(--c); }
+.flow li { --c: var(--lotus); padding: 1.15rem; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 12px; background: var(--card); }
 .flow li:nth-child(2) { --c: var(--sel); }
 .flow li:nth-child(3) { --c: var(--pond); }
 .flow h3 { margin-bottom: .6rem; font-weight: 800; font-size: 1.25rem; color: var(--hi); }
 .flow p { line-height: 1.8; color: var(--fg); }
 .assume { margin-top: 1.5rem; color: var(--mut); }
 .assume b { margin-right: .8em; color: var(--sel); }
-.recs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: start; }
+.recs { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 3rem); align-items: start; }
 /* 두 칸 줄: 칸 폭 = 흰 테두리(12px) + 그림 비율(--r)만큼의 나머지 → 두 그림의 높이가 꼭 같고 설명이 한 높이에서 시작한다 */
 .pair { display: flex; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .pair > .rec { flex: var(--r, 1.6) 1 12px; min-width: 0; }
 /* log에 넣지 않은 그림 묶음: 홈의 '…에도 속한 작업'처럼 점선 아래 작은 제목 */
-.recs-h { margin-top: 1rem; padding-top: 1.25rem; background: var(--dots); font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
+.recs-h { margin-top: 1rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
 .recs-h + * { margin-top: -1.75rem; }
 .rec-img { display: block; overflow: hidden; border-radius: var(--r); cursor: zoom-in; }
 /* 넓은 그림은 제 폭만큼만 링크로: 키보드 focus 링이 그림 테두리를 그대로 따른다 */
@@ -327,7 +352,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec b, .rec-note b { display: flex; align-items: baseline; gap: .6rem; font-weight: 800; font-size: 1.1875rem; color: var(--hi); }
 .rec figcaption span:not(.no) { line-height: 1.75; color: var(--fg); }
 /* 글만 있는 기록: 카드 대신 왼쪽 파란 선 하나 */
-.rec-note { padding: .2rem 0 .3rem 1.5rem; border-left: 3px solid var(--sel); }
+.rec-note { border-radius: 0 12px 12px 0; background: rgb(255 255 255 / .65); padding: .85rem 1rem; border-left: 3px solid var(--sel); }
 .rec-note p { max-width: 52rem; margin-top: .4rem; font-size: 1.0625rem; line-height: 1.85; color: var(--fg); }
 .pager { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: clamp(4rem, 10vh, 7rem); }
 /* 이전 · 다음 작업: 둘 다 그 작업의 그림 위에 흰 글(흰 카드 없이), 이전은 왼쪽 정렬 · 다음은 오른쪽 정렬 */
@@ -349,274 +374,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .err { font: .875rem var(--mono); color: var(--mut); }
 .err b { margin-right: .5rem; color: var(--sel); }
 
-/* ---------- 귀여움 ----------
-   첫 화면 그림의 귀여움을 아래 전부로: 제목은 동글동글한 써라운드, 그림은 흰 테두리 스티커,
-   분류는 제 색으로 꽉 찬 알약, 글 상자는 파스텔 말풍선, 단추는 눌리는 젤리. 움직임은 살짝 튄다 */
-.brand-name, .nav, .hero h1 b, .facts b, .place-no, .works-head h2, .about h2, .contact h2, .cat-h, .op-title, .no, .tag,
-.stats b, .flow h3, .case-sec > h2, .rec b, .rec-note b, .pager b, .mail, .btn, .op-go, .cat-link, .about h3, .op-facts :is(h2, h5),
-.about-lead, .back, .missing-box h1 { font-family: var(--round); font-weight: 400; }
-.hero h1 b, .works-head h2, .about h2, .contact h2, .op-title, .case-sec > h2, .pager b, .mail { letter-spacing: -.025em; }
-.hero h1 { line-height: 1.22; }
-.nav { font-size: 1rem; }
-.no { font-size: .9375rem; color: var(--c); }
-.tag { color: var(--mut); }
-/* 머리줄 표: 사이트 캐릭터 얼굴 배지 */
-.mark { width: 2.25rem; height: 2.25rem; background: url(assets/dream/face.webp) center / cover; color: transparent; font-size: 0; box-shadow: 0 4px 10px -4px rgb(15 39 71 / .35); transition: rotate .45s var(--bounce), scale .45s var(--bounce); }
-.brand:hover .mark { rotate: -14deg; scale: 1.12; }
-.brand-name { font-size: 1.0625rem; }
-
-/* 분류마다 제 색 */
-.cat:nth-child(1), .places > li:nth-child(1) { --c: var(--pond); --t: var(--pond-t); }
-.cat:nth-child(2), .places > li:nth-child(2) { --c: var(--sel); --t: var(--sel-t); }
-.cat:nth-child(3), .places > li:nth-child(3) { --c: var(--lotus); --t: var(--lotus-t); }
-.cat:nth-child(4), .places > li:nth-child(4) { --c: var(--leaf); --t: var(--leaf-t); }
-.place-works a { transition: background-color .15s, translate .35s var(--bounce); }
-.place-works a:hover { translate: 3px 0; }
-
-/* 분류 제목: 제 색으로 꽉 찬 알약 스티커 */
-.cat-h { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .65rem .5rem .8rem; border-radius: 999px; background: var(--c); color: #fff; font-size: clamp(1.25rem, 1.8vw, 1.625rem); letter-spacing: -.01em; box-shadow: inset 0 -3px 0 rgb(0 0 0 / .14), 0 10px 22px -12px var(--c); }
-.cat-h::before, .cat:nth-child(n) .cat-h::before { width: .65rem; height: .65rem; background: #fff; }
-.cat-h .count { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; margin: 0; padding: 0 .5rem; border-radius: 999px; background: #fff; color: var(--c); font: 400 1rem/1 var(--round); }
-/* 작업 수: 분류 알약의 개수처럼 하늘색 말풍선, 구름 다음에 톡 */
-.works-head .count { display: inline-block; vertical-align: .55em; margin-left: .25em; padding: .3em .75em .25em; border-radius: 999px; background: color-mix(in srgb, var(--sel) 13%, white); box-shadow: 0 4px 10px rgb(15 39 71 / .08); color: var(--sel); font-family: var(--round); line-height: 1.1; animation: cloud-pop .8s var(--bounce) .6s backwards; }
-.works-head .wait .count, .wait .count { opacity: 0; animation: none; }
-
-/* 작업 그림: 흰 테두리 스티커, 마우스를 올리면 말랑하게 떠오른다 */
-.proj .media { border: 6px solid #fff; background: var(--t); box-shadow: 0 2px 4px rgb(15 39 71 / .06), 0 22px 40px -22px var(--c); transition: translate .5s var(--bounce), box-shadow .3s; }
-.proj:not(.mini) .media { border-width: 8px; border-radius: 36px; }
-.proj:hover .media { translate: 0 -6px; box-shadow: 0 2px 4px rgb(15 39 71 / .06), 0 30px 46px -22px var(--c); }
-.proj:hover .media img, .proj:hover .media video { scale: 1.04; }
-.op-title a { background-image: linear-gradient(var(--c), var(--c)); }
-/* 작업 보기: 제 색 옅은 알약 */
-.op-go { display: inline-flex; justify-self: start; align-items: center; margin-top: 1.1rem; margin-bottom: 0; padding: .5rem 1rem; border-radius: 999px; background: var(--t); color: var(--c); transition: translate .35s var(--bounce); }
-.proj:hover .op-go { translate: 0 -2px; }
-.mini .op-go { margin-top: .75rem; }
-
-/* 단추: 눌리는 젤리 */
-.btn { min-height: 3rem; padding: 0 1.5rem; border: 0; font-size: 1rem; box-shadow: inset 0 -3px 0 rgb(15 39 71 / .1), 0 8px 18px -10px rgb(15 39 71 / .35); transition: background-color .15s, translate .35s var(--bounce), scale .35s var(--bounce); }
-.btn:hover { translate: 0 -2px; }
-.btn:active { translate: 0 1px; scale: .96; transition-duration: .08s; }
-.btn.primary { box-shadow: inset 0 -3px 0 rgb(0 0 0 / .2), 0 10px 20px -10px var(--sel); }
-.contact .btn.copy { border: 2px solid var(--hi); }
-
-/* 소개 */
-.about-lead { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.6; letter-spacing: -.02em; }
-.about h3, .op-facts :is(h2, h5) { font-size: .9375rem; color: var(--sel); }
-/* 소개의 작업 목록: 해마다 그 작업의 분류 색 알약, 마우스를 올리면 제 색으로 차고 살짝 통통 */
-
-/* 연락: 첫 화면의 캐릭터가 연못 위에 한 번 더(좌우를 뒤집어 글 쪽으로 손을 뻗게) */
-/* 연락 캐릭터: 연못 위에 서서 보는 사람에게 손을 흔든다(wave.webp 루프). 작은 구름은 따로 머리 위에 둥둥 */
-.perch { position: absolute; z-index: -1; right: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); inset-block: 0; margin-block: auto; height: min(70%, 30rem); aspect-ratio: 1; filter: drop-shadow(0 20px 24px rgb(10 40 90 / .25)); pointer-events: none; }
-/* 발밑 그림자: 연못 잎 위에 서 있는 느낌 */
-.perch::before { content: ""; position: absolute; left: 31%; width: 31%; top: 88%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgb(16 44 86 / .38), rgb(16 44 86 / 0)); }
-.perch-kid { position: absolute; inset: 0; width: 100%; height: 100%; }
-.perch-cloud { position: absolute; left: var(--cloud-x, 30%); top: var(--cloud-y, -18%); width: 34%; height: auto; animation: bob 3.6s ease-in-out infinite; }
-@keyframes bob { 50% { translate: 0 -12%; rotate: 3deg; } }
-.mail { font-size: clamp(1.375rem, 4vw, 3.25rem); }
-
-/* ---------- 작업 상세 ---------- */
-.back { font-size: 1rem; }
-.cat-link { padding: .4rem .95rem .4rem .75rem; border: 0; background: var(--c); color: #fff; font-size: .9375rem; box-shadow: inset 0 -2px 0 rgb(0 0 0 / .15), 0 6px 14px -8px var(--c); transition: translate .35s var(--bounce); }
-.cat-link::before { background: #fff; }
-.cat-link:hover { translate: 0 -2px; }
-.stats b { color: var(--c); }
-/* 문제 · 과정 · 결과: 제 색 옅은 말풍선 셋 */
-.flow li { --t: var(--lotus-t); padding: 1.5rem 1.6rem 1.75rem; border: 0; border-radius: var(--r); background: var(--t); }
-.flow li:nth-child(2) { --t: var(--sel-t); }
-.flow li:nth-child(3) { --t: var(--pond-t); }
-.flow h3 { display: flex; align-items: center; gap: .55rem; font-size: 1.375rem; color: var(--c); }
-.flow h3::before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #fff; }
-.flow p { color: var(--hi); }
-/* 제작 기록 그림도 스티커 */
-.rec-img { border: 6px solid #fff; border-radius: calc(var(--r) + 6px); box-shadow: 0 2px 4px rgb(15 39 71 / .06), 0 20px 36px -22px rgb(15 39 71 / .4); transition: translate .5s var(--bounce); }
-.rec-img img, .rec.wide .rec-img img { border-radius: calc(var(--r) - 4px); }
-.rec-img:hover { translate: 0 -4px; }
-.rec-img:hover img { scale: 1.02; }
-.rec b, .rec-note b { font-size: 1.3125rem; }
-.rec b .no, .rec-note b .no { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .35rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .875rem; }
-/* 글만 있는 기록: 옅은 말풍선 */
-.rec-note { padding: 1.4rem 1.6rem 1.6rem; border-left: 0; border-radius: var(--r); background: var(--t); }
-.rec-note p { color: var(--hi); }
-.pager a { border: 6px solid #fff; border-radius: 36px; transition: translate .5s var(--bounce), box-shadow .3s; }
-.pager a:hover { translate: 0 -5px; }
-.missing-box h1 { font-size: 2.75rem; }
-
-/* 소개 문구 등장: 앞 문장은 낱말씩 흐림에서 떠오르고, 큰 글씨는 글자 하나씩 작게 기울어 있다가 통통 튀어 오른다.
-   한 번뿐이고 짧아서 '동작 줄이기'에서도 보인다(주인의 PC가 그 설정이다). 다 나온 뒤 마우스를 올린 글자는 살짝 뛴다 */
-.intro h1 { animation: none; }
-.hero h1 .w { display: inline-block; animation: word-in .8s var(--out) backwards; animation-delay: calc(.35s + var(--i) * 60ms); }
-:is(.hero h1, .opener .op-title, .works-head h2, .about h2, .contact h2, .case-sec > h2) .wd { display: inline-block; white-space: nowrap; }
-:is(.hero h1, .opener .op-title, .works-head h2, .about h2, .contact h2, .case-sec > h2) .ch { display: inline-block; animation: pop-in .9s var(--bounce) backwards; animation-delay: calc(var(--d, .75s) + var(--i) * 42ms); transition: translate .35s var(--bounce); }
-:is(.hero h1, .opener .op-title, .works-head h2, .about h2, .contact h2, .case-sec > h2) .ch:hover { translate: 0 -.14em; }
-/* 작업 상세 제목: 같은 등장, 그림이 보이자마자 시작. 곁이름은 제목 글자 뒤를 이어 낱말씩 떠오르고, 로고(혼재)는 통째로 튀어 오른다 */
-.opener .op-title { --d: .2s; }
-/* 작업 · 소개 · 연락 제목: 화면에 들어오면(wait가 빠지면) 바로 */
-:is(.works-head h2, .about h2, .contact h2, .case-sec > h2) { --d: 0s; }
-:is(.works-head h2, .about h2, .contact h2, .case-sec > h2).wait .ch { opacity: 0; animation: none; }
-.opener .op-title .w { display: inline-block; animation: word-in .8s var(--out) backwards; animation-delay: calc(var(--d) + var(--i) * 42ms + .15s); }
-.opener .op-title .logo { animation: pop-in .9s var(--bounce) .2s backwards; }
-.intro .facts { animation: rise .9s var(--out) 1.7s both; }
-@keyframes word-in { from { opacity: 0; translate: 0 .7em; filter: blur(8px); } }
-@keyframes pop-in { 0% { opacity: 0; translate: 0 .6em; scale: .3; rotate: -14deg; } 45% { opacity: 1; } }
-
-/* 화면에 처음 들어올 때(홈): 분류 제목 · 작업 카드 · 소개 칸 · 연락이 하나씩 살짝 아래에서 통통 튀어 오른다(--k 순서로 조금씩 늦게).
-   연락의 캐릭터는 첫 화면 캐릭터처럼 위에서 떨어져 들어온 뒤 둥실거린다. 들어오기 전(wait)에는 숨겨 둔다 */
-.rv { animation: reveal .85s var(--bounce) backwards; animation-delay: calc(var(--k, 0) * 110ms); }
-.rv.wait, .perch.wait { opacity: 0; animation: none; }
-.perch:not(.wait) { animation: perch-in 1s var(--bounce) .2s backwards; }
-.perch:not(.wait) .perch-cloud { animation: cloud-in 1.2s cubic-bezier(.22, 1.3, .36, 1) .7s backwards, bob 3.6s ease-in-out 1.9s infinite; }
-@keyframes reveal { from { opacity: 0; translate: 0 40px; scale: .94; } 45% { opacity: 1; } }
-@keyframes perch-in { from { opacity: 0; translate: 0 18%; scale: .8; } }
-@keyframes cloud-in { from { opacity: 0; translate: 0 -120%; } }
-
-/* 첫 화면 소개 문장: 흰 글 한 가지로 밋밋하지 않게. 앞 문장의 분야는 분류 색 점이 붙은 흰 알약 스티커,
-   이름은 살짝 기울어진 흰 이름표 위에 남색으로(이름표가 먼저 톡 붙고 글자가 튀어 오른다) */
-.hero h1 .lead { max-width: none; font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.95; text-wrap: nowrap; }
-.hero h1 .lead strong { font-weight: 800; }
-.chip { display: inline-flex; align-items: center; gap: .38em; padding: .08em .62em .1em .5em; border-radius: 999px; background: #fff; color: var(--hi); font: 400 .95em/1.35 var(--round); letter-spacing: 0; text-shadow: none; box-shadow: inset 0 -2px 0 rgb(15 39 71 / .1), 0 6px 14px -6px rgb(6 30 80 / .55); }
-.chip::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: var(--c); }
-.hero h1 .name { display: inline-block; margin: .08em .1em 0 -.04em; padding: .02em .24em .08em; border-radius: .26em; background: #fff; color: var(--hi); text-shadow: none; rotate: -3deg; box-shadow: inset 0 -.07em 0 rgb(15 39 71 / .1), 0 14px 28px -12px rgb(6 30 80 / .6); animation: stick-in .75s var(--bounce) backwards; animation-delay: calc(.63s + var(--i) * 42ms); }
-@keyframes stick-in { from { opacity: 0; scale: 0; rotate: -26deg; } }
-
-/* 분류 아이콘: 분류 알약(첫 화면 작업 칸 · 분류 제목 · 작업 상세)과 첫 화면 소개의 분야 알약에서 점 대신 그 분류의 선 아이콘.
-   미디어파사드 건물, 프로젝션 맵핑 프로젝터, 언리얼 엔진 공식 마크(주인 요청, 설치된 UE 5.8의 unreal-circle-thick.svg), 디자인 펜 촉, 게임 게임패드, VR 헤드셋 */
-:root {
-  --ico-1: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2'/%3E%3Cpath d='M8.5 7.5h1M14.5 7.5h1M8.5 12h1M14.5 12h1M8.5 16.5h1M14.5 16.5h1'/%3E%3C/svg%3E");
-  --ico-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='11' width='11' height='8' rx='2'/%3E%3Ccircle cx='8' cy='15' r='1.8'/%3E%3Cpath d='M13 13l8-7M13 17l8 4M21 6v15'/%3E%3C/svg%3E");
-  --ico-3: url("data:image/svg+xml,%3Csvg viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E %3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M25.671 18.2918C25.393 19.5605 24.2079 23.0368 20.323 24.8961L18.6848 23.076L15.9336 25.8174C14.3419 25.8253 10.7716 25.2111 8.27071 21.8064C8.27071 21.8064 8.79305 21.9369 9.16303 21.9438C9.59634 21.9516 10.0672 21.7936 10.0672 21.0705V13.9374C10.1137 13.3447 9.53896 12.5441 8.57738 12.7619C7.3497 13.0406 6.39999 16.0783 6.39999 16.0783C6.40395 12.4185 8.31523 9.91946 9.77045 8.6773C11.5877 7.12508 13.3566 6.61193 14.7129 6.39999C13.3734 7.15746 12.6196 8.39374 12.6196 9.42888C12.6196 11.0929 13.6326 10.8957 13.9323 10.6504V20.2767C13.9323 20.2767 13.9917 20.4318 14.1322 20.6162C14.334 20.8821 14.704 21.2069 15.3035 21.2069C16.3184 21.2069 17.6342 20.0589 17.6342 20.0589V12.2645C17.6342 11.4717 17.0307 10.5141 16.4283 10.1854C16.4283 10.1854 17.5451 9.98618 18.4088 10.6436C18.5958 10.4189 18.7709 10.2305 18.9242 10.0804C20.9324 8.12294 22.8269 7.56857 24.4048 7.28698H24.4067C24.4067 7.28698 21.5349 9.52307 21.5349 12.5225C21.5349 14.7537 21.5932 20.1953 21.5932 20.1953C22.6577 21.2167 24.2405 19.744 25.671 18.2918Z' fill='%23000'/%3E %3Ccircle cx='16' cy='16' r='15' stroke='%23000' stroke-width='2'/%3E %3C/svg%3E");
-  --ico-4: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.5l6 7-3 8H9l-3-8z'/%3E%3Cpath d='M12 2.5v7'/%3E%3Ccircle cx='12' cy='11' r='1.5'/%3E%3Cpath d='M9 21h6'/%3E%3C/svg%3E");
-  --ico-game: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10a5 5 0 0 1 5 5v1.5a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.3A3 3 0 0 1 2 13.5V12a5 5 0 0 1 5-5z'/%3E%3Cpath d='M7 9.5v3M5.5 11h3M15.5 10h.01M17.5 12h.01'/%3E%3C/svg%3E");
-  --ico-vr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5h17a1.5 1.5 0 0 1 1.5 1.5v6a2 2 0 0 1-2 2h-4.5L13.5 14h-3L8.5 17H4a2 2 0 0 1-2-2V9a1.5 1.5 0 0 1 1.5-1.5z'/%3E%3C/svg%3E");
-}
-/* ico-N은 아이콘 이름표(1 미디어파사드 · 2 프로젝션 맵핑 · 3 언리얼 엔진 · 4 디자인), 분류 순서는 언리얼 엔진이 먼저 */
-.cat:nth-child(1), .places > li:nth-child(1) { --ico: var(--ico-3); }
-.cat:nth-child(2), .places > li:nth-child(2) { --ico: var(--ico-1); }
-.cat:nth-child(3), .places > li:nth-child(3) { --ico: var(--ico-2); }
-.cat:nth-child(4), .places > li:nth-child(4) { --ico: var(--ico-4); }
-.cat-h::before, .cat:nth-child(n) .cat-h::before, .place-no a::before, .cat-link::before, .chip::before { flex: none; width: 1.15em; height: 1.15em; border-radius: 0; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
-.cat-h::before, .cat:nth-child(n) .cat-h::before { width: .95em; height: .95em; }
-
-/* ---------- 꾸밈 디테일: 그림 속 여름 하늘 · 연못의 손맛이 글과 움직임까지 ---------- */
-/* 큰 제목(작업 · 소개) 끝의 작은 구름: 글자가 다 튄 뒤 톡 떠올라 캐릭터의 구름처럼 둥실 */
-.h-cloud { display: inline-block; width: .7em; height: auto; margin-left: .12em; vertical-align: .3em; filter: drop-shadow(0 5px 6px rgb(15 39 71 / .16)); animation: cloud-pop .9s var(--bounce) .35s backwards, bob 3.6s ease-in-out 1.3s infinite; }
-.wait .h-cloud { opacity: 0; animation: none; }
-@keyframes cloud-pop { from { opacity: 0; scale: .2; translate: -60% 40%; rotate: -20deg; } }
-/* 소개 글의 핵심 구절: 분류 색 파스텔 형광펜이 왼쪽에서 오른쪽으로 차례로 그어진다(줄이 바뀌어도 줄마다) */
-.about-lead mark { --hl: var(--hl-sel); padding-inline: .1em; margin-inline: -.04em; color: inherit; background: var(--hl) 0 .64em / 0 .53em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 1s var(--out); transition-delay: calc(.55s + var(--k) * .4s); }
-.about-lead:not(.wait) mark { background-size: 100% .53em; }
-/* 연락 캐릭터 발밑: 연못에 퍼지는 물결 고리 */
-.perch::after { content: ""; position: absolute; left: 31%; width: 31%; top: 88%; height: 7%; border: 2px solid rgb(255 255 255 / .8); border-radius: 50%; opacity: 0; animation: ripple 3.2s ease-out 1.4s infinite; }
-@keyframes ripple { 0% { opacity: .9; scale: .45; } 100% { opacity: 0; scale: 1.9; } }
-/* 주소를 복사하면: 단추가 말랑하게 눌렸다 펴지고 캐릭터가 깡충, 구름도 신나게 튄다 */
-.btn.copy.ok { animation: squish .55s var(--bounce); }
-@keyframes squish { 30% { scale: 1.12 .88; } 60% { scale: .95 1.06; } }
-.perch.cheer .perch-kid { animation: kid-hop .7s var(--bounce); }
-.perch.cheer .perch-cloud { animation: cloud-hop .9s var(--bounce); }
-@keyframes kid-hop { 40% { translate: 0 -6%; } }
-@keyframes cloud-hop { 35% { translate: 0 -40%; rotate: -10deg; scale: 1.1; } 70% { translate: 0 -8%; rotate: 6deg; } }
-/* 메일 주소: 마우스를 올리면 밑줄이 물결로 그려지고 잔잔히 흐른다 */
-.mail { position: relative; background: none; }
-.mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.1em; height: .2em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3Q5 0 10 3T20 3' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / .8em 100% repeat-x; clip-path: inset(0 100% 0 0); transition: clip-path .55s var(--out); animation: wave-run 1.1s linear infinite paused; }
-.mail:is(:hover, :focus-visible)::after { clip-path: inset(0); animation-play-state: running; }
-@keyframes wave-run { to { background-position-x: .8em; } }
-/* 분류 아이콘: 알약에 마우스를 올리면 꼼지락 */
-:is(.place-no a, .cat-link, .chip, .cat-h):hover::before { animation: wiggle .7s var(--bounce); }
-@keyframes wiggle { 25% { rotate: -16deg; scale: 1.18; } 55% { rotate: 10deg; } }
-
-/* 다른 분류에도 속한 작업: 제 분류에서 크게 나오므로 여기서는 작은 그림 알약 줄(같은 그림이 연달아 크게 반복되지 않게) */
-.also { margin-top: clamp(2.5rem, 6vh, 3.5rem); padding-top: 1.25rem; background: var(--dots); }
-.also-h { margin-bottom: .8rem; font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
-.also-list { display: flex; flex-wrap: wrap; gap: .75rem; }
-.also-list a { display: flex; align-items: center; gap: .8rem; padding: .4rem 1.25rem .4rem .4rem; border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; background: rgb(255 255 255 / .72); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--c) 70%, transparent); transition: translate .35s var(--bounce), background-color .15s; }
-.also-list a:hover { translate: 0 -2px; background: #fff; }
-.also-list img { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
-.also-list b { display: block; font-weight: 800; font-size: 1rem; line-height: 1.25; color: var(--hi); }
-.also-list small { display: inline-block; margin-top: .2rem; padding: .1rem .5rem; border-radius: 999px; background: var(--t); color: var(--c); font: 700 .75rem/1.3 var(--round); }
-.also-list a::after { content: "→"; margin-left: .25rem; color: var(--c); transition: translate .2s var(--out); }
-.also-list a:hover::after { translate: 3px 0; }
-/* 경험(작업 페이지 없음): 같은 알약이되 누를 수 없음 — 화살표 · 그림자 · 떠오름 없이 반투명, 분류 색 '경험' 꼬리표(첫 화면 카드의 경험 줄과 같은 말) */
-.also-list .exp-pill { display: flex; align-items: center; gap: .8rem; padding: .4rem 1.25rem .4rem .4rem; border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; background: rgb(255 255 255 / .45); }
-.also-list .exp-pill b { font-weight: 700; }
-/* 경험만 있는 분류: 분류 제목 바로 아래(제목 위 여백이 이미 구역을 나눈다) */
-.cat-h + .exp-also { margin-top: 1.5rem; }
-/* 작업 상세 숫자: 흰 스티커 카드가 살짝 기울어 붙는다(분류 색 숫자) */
-.stats { align-items: stretch; gap: 1rem; }
-.stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-end; }
-.stats li:nth-child(even) { rotate: 1deg; }
-@media (max-width: 44rem) { .stats li { flex: 1 1 9rem; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats b.long { font-size: 1.3rem; white-space: nowrap; } }
-
-/* ---------- 좁은 화면 ---------- */
-@media (max-width: 64rem) {
-  .intro { width: calc(56cqw + var(--edge)); }
-  .fly { right: 1%; top: 3%; height: min(90%, 52cqw); }
-  /* 작업 칸이 두 줄이 되면 첫 화면에 다 들어갈 수 없으니 그림을 넉넉히 두고 칸은 스크롤로 */
-  .stage { min-height: max(30rem, calc(100svh - 11.5rem)); }
-  .places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .places > li.many { grid-column: auto; }
-  .projects.more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .projects.more.one { grid-template-columns: minmax(0, 1fr); }
-  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  /* 두 칸에서 남는 마지막 카드는 한 줄을 다 쓰고 그림 왼쪽 · 글 오른쪽으로 */
-  .projects.more > .proj:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
-}
-/* 홈 대표 카드와 작업 상세 첫 화면은 가로 태블릿(1024)까지 그림 · 글 나란히, 그보다 좁으면 그림 위 · 글 아래 */
-@media (max-width: 56rem) {
-  .proj:not(.mini) .media { aspect-ratio: 16 / 10; }
-  .proj:not(.mini) .op-text { grid-template-columns: minmax(0, 1fr); }
-  .proj:not(.mini) .op-facts { grid-column: 1; grid-row: auto; margin-top: 1.75rem; padding-top: 1.5rem; background: var(--dots); }
-  .op-media { aspect-ratio: 16 / 10; max-height: none; }
-  .opener .op-text { grid-template-columns: minmax(0, 1fr); }
-  .op-aside .op-facts { margin-top: 2rem; padding-top: 1.5rem; background: var(--dots); }
-}
-@media (max-width: 44rem) {
-  .op-links .btn { padding: 0 .9rem; }
-  .hero-in { min-height: 0; }
-  .stage { flex: none; min-height: 0; aspect-ratio: 3 / 4.6; }
-  .frame::after { background: linear-gradient(to top, rgb(255 255 255 / .82), rgb(255 255 255 / .55) 40%, rgb(255 255 255 / 0) 64%); }
-  .contact-in { align-items: end; padding-top: 19rem; }
-  .perch { top: 6.5rem; bottom: auto; margin: 0; right: var(--pad); height: 12rem; }
-  .contact-in::after { background: linear-gradient(to top, rgb(255 255 255 / .85), rgb(255 255 255 / .6) 55%, rgb(255 255 255 / 0)); }
-  .places { margin-top: 1rem; }
-  .hero-in { padding-bottom: 1.1rem; }
-  .paint { object-position: 38% 50%; }
-  .pond { object-position: 74% 50%; }
-  .intro { align-self: flex-end; width: auto; padding: 1.5rem var(--pad) 1.6rem; }
-  .hero h1 { font-size: 2.125rem; }
-  .hero h1 .lead { margin-bottom: .6rem; font-size: .9375rem; line-height: 1.85; }
-  .facts { gap: .3rem 1.1rem; margin-top: .9rem; }
-  .facts b { font-size: 1.125rem; }
-  .fly { right: auto; left: 4%; top: 1%; width: 92%; height: auto; }
-  .places { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-  .many .place-works { grid-template-columns: minmax(0, 1fr); }
-  .projects.more, .one .proj.mini, .projects.more > .proj:last-child:nth-child(odd) { grid-template-columns: minmax(0, 1fr); }
-  .op-title { font-size: 1.5rem; }
-  .proj:not(.mini) .op-title { font-size: 1.875rem; }
-  .opener .op-title { font-size: 2.5rem; }
-  .op-facts { grid-template-columns: minmax(0, 1fr); }
-  .op-facts > div:nth-child(3) { text-align: left; }
-  .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
-  .pair { flex-direction: column; gap: 2.25rem; }
-  .pair > .rec { flex: none; width: 100%; }
-  .also-list li { flex: 1 1 100%; }
-  .also-list a::after { margin-left: auto; }
-  .recs-h + * { margin-top: -1rem; }
-  .rec figcaption { min-height: 0; }
-  .recs { row-gap: 2.25rem; }
-  .nav { gap: .9rem; }
-}
-/* 좁은 폰(제목이 한 줄 더 감기는 폭): 그림을 조금 길게, 캐릭터를 조금 위로 — 신발이 첫 줄 글을 가리지 않게 */
-@media (max-width: 26rem) {
-  .stage { aspect-ratio: 3 / 5; }
-  .fly { top: 0; }
-}
-@media (max-width: 21rem) {
-  .fly { left: 9%; width: 82%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .paint, .fly { transition: none; }
-  .pager a, .paint, .media img, .rec-img img { transition: none; }
-}
 
 /* 이력서: 흰 종이 한 장. 이름은 둥근 글꼴로 크게, 칸마다 왼쪽에 작은 제목 */
 .resume { max-width: 60rem; padding-block: clamp(2rem, 6vh, 4rem) clamp(3rem, 8vh, 5rem); }
@@ -643,38 +400,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cv-works p { margin-top: .15rem; color: var(--fg); }
 .cv-works .r { font-size: .875rem; color: var(--mut); }
 .cv-link { margin-top: .75rem; }
+
+
+
+.perch { position: absolute; z-index: -1; right: max(var(--pad), calc((100% - 88rem) / 2 + var(--pad))); inset-block: 0; margin-block: auto; height: min(70%, 28rem); aspect-ratio: 1; filter: drop-shadow(0 20px 24px rgb(10 40 90 / .25)); pointer-events: none; }
+.perch-kid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.perch-cloud { position: absolute; left: 30%; top: -18%; width: 34%; height: auto; }
+.perch.cheer .perch-kid { animation: hop .7s var(--bounce); }
+@keyframes hop { 40% { translate: 0 -6%; } }
+.mail:hover, .mail:focus-visible { background-size: 100% 3px; }
+
+@media (max-width: 64rem) {
+  .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .about-grid, .flow, .pager { grid-template-columns: minmax(0, 1fr); }
+  .contact-in { align-items: end; padding-top: 17rem; min-height: 31rem; }
+  .contact-in::after { background: linear-gradient(to top, rgb(255 255 255 / .92), rgb(255 255 255 / .62) 50%, transparent 72%); }
+  .pond { object-position: 74% 50%; }
+  .perch { top: 4.9rem; bottom: auto; margin: 0; height: 11rem; }
+  .pair { flex-direction: column; gap: 1.7rem; }
+  .pair > .rec { flex: none; width: 100%; }
+  .rec figcaption { min-height: 0; }
+  .pager a { min-height: 10rem; }
+}
 @media (max-width: 40rem) {
   .cv-sec, .cv-works li, .cv-sec .kv div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .cv-sec { gap: .75rem; }
   .cv-works li { gap: 0; }
 }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .feature:hover, .proj:hover, .pager a:hover { translate: none; }
+  .proj:hover .media :is(img, video), .pager a:hover img, .rec-img:hover img { scale: none; }
+}
 
-/* 인쇄·PDF 저장: 위 고정 줄과 단추는 빼고, 카드는 쪽 사이에서 잘리지 않게 */
 @media print {
-  .wait, .wait .ch { opacity: 1 !important; }
   .top { position: static; backdrop-filter: none; }
-  .skip, .nav, .vid-toggle, .pager, body::before, .cv-print, .cv-link { display: none; }
+  .skip, .nav, .pager, body::before, .cv-print, .cv-link { display: none; }
   body[data-page="resume"] .top, body[data-page="resume"] .foot { display: none; }
   .resume { padding-block: 0; }
   .resume > * { padding-inline: 0; }
-  .cv-sec { break-inside: avoid; }
-  .proj .media, .flow li, .rec, .contact-card { box-shadow: none; }
-  /* 인쇄: 첫 화면 그림은 화면 높이 대신 한 쪽 일부만, 분류 카드는 그 아래 같은 쪽에 */
-  .hero-in { min-height: 0; }
-  .stage { min-height: 28rem; }
-  .places > li, .proj.mini, .proj .media, .proj .op-text, .flow li, .rec, .rec-note, .stats, .contact-card { break-inside: avoid; }
-  /* 큰 첫 작업은 한 쪽보다 길어 통째로 넘기면 앞 쪽이 비므로 그림과 글 사이에서만 나눈다 */
-  .proj:not(.mini) { break-inside: auto; }
-  /* 제목이 쪽 끝에 홀로 남지 않게 */
+  .cv-sec, .feature, .proj, .flow li, .rec, .rec-note, .stats, .contact-card { break-inside: avoid; }
   h2, h3, h4, .works-head { break-after: avoid; }
 }
-
-/* 첫 화면 직무 글자: 하늘 파랑 형광펜이 1.3초 뒤 왼쪽부터 그어진다. 끝이 둥글고, 줄이 바뀌면 줄마다 그어진다.
-   흰 테두리 글자 스티커는 주인이 촌스럽다고 해 뺐다(12-07) */
-/* 형광펜(직무 · 소개 첫 문장): 둥근 막대가 아니라 납작한 펜촉으로 그은 자국. 양 끝이 비스듬하고, 글자 아래쪽 절반을 덮어 글자 바닥에서 조금만 넘친다
-   (써라운드 글자 몸통 = 글 상자의 .21em~1.07em, 형광펜 = .64em~1.17em). 색은 하늘 파랑 · 물빛 계열이되 진한 색을 묽게 섞으면 회색으로 탁해지므로 맑은 중간 파랑 · 민트를 반투명으로 */
-:root { --hl-sel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M14 10Q500 3 1000 0L986 90Q500 97 0 100Z' fill='%235b9cf0' fill-opacity='.6'/%3E%3C/svg%3E"); --hl-pond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M14 10Q500 3 1000 0L986 90Q500 97 0 100Z' fill='%2333b89f' fill-opacity='.5'/%3E%3C/svg%3E"); }
-.hero h1 .role { padding: 0 .12em; margin: 0 -.08em; background: var(--hl-sel) 0 .64em / 0 .53em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: role-mark .9s var(--out) 1.3s forwards; }
-@keyframes role-mark { to { background-size: 100% .53em; } }
-.hero h1 .rb-m { display: none; }
-@media (max-width: 44rem) { .hero h1 .rb-m { display: inline; } }

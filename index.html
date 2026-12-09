@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="배준상 — 인터랙티브 콘텐츠 디자이너. Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만듭니다.">
+<meta name="description" content="배준상 — 인터랙티브 콘텐츠 디자이너. 게임의 맵, VR의 탐방 경로, 전시의 관람 동선을 설계하고 직접 구현합니다.">
 <meta name="theme-color" content="#f4f6fb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="배준상 — 인터랙티브 콘텐츠 디자이너">
-<meta property="og:description" content="Unreal Engine으로 게임, 미디어파사드, VR 콘텐츠를 기획하고 직접 만듭니다.">
+<meta property="og:description" content="게임의 맵, VR의 탐방 경로, 전시의 관람 동선을 설계하고 직접 구현합니다.">
 <meta property="og:url" content="https://baejunsang.github.io/portfolio/">
 <meta property="og:image" content="https://baejunsang.github.io/portfolio/assets/og.jpg?v=4">
 <link rel="canonical" href="https://baejunsang.github.io/portfolio/">
@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <!-- 본문 글꼴은 site.css의 Site Sans(Pretendard 일부). 여기 CDN은 Site Sans에 없는 글자만 채운다 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="site.css?v=20261215d">
+<link rel="stylesheet" href="site.css?v=portfolio-work-first">
 <title>배준상 — 인터랙티브 콘텐츠 디자이너</title>
 </head>
 <body data-page="home">
@@ -24,25 +24,38 @@
   <div class="wrap top-in">
     <a class="brand" href="#"><span class="mark" aria-hidden="true">배</span><span class="brand-name">배준상</span></a>
     <nav class="nav" aria-label="페이지 안 이동">
-      <a href="#about">소개</a><a href="#works">작업</a><a href="resume.html">이력서</a><a href="#contact">연락</a>
+      <a href="#works">작업</a><a href="#about">소개</a><a href="resume.html">이력서</a><a href="#contact">연락</a>
     </nav>
   </div>
 </header>
 <main>
-  <!-- 첫 화면 한 장: 화면 끝까지 채운 하늘 그림(assets/dream/sky.webp, make-bg.py를 Blender로 렌더) 위에 큰 소개와
-       등을 아래로 두고 떠 있는 캐릭터(배경 없는 3D 루프 fall.webp), 그림 아래쪽에 걸친 작업 분류 넷 -->
   <section class="hero" aria-labelledby="intro-h">
     <div class="hero-in">
       <div class="stage">
         <div class="frame" aria-hidden="true"><img class="paint" src="assets/dream/sky.webp?v=4" alt="" width="2560" height="1440" fetchpriority="high"></div>
-        <div class="intro">
-          <h1 id="intro-h">배준상</h1>
-          <ul class="facts"></ul>
+        <div class="wrap hero-wrap">
+          <div class="intro">
+            <h1 id="intro-h"><span>인터랙티브 콘텐츠 디자이너</span>배준상</h1>
+            <p>게임의 맵, VR의 탐방 경로, 전시의 관람 동선을 설계하고 직접 구현합니다.</p>
+            <a class="btn primary hero-action" href="#featured">대표작 보기 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="fly" aria-hidden="true"><img class="fall" src="assets/dream/fall-still.webp?v=9" alt="" width="800" height="800" decoding="async"></div>
         </div>
-        <div class="fly" aria-hidden="true"><img class="fall" src="assets/dream/fall-still.webp?v=9" alt="" width="800" height="800"></div>
       </div>
-      <ol class="places wrap" aria-label="작업 분류"></ol>
+      <section class="featured wrap" id="featured" aria-labelledby="featured-h">
+        <h2 id="featured-h">대표작</h2>
+        <ul class="featured-list"></ul>
+      </section>
     </div>
+  </section>
+
+  <section class="works wrap" id="works" aria-labelledby="works-h">
+    <div class="works-head">
+      <h2 id="works-h">프로젝트</h2>
+      <p class="work-count"></p>
+    </div>
+    <nav class="work-types" aria-label="작업 유형"></nav>
+    <div class="cats"></div>
   </section>
 
   <section class="about wrap" id="about" aria-labelledby="about-h">
@@ -55,20 +68,13 @@
     </div>
   </section>
 
-  <section class="works wrap" id="works" aria-labelledby="works-h">
-    <div class="works-head">
-      <h2 id="works-h">작업 <span class="count"></span></h2>
-    </div>
-    <div class="cats"></div>
-  </section>
-
   <!-- 맺음: 연못 그림(assets/dream/pond.webp)을 화면 끝까지, 그 위 왼쪽에 메일 -->
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-in">
       <img class="pond" src="assets/dream/pond.webp?v=4" alt="" width="2560" height="1440" loading="lazy">
       <div class="perch" aria-hidden="true">
         <img class="perch-cloud" src="assets/dream/cloud.webp" alt="" width="480" height="336" loading="lazy" decoding="async">
-        <img class="perch-kid" src="assets/dream/wave.webp?v=2" alt="" width="800" height="800" loading="lazy" decoding="async">
+        <img class="perch-kid" src="assets/dream/wave-still.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
       </div>
       <div class="contact-card wrap">
         <h2 id="contact-h">연락</h2>
@@ -80,8 +86,8 @@
   <noscript><p class="wrap noscript">이 페이지는 자바스크립트로 작업 목록을 그립니다. 자바스크립트를 켜거나 <a href="mailto:tkstka4242@gmail.com">tkstka4242@gmail.com</a>으로 연락 주세요.</p></noscript>
 </main>
 <footer class="foot wrap"><span class="copy-r"></span><a href="#">맨 위로</a></footer>
-<script src="works.js?v=20261215d"></script>
-<script src="sizes.js?v=20261215d"></script>
-<script type="module" src="site.js?v=20261215d"></script>
+<script src="works.js?v=portfolio-work-first"></script>
+<script src="sizes.js?v=portfolio-work-first"></script>
+<script type="module" src="site.js?v=portfolio-work-first"></script>
 </body>
 </html>
