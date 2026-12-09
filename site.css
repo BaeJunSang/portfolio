@@ -299,11 +299,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .flow p { line-height: 1.8; color: var(--fg); }
 .assume { margin-top: 1.5rem; color: var(--mut); }
 .assume b { margin-right: .8em; color: var(--sel); }
-.recs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
-.rec { grid-column: span 6; }
-.rec.tall { grid-column: span 4; }
-.rec.by-tall { grid-column: span 8; }
-.rec.wide, .rec-note { grid-column: 1 / -1; }
+.recs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; align-items: start; }
+/* 두 칸 줄: 칸 폭 = 흰 테두리(12px) + 그림 비율(--r)만큼의 나머지 → 두 그림의 높이가 꼭 같고 설명이 한 높이에서 시작한다 */
+.pair { display: flex; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.pair > .rec { flex: var(--r, 1.6) 1 12px; min-width: 0; }
+/* log에 넣지 않은 그림 묶음: 홈의 '…에도 속한 작업'처럼 점선 아래 작은 제목 */
+.recs-h { margin-top: 1rem; padding-top: 1.25rem; background: var(--dots); font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
+.recs-h + * { margin-top: -1.75rem; }
 .rec-img { display: block; overflow: hidden; border-radius: var(--r); cursor: zoom-in; }
 /* 넓은 그림은 제 폭만큼만 링크로: 키보드 focus 링이 그림 테두리를 그대로 따른다 */
 .rec.wide .rec-img { width: fit-content; max-width: 100%; }
@@ -500,8 +502,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wait .h-cloud { opacity: 0; animation: none; }
 @keyframes cloud-pop { from { opacity: 0; scale: .2; translate: -60% 40%; rotate: -20deg; } }
 /* 소개 글의 핵심 구절: 분류 색 파스텔 형광펜이 왼쪽에서 오른쪽으로 차례로 그어진다(줄이 바뀌어도 줄마다) */
-.about-lead mark { --mk: color-mix(in srgb, var(--m) 30%, transparent); padding-inline: .08em; border-radius: .25em; color: inherit; background: linear-gradient(transparent 56%, var(--mk) 56%, var(--mk) 94%, transparent 94%) 0 0 / 0 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 1s var(--out); transition-delay: calc(.55s + var(--k) * .4s); }
-.about-lead:not(.wait) mark { background-size: 100% 100%; }
+.about-lead mark { --hl: var(--hl-sel); padding-inline: .1em; margin-inline: -.04em; color: inherit; background: var(--hl) 0 .64em / 0 .53em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size 1s var(--out); transition-delay: calc(.55s + var(--k) * .4s); }
+.about-lead:not(.wait) mark { background-size: 100% .53em; }
 /* 연락 캐릭터 발밑: 연못에 퍼지는 물결 고리 */
 .perch::after { content: ""; position: absolute; left: 31%; width: 31%; top: 88%; height: 7%; border: 2px solid rgb(255 255 255 / .8); border-radius: 50%; opacity: 0; animation: ripple 3.2s ease-out 1.4s infinite; }
 @keyframes ripple { 0% { opacity: .9; scale: .45; } 100% { opacity: 0; scale: 1.9; } }
@@ -532,6 +534,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .also-list small { display: inline-block; margin-top: .2rem; padding: .1rem .5rem; border-radius: 999px; background: var(--t); color: var(--c); font: 700 .75rem/1.3 var(--round); }
 .also-list a::after { content: "→"; margin-left: .25rem; color: var(--c); transition: translate .2s var(--out); }
 .also-list a:hover::after { translate: 3px 0; }
+/* 경험(작업 페이지 없음): 같은 알약이되 누를 수 없음 — 화살표 · 그림자 · 떠오름 없이 반투명, 분류 색 '경험' 꼬리표(첫 화면 카드의 경험 줄과 같은 말) */
+.also-list .exp-pill { display: flex; align-items: center; gap: .8rem; padding: .4rem 1.25rem .4rem .4rem; border: 1px solid rgb(255 255 255 / .9); border-radius: 999px; background: rgb(255 255 255 / .45); }
+.also-list .exp-pill b { font-weight: 700; }
+/* 경험만 있는 분류: 분류 제목 바로 아래(제목 위 여백이 이미 구역을 나눈다) */
+.cat-h + .exp-also { margin-top: 1.5rem; }
 /* 작업 상세 숫자: 흰 스티커 카드가 살짝 기울어 붙는다(분류 색 숫자) */
 .stats { align-items: stretch; gap: 1rem; }
 .stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -588,7 +595,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
   .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
-  .recs > :is(.rec, .rec-note) { grid-column: 1 / -1; }
+  .pair { flex-direction: column; gap: 2.25rem; }
+  .pair > .rec { flex: none; width: 100%; }
+  .also-list li { flex: 1 1 100%; }
+  .also-list a::after { margin-left: auto; }
+  .recs-h + * { margin-top: -1rem; }
   .rec figcaption { min-height: 0; }
   .recs { row-gap: 2.25rem; }
   .nav { gap: .9rem; }
@@ -660,7 +671,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 첫 화면 직무 글자: 하늘 파랑 형광펜이 1.3초 뒤 왼쪽부터 그어진다. 끝이 둥글고, 줄이 바뀌면 줄마다 그어진다.
    흰 테두리 글자 스티커는 주인이 촌스럽다고 해 뺐다(12-07) */
-.hero h1 .role { padding: 0 .1em; margin: 0 -.06em; border-radius: .35em; background: linear-gradient(transparent 50%, color-mix(in srgb, #5fb4ff 58%, transparent) 50% 97%, transparent 97%) 0 0 / 0 100% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: role-mark .9s var(--out) 1.3s forwards; }
-@keyframes role-mark { to { background-size: 100% 100%; } }
+/* 형광펜(직무 · 소개 첫 문장): 둥근 막대가 아니라 납작한 펜촉으로 그은 자국. 양 끝이 비스듬하고, 글자 아래쪽 절반을 덮어 글자 바닥에서 조금만 넘친다
+   (써라운드 글자 몸통 = 글 상자의 .21em~1.07em, 형광펜 = .64em~1.17em). 색은 하늘 파랑 · 물빛 계열이되 진한 색을 묽게 섞으면 회색으로 탁해지므로 맑은 중간 파랑 · 민트를 반투명으로 */
+:root { --hl-sel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M14 10Q500 3 1000 0L986 90Q500 97 0 100Z' fill='%235b9cf0' fill-opacity='.6'/%3E%3C/svg%3E"); --hl-pond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M14 10Q500 3 1000 0L986 90Q500 97 0 100Z' fill='%2333b89f' fill-opacity='.5'/%3E%3C/svg%3E"); }
+.hero h1 .role { padding: 0 .12em; margin: 0 -.08em; background: var(--hl-sel) 0 .64em / 0 .53em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: role-mark .9s var(--out) 1.3s forwards; }
+@keyframes role-mark { to { background-size: 100% .53em; } }
 .hero h1 .rb-m { display: none; }
 @media (max-width: 44rem) { .hero h1 .rb-m { display: inline; } }

@@ -1,6 +1,6 @@
 // site.js — 작업이 먼저 보이는 포트폴리오.
 // 홈: 첫 화면 한 장(그림 액자 · 떠 있는 캐릭터 · 큰 소개 · 작업 분류 넷) · 작업 목록 · 소개 · 연락.
-// 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 사용 툴과 기간.
+// 작업 목록과 작업 상세 첫 화면은 같은 '여는 장' 틀이다: 왼쪽 큰 그림, 오른쪽 [작업 성격] · 큰 제목 · 분야와 인원 · 한 줄 · 역할 · 도구와 기간.
 // 작업 상세: 여는 장 · 숫자와 문제에서 결과까지 · 제작 기록(그림 아래 굵은 소제목과 설명) · 다음 작업.
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -103,7 +103,7 @@ const dots = (items, cls = "") => `<ul class="dots${cls ? " " + cls : ""}">${ite
 // 제목 단계: 홈 카드(분류 h3 → 작업 h4 → h5), 상세(작업 h1 → h2)
 const factsHTML = (w, full, h = "h2") => `<div class="op-facts">
     <div class="op-role"><${h}>역할</${h}>${dots(rolesOf(w).map(esc))}</div>
-    <div><${h}>사용 툴</${h}>${dots(w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)))}</div>
+    <div><${h}>도구</${h}>${dots(w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)))}</div>
     <div><${h}>제작 기간</${h}><p>${esc(w.period)}</p></div>
     ${full ? `<div><${h}>구분</${h}><p>${esc(w.client)}</p></div>` : ""}
   </div>`;
@@ -118,7 +118,7 @@ function renderHome() {
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
     + `<span class="lead">${leadHTML(ME.headline[0])}</span>`
     // 직무는 형광펜(site.css .role), 이름은 흰 라벨 스티커
-    + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" ") + ",", c)}</span><br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
+    + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" "), c)}</span>${pop(",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
   $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
@@ -136,17 +136,22 @@ function renderHome() {
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
     </li>`;
-  // 경험만 있는 분류(작업 페이지가 없음)는 목록에 넣지 않는다. 색 · 아이콘은 순서가 아니라 분류를 따라간다
+  // 경험(ME.exp, 작업 페이지 없음)도 제 분류 맨 아래에 누를 수 없는 알약으로 둔다: 제목의 '작업 10개'와 목록의 개수가 맞게.
+  // 경험만 있는 분류(프로젝션 맵핑)는 제목 바로 아래 알약만. 색 · 아이콘은 순서가 아니라 분류를 따라간다
   $(".cats").innerHTML = ME.cats.map((c, k) => {
-    const [lead, ...rest] = inCat(c);
-    if (!lead) return "";
+    const [lead, ...rest] = inCat(c), ex = (ME.exp || []).filter(e => e[1] === c);
+    if (!lead && !ex.length) return "";
+    const exHTML = ex.length ? `<div class="also exp-also"><p class="also-h">작업 페이지가 없는 경험</p><ul class="also-list">${ex.map(([t, , img]) => `<li><span class="exp-pill"><img src="${img}" alt="" width="44" height="44" loading="lazy"><span><b>${esc(t)}</b><small>경험</small></span></span></li>`).join("")}</ul></div>` : "";
+    if (!lead) return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
+      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${ex.length}<span class="sr">개</span></span></h3>${exHTML}
+    </section>`;
     // 이 분류가 주 분류인 작업은 그림 카드로, 다른 분류가 주인 작업(바로 아래 제 분류에서 크게 나온다)은 그림이 겹치지 않게 작은 알약 줄로
     const mains = rest.filter(x => x.main), cross = rest.filter(x => !x.main);
     return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
-      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1}<span class="sr">개</span></span></h3>
+      <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${rest.length + 1 + ex.length}<span class="sr">개</span></span></h3>
       <ol class="projects">${row(lead.w, lead.i)}</ol>
       ${mains.length ? `<ol class="projects more${mains.length === 1 ? " one" : ""}" style="--n: ${Math.min(mains.length, 3)}">${mains.map(x => row(x.w, x.i, true)).join("")}</ol>` : ""}
-      ${cross.length ? `<div class="also"><p class="also-h">${esc(c)}에도 속한 작업</p><ul class="also-list">${cross.map(({ w }) => { const ck = ME.cats.indexOf(catsOf(w)[0]); return `<li><a href="${workURL(w)}" style="${catStyle(ck)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="44" height="44" loading="lazy"><span><b>${esc(w.title)}</b><small>${esc(catsOf(w)[0])}</small></span></a></li>`; }).join("")}</ul></div>` : ""}
+      ${cross.length ? `<div class="also"><p class="also-h">${esc(c)}에도 속한 작업</p><ul class="also-list">${cross.map(({ w }) => { const ck = ME.cats.indexOf(catsOf(w)[0]); return `<li><a href="${workURL(w)}" style="${catStyle(ck)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="44" height="44" loading="lazy"><span><b>${esc(w.title)}</b><small>${esc(catsOf(w)[0])}</small></span></a></li>`; }).join("")}</ul></div>` : ""}${exHTML}
     </section>`;
   }).join("");
 
@@ -183,15 +188,16 @@ function renderHome() {
   // 소개(프로필): 큰 소개 글 아래 세 칸. 학력 · 자격 / 경험 / 도구 · 언리얼 기술(도구끼리 한 칸에).
   // 작업 연표는 두지 않는다: 바로 아래 작업 목록과 첫 화면 분류 카드에 같은 작업이 이미 있다
   // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
-  const MARKS = [["짧은 순간", "--pond"], ["강한 경험", "--sel"]];
-  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--m: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.drive));
+  const MARKS = [["짧은 순간", "--hl-pond"], ["강한 경험", "--hl-sel"]];
+  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--hl: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.drive).replace(/ 수 /g, "\u00a0수\u00a0"));
   // '영상·비주얼'처럼 가운데 점으로 이은 낱말은 한 줄에
   $(".about-sum").innerHTML = esc(ME.about).replace(/(\S+·\S+)/g, '<span style="white-space: nowrap">$1</span>');
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
   // 제목의 첫 글 마디만 바꾸고 뒤의 작업 수(.count)는 그대로 둔다
   popHead($("#works-h"), true); popHead($("#about-h"), true); popHead($("#contact-h"));
-  $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p><p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p></div>
-    <div><h3>자격</h3>${kv(ME.history)}</div>`;
+  $(".about-text").innerHTML = `<div><h3>학력</h3><p>${esc(ME.school)}</p></div>
+    <div><h3>자격</h3>${kv(ME.history)}</div>
+    <p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p>`;
   $(".about-side").innerHTML = `
     <div><h3>경험</h3>${kv(ME.career)}</div>
     <div><div><h3>도구</h3>${kv(ME.tools)}</div><div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div></div>`;
@@ -230,7 +236,7 @@ function hero() {
   $(".places").innerHTML = ME.cats.map((c, k) => {
     const ws = inCat(c).map(x => x.w), ex = expOf(c);
     return `<li${many(c) ? ' class="many"' : ""} style="${catStyle(k)}">
-      <p class="place-no"><a${ws.length ? ` href="#cat-${k + 1}"` : ""}>${esc(c)}</a> <span class="no">${ws.length + ex.length}<span class="sr">개</span></span></p>
+      <p class="place-no"><a href="#cat-${k + 1}">${esc(c)}</a> <span class="no">${ws.length + ex.length}<span class="sr">개</span></span></p>
       <div class="place-works">${ws.map(w => `<a href="${workURL(w)}"><img src="assets/thumbs/${w.id}.webp" alt="" width="34" height="34"><b>${esc(w.title)}</b></a>`).join("")}${ex.map(([t, , img]) => `<span class="exp"><img src="${img}" alt="" width="34" height="34"><b>${esc(t)}</b><i>경험</i></span>`).join("")}</div>
     </li>`;
   }).join("");
@@ -282,26 +288,35 @@ function renderCase() {
     ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
-  // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게
-  const recs = [...w.log.map(([t, d, img, vid], k) => ({ t, d, img, vid, no: pad(k + 1) })), ...w.shots.map(([img, t]) => ({ t, img }))];
-  let run = [];
-  const runs = [];
-  recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
-  runs.push(run);
+  // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게.
+  // 두 칸 줄은 두 그림의 높이가 같다: 칸 폭을 그림 비율만큼 나눠(세로로 긴 그림은 좁게) 설명 첫 줄이 한 높이에서 시작한다.
+  // log에 넣지 않은 그림(shots)은 번호 없이 맨 뒤 '그 밖의 화면' 아래에 따로 둔다(마지막 기록에 붙어 보이지 않게)
+  const steps = w.log.map(([t, d, img, vid], k) => ({ t, d, img, vid, no: pad(k + 1) }));
+  const extra = w.shots.map(([img, t]) => ({ t, img }));
+  const runsOf = recs => {
+    let run = [];
+    const runs = [];
+    recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
+    runs.push(run);
+    return runs.filter(g => g.length);
+  };
   // check.js가 만든 sizes.js의 가로·세로로 읽히기 전부터 제 비율 자리
   const dims = f => { const d = self.SIZES?.[f]; return d ? `width="${d[0]}" height="${d[1]}" style="aspect-ratio: ${d[0]} / ${d[1]}" ` : ""; };
   const ar = f => { const d = self.SIZES?.[f]; return d ? ` style="--ar: ${d[0]} / ${d[1]}; --w: ${d[0]}px"` : ""; };
-  // 세로로 긴 그림(SIZES 기준)이 들어간 두 칸 줄: 긴 그림은 좁은 칸, 옆 그림은 넓은 칸 — 한쪽 아래가 크게 비지 않게
-  const tall = f => { const d = self.SIZES?.[f]; return d && d[1] > d[0] * 1.05; };
+  const ratio = f => { const d = self.SIZES?.[f]; return d ? +(d[0] / d[1]).toFixed(4) : 1.6; };
   // 영상 기록: 소리 없이 저절로 돌고(동작 줄이기면 멈춘 채), 아래 막대로 멈추거나 넘긴다
-  const figure = (r, wide, cls = "") => `<figure class="rec${wide ? " wide" : ""}${cls}">
+  const figure = (r, wide) => `<figure class="rec${wide ? " wide" : ""}"${wide ? "" : ` style="--r: ${ratio(r.img)}"`}>
       ${r.vid ? `<div class="rec-img rec-vid"${ar(r.img)}><video src="${r.vid}" poster="${r.img}" ${dims(r.img)}muted loop playsinline controls preload="auto" autoplay aria-label="${esc(w.title)}: ${esc(r.t)} 영상"></video></div>`
       : `<a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>`}
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
-  const recHTML = runs.filter(g => g.length).map(g => g[0].img
-    ? g.map((r, k) => { const o = g.length % 2, j = k - o, mate = g[o + (j ^ 1)];
-        return figure(r, k < o, k < o || !mate ? "" : tall(r.img) && !tall(mate.img) ? " tall" : tall(mate.img) && !tall(r.img) ? " by-tall" : ""); }).join("")
-    : `<div class="rec-note"><b><span class="no">${g[0].no}</span> ${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`).join("");
+  const runHTML = g => {
+    if (!g[0].img) return `<div class="rec-note"><b><span class="no">${g[0].no}</span> ${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`;
+    const o = g.length % 2, out = o ? [figure(g[0], true)] : [];
+    for (let k = o; k < g.length; k += 2) out.push(`<div class="pair">${figure(g[k])}${figure(g[k + 1])}</div>`);
+    return out.join("");
+  };
+  const recHTML = runsOf(steps).map(runHTML).join("")
+    + (extra.length ? `<h3 class="recs-h">그 밖의 화면</h3>${runsOf(extra).map(runHTML).join("")}` : "");
 
   $("#doc").innerHTML = `
     <section class="opener">
@@ -340,7 +355,8 @@ function renderCase() {
   // 홈처럼 화면에 들어올 때 한 번: 구역 제목은 글자가 튀어 오르고, 숫자는 세어 올라가며, 문제 · 과정 · 결과와 기록, 이전 · 다음은 차례로 튀어 오른다
   $$(".case-sec > h2").forEach(h => popHead(h));
   $$(".stats li").forEach((li, k) => { reveal(li, k); li.addEventListener("seen", () => countUp($("b", li), 150 + k * 110), { once: true }); });
-  [$(".flow"), $(".recs"), $(".pager")].forEach(g => g && [...g.children].forEach((el, k) => reveal(el, k % 3)));
+  [$(".flow"), $(".pager")].forEach(g => g && [...g.children].forEach((el, k) => reveal(el, k % 3)));
+  $$(".recs > :not(.pair, .recs-h), .recs .pair > .rec").forEach((el, k) => reveal(el, k % 3));
   reveal($(".assume"));
   // 영상은 주인 요청으로 늘 소리 없이 저절로 돈다(동작 줄이기 설정이어도). 브라우저가 autoplay 속성을 놓쳐도 한 번 더 튼다.
   // 멈추는 길은 남긴다: 첫 영상은 일시정지 단추, 기록 영상은 아래 막대(WCAG 2.2.2)
