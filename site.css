@@ -434,10 +434,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec-img:hover { translate: 0 -4px; }
 .rec-img:hover img { scale: 1.02; }
 .rec b, .rec-note b { font-size: 1.3125rem; }
-.rec b .no, .rec-note b .no { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .35rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .875rem; }
+.rec b .no, .rec-note b .no { flex: none; display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .35rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .875rem; }
 /* 글만 있는 기록: 옅은 말풍선 */
 .rec-note { padding: 1.4rem 1.6rem 1.6rem; border-left: 0; border-radius: var(--r); background: var(--t); }
 .rec-note p { color: var(--hi); }
+/* 글만 있는 기록이 이어지면 한 줄에 나란히(문제 · 과정 · 결과 칸과 같은 간격) */
+.notes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
 .pager a { border: 6px solid #fff; border-radius: 36px; transition: translate .5s var(--bounce), box-shadow .3s; }
 .pager a:hover { translate: 0 -5px; }
 .missing-box h1 { font-size: 2.75rem; }
@@ -548,6 +550,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
+  .notes { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
   .intro { width: calc(56cqw + var(--edge)); }
   .fly { right: 1%; top: 3%; height: min(90%, 52cqw); }
   /* 작업 칸이 두 줄이 되면 첫 화면에 다 들어갈 수 없으니 그림을 넉넉히 두고 칸은 스크롤로 */
@@ -642,7 +645,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cv-works a b { color: var(--hi); background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 2px no-repeat; }
 .cv-works .k { margin-left: .35rem; font-size: .8125rem; color: var(--mut); }
 .cv-works p { margin-top: .15rem; color: var(--fg); text-wrap: balance; }
-.cv-works .r { font-size: .875rem; color: var(--mut); }
 .cv-link { margin-top: .75rem; }
 @media (max-width: 40rem) {
   .cv-sec, .cv-works li, .cv-sec .kv div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }

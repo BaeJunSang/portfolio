@@ -6,8 +6,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
-// "3 대 3"은 한 줄에
-const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2");
+// "3 대 3"은 한 줄에, 점(·)은 줄 첫머리에 오지 않게 앞말에 붙인다
+const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -145,7 +145,7 @@ function renderHome() {
   $(".cats").innerHTML = ME.cats.map((c, k) => {
     const [lead, ...rest] = inCat(c), ex = (ME.exp || []).filter(e => e[1] === c);
     if (!lead && !ex.length) return "";
-    const exHTML = ex.length ? `<div class="also exp-also"><p class="also-h">작업 페이지가 없는 경험</p><ul class="also-list">${ex.map(([t, , img]) => `<li><span class="exp-pill"><img src="${img}" alt="" width="44" height="44" loading="lazy"><span><b>${esc(t)}</b><small>경험</small></span></span></li>`).join("")}</ul></div>` : "";
+    const exHTML = ex.length ? `<div class="also exp-also"><p class="also-h">참여 경험 (상세 페이지 없음)</p><ul class="also-list">${ex.map(([t, , img]) => `<li><span class="exp-pill"><img src="${img}" alt="" width="44" height="44" loading="lazy"><span><b>${esc(t)}</b><small>경험</small></span></span></li>`).join("")}</ul></div>` : "";
     if (!lead) return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
       <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${ex.length}<span class="sr">개</span></span></h3>${exHTML}
     </section>`;
@@ -293,17 +293,17 @@ function renderCase() {
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게.
+  // 글만 있는 기록이 둘 이상 이어지면 한 줄에 나란히 둔다(문제 · 과정 · 결과 칸처럼). 넓은 칸이 연달아 쌓이지 않게.
   // 두 칸 줄은 두 그림의 높이가 같다: 칸 폭을 그림 비율만큼 나눠(세로로 긴 그림은 좁게) 설명 첫 줄이 한 높이에서 시작한다.
   // log에 넣지 않은 그림(shots)은 번호 없이 맨 뒤 '그 밖의 화면' 아래에 따로 둔다(마지막 기록에 붙어 보이지 않게)
   const steps = w.log.map(([t, d, img, vid], k) => ({ t, d, img, vid, no: pad(k + 1) }));
   const extra = w.shots.map(([img, t]) => ({ t, img }));
-  const runsOf = recs => {
-    let run = [];
-    const runs = [];
-    recs.forEach(r => { if (r.img) run.push(r); else { runs.push(run, [r]); run = []; } });
-    runs.push(run);
-    return runs.filter(g => g.length);
-  };
+  // 그림 있는 기록끼리, 글만 있는 기록끼리 이어진 묶음
+  const runsOf = recs => recs.reduce((runs, r) => {
+    const last = runs.at(-1);
+    last && !last[0].img === !r.img ? last.push(r) : runs.push([r]);
+    return runs;
+  }, []);
   // check.js가 만든 sizes.js의 가로·세로로 읽히기 전부터 제 비율 자리
   const dims = f => { const d = self.SIZES?.[f]; return d ? `width="${d[0]}" height="${d[1]}" style="aspect-ratio: ${d[0]} / ${d[1]}" ` : ""; };
   const ar = f => { const d = self.SIZES?.[f]; return d ? ` style="--ar: ${d[0]} / ${d[1]}; --w: ${d[0]}px"` : ""; };
@@ -313,8 +313,9 @@ function renderCase() {
       ${r.vid ? `<div class="rec-img rec-vid"${ar(r.img)}><video src="${r.vid}" poster="${r.img}" ${dims(r.img)}muted loop playsinline controls preload="auto" autoplay aria-label="${esc(w.title)}: ${esc(r.t)} 영상"></video></div>`
       : `<a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>`}
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
+  const note = r => `<div class="rec-note"><b><span class="no">${r.no}</span> ${esc(r.t)}</b><p>${tx(r.d)}</p></div>`;
   const runHTML = g => {
-    if (!g[0].img) return `<div class="rec-note"><b><span class="no">${g[0].no}</span> ${esc(g[0].t)}</b><p>${tx(g[0].d)}</p></div>`;
+    if (!g[0].img) return g.length > 1 ? `<div class="notes" style="--n: ${g.length}">${g.map(note).join("")}</div>` : note(g[0]);
     const o = g.length % 2, out = o ? [figure(g[0], true)] : [];
     for (let k = o; k < g.length; k += 2) out.push(`<div class="pair">${figure(g[k])}${figure(g[k + 1])}</div>`);
     return out.join("");
@@ -353,14 +354,14 @@ function renderCase() {
     </section>
     <nav class="pager wrap" aria-label="이전·다음 작업">
       <a class="pv" href="${workURL(pv)}"><img src="${pv.hero}" alt="" loading="lazy" decoding="async"><span><span aria-hidden="true">← </span>이전 작업</span> <b>${esc(pv.big)}</b></a>
-      <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업 · [${esc(nx.tag)}]</span> <b>${esc(nx.big)}</b></a>
+      <a class="nx" href="${workURL(nx)}"><img src="${nx.hero}" alt="" loading="lazy" decoding="async"><span>다음 작업<span aria-hidden="true"> →</span></span> <b>${esc(nx.big)}</b></a>
     </nav>`;
   $(".copy-r").textContent = `© ${new Date().getFullYear()} ${ME.name}`;
   // 홈처럼 화면에 들어올 때 한 번: 구역 제목은 글자가 튀어 오르고, 숫자는 세어 올라가며, 문제 · 과정 · 결과와 기록, 이전 · 다음은 차례로 튀어 오른다
   $$(".case-sec > h2").forEach(h => popHead(h));
   $$(".stats li").forEach((li, k) => { reveal(li, k); li.addEventListener("seen", () => countUp($("b", li), 150 + k * 110), { once: true }); });
   [$(".flow"), $(".pager")].forEach(g => g && [...g.children].forEach((el, k) => reveal(el, k % 3)));
-  $$(".recs > :not(.pair, .recs-h), .recs .pair > .rec").forEach((el, k) => reveal(el, k % 3));
+  $$(".recs > :not(.pair, .notes, .recs-h), .recs .pair > .rec, .recs .notes > .rec-note").forEach((el, k) => reveal(el, k % 3));
   reveal($(".assume"));
   // 영상은 주인 요청으로 늘 소리 없이 저절로 돈다(동작 줄이기 설정이어도). 브라우저가 autoplay 속성을 놓쳐도 한 번 더 튼다.
   // 멈추는 길은 남긴다: 첫 영상은 일시정지 단추, 기록 영상은 아래 막대(WCAG 2.2.2)
@@ -403,7 +404,7 @@ function renderResume() {
       <ol class="cv-works">${byYear.map(({ w }) => `<li style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]})">
         <span class="y">${esc(w.period || w.year)}</span>
         <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
-        <p>${tx(w.resumeLine || w.tagline)}</p><p class="r">${tx(w.role)}</p></div></li>`).join("")}</ol></section>
+        <p>${tx(w.resumeLine || w.tagline)}</p></div></li>`).join("")}</ol></section>
     <section class="cv-sec"><h2>경험</h2>${kv(ME.career.map(([y, t]) => [y, t]))}</section>
     <section class="cv-sec"><h2>자격</h2>${kv(ME.history)}</section>
     <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;
