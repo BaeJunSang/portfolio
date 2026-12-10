@@ -83,7 +83,7 @@ const pop = (s, c) => s.split(" ").map(w => `<span class="wd">${[...w].map(ch =>
 const LEAD_CHIP = { "게임": ["--pond", "--ico-game"], "미디어파사드": ["--sel", "--ico-1"], "VR": ["--lotus", "--ico-vr"] };
 const leadHTML = s => s.split(" ").map((w, k) => {
   const [, word, tail] = /^(.*?)([,.]?)$/.exec(w);
-  const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word][0]}); --ico: var(${LEAD_CHIP[word][1]})">${esc(word)}</span>${tail}`
+  const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word][0]}); --ico: var(${LEAD_CHIP[word][1]})">${esc(word)}</span>${tail === "," ? "" : tail}`
     : esc(w).replace(/^(Unreal|Engine)/, "<strong>$1</strong>");
   return `<span class="w" style="--i: ${k}">${inner}</span>${word === "콘텐츠를" ? '<br class="lb">' : word === "Engine으로" ? '<br class="lb-m">' : ""}`;
 }).join(" ");
@@ -385,6 +385,11 @@ function renderCase() {
 // 이력서: works.js의 ME와 WORKS만으로 그린다(사실이 사이트와 같게). 인쇄하면 A4 두 쪽 안팎
 function renderResume() {
   const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
+  // 경험(ME.exp, 연도 · 역할 자료 없음)은 분류마다 한 줄로 작업 목록 끝에 둔다: 첫 화면의 작업 수(경험 포함)와 맞게
+  const expRows = () => ME.cats.filter(c => (ME.exp || []).some(e => e[1] === c)).map(c => `<li style="--c: var(${CAT_C[ME.cats.indexOf(c)]})">
+        <span class="y"></span>
+        <div><b>${esc(c)} 참여 경험</b> <span class="k">상세 페이지 없음</span>
+        <p>${tx(ME.exp.filter(e => e[1] === c).map(e => e[0]).join(" · "))}</p></div></li>`).join("");
   const site = "https://baejunsang.github.io/portfolio/";
   $("#doc").innerHTML = `
     <header class="cv-head">
@@ -400,11 +405,11 @@ function renderResume() {
       </div>
     </header>
     <section class="cv-sec"><h2>학력 · 병역</h2>${kv([...ME.edu, ["병역", ME.military]])}</section>
-    <section class="cv-sec"><h2>작업 <span class="cv-n">${N}</span></h2>
+    <section class="cv-sec"><h2>작업 <span class="cv-n">${ALL}</span></h2>
       <ol class="cv-works">${byYear.map(({ w }) => `<li style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]})">
         <span class="y">${esc(w.period || w.year)}</span>
         <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
-        <p>${tx(w.resumeLine || w.tagline)}</p></div></li>`).join("")}</ol></section>
+        <p>${tx(w.resumeLine || w.tagline)}</p></div></li>`).join("")}${expRows()}</ol></section>
     <section class="cv-sec"><h2>경험</h2>${kv(ME.career.map(([y, t]) => [y, t]))}</section>
     <section class="cv-sec"><h2>자격</h2>${kv(ME.history)}</section>
     <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;
