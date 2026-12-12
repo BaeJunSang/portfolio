@@ -51,7 +51,7 @@ function popHead(h, cloud) {
 // 숫자 세기: 정수만, 0에서 끝 값까지 0.9초 동안 빠르게 늘다 천천히 멈춘다
 function countUp(b, delay = 0) {
   const t = b?.firstChild;
-  if (!t || b.classList.contains("ba") || t.nodeType !== 3 || !/^\d+$/.test(t.data) || +t.data < 3) return;
+  if (!t || b.classList.contains("ba") || b.classList.contains("multi") || t.nodeType !== 3 || !/^\d+$/.test(t.data) || +t.data < 3) return;
   const n = +t.data;
   t.data = "0";
   setTimeout(() => {
@@ -60,13 +60,14 @@ function countUp(b, delay = 0) {
     requestAnimationFrame(step);
   }, delay);
 }
-// "219곳" → 숫자와 단위를 나눈다. 숫자가 둘 이상 든 값(2580×1080)은 그대로 둔다
+// "219곳" → 숫자와 단위를 나눈다. "1분 47초" · "148×100mm"처럼 숫자가 여럿이면 숫자마다 같은 규칙(세어 올라가지 않는다)
 // 숫자 카드: "3종"은 숫자 크게 · 단위 작게. "172m → 78m"처럼 전후가 있으면 양쪽에 같은 규칙, 가운데 작은 화살표(세어 올라가지 않는다)
 function scoreHTML([v, l]) {
-  const part = x => { const m = /^([\d.]+)(\D*)$/.exec(x); return m ? `${m[1]}${m[2] ? `<i>${esc(m[2])}</i>` : ""}` : null; };
+  const part = x => /^[\d.]+/.test(x) ? x.match(/[\d.]+|[^\d.]+/g).map(t => /^[\d.]+$/.test(t) ? t : `<i>${esc(t)}</i>`).join("") : null;
   const ba = v.split(" → "), parts = ba.map(part);
   const html = parts.every(Boolean) ? parts.join('<span class="to">→</span>') : null;
-  return `<li><b${html ? (ba.length > 1 ? ' class="ba"' : "") : ' class="long"'}>${html ?? esc(v)}</b> <span>${esc(l)}</span></li>`;
+  const multi = (v.match(/[\d.]+/g) || []).length > ba.length;
+  return `<li><b${html ? (ba.length > 1 ? ' class="ba"' : multi ? ' class="multi"' : "") : ' class="long"'}>${html ?? esc(v)}</b> <span>${esc(l)}</span></li>`;
 }
 // 목록에서 넘겨 볼 그림: 대표 그림과 제작 기록·그 밖의 기록 그림
 // 대표 그림이 좁은 틀에 들어갈 때 남길 쪽(works.js의 focus, 없으면 가운데)
@@ -123,7 +124,7 @@ function renderHome() {
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline)}입니다. ${esc(ME.intro)}</span><span aria-hidden="true">`
     // 직무는 형광펜(site.css .role), 이름은 흰 라벨 스티커
     + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" "), c)}</span>${pop(",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}<span class="lead after">${leadHTML(ME.intro)}</span></span>`;
-  $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
+  $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, "작업 기간"]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
   $(".count").textContent = `${ALL}개`;
@@ -145,7 +146,7 @@ function renderHome() {
   $(".cats").innerHTML = ME.cats.map((c, k) => {
     const [lead, ...rest] = inCat(c), ex = (ME.exp || []).filter(e => e[1] === c);
     if (!lead && !ex.length) return "";
-    const exHTML = ex.length ? `<div class="also exp-also"><p class="also-h">참여 경험 (상세 페이지 없음)</p><ul class="also-list">${ex.map(([t, , img]) => `<li><span class="exp-pill"><img src="${img}" alt="" width="44" height="44" loading="lazy"><span><b>${esc(t)}</b><small>경험</small></span></span></li>`).join("")}</ul></div>` : "";
+    const exHTML = ex.length ? `<div class="also exp-also"><p class="also-h">참여 경험</p><ul class="also-list">${ex.map(([t, , img]) => `<li><span class="exp-pill"><img src="${img}" alt="" width="44" height="44" loading="lazy"><span><b>${esc(t)}</b><small>경험</small></span></span></li>`).join("")}</ul></div>` : "";
     if (!lead) return `<section class="cat" id="cat-${k + 1}" aria-labelledby="cat-${k + 1}-h" style="${catStyle(k)}">
       <h3 class="cat-h" id="cat-${k + 1}-h">${esc(c)} <span class="count">${ex.length}<span class="sr">개</span></span></h3>${exHTML}
     </section>`;
@@ -384,11 +385,13 @@ function renderCase() {
 
 // 이력서: works.js의 ME와 WORKS만으로 그린다(사실이 사이트와 같게). 인쇄하면 A4 두 쪽 안팎
 function renderResume() {
-  const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => b.w.year - a.w.year || a.i - b.i);
+  // 끝난 달 기준 최신순(같으면 works.js 순서). period "2026.03–2026.11"의 뒤쪽, 없으면 year
+  const endOf = w => (w.period || String(w.year)).split("–").pop();
+  const byYear = WORKS.map((w, i) => ({ w, i })).sort((a, b) => endOf(b.w).localeCompare(endOf(a.w)) || a.i - b.i);
   // 경험(ME.exp, 연도 · 역할 자료 없음)은 분류마다 한 줄로 작업 목록 끝에 둔다: 첫 화면의 작업 수(경험 포함)와 맞게
   const expRows = () => ME.cats.filter(c => (ME.exp || []).some(e => e[1] === c)).map(c => `<li style="--c: var(${CAT_C[ME.cats.indexOf(c)]})">
         <span class="y"></span>
-        <div><b>${esc(c)} 참여 경험</b> <span class="k">상세 페이지 없음</span>
+        <div><b>${esc(c)} 참여 경험</b>
         <p>${tx(ME.exp.filter(e => e[1] === c).map(e => e[0]).join(" · "))}</p></div></li>`).join("");
   const site = "https://baejunsang.github.io/portfolio/";
   $("#doc").innerHTML = `

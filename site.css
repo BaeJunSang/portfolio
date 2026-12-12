@@ -546,7 +546,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stats { align-items: stretch; gap: 1rem; }
 .stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-end; }
 .stats li:nth-child(even) { rotate: 1deg; }
-@media (max-width: 44rem) { .stats li { flex: 1 1 9rem; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats b.long { font-size: 1.3rem; white-space: nowrap; } .stats b.ba { font-size: 1.375rem; white-space: nowrap; } }
+@media (max-width: 44rem) { .stats li { flex: 1 1 9rem; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats li:has(b.ba, b.long, b.multi) { flex-basis: 100%; } .stats b.long { font-size: 1.3rem; } .stats :is(b.ba, b.multi) { white-space: nowrap; } }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
@@ -641,9 +641,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cv-sec .kv div { grid-template-columns: 8.5rem minmax(0, 1fr); }
 .cv-works { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
 .cv-works li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; break-inside: avoid; }
-.cv-works .y { font: 600 .8125rem/1.9 var(--mono); color: var(--mut); }
+.cv-works .y { font-size: .9375rem; line-height: 1.7; color: var(--mut); font-variant-numeric: tabular-nums; }
 .cv-works a b { color: var(--hi); background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 2px no-repeat; }
-.cv-works .k { margin-left: .35rem; font-size: .8125rem; color: var(--mut); }
+.cv-works .k { display: inline-block; margin-left: .35rem; font-size: .8125rem; color: var(--mut); white-space: nowrap; }
 .cv-works p { margin-top: .15rem; color: var(--fg); text-wrap: balance; }
 .cv-link { margin-top: .75rem; }
 @media (max-width: 40rem) {
@@ -685,3 +685,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 두괄식 첫 화면: 큰 제목(직무 · 이름) 아래에 무엇을 만드는지. 큰 글자가 다 튄 뒤에 떠오른다 */
 .hero h1 .lead.after { margin: 1.4rem 0 0; }
 .hero h1 .lead.after .w { animation-delay: calc(1.45s + var(--i) * 60ms); }
+
+/* 본문 줄바꿈: 마지막 줄에 한두 낱말만 남지 않게(balance를 쓴 곳은 그대로) */
+:where(p, figcaption, dd) { text-wrap: pretty; }
