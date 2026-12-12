@@ -193,7 +193,7 @@ function renderHome() {
   // 작업 연표는 두지 않는다: 바로 아래 작업 목록과 첫 화면 분류 카드에 같은 작업이 이미 있다
   // 소개 글: 핵심 구절 셋에 분류 색 파스텔 형광펜이 화면에 들어올 때 차례로 그어진다(구절이 글에 없으면 그냥 둔다)
   const MARKS = [["짧은 순간", "--hl-pond"], ["강한 경험", "--hl-sel"]];
-  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--hl: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.drive).replace(/ 수 /g, "\u00a0수\u00a0"));
+  $(".about-lead").innerHTML = MARKS.reduce((s, [p, c], k) => s.replace(esc(p), `<mark style="--hl: var(${c}); --k: ${k}">${esc(p)}</mark>`), esc(ME.drive).replace(/ 수 /g, "\u00a0수\u00a0").replace(". ", ".<br>"));  // 두괄식: 핵심 문장 뒤 문장은 새 줄에서
   // '영상·비주얼'처럼 가운데 점으로 이은 낱말은 한 줄에
   $(".about-sum").innerHTML = esc(ME.about).replace(/(\S+·\S+)/g, '<span style="white-space: nowrap">$1</span>');
   // 큰 제목(작업 · 소개 · 연락): 화면에 들어올 때 한 번, 첫 화면 소개처럼 글자 하나씩 튀어 오른다(그 전에는 숨겨 둔다).
