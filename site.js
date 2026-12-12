@@ -335,7 +335,7 @@ function renderCase() {
         </div>
         <div class="op-aside">
           ${factsHTML(w, true)}
-          ${w.links || w.link ? `<div class="op-links">${(w.links || [w.link]).map(([t, u], k) => `<a class="btn${k ? "" : " primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}
+          ${w.links || w.link ? `<div class="op-links">${(w.links || [w.link]).map(([t, u], k) => `<a class="btn${k || (w.links || [w.link]).length > 1 ? "" : " primary"}" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>` : ""}
         </div>
       </div>
     </section>

@@ -695,7 +695,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .recs-h { font-size: 1.5rem; }
 .recs-h ~ .rec b, .recs-h ~ .pair .rec b { font-size: 1.0625rem; font-weight: 700; color: var(--fg); }
 /* 첫 화면 작은 카드: 제목이 두 줄이어도 작업 보기 단추는 한 줄에 */
-.projects.more .proj.mini { grid-template-rows: auto 1fr; }
-.projects.more .mini .op-text { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
-.projects.more .mini .op-go { margin-top: auto; }
-.projects.more .mini .op-roles { margin-bottom: 1.1rem; }
+.projects.more:not(.one) .proj.mini { grid-template-rows: auto 1fr; }
+.projects.more:not(.one) .mini .op-text { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
+.projects.more:not(.one) .mini .op-go { margin-top: auto; }
+.projects.more:not(.one) .mini .op-roles { margin-bottom: 1.1rem; }
+/* 제작 기록 글 카드 두 장이 나란할 때 짧은 카드가 긴 카드 높이로 늘어나 비지 않게 */
+.notes { align-items: start; }
