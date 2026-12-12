@@ -7,7 +7,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
 // "3 대 3"은 한 줄에, 점(·)은 줄 첫머리에 오지 않게 앞말에 붙인다
-const tx = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ");
+const tx = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ").replace(/ → /g, "\u00a0→\u00a0");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -124,7 +124,7 @@ function renderHome() {
   $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline)}입니다. ${esc(ME.intro)}</span><span aria-hidden="true">`
     // 직무는 형광펜(site.css .role), 이름은 흰 라벨 스티커
     + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" "), c)}</span>${pop(",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}<span class="lead after">${leadHTML(ME.intro)}</span></span>`;
-  $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, "작업 기간"]]
+  $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "언리얼 엔진 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, "작업 기간"]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
   $(".count").textContent = `${ALL}개`;
@@ -412,7 +412,7 @@ function renderResume() {
       <ol class="cv-works">${byYear.map(({ w }) => `<li style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]})">
         <span class="y">${esc(w.period || w.year)}</span>
         <div><a href="${workURL(w)}"><b>${esc(w.title)}</b></a> <span class="k">${esc(w.kind)} · ${esc(w.team)}</span>
-        <p>${tx(w.resumeLine || w.tagline)}</p></div></li>`).join("")}${expRows()}</ol></section>
+        <p>${(w.resumeLine || w.tagline).split(" · ").map(x => x.length <= 16 ? `<span class="nw">${tx(x)}</span>` : tx(x)).join("\u00a0· ")}</p></div></li>`).join("")}${expRows()}</ol></section>
     <section class="cv-sec"><h2>경험</h2>${kv(ME.career.map(([y, t]) => [y, t]))}</section>
     <section class="cv-sec"><h2>자격</h2>${kv(ME.history)}</section>
     <section class="cv-sec"><h2>도구</h2>${kv([...ME.tools, ["Unreal Engine", ME.unreal.join(" · ")]])}</section>`;

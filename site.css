@@ -437,6 +437,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rec b .no, .rec-note b .no { flex: none; display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding: 0 .35rem; border-radius: 999px; background: var(--t); color: var(--c); font-size: .875rem; }
 /* 글만 있는 기록: 옅은 말풍선 */
 .rec-note { padding: 1.4rem 1.6rem 1.6rem; border-left: 0; border-radius: var(--r); background: var(--t); }
+.rec-note b .no { background: #fff; }   /* 글 카드 바탕(--t)과 같은 색이라 번호 배지가 안 보이던 것 */
 .rec-note p { color: var(--hi); }
 /* 글만 있는 기록이 이어지면 한 줄에 나란히(문제 · 과정 · 결과 칸과 같은 간격) */
 .notes { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
@@ -688,3 +689,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* 본문 줄바꿈: 마지막 줄에 한두 낱말만 남지 않게(balance를 쓴 곳은 그대로) */
 :where(p, figcaption, dd) { text-wrap: pretty; }
+/* 휴대폰: 첫 화면 아래 문장은 화면 폭 안에서 줄을 바꾼다(데스크톱만 한 줄) */
+@media (max-width: 44rem) { .hero h1 .lead { text-wrap: pretty; } }
+/* 그 밖의 화면: 구역 제목이 그림 설명보다 크게, 설명은 본문 크기 */
+.recs-h { font-size: 1.5rem; }
+.recs-h ~ .rec b, .recs-h ~ .pair .rec b { font-size: 1.0625rem; font-weight: 700; color: var(--fg); }
+/* 첫 화면 작은 카드: 제목이 두 줄이어도 작업 보기 단추는 한 줄에 */
+.projects.more .proj.mini { grid-template-rows: auto 1fr; }
+.projects.more .mini .op-text { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
+.projects.more .mini .op-go { margin-top: auto; }
+.projects.more .mini .op-roles { margin-bottom: 1.1rem; }
