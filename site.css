@@ -266,7 +266,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .opener > .case-nav, .opener > .op-text { max-width: 88rem; margin-inline: auto; padding-inline: var(--pad); }
 .op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 20rem)); margin: 0; background: #dfe7f2; overflow: hidden; }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.op-media > .vid-toggle { inset: auto var(--pad) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
+.op-media > .vid-toggle { inset: auto calc(var(--pad) + max(0px, (100% - 88rem) / 2)) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
 .op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
 .opener .op-text { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 1.5rem; }
 .opener .op-title { font-size: clamp(2.5rem, 5vw, 4.5rem); }
@@ -305,7 +305,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pair { display: flex; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
 .pair > .rec { flex: var(--r, 1.6) 1 12px; min-width: 0; }
 /* log에 넣지 않은 그림 묶음: 홈의 '…에도 속한 작업'처럼 점선 아래 작은 제목 */
-.recs-h { margin-top: 1rem; padding-top: 1.25rem; background: var(--dots); font: 700 .9375rem/1.3 var(--round); color: var(--mut); }
+.recs-h { margin-top: 1rem; padding-top: 1.25rem; background: var(--dots); font: 700 1.25rem/1.3 var(--round); color: var(--hi); }
 .recs-h + * { margin-top: -1.75rem; }
 .rec-img { display: block; overflow: hidden; border-radius: var(--r); cursor: zoom-in; }
 /* 넓은 그림은 제 폭만큼만 링크로: 키보드 focus 링이 그림 테두리를 그대로 따른다 */
@@ -544,9 +544,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cat-h + .exp-also { margin-top: 1.5rem; }
 /* 작업 상세 숫자: 흰 스티커 카드가 살짝 기울어 붙는다(분류 색 숫자) */
 .stats { align-items: stretch; gap: 1rem; }
-.stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-end; }
+.stats li { min-width: min(100%, 15rem); padding: 1.1rem 1.5rem 1.2rem; border: 1px solid rgb(255 255 255 / .9); border-radius: var(--r); background: rgb(255 255 255 / .72); box-shadow: 0 14px 28px -20px color-mix(in srgb, var(--c) 80%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 18%, transparent); rotate: -1.2deg; display: flex; flex-direction: column; justify-content: flex-start; }
 .stats li:nth-child(even) { rotate: 1deg; }
-@media (max-width: 44rem) { .stats li { flex: 1 1 9rem; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats li:has(b.ba, b.long, b.multi) { flex-basis: 100%; } .stats b.long { font-size: 1.3rem; } .stats :is(b.ba, b.multi) { white-space: nowrap; } }
+@media (max-width: 44rem) { .stats li { flex: 1 1 100%; min-width: 0; padding: .9rem 1.1rem 1rem; } .stats b.long { font-size: 1.3rem; } .stats :is(b.ba, b.multi) { white-space: nowrap; } }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 64rem) {
@@ -643,7 +643,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cv-works li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1rem; break-inside: avoid; }
 .cv-works .y { font-size: .9375rem; line-height: 1.7; color: var(--mut); font-variant-numeric: tabular-nums; }
 .cv-works a b { color: var(--hi); background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 2px no-repeat; }
-.cv-works .k { display: inline-block; margin-left: .35rem; font-size: .8125rem; color: var(--mut); white-space: nowrap; }
+.cv-works .k { display: inline-block; font-size: .8125rem; color: var(--mut); white-space: nowrap; }
 .cv-works p { margin-top: .15rem; color: var(--fg); text-wrap: balance; }
 .cv-link { margin-top: .75rem; }
 @media (max-width: 40rem) {

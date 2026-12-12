@@ -7,7 +7,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
 // "3 대 3"은 한 줄에, 점(·)은 줄 첫머리에 오지 않게 앞말에 붙인다
-const tx = s => esc(s).replace(/[\w.]+-[\w.]+/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ");
+const tx = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -205,7 +205,7 @@ function renderHome() {
     <p class="cv-link"><a class="btn" href="resume.html">이력서 보기</a></p>`;
   $(".about-side").innerHTML = `
     <div><h3>경험</h3>${kv(ME.career.filter(c => c[2] !== "cv"))}</div>
-    <div><div><h3>도구</h3>${kv(ME.tools)}</div><div><h3>Unreal Engine</h3>${dots(ME.unreal.map(esc), "skills")}</div></div>`;
+    <div><div><h3>도구</h3>${kv([...ME.tools, ["언리얼", ME.unreal.join(" · ")]])}</div></div>`;
 
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
   new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));
