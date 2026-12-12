@@ -681,3 +681,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes role-mark { to { background-size: 100% .53em; } }
 .hero h1 .rb-m { display: none; }
 @media (max-width: 44rem) { .hero h1 .rb-m { display: inline; } }
+
+/* 두괄식 첫 화면: 큰 제목(직무 · 이름) 아래에 무엇을 만드는지. 큰 글자가 다 튄 뒤에 떠오른다 */
+.hero h1 .lead.after { margin: 1.4rem 0 0; }
+.hero h1 .lead.after .w { animation-delay: calc(1.45s + var(--i) * 60ms); }

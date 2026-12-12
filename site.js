@@ -118,11 +118,11 @@ function renderHome() {
   // 처음 들어올 때: 앞 문장은 낱말씩 떠오르고, 큰 글씨는 글자 하나씩 통통 튀어 오른다.
   // 화면 낭독기는 쪼갠 글자 대신 숨긴 온전한 문장(.sr)을 읽는다
   const c = { n: 0 };
-  const [role, who] = ME.headline[1].split(", ");
-  $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline[0])} ${esc(ME.headline[1])}입니다.</span><span aria-hidden="true">`
-    + `<span class="lead">${leadHTML(ME.headline[0])}</span>`
+  const [role, who] = ME.headline.split(", ");
+  // 두괄식: 누구인지(직무 · 이름)를 먼저 크게, 무엇을 만드는지는 그 아래 작은 문장(ME.intro)으로
+  $("#intro-h").innerHTML = `<span class="sr">${esc(ME.headline)}입니다. ${esc(ME.intro)}</span><span aria-hidden="true">`
     // 직무는 형광펜(site.css .role), 이름은 흰 라벨 스티커
-    + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" "), c)}</span>${pop(",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}</span>`;
+    + `<b><span class="role">${pop(role.split(" ")[0], c)}<br class="rb-m"> ${pop(role.split(" ").slice(1).join(" "), c)}</span>${pop(",", c)}<br><span class="name" style="--i: ${c.n}">${pop(who, c)}</span></b>${pop("입니다.", c)}<span class="lead after">${leadHTML(ME.intro)}</span></span>`;
   $(".facts").innerHTML = [[`${ALL}`, "작업"], [`${ueCount}`, "Unreal Engine 작업"], [`${Math.min(...years)}–${Math.max(...years)}`, ""]]
     .map(([v, l]) => `<li><b>${v}</b>${l ? `<span>${l}</span>` : ""}</li>`).join("");
   $$(".facts b").forEach(b => countUp(b, 1750));
