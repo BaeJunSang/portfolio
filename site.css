@@ -187,7 +187,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 점 목록: 점을 각 항목 앞에 두고, 줄 첫 항목의 점은 왼쪽 밖으로 밀어 잘라 낸다(줄 끝에 점이 남지 않게) */
 .dots { display: flex; flex-wrap: wrap; margin-left: -1.2em; clip-path: inset(0 0 0 1.2em); }
 .dots li::before { content: "·"; display: inline-block; width: 1.2em; text-align: center; font-weight: 400; color: var(--mut); }
-.op-facts > div:nth-child(3) { text-align: right; }
 .op-facts > div:nth-child(4) { grid-column: 1 / -1; }
 
 /* 홈 작업 목록: 흰 카드 없이 바탕 위에 바로. 대표작은 그림을 글 폭 전체로 크게(2:1), 그 아래 왼쪽 제목 · 오른쪽 역할과 툴.
@@ -598,7 +597,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .proj:not(.mini) .op-title { font-size: 1.875rem; }
   .opener .op-title { font-size: 2.5rem; }
   .op-facts { grid-template-columns: minmax(0, 1fr); }
-  .op-facts > div:nth-child(3) { text-align: left; }
   .flow, .recs, .about-grid, .pager { grid-template-columns: minmax(0, 1fr); }
   .pair { flex-direction: column; gap: 2.25rem; }
   .pair > .rec { flex: none; width: 100%; }
@@ -701,3 +699,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .projects.more:not(.one) .mini .op-roles { margin-bottom: 1.1rem; }
 /* 제작 기록 글 카드 두 장이 나란할 때 짧은 카드가 긴 카드 높이로 늘어나 비지 않게 */
 .notes { align-items: start; }
+/* 휴대폰 첫 화면 문장: "언리얼 엔진으로" 뒤에서 줄을 바꾸고 "콘텐츠를" 뒤 줄바꿈은 끈다(알약 줄이 넘쳐 "콘텐츠를"이 혼자 남던 것) */
+.hero h1 .lb-m { display: none; }
+@media (max-width: 44rem) { .hero h1 .lb-m { display: inline; } .hero h1 .lb { display: none; } }
+/* 원본이 작은 대표 그림(heroNative): 키우지 않고 원본 크기로 가운데에 두고, 둘레는 같은 그림을 흐리게 깐다 */
+.op-media > .fill { filter: blur(28px) saturate(1.1); scale: 1.15; }
+.op-media > .native { inset: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; border-radius: var(--r); }

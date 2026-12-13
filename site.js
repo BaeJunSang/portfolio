@@ -86,7 +86,7 @@ const leadHTML = s => s.split(" ").map((w, k) => {
   const [, word, tail] = /^(.*?)([,.]?)$/.exec(w);
   const inner = LEAD_CHIP[word] ? `<span class="chip" style="--c: var(${LEAD_CHIP[word][0]}); --ico: var(${LEAD_CHIP[word][1]})">${esc(word)}</span>${tail === "," ? "" : tail}`
     : esc(w).replace(/^(Unreal|Engine)/, "<strong>$1</strong>");
-  return `<span class="w" style="--i: ${k}">${inner}</span>${word === "콘텐츠를" ? '<br class="lb">' : word === "Engine으로" ? '<br class="lb-m">' : ""}`;
+  return `<span class="w" style="--i: ${k}">${inner}</span>${word === "콘텐츠를" ? '<br class="lb">' : word === "엔진으로" ? '<br class="lb-m">' : ""}`;
 }).join(" ");
 // 낱말씩 떠오르는 글
 const rise = (s, c) => s.split(" ").map(w => `<span class="w" style="--i: ${c.n++}">${esc(w)}</span>`).join(" ");
@@ -291,6 +291,7 @@ function renderCase() {
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
     ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
+    : w.heroNative ? `<img class="fill" src="${w.hero}" alt="" aria-hidden="true"><img class="native" src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게.
@@ -315,8 +316,12 @@ function renderCase() {
       : `<a class="rec-img"${ar(r.img)} href="${r.img}" target="_blank" rel="noopener" aria-label="${esc(r.t)} 그림 원본 보기 (새 탭)"><img src="${r.img}" ${dims(r.img)}alt="${esc(w.title)}: ${esc(r.t)}" loading="lazy" decoding="async"></a>`}
       <figcaption><b>${r.no ? `<span class="no">${r.no}</span> ` : ""}${esc(r.t)}</b>${r.d ? `<span>${tx(r.d)}</span>` : ""}</figcaption></figure>`;
   const note = r => `<div class="rec-note"><b><span class="no">${r.no}</span> ${esc(r.t)}</b><p>${tx(r.d)}</p></div>`;
+  // 가로가 세로의 2.6배 이상인 그림(도면 · 파노라마)은 짝 없이 한 줄을 다 써서 작은 글씨까지 읽히게 한다.
+  // 다만 그 앞이나 뒤에 그림이 하나만 남으면 나누지 않는다(넓은 칸이 연달아 쌓이지 않게)
   const runHTML = g => {
     if (!g[0].img) return g.length > 1 ? `<div class="notes" style="--n: ${g.length}">${g.map(note).join("")}</div>` : note(g[0]);
+    const s = g.findIndex(r => ratio(r.img) >= 2.6), a = g.slice(0, s), b = g.slice(s + 1);
+    if (s >= 0 && g.length > 1 && a.length !== 1 && b.length !== 1) return [a, [g[s]], b].filter(x => x.length).map(runHTML).join("");
     const o = g.length % 2, out = o ? [figure(g[0], true)] : [];
     for (let k = o; k < g.length; k += 2) out.push(`<div class="pair">${figure(g[k])}${figure(g[k + 1])}</div>`);
     return out.join("");
