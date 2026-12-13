@@ -7,7 +7,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
 // "3 대 3"은 한 줄에, 점(·)은 줄 첫머리에 오지 않게 앞말에 붙인다
-const tx = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ").replace(/ → /g, "\u00a0→\u00a0");
+const nw = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`);
+const tx = s => nw(s).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ").replace(/ → /g, "\u00a0→\u00a0");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
 const ueOf = w => w.tools.find(isUE);
@@ -103,11 +104,11 @@ function openerText(w, i, h) {
     <p class="op-kind"><b>${esc(w.kind)}</b> · ${esc(w.team)} · ${w.year}</p>`;
 }
 // 점으로 나눈 목록(항목은 이미 esc된 HTML). 줄이 넘어가도 줄 끝에 점이 남지 않게 CSS가 처리한다
-const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(esc)) : tx(v)}</dd></div>`).join("")}</dl>`;
+const kv = rows => `<dl class="kv">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.includes(" · ") ? dots(v.split(" · ").map(nw)) : tx(v)}</dd></div>`).join("")}</dl>`;
 const dots = (items, cls = "") => `<ul class="dots${cls ? " " + cls : ""}">${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 // 제목 단계: 홈 카드(분류 h3 → 작업 h4 → h5), 상세(작업 h1 → h2)
 const factsHTML = (w, full, h = "h2") => `<div class="op-facts">
-    <div class="op-role"><${h}>역할</${h}>${dots(rolesOf(w).map(esc))}</div>
+    <div class="op-role"><${h}>역할</${h}>${dots(rolesOf(w).map(nw))}</div>
     <div><${h}>도구</${h}>${dots(w.tools.map(t => isUE(t) ? `<span class="ue-text">${esc(t)}</span>` : esc(t)))}</div>
     <div><${h}>제작 기간</${h}><p>${esc(w.period)}</p></div>
     ${full ? `<div><${h}>구분</${h}><p>${esc(w.client)}</p></div>` : ""}
@@ -137,7 +138,7 @@ function renderHome() {
       <a class="media" href="${workURL(w)}" tabindex="-1" aria-hidden="true"><img src="${w.hero}"${heroSet(w, mini ? "(min-width: 56rem) 60vw, 100vw" : "(min-width: 88rem) 84rem, 100vw")}${focus(w)} alt="" ${i ? 'loading="lazy"' : ""} decoding="async"></a>
       <div class="op-text">
         ${openerText(w, i, "h4").replace('class="op-title">', `class="op-title"><a href="${workURL(w)}">`).replace("</h4>", "</a></h4>")}
-        ${mini ? `${dots(rolesOf(w).map(esc), "op-roles")}` : factsHTML(w, false, "h5")}
+        ${mini ? `${dots(rolesOf(w).map(nw), "op-roles")}` : factsHTML(w, false, "h5")}
         <a class="op-go" href="${workURL(w)}" aria-hidden="true" tabindex="-1">작업 보기</a>
       </div>
     </li>`;
