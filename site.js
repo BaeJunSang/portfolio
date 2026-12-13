@@ -5,9 +5,9 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-// 본문 글: V-CON, Real-ESRGAN처럼 - 든 말은 한 줄에
+// 본문 글: V-CON, Real-ESRGAN처럼 - 든 말과 기획·제작처럼 ·로 이은 말은 한 줄에
 // "3 대 3"은 한 줄에, 점(·)은 줄 첫머리에 오지 않게 앞말에 붙인다
-const nw = s => esc(s).replace(/[\w.]+-[\w.]+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`);
+const nw = s => esc(s).replace(/[\w.]+-[\w.]+|[\uAC00-\uD7A3\w]+(?:·[\uAC00-\uD7A3\w]+)+|「[^」]{1,10}」/g, m => `<span class="nw">${m}</span>`);
 const tx = s => nw(s).replace(/(\d+) 대 (\d+)/g, "$1\u00a0대\u00a0$2").replace(/ · /g, "\u00a0· ").replace(/ → /g, "\u00a0→\u00a0");
 const pad = n => String(n).padStart(2, "0");
 const isUE = t => t.startsWith("Unreal Engine");
