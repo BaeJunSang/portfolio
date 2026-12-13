@@ -1,5 +1,5 @@
 // node check.js가 만든다(손으로 고치지 않음)
-var SIZES = {"assets/honjae/sketch.webp":[1144,592],
+var SIZES = {"assets/honjae/sketch.webp":[1520,730],
  "assets/honjae/blockout.webp":[1280,900],
  "assets/honjae/map-nexus-hub.webp":[1600,900],
  "assets/honjae/plans.webp":[1800,643],
