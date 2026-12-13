@@ -704,3 +704,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 휴대폰 첫 화면 문장: "언리얼 엔진으로" 뒤에서 줄을 바꾸고 "콘텐츠를" 뒤 줄바꿈은 끈다(알약 줄이 넘쳐 "콘텐츠를"이 혼자 남던 것) */
 .hero h1 .lb-m { display: none; }
 @media (max-width: 44rem) { .hero h1 .lb-m { display: inline; } .hero h1 .lb { display: none; } }
+/* 터치 화면: 누르는 칸을 44px 이상으로(글자 크기와 배치는 그대로, 칸만 키운다) */
+@media (pointer: coarse) {
+  .brand, .nav a { min-height: 44px; min-width: 44px; }
+  .brand { align-items: center; }
+  .nav a { display: inline-flex; align-items: center; justify-content: center; }
+  .place-no a, .cat-link, .op-go, .vid-toggle { min-height: 44px; }
+  .back { padding-block: .7rem; margin-block: -.25rem; }
+  .mail, .cv-contact a { padding-block: .65rem; margin-block: -.65rem; }
+  .foot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+}

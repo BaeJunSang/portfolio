@@ -238,7 +238,7 @@ const WORKS = [
     tools: ["Unreal Engine", "Blender", "MadMapper", "Photoshop", "Premiere Pro", "After Effects"],
     numbers: [["15명", "팀원 (3개 파트)"], ["1분 47초", "외벽에 맞춰 완성한 영상"]],
     hero: "assets/media-facade-2026/cover.webp", // 영상 속 관제탑, 비행기가 지나가는 장면
-    video: "assets/media-facade-2026/loop.mp4",
+    video: "assets/media-facade-2026/flight-loop.mp4",
     log: [
       ["스토리보드", "공항, 이륙, 기내, 순항, 입국 5장면으로 스토리보드를 짰습니다. 공항 수하물 벨트에서 시작해 입국 도장으로 끝납니다. 회색 톤을 빼고 해 질 녘의 금빛으로 색을 맞췄습니다. 스토리보드 이미지와 영상 일부는 팀이 만든 모델과 신을 바탕으로 AI로 생성했습니다.", "assets/media-facade-2026/baggage.webp"],
       ["외벽 실측과 구성 변경", "전면 투사를 접고 창문은 블랙 마스킹, 창 사이 기둥은 비행기 창틀로 보이게 구성을 바꿨습니다. 실측해 보니 전면 투사 시 창문으로 빛이 새고 앞쪽 나뭇가지에 화면이 걸렸기 때문입니다. 타이포와 로고는 가지에 가리지 않는 상단 중앙에 배치했습니다.", "assets/media-facade-2026/sketch.webp"],
