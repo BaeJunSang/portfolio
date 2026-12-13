@@ -292,7 +292,6 @@ function renderCase() {
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
     ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
-    : w.heroNative ? `<img class="fill" src="${w.hero}" alt="" aria-hidden="true"><img class="native" src="${w.hero}" alt="${esc(w.title)} 대표 화면" fetchpriority="high">`
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게.

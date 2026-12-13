@@ -704,6 +704,3 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* 휴대폰 첫 화면 문장: "언리얼 엔진으로" 뒤에서 줄을 바꾸고 "콘텐츠를" 뒤 줄바꿈은 끈다(알약 줄이 넘쳐 "콘텐츠를"이 혼자 남던 것) */
 .hero h1 .lb-m { display: none; }
 @media (max-width: 44rem) { .hero h1 .lb-m { display: inline; } .hero h1 .lb { display: none; } }
-/* 원본이 작은 대표 그림(heroNative): 키우지 않고 원본 크기로 가운데에 두고, 둘레는 같은 그림을 흐리게 깐다 */
-.op-media > .fill { filter: blur(28px) saturate(1.1); scale: 1.15; }
-.op-media > .native { inset: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto; border-radius: var(--r); }
