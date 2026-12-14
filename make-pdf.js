@@ -1,4 +1,7 @@
-// PDF 포트폴리오 만들기: node make-pdf.js [출력 폴더]
+// PDF 포트폴리오 만들기: node make-pdf.js [출력 폴더] [--publish] [--png]
+// - 출력 폴더(기본 pdf-out/)에 portfolio.html과 배준상_포트폴리오.pdf를 만든다
+// - --publish: 사이트가 내려받게 하는 baejunsang-portfolio.pdf도 바꾼다(works.js를 고친 뒤 꼭 다시 돌린다)
+// - --png: 쪽마다 p01.png… 화면도 저장(눈으로 점검용)
 // works.js의 문장과 assets/ 그림을 그대로 읽어 1920×1080 쪽을 만든다. 사이트와 PDF의 사실이 어긋나지 않게 내용은 여기서 새로 쓰지 않는다.
 // 대표작 3개(혼재, 2026 미디어파사드, 눈눈눈)는 개요 · 이야기 · 제작 기록 쪽으로 나누고, 나머지는 경험으로 한 쪽에 나열한다.
 // 필요: Playwright (NODE_PATH에 전역 node_modules)
@@ -7,7 +10,8 @@ const path = require("path");
 const { ME, WORKS } = require("./works.js");
 
 const ROOT = __dirname;
-const OUT = path.resolve(process.argv[2] || path.join(ROOT, "pdf-out"));
+const ARGS = process.argv.slice(2), FLAGS = new Set(ARGS.filter(a => a.startsWith("--")));
+const OUT = path.resolve(ARGS.find(a => !a.startsWith("--")) || path.join(ROOT, "pdf-out"));
 const SITE = "https://baejunsang.github.io/portfolio/";
 const url = f => "file:///" + path.join(ROOT, f).replace(/\\/g, "/");
 // 그림은 쓰이는 크기로 줄여 OUT/img에 다시 저장해 쓴다(PDF 용량). 실제 변환은 마지막에 한 번에 한다
@@ -186,7 +190,7 @@ PAGES.push("%%TOC%%");
   const item = (k, t, whole) => `<li><b>${esc(k)}</b>${whole ? `<strong>${esc(t)}</strong>` : two(t)}</li>`;
   n = PAGES.length + 1;
   page("intro sub", `
-    ${chap("01", "소개")}<h2>학력과 자격</h2>
+    ${chap("01", "소개")}<h2>학력 · 자격 · 도구</h2>
     <div class="il">
       <div><h3>학력</h3><ul>${ME.edu.map(e => item(...e)).join("")}</ul></div>
       <div><h3>자격과 병역</h3><ul>${ME.history.map(e => item(...e)).join("")}${item("병역", ME.military)}</ul></div>
@@ -285,3 +289,32 @@ const body = html.replace(/<style>[\s\S]*?<\/style>/, "").replace(/<[^>]+>/g, ""
 const miss = [...new Set(body)].filter(c => c.codePointAt(0) > 0x7e && !/\s/.test(c) && !have.has(c));
 if (miss.length) console.log("글꼴에 없는 글자:", miss.join(""));
 console.log("쪽 수", PAGES.length, "→", path.join(OUT, "portfolio.html"));
+
+// ---- PDF로 굽기와 점검(Playwright, 전역 설치본도 찾는다) ----
+(async () => {
+  let pw;
+  try { pw = require("playwright"); } catch { pw = require(path.join(require("child_process").execSync("npm root -g").toString().trim(), "playwright")); }
+  const b = await pw.chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  await p.goto(require("url").pathToFileURL(path.join(OUT, "portfolio.html")).href, { waitUntil: "load" });
+  await p.evaluate(() => document.fonts.ready);
+  await p.waitForTimeout(500);
+  // 점검: 푸터 위 선을 넘는 글 · 오른쪽 바깥 여백(150px) 침범 · 장 표시와 첫 내용 겹침. 하나라도 있으면 PDF를 만들지 않는다
+  const bad = await p.evaluate(() => [...document.querySelectorAll(".page")].flatMap((pg, i) => {
+    const r = pg.getBoundingClientRect(), out = [], cls = pg.className;
+    if (!/cover|end/.test(cls)) pg.querySelectorAll("*").forEach(el => { const e = el.getBoundingClientRect(); if (e.width && e.bottom > r.bottom - 69.5 && !el.closest("footer") && !el.closest(".sea") && el.tagName !== "IMG" && (!el.children.length || el.classList.contains("ph"))) out.push(`${i + 1}쪽 아래 넘침: ${(el.textContent || el.tagName).slice(0, 20)}`); });
+    if (!/cover|end|toc/.test(cls)) {
+      pg.querySelectorAll(".ph, p, h1, h2, h3, li, .xc, .kpi div").forEach(el => { const e = el.getBoundingClientRect(); if (e.width && e.right > r.left + 1920 - 145 && !el.closest("footer")) out.push(`${i + 1}쪽 오른쪽 여백 침범: ${(el.textContent || "").slice(0, 14)}`); });
+      const ch = pg.querySelector(":scope > .ch");
+      if (ch) { const cb = ch.getBoundingClientRect().bottom, t = [...pg.children].filter(c => c !== ch && !/FOOTER|IMG/.test(c.tagName) && !c.classList.contains("sea")).map(c => c.getBoundingClientRect().top); if (t.length && Math.min(...t) < cb + 16) out.push(`${i + 1}쪽 장 표시와 겹침`); }
+    }
+    return out;
+  }));
+  if (bad.length) { console.error("점검 실패, PDF를 만들지 않았습니다:\n" + [...new Set(bad)].join("\n")); await b.close(); process.exit(1); }
+  if (FLAGS.has("--png")) { const n = await p.locator(".page").count(); for (let i = 0; i < n; i++) await p.locator(".page").nth(i).screenshot({ path: path.join(OUT, `p${String(i + 1).padStart(2, "0")}.png`) }); }
+  const pdf = path.join(OUT, "배준상_포트폴리오.pdf");
+  await p.pdf({ path: pdf, width: "1920px", height: "1080px", printBackground: true, preferCSSPageSize: true });
+  await b.close();
+  if (FLAGS.has("--publish")) fs.copyFileSync(pdf, path.join(ROOT, "baejunsang-portfolio.pdf"));
+  console.log("PDF", (fs.statSync(pdf).size / 1048576).toFixed(1) + "MB", "→", pdf, FLAGS.has("--publish") ? "(사이트 파일도 바꿈)" : "");
+})().catch(e => { console.error(e); process.exit(1); });
