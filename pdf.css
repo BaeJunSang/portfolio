@@ -1,0 +1,164 @@
+/* PDF 포트폴리오 서식(make-pdf.js가 읽는다). 색과 글꼴은 사이트와 같다.
+   여백 기준(1920×1080 쪽): 바깥 여백 가로 150px · 위 84px · 아래 110px, 쪽마다 한 가지 생각만 두고 내용은 세로 가운데에 둔다.
+   글자 크기 기준: 제목 60px 이상, 본문 30px 이상, 캡션과 표 24px 이상, 칩과 푸터 21px 이상 */
+@font-face { font-family: "Site Sans"; src: url(%SANS%) format("woff2"); font-weight: 400 900; }
+@font-face { font-family: "Site Round"; src: url(%ROUND%) format("woff2"); font-weight: 400 900; }
+@page { size: 1920px 1080px; margin: 0; }
+:root {
+  --bg: #f4f6fb; --line: rgb(15 39 71 / .13);
+  --fg: #34465e; --hi: #0f2747; --mut: #4d5d75; --sel: #1457b8;
+  --lotus: #b0365b; --pond: #0d6e68; --leaf: #566c12;
+  --sel-t: #e2ecfb; --lotus-t: #fbe3eb; --pond-t: #d8f0ec; --leaf-t: #eaf1d2;
+  --r: 26px;
+  --round: "Site Round", "Site Sans", sans-serif;
+  --shadow: 0 2px 4px rgb(15 39 71 / .06), 0 18px 40px -18px rgb(15 39 71 / .25);
+  --dots: radial-gradient(circle, #aebdd4 1.6px, transparent 2px) 0 50% / 12px 4px repeat-x;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: "Site Sans", "Malgun Gothic", sans-serif; color: var(--fg); font-size: 30px; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+.page { position: relative; width: 1920px; height: 1080px; overflow: hidden; padding: 84px 150px 110px; page-break-after: always; break-after: page;
+  background: linear-gradient(180deg, #e6f1fd 0%, #f4f7fc 42%, #f4f6fb 80%, #eef5e4 100%); }
+.page { isolation: isolate; }
+/* 장 첫 쪽의 구름 바다: 아래 400px에 하늘 그림의 구름 부분, 위쪽 끝은 쪽 바탕색(#f4f6fb)으로 녹인다. 내용보다 뒤 */
+.sea { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 400px; }
+.sea img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; }
+.nw { white-space: nowrap; }
+.sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #f4f6fb 0%, rgb(244 246 251 / .6) 35%, rgb(244 246 251 / 0) 75%); }
+.page:last-child { page-break-after: auto; break-after: auto; }
+h1, h2, h3 { font-family: var(--round); color: var(--hi); font-weight: 400; line-height: 1.25; }
+h2 { font-size: 64px; margin-bottom: 56px; }
+footer { position: absolute; left: 150px; right: 150px; bottom: 40px; display: flex; justify-content: space-between; color: var(--mut); font-size: 21px; line-height: 1.2; }
+footer b { font-family: var(--round); font-weight: 400; color: var(--sel); font-size: 24px; }
+.go { display: inline-flex; gap: .6em; align-items: baseline; padding: .3em 1em; border-radius: 999px; background: #fff; box-shadow: var(--shadow); color: var(--sel); font-size: 24px; }
+.go span { color: var(--mut); }
+
+/* 장 표시: 번호(목차와 같음)와 장 이름. 내용 쪽에서는 왼쪽 위에 고정하고 내용은 가운데에 둔다 */
+.work, .story, .gal, .plans { --c: var(--pond); --t: var(--pond-t); }
+.mf { --c: var(--sel); --t: var(--sel-t); }
+.ds { --c: var(--leaf); --t: var(--leaf-t); }
+.ch { display: flex; align-items: center; gap: 16px; font-family: var(--round); font-size: 30px; line-height: 1.2; color: var(--c, var(--sel)); }
+.ch b { font-weight: 400; padding: .1em .65em .05em; border-radius: 999px; background: var(--c, var(--sel)); color: #fff; }
+.page > .ch, .ch.abs { position: absolute; top: 84px; left: 150px; margin: 0; }
+.intro, .more { --c: var(--sel); }
+.intro, .story, .gal, .plans, .more { display: flex; flex-direction: column; justify-content: center; padding-top: 150px; }
+
+/* 표지 · 마무리 */
+.cover, .end { padding: 0; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover::after, .end::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(244 247 252 / .55) 0%, rgb(244 247 252 / 0) 55%); }
+.kid { position: absolute; z-index: 2; right: 30px; top: 150px; width: 780px; }
+.ct { position: absolute; z-index: 3; left: 110px; top: 250px; width: 1000px; }
+.cover h1 { font-size: 80px; line-height: 1.28; white-space: nowrap; }
+.cover .nm { display: inline-block; margin-top: .12em; padding: .02em .28em .06em; background: #fff; border-radius: 22px; box-shadow: var(--shadow); transform: rotate(-1.5deg); }
+.cover .lead { margin-top: 56px; font-size: 36px; color: var(--hi); max-width: 880px; line-height: 1.6; }
+.cover .st { margin-top: 36px; font-size: 26px; color: var(--mut); }
+.cover .st b { font-family: var(--round); font-weight: 400; font-size: 44px; color: var(--hi); margin-right: .4em; }
+.cf { position: absolute; z-index: 3; left: 110px; bottom: 70px; display: flex; gap: 30px; align-items: center; font-size: 26px; color: var(--hi); }
+.end .ct { top: 330px; }
+.end h2 { font-size: 120px; margin-bottom: 8px; }
+.end .lead { font-size: 38px; color: var(--hi); }
+.end .mail { margin: 56px 0 26px; font-size: 44px; color: var(--sel); font-family: var(--round); }
+.end .kid { width: 760px; top: 210px; }
+
+/* 목차 */
+.toc { padding: 80px 150px 110px; }
+.toc .cloud { position: absolute; right: 150px; top: 56px; width: 300px; }
+.toc h2 { font-size: 112px; margin-bottom: 20px; }
+.toc ol { list-style: none; max-width: 1290px; }
+.toc li a { display: flex; align-items: center; gap: 30px; padding: 8px 0; }
+.toc li b { width: 84px; font-family: var(--round); font-weight: 400; font-size: 54px; color: var(--sel); line-height: 1; }
+.toc .t { font-family: var(--round); font-size: 46px; line-height: 1.2; color: var(--hi); }
+.toc .t small { display: block; margin-top: 4px; font-family: "Site Sans", sans-serif; font-size: 25px; color: var(--mut); }
+.toc i { flex: 1; height: 10px; background: var(--dots); align-self: flex-end; margin-bottom: 18px; }
+.toc em { font-style: normal; font-family: var(--round); font-size: 50px; color: var(--sel); min-width: 70px; text-align: right; }
+
+/* 소개 1쪽: 첫 문장과 숫자 3개 */
+.intro .drive { max-width: 1080px; font-weight: 700; font-size: 54px; line-height: 1.55; color: var(--hi); letter-spacing: -.01em; }
+.ik { margin-top: 100px; display: flex; gap: 120px; }
+.ik div { padding: 4px 0 4px 32px; border-left: 3px dotted #aebdd4; }
+.ik b { display: block; font-family: var(--round); font-weight: 400; font-size: 96px; line-height: 1.1; color: var(--sel); white-space: nowrap; }
+.ik span { font-size: 28px; color: var(--mut); line-height: 1.3; display: block; margin-top: 6px; }
+/* 소개 1쪽: 오른쪽에 손 흔드는 캐릭터가 구름 바다 위에 선다(마무리 쪽과 같은 그림) */
+.intro.lead .kid { position: absolute; z-index: 0; width: 720px; left: 1190px; top: 270px; }
+/* 소개 2쪽 경험: 연도 | 이름(진하게) 덧붙임(흐리게) 한 줄. 연도가 바뀌는 줄 위에만 점선 */
+.intro.sub h2 { margin-bottom: 40px; }
+.cv { list-style: none; max-width: 1400px; }
+.cv li { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; padding: 14px 0; }
+.cv li.ny { margin-top: 22px; padding-top: 36px; border-top: 3px dotted #c3cfe0; }
+.cv b { font-family: var(--round); font-weight: 400; font-size: 40px; line-height: 1.2; color: var(--sel); }
+.cv strong { font-size: 36px; line-height: 1.4; font-weight: 700; color: var(--hi); }
+.cv span { margin-left: .8em; font-size: 28px; color: var(--mut); }
+/* 소개 3쪽: 학력 · 자격과 병역 · 도구 세 칸. 학력 · 자격은 이름표(연도)를 글 위에, 도구는 이름표 | 글 */
+.il { display: grid; grid-template-columns: 520px 340px 1fr; gap: 80px; }
+.il h3 { font-size: 40px; color: var(--hi); padding-bottom: 20px; margin-bottom: 32px; border-bottom: 3px dotted #c3cfe0; }
+.il ul { list-style: none; display: grid; gap: 34px; }
+.il li b { display: block; margin-bottom: 4px; font-family: var(--round); font-weight: 400; font-size: 28px; line-height: 1.2; color: var(--sel); white-space: nowrap; }
+.il strong { display: block; font-size: 32px; line-height: 1.4; font-weight: 700; color: var(--hi); }
+.il li span { display: block; margin-top: 6px; font-size: 27px; line-height: 1.4; color: var(--mut); }
+.il .tools { gap: 20px; }
+.il .tools li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; }
+.il .tools strong { font-size: 28px; font-weight: 500; white-space: nowrap; }
+.chips i { font-style: normal; display: inline-block; margin: 0 8px 4px 0; padding: 0 .75em; border-radius: 999px; background: var(--t); color: var(--hi); font-size: 22px; line-height: 1.6; }
+
+/* 작업 개요: 왼쪽 글, 오른쪽 그림 한 장과 숫자 2개 */
+.work { display: grid; grid-template-columns: 700px 1fr; gap: 110px; }
+.work .wl { display: flex; flex-direction: column; justify-content: center; }
+.wl h1 { margin: 26px 0 6px; font-size: 96px; line-height: 1.12; }
+.wl h1.logo { height: 210px; margin: 16px 0 6px; }
+.wl h1.logo img { height: 100%; width: auto; }
+.wl .sub { font-family: var(--round); font-size: 38px; color: var(--c); }
+.tagline { text-wrap: balance; margin-top: 28px; font-size: 36px; line-height: 1.5; color: var(--hi); font-weight: 600; }
+.meta { margin-top: 56px; display: grid; gap: 16px; font-size: 28px; line-height: 1.5; }
+.meta div { display: grid; grid-template-columns: 82px 1fr; gap: 14px; }
+.meta dt { color: var(--c); font-weight: 800; }
+.meta dd { text-wrap: balance; }
+.meta .tools span { white-space: nowrap; }
+.wr { display: flex; flex-direction: column; justify-content: center; gap: 36px; min-width: 0; }
+.hero { position: relative; height: 520px; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+.hero .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kpi { display: flex; gap: 24px; }
+.kpi div { flex: 1 1 auto; background: #fff; border-radius: var(--r); box-shadow: var(--shadow); padding: 18px 32px; min-width: 0; }
+.kpi b { display: block; font-family: var(--round); font-weight: 400; font-size: 54px; line-height: 1.2; color: var(--c); white-space: nowrap; }
+.kpi span { font-size: 25px; color: var(--mut); line-height: 1.35; display: block; }
+
+/* 이야기(문제 · 과정 · 결과) */
+.story h2 { margin-bottom: 24px; }
+.story .r { display: grid; grid-template-columns: 220px 1fr; gap: 36px; padding: 42px 0; }
+.story .r + .r { border-top: 3px dotted #c3cfe0; }
+.story .r h3 { font-size: 54px; line-height: 1.1; }
+.story .p h3 { color: var(--lotus); } .story .q h3 { color: var(--sel); } .story .s h3 { color: var(--pond); }
+.story .r p { max-width: 1400px; font-size: 36px; line-height: 1.6; font-weight: 500; color: var(--hi); }
+
+/* 제작 기록: 쪽 제목 없이 그림이 쪽을 채운다(크기는 make-pdf.js gallery가 그림 비율로 정한다) */
+.ph { position: relative; overflow: hidden; border-radius: var(--r); box-shadow: var(--shadow); flex: none; }
+.ph .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.g p { font-size: 30px; line-height: 1.6; color: var(--hi); }
+.g p b { display: block; margin-bottom: 10px; font-family: var(--round); font-weight: 400; font-size: 44px; line-height: 1.2; color: var(--c); }
+.gal.row .gs { display: flex; gap: 90px; align-items: flex-start; }
+.gal.row .g .ph, .gal.wide .g .ph { margin-bottom: 30px; }
+.gal.row .g p { font-size: 28px; line-height: 1.55; }
+.gal.wide .g p { max-width: 1300px; }
+.gal.side .g, .gal.stack .g { display: flex; gap: 90px; align-items: center; }
+.gal.side .g p { font-size: 32px; }
+.gal.stack .gs { display: grid; gap: 60px; }
+.gal.stack .g p { font-size: 28px; line-height: 1.55; }
+
+/* 그 밖의 작업: 가로 카드 2×2 */
+.more .xg { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 60px; }
+.xc { background: #fff; border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 290px 1fr; min-height: 250px; }
+.xc img { width: 100%; height: 100%; object-fit: cover; }
+.xc > div { padding: 28px 34px; display: flex; flex-direction: column; justify-content: center; }
+.xc .k { display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--mut); line-height: 1.2; margin-bottom: 12px; }
+.xc .k b { padding: .2em .8em; border-radius: 999px; color: #fff; font-family: var(--round); font-weight: 400; }
+.xc .k b.ue { background: var(--pond); } .xc .k b.mf { background: var(--sel); } .xc .k b.pm { background: var(--lotus); } .xc .k b.ds { background: var(--leaf); }
+.xc .big { font-family: var(--round); font-size: 42px; line-height: 1.2; color: var(--hi); margin-bottom: 6px; }
+.xc .big span { display: block; font-family: "Site Sans", sans-serif; font-size: 22px; color: var(--mut); margin-top: 2px; }
+.xc h3 { font-size: 30px; line-height: 1.3; }
+.xc h3.solo { font-size: 36px; }
+.xc.cta { display: flex; background: var(--sel-t); box-shadow: none; }
+.xc.cta > div { align-items: flex-start; gap: 16px; }
+.xc.cta h3 { font-size: 36px; color: var(--sel); }
+.xc.cta p { font-size: 26px; line-height: 1.5; }

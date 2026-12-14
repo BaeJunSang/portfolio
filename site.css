@@ -178,7 +178,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .op-kind { margin-top: .6rem; font-size: 1rem; color: var(--mut); }
 .op-kind b { font-weight: 700; color: var(--hi); }
 /* 제목 바로 밑: 이 작업이 무엇인지 한 줄(꾸밈 없이). 그 아래 분야 · 인원 · 해 */
-.op-line { margin-top: .9rem; font-weight: 700; font-size: clamp(1.1875rem, 1.6vw, 1.5rem); line-height: 1.45; letter-spacing: -.02em; color: var(--hi); text-wrap: balance; }
+.op-line { margin-top: .9rem; font-weight: 700; font-size: clamp(1.25rem, 1.85vw, 1.75rem); line-height: 1.42; letter-spacing: -.02em; color: var(--hi); text-wrap: balance; }
 .op-desc { margin-top: .9rem; max-width: 34em; line-height: 1.8; color: var(--fg); }
 .op-facts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.4rem 2.5rem; margin-top: 2.25rem; padding-top: 1.5rem; background: var(--dots); }
 .op-facts :is(h2, h5) { margin-bottom: .35rem; font-weight: 800; font-size: .875rem; color: var(--mut); }
@@ -265,7 +265,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    그림은 2:1(첫 화면에 제목이 걸리게 높이를 줄임), 그 아래 글 폭 안에 왼쪽 제목 · 한 줄 · 개요, 오른쪽 역할 · 툴 · 기간 · 구분 */
 .opener { padding-top: .75rem; }
 .opener > .case-nav, .opener > .op-text { max-width: 88rem; margin-inline: auto; padding-inline: var(--pad); }
-.op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 20rem)); margin: 0; background: #dfe7f2; overflow: hidden; }
+.op-media { position: relative; width: 100%; aspect-ratio: 2 / 1; max-height: max(20rem, calc(100svh - 22rem)); margin: 0; background: #dfe7f2; overflow: hidden; }
 .op-media > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .op-media > .vid-toggle { inset: auto calc(var(--pad) + max(0px, (100% - 88rem) / 2)) 1rem auto; width: auto; height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: rgb(10 30 60 / .62); color: #fff; font-size: .875rem; font-weight: 700; backdrop-filter: blur(8px); }
 .op-media > .vid-toggle:hover { background: rgb(10 30 60 / .8); }
@@ -635,7 +635,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cv-intro { margin-top: .75rem; max-width: 30em; color: var(--fg); text-wrap: balance; }
 .cv-contact { display: grid; justify-items: start; gap: .35rem; font-weight: 700; color: var(--hi); }
 .cv-contact a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.cv-print { margin-top: .5rem; }
+.cv-contact a.btn { text-decoration: none; }
+.cv-pdf { margin-top: .5rem; }
 .cv-sec { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem 2rem; }
 .cv-sec h2 { font: 400 1.125rem/1.6 var(--round); color: var(--hi); }
 .cv-n { margin-left: .2em; padding: .1em .5em; border-radius: 999px; background: color-mix(in srgb, var(--sel) 13%, white); color: var(--sel); font-size: .875rem; }
@@ -657,7 +658,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media print {
   .wait, .wait .ch { opacity: 1 !important; }
   .top { position: static; backdrop-filter: none; }
-  .skip, .nav, .vid-toggle, .pager, body::before, .cv-print, .cv-link { display: none; }
+  .skip, .nav, .vid-toggle, .pager, body::before, .cv-print, .cv-pdf, .cv-link { display: none; }
   body[data-page="resume"] .top, body[data-page="resume"] .foot { display: none; }
   .resume { padding-block: 0; }
   .resume > * { padding-inline: 0; }

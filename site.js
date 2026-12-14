@@ -409,7 +409,8 @@ function renderResume() {
       <div class="cv-contact">
         <a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>
         <a href="index.html">${site.replace("https://", "")}</a>
-        <button class="btn primary cv-print" type="button">PDF로 저장</button>
+        <a class="btn primary cv-pdf" href="baejunsang-portfolio.pdf" download="배준상_포트폴리오.pdf">포트폴리오 PDF</a>
+        <button class="btn cv-print" type="button">이력서 인쇄</button>
       </div>
     </header>
     <section class="cv-sec"><h2>학력 · 병역</h2>${kv([...ME.edu, ["병역", ME.military]])}</section>
