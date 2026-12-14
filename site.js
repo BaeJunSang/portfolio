@@ -300,7 +300,7 @@ function renderCase() {
   const h2 = heroHD(w), poster = h2 && innerWidth * devicePixelRatio > h2.a[0] ? h2.hd : w.hero;
   // 데이터 절약 모드에서는 큰 영상 대신 그림
   const media = w.video && !navigator.connection?.saveData
-    ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><button class="vid-toggle" type="button">일시정지</button>`
+    ? `<video src="${w.video}" poster="${poster}" preload="auto" muted loop playsinline autoplay aria-label="${esc(w.title)} 영상"></video><div class="vid-ctl">${w.videoSound ? '<button class="vid-sound" type="button" aria-pressed="false">소리 켜기</button>' : ""}<button class="vid-toggle" type="button">일시정지</button></div>`
     : `<img src="${w.hero}"${heroSet(w, "100vw")}${focus(w)} alt="${esc(w.title)} 대표 화면" fetchpriority="high">`;
 
   // 제작 기록: 그림이 있는 기록은 두 칸씩, 글만 있는 기록은 한 줄을 다 쓴다. 그림이 홀수로 이어지면 첫 그림을 넓게.
@@ -383,6 +383,9 @@ function renderCase() {
   $$("video[autoplay]").forEach(v => { v.muted = true; v.play().catch(() => {}); });
   const vt = $(".vid-toggle");
   if (vt) vt.addEventListener("click", () => { const v = $(".op-media video"); v.paused ? v.play() : v.pause(); vt.textContent = v.paused ? "재생" : "일시정지"; });
+  // 소리가 있는 영상(works.js videoSound): 누를 때만 소리를 켠다. 멈춰 있었으면 함께 튼다
+  const vs = $(".vid-sound");
+  if (vs) vs.addEventListener("click", () => { const v = $(".op-media video"); v.muted = !v.muted; if (!v.muted && v.paused) { v.play().catch(() => {}); if (vt) vt.textContent = "일시정지"; } vs.textContent = v.muted ? "소리 켜기" : "소리 끄기"; vs.setAttribute("aria-pressed", String(!v.muted)); });
   // 제작 기록 그림: 읽히기 전에는 16:10 자리를 잡아 두고(높이 0으로 겹치지 않게), 읽히면 제 비율로
   $$(".rec-img img").forEach(i => {
     const ok = () => i.classList.add("ok");
