@@ -13,8 +13,8 @@ const url = f => "file:///" + path.join(ROOT, f).replace(/\\/g, "/");
 // 그림은 쓰이는 크기로 줄여 OUT/img에 다시 저장해 쓴다(PDF 용량). 실제 변환은 마지막에 한 번에 한다
 const JOBS = new Map();
 const asset = (f, w, blur) => {
-  const out = "img/" + f.split(/[\\/]/).join("_").replace(/\.\w+$/, "") + "_" + w + (blur ? "_b" : "") + (/dream\/(fall|wave|cloud)|logo/.test(f) ? ".png" : ".jpg");
-  JOBS.set(out, [path.join(ROOT, f), path.join(OUT, out), w, !!blur]);
+  const out = "img/" + f.split(/[\\/]/).join("_").replace(/\.\w+$/, "") + "_" + w + (blur === "sea" ? "_sea" : blur ? "_b" : "") + (/dream\/(fall|wave|cloud)|logo/.test(f) ? ".png" : ".jpg");
+  JOBS.set(out, [path.join(ROOT, f), path.join(OUT, out), w, blur || false]);
   return "file:///" + path.join(OUT, out).split(path.sep).join("/");
 };
 // WebP 머리에서 가로 · 세로를 읽는다(그림 상자를 그림 비율에 정확히 맞추려고)
@@ -60,7 +60,7 @@ const workUrl = w => `${SITE}work.html?id=${w.id}`;
 const shortUrl = u => u.replace(/^https?:\/\//, "");
 const link = (u, label) => `<a class="go" href="${esc(u)}">${label ? esc(label) + " " : ""}<span>${esc(shortUrl(u))}</span></a>`;
 // 장 첫 쪽 아래에 까는 구름 바다(표지와 같은 하늘 그림의 아래쪽). 위로 갈수록 쪽 바탕색으로 사라진다
-const sea = () => `<div class="sea"><img src="${asset("assets/dream/sky.webp", 1920)}" alt=""></div>`;
+const sea = () => `<div class="sea"><img src="${asset("assets/dream/sky.webp", 1920, "sea")}" alt=""></div>`;
 const chap = (no, name, abs) => `<p class="ch${abs ? " abs" : ""}"><b>${no}</b>${esc(name)}</p>`;
 
 // 이야기 쪽: 문제 · 과정 · 결과를 큰 글자로
@@ -160,6 +160,21 @@ PAGES.push("%%TOC%%");
     <p class="drive">${esc(ME.drive)}</p>
     <div class="ik">${kp.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     ${foot(n)}`);
+  // 주요 프로젝트 한눈에: 처음 보는 사람이 "무엇을 만들었고 내가 무엇을 했는지"를 한 쪽에서 본다.
+  // 대표작 셋(장 번호와 쪽으로 이동) 다음에 나머지. 글은 works.js의 title · kind · period · team · role 그대로
+  {
+    const MAIN = [[honjae, "02", "혼재"], [facade, "03", "2026 교내 축제 미디어파사드"], [nun, "04", "눈, 눈, 눈 AR 엽서"]];
+    const rest = WORKS.filter(w => !MAIN.some(m => m[0] === w));
+    const pr = (w, no, key) => `<li${no ? "" : ' class="rest"'}><a href="#p%%CH:${key}%%">
+      <i class="${CATCLS[catOf(w)] || "ue"}">${no || ""}</i>
+      <div><strong>${esc(w.title)}</strong><span>${esc(w.kind)} · ${esc(w.period)} · ${esc(w.team)}</span></div>
+      <p>${w.role.split(", ").map((t, i, l) => `<span class="nw">${esc(t)}${i < l.length - 1 ? "," : ""}</span>`).join(" ")}</p></a></li>`;
+    const n4 = PAGES.length + 1;
+    page("intro sub pj", `
+      ${chap("01", "소개")}<h2>주요 프로젝트와 맡은 일</h2>
+      <ul class="pjl">${MAIN.map(([w, no, key]) => pr(w, no, key)).join("")}${rest.map(w => pr(w, "", "그 밖의 작업")).join("")}</ul>
+      ${foot(n4)}`);
+  }
   // 한 줄 글을 첫 " · " 앞(이름)과 뒤(덧붙임)로 나눠 두 단계 글자로 쓴다. 연도는 바뀔 때만 한 번
   const two = t => { const [a, ...b] = t.split(" · "); return `<strong>${esc(a)}</strong>${b.length ? `<span>${esc(b.join(" · "))}</span>` : ""}`; };
   n = PAGES.length + 1;
@@ -252,6 +267,8 @@ page("end", `
   PAGES[1] = toc;
 }
 
+// 주요 프로젝트 쪽의 장 쪽 번호(장 쪽이 만들어진 뒤에 정해진다)
+for (let i = 0; i < PAGES.length; i++) PAGES[i] = PAGES[i].replace(/%%CH:([^%]+)%%/g, (_, k) => { if (!CH[k]) throw new Error("장 없음 " + k); return CH[k]; });
 const css = fs.readFileSync(path.join(ROOT, "pdf.css"), "utf8")
   .replace(/%SANS%/g, url("assets/fonts/site-sans.woff2")).replace(/%ROUND%/g, url("assets/fonts/site-round.woff2"));
 const html = `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>배준상 포트폴리오</title><style>${css}</style></head><body>${PAGES.join("\n")}</body></html>`;

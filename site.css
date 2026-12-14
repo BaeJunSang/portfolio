@@ -225,7 +225,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .about h2 { margin-bottom: clamp(1.5rem, 4vh, 2.5rem); }
 /* 소개: 흰 판 없이. 소개 글은 크게 한 줄기로, 그 아래 가는 선 위에 세 칸(학력·자격 / 경험 / 도구·언리얼 기술) */
 .about .about-lead { max-width: 26em; margin-bottom: 1.25rem; font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2.375rem); line-height: 1.55; letter-spacing: -.03em; color: var(--hi); text-wrap: pretty; }
-.about .about-sum { max-width: 44em; margin-bottom: clamp(3rem, 8vh, 5rem); font-size: 1.0625rem; color: var(--mut); }
+.about .about-sum { max-width: 44em; margin-bottom: clamp(2rem, 5vh, 3rem); font-size: 1.0625rem; color: var(--mut); }
+/* 소개의 주요 프로젝트와 맡은 일: 줄마다 분류 색 점 · 이름(둥근 글꼴) + 분류 · 기간 · 팀 | 맡은 일. 대표작 셋 뒤에 점선 */
+.about-pj { margin-bottom: clamp(3rem, 8vh, 5rem); }
+.about-pj > ol { list-style: none; margin: 0; padding: 0; }
+.about-pj > ol > li { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: .35rem 2.5rem; align-items: baseline; padding: .8rem 0; }
+.about-pj > ol > li.main + li:not(.main) { margin-top: .6rem; padding-top: 1.4rem; background: var(--dots); }
+.about-pj > ol > li > div > a { position: relative; padding-left: 1.1rem; font-family: var(--round); font-size: 1.1875rem; line-height: 1.35; letter-spacing: -.02em; color: var(--hi); text-decoration: none; }
+.about-pj > ol > li > div > a::before { content: ""; position: absolute; left: 0; top: .5em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); }
+.about-pj > ol > li > div > a:hover { color: var(--sel); text-decoration: underline; text-underline-offset: .2em; }
+.about-pj > ol > li > div > span { display: block; padding-left: 1.1rem; margin-top: .15rem; font-size: .875rem; color: var(--mut); }
+.about-pj .dots { color: var(--fg); }
+@media (max-width: 44rem) { .about-pj > ol > li { grid-template-columns: minmax(0, 1fr); } }
 .about-grid { display: grid; grid-template-columns: minmax(0, 3.5fr) minmax(0, 5fr) minmax(0, 3.5fr); gap: 2.5rem clamp(2rem, 4vw, 4rem); align-items: start; }
 .about-side { display: contents; }
 .about-text, .about-side > div { display: grid; align-content: start; gap: 2rem; padding-top: 1.25rem; background: var(--dots); }

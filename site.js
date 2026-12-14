@@ -208,6 +208,15 @@ function renderHome() {
     <div><h3>경험</h3>${kv(ME.career.filter(c => c[2] !== "cv"))}</div>
     <div><div><h3>도구</h3>${kv([...ME.tools, ["언리얼", ME.unreal.join(" · ")]])}</div></div>`;
 
+  // 주요 프로젝트와 맡은 일(PDF 4쪽과 같은 목록): 처음 보는 사람이 작업마다 "무엇이고 내가 무엇을 했는지"를 소개에서 바로 본다.
+  // 대표작 셋 먼저, 나머지는 works.js 순서. 이름을 누르면 아래 작업 목록의 그 작업으로 간다
+  const MAIN = ["honjae", "media-facade-2026", "nunnunnun-ar"];
+  const pjs = [...MAIN.map(id => WORKS.find(w => w.id === id)), ...WORKS.filter(w => !MAIN.includes(w.id))];
+  $(".about-pj").innerHTML = `<h3>주요 프로젝트와 맡은 일</h3><ol>${pjs.map(w => `
+    <li${MAIN.includes(w.id) ? ' class="main"' : ""} style="--c: var(${CAT_C[ME.cats.indexOf(catsOf(w)[0])]})">
+      <div><a href="#${w.id}">${esc(w.title)}</a><span>${tx(`${w.kind} · ${w.period} · ${w.team}`)}</span></div>
+      ${dots(rolesOf(w).map(nw))}</li>`).join("")}</ol>`;
+
   // 첫 화면의 소개 문장이 보이는 동안 머리글 이름은 숨긴다(같은 이름이 두 번 보이지 않게)
   new IntersectionObserver(([e]) => $(".top").classList.toggle("hide-name", e.isIntersecting)).observe($("#intro-h"));
 

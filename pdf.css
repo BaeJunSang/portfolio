@@ -12,7 +12,6 @@
   --r: 26px;
   --round: "Site Round", "Site Sans", sans-serif;
   --shadow: 0 2px 4px rgb(15 39 71 / .06), 0 18px 40px -18px rgb(15 39 71 / .25);
-  --dots: radial-gradient(circle, #aebdd4 1.6px, transparent 2px) 0 50% / 12px 4px repeat-x;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #fff; }
@@ -24,9 +23,8 @@ img { display: block; }
 .page { isolation: isolate; }
 /* 장 첫 쪽의 구름 바다: 아래 400px에 하늘 그림의 구름 부분, 위쪽 끝은 쪽 바탕색(#f4f6fb)으로 녹인다. 내용보다 뒤 */
 .sea { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 400px; }
-.sea img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; }
+.sea img { width: 100%; height: 100%; }  /* 자르기와 위쪽 녹임은 make-pdf-img.py가 미리 굽는다 */
 .nw { white-space: nowrap; }
-.sea::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #f4f6fb 0%, rgb(244 246 251 / .6) 35%, rgb(244 246 251 / 0) 75%); }
 .page:last-child { page-break-after: auto; break-after: auto; }
 h1, h2, h3 { font-family: var(--round); color: var(--hi); font-weight: 400; line-height: 1.25; }
 h2 { font-size: 64px; margin-bottom: 56px; }
@@ -72,7 +70,7 @@ footer b { font-family: var(--round); font-weight: 400; color: var(--sel); font-
 .toc li b { width: 84px; font-family: var(--round); font-weight: 400; font-size: 54px; color: var(--sel); line-height: 1; }
 .toc .t { font-family: var(--round); font-size: 46px; line-height: 1.2; color: var(--hi); }
 .toc .t small { display: block; margin-top: 4px; font-family: "Site Sans", sans-serif; font-size: 25px; color: var(--mut); }
-.toc i { flex: 1; height: 10px; background: var(--dots); align-self: flex-end; margin-bottom: 18px; }
+.toc i { flex: 1; align-self: flex-end; margin-bottom: 22px; border-bottom: 4px dotted #aebdd4; }  /* 점선은 테두리로(배경 점 무늬는 Chromium이 그림으로 굽어 줄마다 450KB) */
 .toc em { font-style: normal; font-family: var(--round); font-size: 50px; color: var(--sel); min-width: 70px; text-align: right; }
 
 /* 소개 1쪽: 첫 문장과 숫자 3개 */
@@ -83,7 +81,19 @@ footer b { font-family: var(--round); font-weight: 400; color: var(--sel); font-
 .ik span { font-size: 28px; color: var(--mut); line-height: 1.3; display: block; margin-top: 6px; }
 /* 소개 1쪽: 오른쪽에 손 흔드는 캐릭터가 구름 바다 위에 선다(마무리 쪽과 같은 그림) */
 .intro.lead .kid { position: absolute; z-index: 0; width: 720px; left: 1190px; top: 270px; }
-/* 소개 2쪽 경험: 연도 | 이름(진하게) 덧붙임(흐리게) 한 줄. 연도가 바뀌는 줄 위에만 점선 */
+/* 소개 2쪽 주요 프로젝트: 줄마다 장 번호 | 작업 이름(진하게) + 분류 · 기간 · 팀(흐리게) | 맡은 일. 대표작 셋 뒤에 점선 */
+.pj h2 { margin-bottom: 30px; }
+.pjl { list-style: none; }
+.pjl a { display: grid; grid-template-columns: 96px 640px 1fr; align-items: center; padding: 7px 0; }
+.pjl li.rest:nth-child(4) { margin-top: 8px; padding-top: 14px; border-top: 3px dotted #c3cfe0; }
+.pjl i { font-style: normal; justify-self: start; min-width: 64px; text-align: center; padding: .08em .5em 0; border-radius: 999px; font-family: var(--round); font-size: 26px; line-height: 1.4; color: #fff; }
+.pjl i.ue { background: var(--pond); } .pjl i.mf { background: var(--sel); } .pjl i.pm { background: var(--lotus); } .pjl i.ds { background: var(--leaf); }
+.pjl li.rest i { width: 14px; min-width: 0; height: 14px; padding: 0; margin-left: 25px; }
+.pjl strong { display: block; font-size: 31px; line-height: 1.3; font-weight: 700; color: var(--hi); }
+.pjl div span { display: block; font-size: 24px; line-height: 1.35; color: var(--mut); }
+.pjl p { font-size: 27px; line-height: 1.45; color: var(--hi); text-wrap: balance; }
+.pjl li.rest strong { font-size: 28px; }
+/* 소개 3쪽 경험: 연도 | 이름(진하게) 덧붙임(흐리게) 한 줄. 연도가 바뀌는 줄 위에만 점선 */
 .intro.sub h2 { margin-bottom: 40px; }
 .cv { list-style: none; max-width: 1400px; }
 .cv li { display: grid; grid-template-columns: 200px 1fr; align-items: baseline; padding: 14px 0; }
