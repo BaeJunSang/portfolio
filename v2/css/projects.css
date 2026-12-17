@@ -1,0 +1,245 @@
+/* 혼재의 공용 틀 위에 작품별 색과 타이포그래피를 얹는다. */
+html[data-work]:where(:not([data-work="honjae"])) {
+  --shade: var(--bg);
+  --sel-t: color-mix(in srgb, var(--sel) 14%, var(--bg));
+  --fg: color-mix(in srgb, white 88%, var(--sel));
+  --mut: color-mix(in srgb, var(--fg) 74%, var(--bg));
+  --pane: color-mix(in srgb, var(--bg) 90%, var(--sel));
+  .hd { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+  .cover-art video { position: absolute; inset: 0; mask: none; }
+  .cover-art::after {
+    background: linear-gradient(0deg, var(--bg), transparent 32%),
+      linear-gradient(90deg, var(--shade), color-mix(in srgb, var(--shade) 78%, transparent) 25%, transparent 66%);
+  }
+  .cover-art .vc { right: var(--gut); bottom: max(18px, 3vh); gap: 8px; }
+  .cover-art .vc button { width: 42px; height: 42px; border: 1px solid #ffffff52; }
+  .vc button:hover, .vc button:focus-visible { background: var(--shade); }
+  .cover .title { top: 36%; pointer-events: none; }
+  .cover .title .eyebrow { letter-spacing: .04em; }
+  .work-title { font: 800 calc(var(--u) * 6.3)/1.08 var(--sans); letter-spacing: -.055em; }
+  .work-title > span { display: block; }
+  .cover .sub { font-size: var(--t-body); font-weight: 500; }
+  .cover .sum { grid-column: 1 / span 6; }
+  .cover .sum p { font-size: max(16px, calc(var(--u) * 1.3)); text-wrap: pretty; }
+  .spec { grid-column: 8 / -1; }
+  .tools span { white-space: nowrap; }
+  .solve-scene { background: color-mix(in srgb, var(--bg) 96%, var(--sel)); }
+  .solve-scene .grid { padding-block: 0; }
+  .facts-row { gap: 1.6em; }
+  .facts-row div { border-radius: 0; box-shadow: none; border-left: 1px solid var(--sel); padding: 0 0 0 .9em; }
+  .facts-row dt { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .media, .ev-media, .media .contain, .ev-media.contain img { background: var(--pane); }
+  .gallery-scene .stack, .proof .stack { justify-content: center; }
+  .proof .stack { grid-template-columns: minmax(0, min(100%, calc(var(--u) * 86))); }
+  .proof .ev-row { width: 100%; }
+  .ev figcaption { gap: .25rem; }
+  .ev figcaption span, .gal figcaption span { text-wrap: pretty; }
+
+  @media (min-width: 1024px) and (min-height: 601px) {
+    .solve-scene .media-fig { grid-column: 1 / span 7; grid-row: 1; }
+    .solve-scene .say { grid-column: 8 / -1; grid-row: 1; padding-left: 3vw; }
+    .media-fig .media { width: 100%; max-height: 58svh; }
+    .solve-scene .say, .role-scene .say { gap: calc(var(--u) * 1.25); }
+    .h { text-wrap: balance; }
+    .gallery-scene .stack, .proof .stack { padding-block: 0 max(38px, 5vh); }
+    .gal figcaption b { font-size: max(18px, calc(var(--u) * 1.55)); }
+  }
+  @media (max-width: 1023px), (max-height: 600px) {
+    .cover .title { top: calc(var(--art) / 2); }
+    .work-title { font-size: clamp(36px, 8.6vw, 76px); }
+    .cover .cta-row { gap: 0 1.2em; }
+    .cover-art .vc button { height: 44px; width: 44px; }
+    .solve-scene .grid { padding-block: 56px 64px; }
+    .solve-scene .media-fig, .role-scene .media-fig { width: 100%; }
+    .facts-row { gap: 1em; }
+    .proof .stack { grid-template-columns: minmax(0, 1fr); }
+    .ev-row, .gal { gap: 32px; }
+  }
+  @media (max-width: 550px) {
+    .cover .title { max-width: calc(100% - 2 * var(--gut)); }
+    .cover-art::after { background: linear-gradient(0deg, var(--bg), transparent 44%),
+      linear-gradient(90deg, color-mix(in srgb,var(--shade) 82%,transparent), transparent 88%); }
+    .cover-art .vc { bottom: 12px; }
+    .cover .cta { font-size: 13px; }
+    .cover .title .eyebrow { font-size: 11px; }
+    .h { font-size: clamp(26px, 6.9vw, 32px); }
+  }
+}
+
+/* 판정선으로 다가오는 노트의 색과 건반 간격을 제목에도 이어 쓴다. */
+html[data-work="rhythm-game"] {
+  --bg: #10110e;
+  --shade: #090a07;
+  --hi: #fffff7;
+  --sel: #e5fc65;
+  .cover {
+    display: grid; grid-template-columns: minmax(0,38fr) minmax(0,56fr);
+    grid-template-rows: 1fr auto; gap: 0 5vw; padding: 0 var(--gut) calc(2.5 * var(--u));
+    align-items: center; background: #0d100e;
+  }
+  .cover .facts { display: contents; }
+  .cover .title, .cover .sum { grid-area: 1 / 1; position: static; translate: none; text-shadow: none; }
+  .cover .title {
+    align-self: end; display: grid; justify-items: start; gap: calc(var(--u) * 1.5);
+    grid-template-columns: 1fr; max-width: none;
+  }
+  .cover .title .eyebrow { margin: 0; color: var(--fg); letter-spacing: .04em; }
+  .cover .title .eyebrow::before { height: 1.28em; }
+  .cover .title > div { display: none; }
+  .cover h1 { margin: .6em 0 .7em; padding-right: calc(2 * var(--u)); }
+  .work-title {
+    font: 900 calc(7.68 * var(--u))/1.06 "Cut Sans", var(--sans);
+    letter-spacing: .002em; color: var(--sel); white-space: nowrap;
+    transform: skew(-8deg); transform-origin: 0 100%; margin-left: -.05em;
+  }
+  .work-title > span { font-family: "Paper Head", var(--sans); font-size: .54em; font-weight: 800; margin-bottom: .12em; color: var(--hi); letter-spacing: -.022em; }
+  .cover .sub { font: 650 max(17px,1.48 * var(--u))/1.4 var(--sans); letter-spacing: -.025em; }
+  .cover .sum { align-self: start; grid-row: 2; gap: .9em; }
+  .cover .sum p { font-size: max(16px, 1.25 * var(--u)); font-weight: 430; line-height: 1.78; color: #d4d7d0; text-wrap: pretty; }
+  .cover .cta-row { margin-top: .1em; gap: 1.6em; }
+  .cover .cta { font-size: max(15px,1.09 * var(--u)); }
+  .cover .cta:hover { color: white; text-decoration: underline; }
+  .cover .spec { grid-column: 1/-1; grid-template-columns: .95fr 1.14fr 1.5fr 2.3fr; gap: 2vw; border-top: 1px solid #d5debc55; padding-top: calc(var(--u) * 1.32); }
+  .cover .spec div { grid-template-columns: 1fr; gap: .42em; align-content: start; }
+  .cover .spec dt { color: #b0c460; }
+  .cover-art {
+    grid-area: 1 / 2 / 3 / 3; align-self: center; display: grid; align-content: center;
+    width: 100%; height: auto; gap: calc(1.2 * var(--u)); background: none; overflow: visible;
+  }
+  .cover-art video { position: static; aspect-ratio: 8 / 5; height: auto; max-height: 56svh; object-fit: contain; background: #090a08; }
+  .cover-art::after { display: none; }
+  .cover-art .vc { position: static; display: flex; align-items: center; gap: 1em; }
+  .h { font: 800 max(32px, 3.4 * var(--u))/1.19 "Paper Head", var(--sans); letter-spacing: -.052em; }
+  @media (min-width:1024px) and (min-height:601px) {
+    .cover { grid-template-rows: 1.32fr 1fr auto; }
+    .cover .sum { margin-top: calc(1.3 * var(--u)); max-width: 26em; }
+    .cover .spec { grid-row: 3; }
+    .cover-art .vc button { width: 44px; height: 44px; }
+  }
+  @media (min-width:1024px) and (max-height:700px) {
+    .cover .title { gap: 1em; }
+    .cover h1 { margin-block: 0; }
+    .cover .spec { padding-top: 1.8svh; }
+    .cover .sum { gap: .4em; }
+  }
+  .vc .scrub {
+    min-width: 0; flex: 1; height: 44px; margin: 0; cursor: ew-resize; appearance: none;
+    background: linear-gradient(90deg, transparent var(--elapsed), #10110e6e var(--elapsed)),
+      url(../assets/img/rhythm-trace.svg) center / 100% 36px no-repeat,
+      repeating-linear-gradient(#fff1 0 1px, transparent 1px 9px) center / 100% 37px no-repeat;
+  }
+  .vc .scrub::-webkit-slider-thumb { appearance: none; width: 3px; height: 44px; background: white; }
+  .vc .scrub::-moz-range-thumb { width: 3px; height: 44px; border: 0; background: white; }
+  @media (forced-colors: active) {
+    .vc .scrub, .vc .scrub::-webkit-slider-thumb { appearance: auto; }
+  }
+  .vc time { font: 600 var(--t-meta)/1 var(--sans); color: var(--hi); font-variant-numeric: tabular-nums; }
+  .eyebrow::before {
+    width: 2.3em; height: .96em;
+    background: linear-gradient(var(--sel) 0 0) 0 34% / 21% 65%,
+      linear-gradient(var(--sel) 0 0) 33% 100% / 21% 38%,
+      linear-gradient(var(--sel) 0 0) 66% 100% / 21% 100%,
+      linear-gradient(var(--sel) 0 0) 100% 100% / 21% 60%;
+    background-repeat: no-repeat;
+  }
+  .media-fig .media { aspect-ratio: 8 / 5; }
+  .role-scene .say mark, .solve-scene .say mark { display: block; }
+  .media-fig .media::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--sel); pointer-events: none; }
+  .facts-row dt { font-weight: 800; transform: skew(-7deg); }
+  .facts-row:empty { display: none; }
+  .roles { counter-reset: part; }
+  .roles li span, .solve-scene .body, .ev figcaption span { line-height: 1.68; text-wrap: pretty; }
+  .roles b, #play figcaption b { font-family: "Paper Head",var(--sans); letter-spacing: -.02em; }
+  .role-scene .media { border-left: 3px solid var(--sel); }
+  .roles li { counter-increment: part; }
+  .roles b::before { content: "0" counter(part) "  "; color: var(--sel); margin-right: .3em; font-style: italic; }
+  .judge-demo {
+    display: grid; grid-template-columns: auto 1fr; align-items: center; margin-top: 1.2em;
+    border-top: 1px solid var(--line); padding-top: 1em; font-size: var(--t-meta);
+  }
+  .judge-demo output { justify-self: end; color: var(--sel); font: 900 italic max(26px,2.3 * var(--u))/1.3 "Cut Sans",var(--sans); }
+  .judge-demo input {
+    grid-column: 1/-1; appearance: none; width: 100%; margin: .25em 0; height: 44px; cursor: ew-resize;
+    background: linear-gradient(white,white) center / 2px 100% no-repeat,
+      linear-gradient(to right,#373932 12.5%,#656e40 12.5% 31.25%,#a1b453 31.25% 40%,var(--sel) 40% 60%,
+      #a1b453 60% 68.75%,#656e40 68.75% 87.5%,#373932 87.5%) center / calc(100% - 14px) 12px no-repeat;
+  }
+  .judge-demo input::-webkit-slider-thumb { appearance: none; width: 14px; height: 31px; background: white; box-shadow: 0 0 0 2px #10110e; }
+  .judge-demo input::-moz-range-thumb { width: 14px; height: 31px; border-radius: 0; background: white; border: 2px solid #10110e; }
+  .judge-demo > div, .judge-demo dl div { display: flex; justify-content: space-between; color: var(--mut); }
+  .judge-demo > div, .judge-demo dl, #judge-tip { grid-column: 1/-1; }
+  .judge-demo dl { margin-block: 1em .8em; font-variant-numeric: tabular-nums; }
+  .judge-demo dl div { border-top: 1px solid var(--line); padding-block: .35em; }
+  .judge-demo dl .selected { color: var(--sel); font-weight: 750; }
+  #judge-tip { color: var(--mut); }
+  .judge-demo strong { color: var(--hi); }
+  @media (forced-colors: active) { .judge-demo input, .judge-demo input::-webkit-slider-thumb { appearance: auto; } }
+  #play .media { aspect-ratio: 1600 / 587; }
+  /* 원본 1505×940 중 위치 차이와 세 분기가 보이는 부분. 확대창은 전체 이미지를 쓴다. */
+  #proof .ev-media { aspect-ratio: 372 / 446; width: min(100%, 50svh); justify-self: center; }
+  #proof .ev-media img {
+    width: calc(100% * 1505 / 372); height: calc(100% * 940 / 446);
+    max-width: none; left: -14%; top: -55%;
+  }
+  #proof [data-zoom]::after {
+    content: '블루프린트 전체 보기'; width: 100%; height: 44px; bottom: 0; right: 0;
+    display: grid; align-items: center; box-sizing: border-box; padding-left: 1em; border-radius: 0; scale: 1; opacity: 1;
+    background: #f2f3e9 var(--zoom-hint) right 1em center / 17px no-repeat;
+    color: var(--bg); font: 650 14px/1.2 var(--sans);
+  }
+  #proof [data-zoom]:hover::after, #proof [data-zoom]:focus-visible::after { background-color: var(--sel); }
+  #play .stack { grid-template-columns: minmax(0, min(100%, calc(var(--u) * 86))); }
+  #play .gal { width: 100%; }
+  #play .gal figure { grid-template-columns: 1fr; }
+  #play .gal figcaption { display: flex; align-items: baseline; gap: 1.2em; }
+  #play figcaption b, #proof figcaption b { color: var(--sel); }
+  @media (min-width: 1024px) and (min-height: 601px) {
+    .role-scene .grid { grid-template-rows: auto auto; align-content: center; gap: 4vh 3vw; }
+    .role-scene .say { display: contents; }
+    .role-scene .eyebrow { grid-column: 1/-1; }
+    .role-scene .h { grid-column: 1 / 5; align-self: center; font-weight: 800; font-size: calc(var(--u) * 3.85); transform: skew(-5deg); }
+    .role-scene .media-fig { grid-area: 2 / 5 / 3 / -1; }
+    .role-scene .media { aspect-ratio: 2.5; max-height: 35svh; }
+    .role-scene .media :is(video, img) { object-position: center 78%; }
+    .role-scene .roles { grid-area: 3 / 1 / 4 / -1; grid-template-columns: repeat(4, 1fr); border: 0; gap: 2vw; }
+    .role-scene .roles li { align-content: start; border: 0; border-top: 3px solid var(--sel); gap: .5em; }
+    .role-scene .roles li:nth-child(2n) { border-color: #727764; }
+    .role-scene .grid { padding-bottom: 5vh; }
+    #proof .ev-row.n1 .ev { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    #proof .ev-row.n1 .ev-media { align-self: center; }
+    #play .h { font-size: calc(var(--u) * 3.1); }
+    #play figcaption b { white-space: nowrap; }
+    .role-scene .roles span, #play figcaption span, #proof .ev figcaption span { font-size: max(15px,1.16 * var(--u)); }
+    #proof .ev-row.n1 .ev figcaption { align-self: center; border-left: 1px solid var(--line); padding: 1em 0 1em 1.5em; }
+    @media (max-height: 690px) {
+      #proof .stack { padding-bottom: 0; gap: 1em; }
+      #proof .ev-row.n1 .ev figcaption { padding-block: 0; }
+      .judge-demo { margin-top: .45em; padding-top: .45em; }
+      .judge-demo dl { margin-block: .5em; }
+    }
+  }
+  @media (max-width: 1023px), (max-height: 600px) {
+    .cover { display: flex; flex-direction: column; align-items: stretch; padding: 34px var(--gut) 52px; gap: 24px; }
+    .cover .title, .cover .sum, .cover .spec { width: 100%; }
+    .cover .title { order: -1; gap: 14px; }
+    .cover .title .eyebrow { font-size: 12px; }
+    .cover h1 { margin: 6px 0; padding-right: 3vw; }
+    .work-title { font-size: clamp(36px,12.15vw,94px); }
+    .work-title > span { display: inline; font-size: .63em; margin-right: .06em; }
+    .cover .sub { font-size: clamp(16px,3.6vw,21px); }
+    .cover-art { gap: 10px; }
+    .cover-art video { max-height: none; }
+    .cover-art .vc { gap: 10px; }
+    .cover .spec { grid-template-columns: 1fr 1.35fr; gap: 16px 12px; padding-top: 20px; }
+    .cover .spec div { gap: .15em; }
+    .cover .spec div:nth-child(n+3) { grid-column: 1/-1; }
+    .cover .spec dt { font-size: 13px; }
+    .cover .sum p { line-height: 1.68; }
+    .h { font-size: clamp(29px,7vw,48px); }
+    #proof .ev-media { width: min(100%, 400px); }
+    #proof .ev-row.n1 .ev { row-gap: 1.5rem; }
+    #proof .ev-row.n1 .ev figcaption { grid-row: 1; }
+    #play .stack { grid-template-columns: 1fr; }
+    #play .gal figcaption { display: grid; gap: .4em; }
+  }
+}

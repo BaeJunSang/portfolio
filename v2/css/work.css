@@ -1,0 +1,195 @@
+@font-face { font-family: "Paper Head"; src: url(../assets/fonts/paper-head.woff2?v=20) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Ink Serif"; src: url(../assets/fonts/ink-serif.woff2?v=20) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cut Sans"; src: url(../assets/fonts/cut-sans.woff2?v=20) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bodoni Cut"; src: url(../assets/fonts/bodoni-cut.woff2?v=20) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Climate"; src: url(../assets/fonts/stage-tide.woff2?v=20) format("woff2"); font-weight: 900; font-display: swap; }
+
+/* Track C1 · 상세 페이지 장면(js/work.js가 그림). v2.css의 .cover · .say · .proof · .ev 를 그대로 쓰고 새 장면만 더한다.
+   역할·툴(.role-scene), 문제 해결(.solve-scene), 결과물(.gallery-scene), 증거 2칸(.ev-row.n2). 그림은 모두 16:9 액자 하나에 주장 하나 */
+
+/* 표지: 사실 띠에 배지와 CTA가 들어가 그림을 조금 줄인다 */
+.cover .cover-art { height: 54%; }
+.cover .credit { bottom: 26%; }
+.cover .title { gap: calc(var(--u) * .8); }
+.work-title { display: block; font: 400 calc(var(--t-h) * 1.25)/1.12 var(--round); color: var(--hi); letter-spacing: -.02em; text-wrap: balance; }
+.cover .sum .cta-row { margin-top: calc(var(--u) * 1); }
+
+/* 공용 미디어 액자: 사진·영상은 채우고, 도식(.contain)은 자르지 않는다 */
+.media { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #dfe8f4; box-shadow: 0 0 0 6px #fff, 0 22px 44px -22px rgb(15 39 71 / .45); }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+.media .contain, .ev-media.contain img { object-fit: contain; background: #eef3fa; }
+.media-fig { display: grid; gap: .7rem; margin: 0; min-width: 0; }
+.media-fig figcaption, .gal figcaption span { font: 500 var(--t-meta)/1.45 var(--sans); color: var(--mut); }
+.media:hover img:not(.contain), .media:hover video:not(.contain) { transform: scale(1.03); }
+
+/* 역할·툴, 문제 해결: 왼쪽 글 5칸, 오른쪽 그림 6칸 */
+.role-scene .grid, .solve-scene .grid { align-items: center; }
+.role-scene .say, .solve-scene .say { grid-column: 1 / span 5; }
+.role-scene .media-fig, .solve-scene .media-fig { grid-column: 7 / span 6; }
+.roles { list-style: none; margin: 0; padding: 0; display: grid; }
+.roles li { display: grid; gap: .15rem; padding-block: calc(var(--u) * .85); background: var(--dots) 0 100%; }
+.roles li:last-child { background: none; }
+.roles b { font: 700 var(--t-body)/1.35 var(--sans); color: var(--hi); }
+.roles span { font-size: var(--t-meta); line-height: 1.5; color: var(--fg); }
+.roles em { font: 700 12px/1.3 var(--sans); font-style: normal; color: var(--sel); letter-spacing: .01em; }
+.facts-row { display: flex; flex-wrap: wrap; gap: var(--gap); margin: calc(var(--u) * .4) 0 0; }
+.facts-row div { display: grid; gap: .2rem; padding: calc(var(--u) * .9) calc(var(--u) * 1.2); border-radius: 16px; background: rgb(255 255 255 / .75); box-shadow: 0 0 0 1px var(--line); }
+.facts-row dt { font: 400 var(--t-lead)/1.1 var(--round); color: var(--sel); }
+.facts-row dd { margin: 0; font: 600 var(--t-meta)/1.3 var(--sans); color: var(--mut); }
+
+/* 결과물: 제목 아래 2~4칸 */
+.gallery-scene .stack { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: calc(var(--u) * 2.4); padding: calc(var(--u) * 4) var(--gut); }
+.gallery-scene .say { grid-column: 1 / -1; gap: calc(var(--u) * 1); }
+.gal { display: grid; gap: var(--gap); align-items: start; }
+.gal.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, calc(var(--u) * 80)); }
+.gal.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gal.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gal figure { display: grid; gap: .6rem; margin: 0; min-width: 0; }
+.gal figcaption { display: grid; gap: .1rem; }
+.gal figcaption b { font: 700 var(--t-body)/1.35 var(--sans); color: var(--hi); }
+
+/* 기술 검증: 전후 비교가 없는 작품은 같은 크기 두 칸 */
+.ev-row.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, calc(var(--u) * 84)); }
+.ev-row.n2 .ev.big { grid-row: auto; }
+
+@media (max-width: 1023px), (max-height: 600px) {
+  .cover .cover-art { height: 46svh; }
+  .role-scene .say, .solve-scene .say, .role-scene .media-fig, .solve-scene .media-fig { grid-column: auto; }
+  .gallery-scene .stack { padding: 56px var(--gut) 64px; gap: 24px; }
+  .gal.n2, .gal.n3, .gal.n4 { grid-template-columns: 1fr; width: 100%; }
+  .ev-row.n2 { grid-template-columns: 1fr; width: 100%; }
+  .media { box-shadow: 0 0 0 4px #fff, 0 16px 30px -20px rgb(15 39 71 / .45); }
+}
+
+/* 상세 본문 한 단계 키우기(최종 폴리싱): 본문 19→21px, 메타 14→16px(1440×900 기준). 제목 단계는 그대로 */
+body[data-page="work"] { --t-body: max(17px, calc(var(--u) * 1.46)); --t-meta: max(14px, calc(var(--u) * 1.1)); }
+
+/* 증거 칸 수가 줄었을 때의 배치: 숨긴 칸이 있으면 남은 칸끼리 자리를 나눈다 */
+.ev-row.n1 { grid-template-columns: minmax(0, 1fr); width: min(100%, calc(var(--u) * 84)); }
+/* 증거가 한 칸만 남으면(프로파일러 캡처 대기 중) 그림 옆에 설명을 세워 오른쪽이 비지 않게 */
+.ev-row.n1 .ev { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: calc(var(--gap) * 1.5); align-items: end; }
+.ev-row.n1 .ev figcaption { gap: .4rem; padding-bottom: calc(var(--u) * .6); }
+.ev-row.n1 .ev figcaption b { font-size: var(--t-lead); }
+/* 전후 비교가 있는 기술 검증(.proof.duo): 위에 제목과 작은 칸, 아래에 같은 크기 슬라이더 둘.
+   폭은 --u(높이와 가로 중 작은 쪽)로 묶어 낮은 화면(1280×720)에서도 장면 안에 든다 */
+.proof.duo .ev-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--gap) calc(var(--gap) * 1.5); width: min(100%, calc(var(--u) * 84)); }
+.proof.duo .ev-top .say { grid-column: auto; }   /* v2.css의 '제목 한 줄 전체' 규칙을 이 배치에서만 푼다 */
+.proof.duo .ev-side { width: auto; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(var(--u) * 22); }
+.proof.duo .ev-side .ev { grid-template-columns: none; align-items: start; }   /* .ev-row.n1의 '그림 옆 설명' 배치를 받지 않게 */
+.proof.duo .ev-side .ev figcaption { padding-bottom: 0; }
+.proof.duo .ev-side .ev figcaption b { font-size: var(--t-meta); }
+.proof.duo .ev-pair { width: min(100%, calc(var(--u) * 84)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.proof.duo .ev-pair.n1 { grid-template-columns: minmax(0, calc(var(--u) * 60)); }
+
+/* 영상이 들어가는 증거 칸과 표지 */
+.ev-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-art video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+
+/* 결과물 다섯 칸: 위 셋, 아래 둘 가운데(6칸 격자에서 2칸씩) */
+.gal.n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); width: min(100%, calc(var(--u) * 74)); }
+.gal.n5 figure { grid-column: span 2; }
+.gal.n5 figure:nth-child(4) { grid-column: 2 / span 2; }
+/* 결과물 한 칸: 그림 옆에 설명을 세워 오른쪽이 비지 않게 */
+.gal.n1 { width: min(100%, calc(var(--u) * 84)); }
+.gal.n1 figure { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: calc(var(--gap) * 1.5); align-items: end; }
+.gal.n1 figcaption { gap: .4rem; padding-bottom: calc(var(--u) * .6); }
+.gal.n1 figcaption b { font-size: var(--t-lead); }
+
+/* 숨긴 증거 칸: .ev의 display:grid가 [hidden]을 이기지 않게 */
+.ev[hidden] { display: none !important; }
+
+@media (max-width: 1023px), (max-height: 600px) {
+  .ev-row.n1 { width: 100%; }
+  .ev-row.n1 .ev { grid-template-columns: 1fr; }
+  .proof.duo .ev-top { grid-template-columns: 1fr; width: 100%; }
+  .proof.duo .ev-side { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: 1fr; }
+  .proof.duo .ev-pair, .proof.duo .ev-pair.n1 { grid-template-columns: 1fr; width: 100%; }
+  .gal.n5, .gal.n1 { grid-template-columns: 1fr; width: 100%; }
+  .gal.n5 figure, .gal.n5 figure:nth-child(4) { grid-column: auto; }
+  .gal.n1 figure { grid-template-columns: 1fr; }
+}
+
+/* ───── 디테일 폴리싱(표면 위계 · 표지 경계 · 전후 넛지 · 도착 표시 · 마지막 장면) ─────
+   토큰은 css/tokens.css(갈래 S)가 정한다. 아직 없을 때를 위해 같은 값을 대체값으로 둔다 */
+
+/* 1 정적 정보는 한 단계 뒤로: 얇은 선 + 채도 낮은 표면, 그림자 없음 */
+.spec { padding: calc(var(--u) * 1.3) calc(var(--u) * 1.5); border-radius: 16px; background: var(--surf-static, rgb(255 255 255 / .5)); box-shadow: 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)); }
+.spec div { background: none; border-bottom: 1px solid var(--hairline, rgb(15 39 71 / .1)); }
+.spec div:last-child { border-bottom: 0; }
+.roles { border-radius: 16px; background: var(--surf-static, rgb(255 255 255 / .5)); box-shadow: 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)); padding-inline: calc(var(--u) * 1.4); }
+.roles li { background: none; border-bottom: 1px solid var(--hairline, rgb(15 39 71 / .1)); }
+.roles li:last-child { border-bottom: 0; }
+.facts-row div { background: var(--surf-static, rgb(255 255 255 / .5)); box-shadow: 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)); }
+
+/* 조작할 수 있는 것은 앞으로: 위쪽 하이라이트 한 줄, 올리면 그림자가 깊어진다 */
+.media::before, .ev-media::before, .next-card::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)); pointer-events: none; }
+/* v2.css 등장 모션이 이 액자에 scale(1.025→1)과 차례 지연을 건다. 그 전환은 지키고 hover 이동만 지연 없이 더한다 */
+.js .scene .media, .js .scene .ev:not(.ba) .ev-media { transition-property: scale, translate, box-shadow; transition-duration: .9s, .4s, .3s; transition-timing-function: var(--out), var(--spring, cubic-bezier(.34, 1.4, .64, 1)), ease; transition-delay: calc(min(var(--b, 0) * 60ms, 300ms) + 60ms), 0s, 0s; }
+.media { box-shadow: 0 0 0 6px #fff, var(--lift-0, 0 22px 44px -22px rgb(15 39 71 / .45)); }
+.media[data-zoom]:hover, .media:has(video):hover { translate: 0 -3px; box-shadow: 0 0 0 6px #fff, var(--lift-1, 0 30px 56px -24px rgb(20 87 184 / .5)); }
+.ev-media[data-zoom]:hover { translate: 0 -3px; box-shadow: 0 0 0 1px var(--line), var(--lift-1, 0 26px 48px -22px rgb(20 87 184 / .45)); }
+.lanes button { box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)), var(--lift-0, 0 1px 2px rgb(15 39 71 / .06)); transition: border-color .2s, background-color .2s, translate .25s var(--bounce), box-shadow .25s; }
+.lanes button:hover { box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)), var(--lift-1, 0 14px 26px -16px rgb(20 87 184 / .55)); }
+.lanes button:active { translate: 0 1px; transition-duration: .08s; }
+
+/* 2 표지: 머리줄과 닿는 위 가장자리는 부드럽게 들어오고, 아래는 길게 바탕으로 녹는다(밝은 그림, 어두운 그림 모두) */
+.cover-art img, .cover-art video { -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / .55) 0, #000 7%, #000 66%, rgb(0 0 0 / .62) 82%, rgb(0 0 0 / .18) 93%, transparent 100%); mask-image: linear-gradient(180deg, rgb(0 0 0 / .55) 0, #000 7%, #000 66%, rgb(0 0 0 / .62) 82%, rgb(0 0 0 / .18) 93%, transparent 100%); }
+.cover-art::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(0deg, rgb(244 246 251 / .7), transparent); pointer-events: none; }
+.cover-art .credit { z-index: 1; }
+
+/* 3 전후 비교: 끄는 동안 손잡이를 키우고, 전/후 표시는 손잡이보다 위에 둔다 */
+.ba .tag { z-index: 5; box-shadow: 0 2px 8px rgb(0 0 0 / .18); }
+.ba .handle { transition: width .2s, box-shadow .2s; }
+.ba.dragging .handle, .ba.nudging .handle { width: 4px; box-shadow: 0 0 0 1px rgb(20 87 184 / .5), 0 0 18px rgb(255 255 255 / .9); }
+.ba.dragging .handle::after { scale: 1.16; box-shadow: 0 0 0 3px var(--sel), 0 8px 20px rgb(15 39 71 / .3); }
+.ba.dragging .ba-range { cursor: grabbing; }
+
+/* 4 '기술 검증 바로가기'로 도착: 0.8초 동안 파란 테가 한 번 퍼진다 */
+/* 이름은 .hit(.arrive는 v2.css에서 동선 도착 순번 배지가 쓴다) */
+.hit { animation: hit .8s var(--out) both; }
+@keyframes hit { 0% { outline: 3px solid rgb(20 87 184 / .0); outline-offset: 2px; } 25% { outline: 3px solid rgb(20 87 184 / .75); outline-offset: 5px; } 100% { outline: 3px solid rgb(20 87 184 / 0); outline-offset: 14px; } }
+.still .hit { animation: none; outline: 3px solid var(--sel); outline-offset: 5px; }
+
+/* 5 마지막 장면: 다음 프로젝트 카드가 1순위. 오른쪽 위 '다음 프로젝트 보기 →', 올리면 화살표가 나간다 */
+.next-go { position: absolute; z-index: 3; top: calc(var(--u) * 1.6); right: calc(var(--u) * 1.6); display: inline-flex; align-items: center; gap: .5em; padding: .55em .95em; border-radius: 999px; background: #fff; color: var(--sel); font: 700 var(--t-meta)/1 var(--sans); box-shadow: 0 8px 20px -10px rgb(15 39 71 / .5); }
+.next-go i { width: 1.05em; height: 1.05em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: translate .35s var(--spring, cubic-bezier(.34, 1.4, .64, 1)); }
+.next-card:hover .next-go i, .next-card:focus-visible .next-go i { translate: .35em 0; }
+.next-card:hover .next-go { background: var(--sel); color: #fff; }
+/* 오른쪽 연락 묶음: 이메일 복사(채움) · 이력서(테두리) · 글자 링크 줄 */
+.next-scene .next-acts { gap: .7rem; }
+.next-acts-label { margin: 0; font: 700 var(--t-meta)/1.3 var(--sans); color: var(--sel); }
+.next-scene .next-acts button.cta { border: 0; cursor: pointer; }
+.next-links { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .3rem 0 0; }
+.next-links .cta-arrow { font-size: var(--t-meta); }
+.cta-arrow.out::after { -webkit-mask-image: var(--arrow-out); mask-image: var(--arrow-out); }
+.cta-arrow.out:hover::after { translate: .18em -.18em; }
+
+.still .media, .still .ev-media, .still .lanes button, .still .next-go i, .still .ba .handle { transition: none !important; }
+
+@media (max-width: 1023px), (max-height: 600px) {
+  .next-go { top: 12px; right: 12px; }
+  .media { box-shadow: 0 0 0 4px #fff, var(--lift-0, 0 16px 30px -20px rgb(15 39 71 / .45)); }
+  .next-scene .next-acts { flex-direction: column; align-items: stretch; }
+  .next-links { justify-content: flex-start; }
+}
+
+/* 기술 검증(전후 비교가 있는 장면): 제목·작은 칸·아래 두 칸을 같은 폭의 틀 하나로 묶어 화면 가운데에 둔다.
+   넓고 낮은 화면(예 2000×780)에서 틀이 높이에 맞춰 좁아질 때 왼쪽에 붙어 오른쪽이 통째로 비던 문제 */
+.proof.duo .stack { justify-items: center; }
+.proof.duo .ev-top, .proof.duo .ev-pair { justify-self: center; }
+
+/* 수치 칸: 그림 한 장 + 측정값 막대. 막대는 그림 위쪽 패널에 올려 옆 슬라이더와 칸 높이를 같게 둔다(확대 아이콘은 오른쪽 아래) */
+.ev.stat .ev-media img, .ev.stat .ev-media video { object-fit: cover; }
+.bars { position: absolute; z-index: 2; left: 12px; right: 12px; top: 12px; list-style: none; margin: 0; padding: .6rem .8rem; display: grid; gap: .4rem; border-radius: 12px; background: rgb(255 255 255 / .9); box-shadow: 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)), 0 8px 20px -12px rgb(15 39 71 / .45); pointer-events: none; }
+.bars li { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: .7rem; font-size: var(--t-meta); line-height: 1.2; color: var(--mut); }
+.bars i { display: block; height: 9px; border-radius: 999px; background: rgb(15 39 71 / .2); transform-origin: 0 50%; transform: scaleX(var(--w)); transition: transform .9s var(--out) .25s; }
+.bars li.best i { background: var(--sel); }
+.bars b { font: 700 var(--t-body)/1 var(--sans); color: var(--hi); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bars span { white-space: nowrap; min-width: 5.6em; }
+.bars li.best b { color: var(--sel); }
+.js .scene:not(.on) .bars i { transform: scaleX(0); }
+.still .bars i { transition: none; transform: scaleX(var(--w)) !important; }
+@media (max-width: 1023px), (max-height: 600px) {
+  .bars { left: 8px; right: 8px; top: 8px; padding: .45rem .6rem; }
+  .bars li { gap: .5rem; }
+}

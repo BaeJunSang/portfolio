@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="배준상 포트폴리오 작품 상세.">
+<meta name="theme-color" content="#f4f6fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="작품 상세 · 배준상">
+<meta property="og:description" content="게임과 VR, 미디어아트, 건축 프로젝션, WebAR 엽서와 음원 재킷까지 여덟 작품의 제작 과정과 결과를 소개합니다.">
+<meta property="og:image" content="https://baejunsang.github.io/portfolio/v2/assets/og/work.jpg">
+<meta property="og:url" content="https://baejunsang.github.io/portfolio/v2/work.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="v2.css?v=20">
+<link rel="stylesheet" href="css/tokens.css?v=2">
+<link rel="stylesheet" href="css/atmosphere.css?v=2">
+<link rel="stylesheet" href="css/cta.css?v=19">
+<link rel="stylesheet" href="css/work.css?v=20">
+<link rel="stylesheet" href="css/lightbox.css?v=2">
+<link rel="stylesheet" href="css/honjae.css?v=20">
+<link rel="stylesheet" href="css/projects.css?v=20">
+<link rel="stylesheet" href="css/jeonho.css?v=19">
+<link rel="stylesheet" href="css/bisang.css?v=20">
+<link rel="stylesheet" href="css/facade.css?v=20">
+<link rel="stylesheet" href="css/wave.css?v=20">
+<link rel="stylesheet" href="css/postcard.css?v=20">
+<link rel="stylesheet" href="css/skwt.css?v=20">
+<link rel="stylesheet" href="css/posters.css?v=20">
+<title>작품 · 배준상</title>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="work">
+<a class="skip" href="#cover">본문으로 건너뛰기</a>
+
+<header class="hd">
+  <a class="back" href="./#works"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>작업 목록</a>
+  <nav class="nav" aria-label="사이트">
+    <a href="./">배준상</a><a href="resume.html">이력서</a><a href="./#contact">연락</a>
+    <button class="motion" type="button" aria-pressed="false">모션 끄기</button>
+  </nav>
+</header>
+
+<!-- 장면은 js/work.js가 data/works.js 로 그린다(V2_ORDER) -->
+<main class="scenes"></main>
+<noscript><p style="padding:2rem">이 페이지는 자바스크립트로 장면을 그립니다. <a href="../work.html" target="_blank" rel="noopener">기존 상세 페이지</a>에서 볼 수 있습니다.</p></noscript>
+
+<!-- 혼재 동선 장면. 평면은 tools/make_plan.py 가 표식 사이에 넣는다 -->
+<template id="tpl-route">
+  <section class="scene route-scene" id="route" data-mark="ROUTE" aria-labelledby="route-h" data-scene="동선 설계">
+    <div class="grid">
+      <div class="say">
+        <p class="eyebrow" data-b="0">03 · 넥서스 진입로</p>
+        <h2 id="route-h" class="h" data-b="1">거점까지 가는<br><mark>세 갈래 길</mark></h2>
+        <p class="body" data-b="2">세 길을 직접 걸어 보며 상대와 거점이 처음 보이는 위치를 확인했습니다.</p>
+        <p class="body" data-b="2">정면은 거점까지 가장 짧은 길입니다. 옥상에 오르면 거점이 내려다보이고 지하로 돌아가면 상대의 시선을 피할 수 있습니다.</p>
+      </div>
+      <figure class="plan-fig" data-b="2">
+        <div class="plan-box">
+<!--NEXUS_PLAN_START-->
+<svg class="plan" id="nexus-plan" viewBox="-80 -30 160 56" role="img" aria-label="넥서스 평면도. 왼쪽 출발지에서 가운데 거점까지 정면, 옥상, 지하 세 진입로가 이어진다. 오른쪽은 대칭이다.">
+<rect class="f" x="-62.0" y="12.5" width="16.0" height="11.5" style="--z:0.04"/>
+<rect class="f" x="46.0" y="12.5" width="16.0" height="11.5" style="--z:0.04"/>
+<rect class="f" x="-46.0" y="12.5" width="36.0" height="4.5" style="--z:0.04"/>
+<rect class="f" x="10.0" y="12.5" width="36.0" height="4.5" style="--z:0.04"/>
+<rect class="f" x="-10.0" y="10.0" width="10.0" height="12.0" style="--z:0.04"/>
+<rect class="f" x="0.0" y="10.0" width="10.0" height="12.0" style="--z:0.04"/>
+<rect class="f" x="-81.2" y="-9.6" width="17.2" height="19.2" style="--z:0.33"/>
+<rect class="f" x="64.0" y="-9.6" width="17.2" height="19.2" style="--z:0.33"/>
+<rect class="f" x="-64.0" y="-11.0" width="16.0" height="22.0" style="--z:0.33"/>
+<rect class="f" x="48.0" y="-11.0" width="16.0" height="22.0" style="--z:0.33"/>
+<rect class="f" x="-48.0" y="-11.0" width="4.0" height="17.5" style="--z:0.33"/>
+<rect class="f" x="44.0" y="-11.0" width="4.0" height="17.5" style="--z:0.33"/>
+<rect class="f" x="-44.0" y="-11.0" width="4.0" height="22.0" style="--z:0.33"/>
+<rect class="f" x="40.0" y="-11.0" width="4.0" height="22.0" style="--z:0.33"/>
+<rect class="f" x="-48.0" y="6.5" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="44.0" y="6.5" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="-40.0" y="2.0" width="9.0" height="8.0" style="--z:0.33"/>
+<rect class="f" x="31.0" y="2.0" width="9.0" height="8.0" style="--z:0.33"/>
+<rect class="f" x="-34.0" y="-4.0" width="8.0" height="10.5" style="--z:0.33"/>
+<rect class="f" x="26.0" y="-4.0" width="8.0" height="10.5" style="--z:0.33"/>
+<rect class="f" x="-34.0" y="-7.5" width="14.0" height="9.5" style="--z:0.33"/>
+<rect class="f" x="20.0" y="-7.5" width="14.0" height="9.5" style="--z:0.33"/>
+<rect class="f" x="-68.6" y="-13.6" width="4.0" height="4.0" style="--z:0.33"/>
+<rect class="f" x="64.6" y="-13.6" width="4.0" height="4.0" style="--z:0.33"/>
+<rect class="f" x="-64.6" y="11.6" width="6.0" height="4.0" style="--z:0.33"/>
+<rect class="f" x="58.6" y="11.6" width="6.0" height="4.0" style="--z:0.33"/>
+<rect class="f" x="-20.0" y="-11.0" width="20.0" height="21.0" style="--z:0.33"/>
+<rect class="f" x="0.0" y="-11.0" width="20.0" height="21.0" style="--z:0.33"/>
+<rect class="f" x="-5.0" y="10.0" width="3.5" height="5.0" style="--z:0.33"/>
+<rect class="f" x="1.5" y="10.0" width="3.5" height="5.0" style="--z:0.33"/>
+<rect class="f" x="-31.0" y="6.5" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="27.0" y="6.5" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="-27.0" y="6.5" width="1.0" height="1.5" style="--z:0.33"/>
+<rect class="f" x="26.0" y="6.5" width="1.0" height="1.5" style="--z:0.33"/>
+<rect class="f" x="-68.6" y="9.6" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="64.6" y="9.6" width="4.0" height="6.0" style="--z:0.33"/>
+<rect class="f" x="-58.6" y="12.5" width="13.2" height="12.1" style="--z:0.42"/>
+<rect class="f" x="45.4" y="12.5" width="13.2" height="12.1" style="--z:0.42"/>
+<rect class="f" x="-46.0" y="12.5" width="36.0" height="5.1" style="--z:0.42"/>
+<rect class="f" x="10.0" y="12.5" width="36.0" height="5.1" style="--z:0.42"/>
+<rect class="f" x="-20.0" y="6.5" width="6.0" height="3.5" style="--z:0.49"/>
+<rect class="f" x="14.0" y="6.5" width="6.0" height="3.5" style="--z:0.49"/>
+<rect class="f" x="-20.0" y="6.5" width="6.0" height="3.5" style="--z:0.53"/>
+<rect class="f" x="14.0" y="6.5" width="6.0" height="3.5" style="--z:0.53"/>
+<rect class="f" x="-14.0" y="7.0" width="4.0" height="3.0" style="--z:0.53"/>
+<rect class="f" x="10.0" y="7.0" width="4.0" height="3.0" style="--z:0.53"/>
+<rect class="f" x="-66.5" y="-28.0" width="12.5" height="13.8" style="--z:0.67"/>
+<rect class="f" x="54.0" y="-28.0" width="12.5" height="13.8" style="--z:0.67"/>
+<rect class="f" x="-54.0" y="-28.0" width="8.0" height="17.0" style="--z:0.67"/>
+<rect class="f" x="46.0" y="-28.0" width="8.0" height="17.0" style="--z:0.67"/>
+<rect class="f" x="-46.0" y="-21.0" width="32.0" height="6.0" style="--z:0.67"/>
+<rect class="f" x="14.0" y="-21.0" width="32.0" height="6.0" style="--z:0.67"/>
+<rect class="f" x="-14.0" y="-21.0" width="14.0" height="10.0" style="--z:0.67"/>
+<rect class="f" x="0.0" y="-21.0" width="14.0" height="10.0" style="--z:0.67"/>
+<rect class="f" x="-57.1" y="-14.2" width="3.1" height="6.7" style="--z:0.67"/>
+<rect class="f" x="54.0" y="-14.2" width="3.1" height="6.7" style="--z:0.67"/>
+<rect class="f" x="-64.6" y="-13.6" width="7.5" height="4.0" style="--z:0.71"/>
+<rect class="f" x="57.1" y="-13.6" width="7.5" height="4.0" style="--z:0.71"/>
+<rect class="f" x="-66.5" y="-28.0" width="12.5" height="13.8" style="--z:0.71"/>
+<rect class="f" x="54.0" y="-28.0" width="12.5" height="13.8" style="--z:0.71"/>
+<rect class="f" x="-54.0" y="-28.0" width="8.0" height="17.0" style="--z:0.71"/>
+<rect class="f" x="46.0" y="-28.0" width="8.0" height="17.0" style="--z:0.71"/>
+<rect class="f" x="-54.0" y="-11.0" width="7.5" height="3.5" style="--z:0.71"/>
+<rect class="f" x="46.5" y="-11.0" width="7.5" height="3.5" style="--z:0.71"/>
+<rect class="f" x="-46.0" y="-21.0" width="32.0" height="6.0" style="--z:0.71"/>
+<rect class="f" x="14.0" y="-21.0" width="32.0" height="6.0" style="--z:0.71"/>
+<rect class="f" x="-14.0" y="-21.0" width="14.0" height="10.0" style="--z:0.71"/>
+<rect class="f" x="0.0" y="-21.0" width="14.0" height="10.0" style="--z:0.71"/>
+<rect class="f" x="-14.0" y="-11.0" width="3.5" height="7.5" style="--z:0.71"/>
+<rect class="f" x="10.5" y="-11.0" width="3.5" height="7.5" style="--z:0.71"/>
+<rect class="f" x="-57.1" y="-14.2" width="3.1" height="6.7" style="--z:0.71"/>
+<rect class="f" x="54.0" y="-14.2" width="3.1" height="6.7" style="--z:0.71"/>
+<rect class="mass" x="-58.0" y="-4.0" width="6.0" height="7.0"/>
+<rect class="mass" x="52.0" y="-4.0" width="6.0" height="7.0"/>
+<rect class="mass" x="-58.6" y="11.0" width="10.6" height="1.5"/>
+<rect class="mass" x="48.0" y="11.0" width="10.6" height="1.5"/>
+<rect class="mass" x="-44.0" y="11.0" width="4.0" height="1.5"/>
+<rect class="mass" x="40.0" y="11.0" width="4.0" height="1.5"/>
+<rect class="mass" x="-40.0" y="-15.0" width="6.0" height="17.7"/>
+<rect class="mass" x="34.0" y="-15.0" width="6.0" height="17.7"/>
+<rect class="mass" x="-34.0" y="-15.0" width="14.0" height="7.5"/>
+<rect class="mass" x="20.0" y="-15.0" width="14.0" height="7.5"/>
+<rect class="mass" x="-46.0" y="-15.0" width="6.0" height="4.0"/>
+<rect class="mass" x="40.0" y="-15.0" width="6.0" height="4.0"/>
+<rect class="mass" x="-40.0" y="10.0" width="6.0" height="2.5"/>
+<rect class="mass" x="34.0" y="10.0" width="6.0" height="2.5"/>
+<rect class="mass" x="-34.0" y="8.0" width="3.0" height="4.5"/>
+<rect class="mass" x="31.0" y="8.0" width="3.0" height="4.5"/>
+<rect class="mass" x="-26.0" y="-1.5" width="6.0" height="14.0"/>
+<rect class="mass" x="20.0" y="-1.5" width="6.0" height="14.0"/>
+<rect class="mass" x="-20.0" y="-15.0" width="6.0" height="4.0"/>
+<rect class="mass" x="14.0" y="-15.0" width="6.0" height="4.0"/>
+<rect class="mass" x="-2.0" y="-29.5" width="2.0" height="15.0"/>
+<rect class="mass" x="0.0" y="-29.5" width="2.0" height="15.0"/>
+<rect class="mass" x="-20.0" y="10.0" width="10.0" height="2.5"/>
+<rect class="mass" x="10.0" y="10.0" width="10.0" height="2.5"/>
+<rect class="mass" x="-1.5" y="12.0" width="1.5" height="6.5"/>
+<rect class="mass" x="0.0" y="12.0" width="1.5" height="6.5"/>
+<rect class="mass" x="-27.0" y="8.0" width="1.0" height="4.5"/>
+<rect class="mass" x="26.0" y="8.0" width="1.0" height="4.5"/>
+<rect class="mass" x="-64.0" y="11.0" width="5.4" height="0.6"/>
+<rect class="mass" x="58.6" y="11.0" width="5.4" height="0.6"/>
+<rect class="wall" x="-81.2" y="-9.6" width="0.6" height="19.2"/>
+<rect class="wall" x="80.6" y="-9.6" width="0.6" height="19.2"/>
+<rect class="wall" x="-80.6" y="-9.6" width="12.0" height="0.6"/>
+<rect class="wall" x="68.6" y="-9.6" width="12.0" height="0.6"/>
+<rect class="wall" x="-64.6" y="-9.6" width="0.6" height="0.6"/>
+<rect class="wall" x="64.0" y="-9.6" width="0.6" height="0.6"/>
+<rect class="wall" x="-80.6" y="9.0" width="12.0" height="0.6"/>
+<rect class="wall" x="68.6" y="9.0" width="12.0" height="0.6"/>
+<rect class="wall" x="-64.6" y="2.0" width="0.6" height="7.6"/>
+<rect class="wall" x="64.0" y="2.0" width="0.6" height="7.6"/>
+<rect class="wall" x="-64.6" y="-9.0" width="0.6" height="5.0"/>
+<rect class="wall" x="64.0" y="-9.0" width="0.6" height="5.0"/>
+<rect class="wall" x="-69.2" y="-14.2" width="0.6" height="4.6"/>
+<rect class="wall" x="68.6" y="-14.2" width="0.6" height="4.6"/>
+<rect class="wall" x="-69.2" y="-14.2" width="12.1" height="0.6"/>
+<rect class="wall" x="57.1" y="-14.2" width="12.1" height="0.6"/>
+<rect class="wall" x="-67.1" y="-28.6" width="0.6" height="14.4"/>
+<rect class="wall" x="66.5" y="-28.6" width="0.6" height="14.4"/>
+<rect class="wall" x="-46.0" y="-28.6" width="0.6" height="7.6"/>
+<rect class="wall" x="45.4" y="-28.6" width="0.6" height="7.6"/>
+<rect class="wall" x="-69.2" y="9.6" width="0.6" height="6.6"/>
+<rect class="wall" x="68.6" y="9.6" width="0.6" height="6.6"/>
+<rect class="wall" x="-64.6" y="9.6" width="0.6" height="2.0"/>
+<rect class="wall" x="64.0" y="9.6" width="0.6" height="2.0"/>
+<rect class="wall" x="-62.6" y="16.2" width="0.6" height="8.4"/>
+<rect class="wall" x="62.0" y="16.2" width="0.6" height="8.4"/>
+<rect class="wall" x="-62.6" y="24.0" width="17.2" height="0.6"/>
+<rect class="wall" x="45.4" y="24.0" width="17.2" height="0.6"/>
+<rect class="wall" x="-46.0" y="17.0" width="0.6" height="7.0"/>
+<rect class="wall" x="45.4" y="17.0" width="0.6" height="7.0"/>
+<rect class="wall" x="-45.4" y="17.0" width="35.4" height="0.6"/>
+<rect class="wall" x="10.0" y="17.0" width="35.4" height="0.6"/>
+<rect class="wall" x="-10.6" y="17.0" width="0.6" height="5.6"/>
+<rect class="wall" x="10.0" y="17.0" width="0.6" height="5.6"/>
+<rect class="wall" x="-10.6" y="22.0" width="10.6" height="0.6"/>
+<rect class="wall" x="0.0" y="22.0" width="10.6" height="0.6"/>
+<rect class="wall" x="-64.0" y="-9.6" width="6.9" height="0.6"/>
+<rect class="wall" x="57.1" y="-9.6" width="6.9" height="0.6"/>
+<rect class="wall" x="-69.2" y="15.6" width="9.6" height="0.6"/>
+<rect class="wall" x="59.6" y="15.6" width="9.6" height="0.6"/>
+<rect class="para" x="-67.1" y="-28.6" width="21.7" height="0.6"/>
+<rect class="para" x="45.4" y="-28.6" width="21.7" height="0.6"/>
+<rect class="para" x="-67.1" y="-28.6" width="21.7" height="0.6"/>
+<rect class="para" x="45.4" y="-28.6" width="21.7" height="0.6"/>
+<rect class="para" x="-46.0" y="-21.6" width="32.0" height="0.6"/>
+<rect class="para" x="14.0" y="-21.6" width="32.0" height="0.6"/>
+<rect class="para" x="-46.0" y="-21.6" width="32.0" height="0.6"/>
+<rect class="para" x="14.0" y="-21.6" width="32.0" height="0.6"/>
+<rect class="para" x="-14.0" y="-21.6" width="14.0" height="0.6"/>
+<rect class="para" x="0.0" y="-21.6" width="14.0" height="0.6"/>
+<rect class="para" x="-14.0" y="-21.6" width="14.0" height="0.6"/>
+<rect class="para" x="0.0" y="-21.6" width="14.0" height="0.6"/>
+<rect class="para" x="-10.5" y="-11.5" width="4.5" height="0.5"/>
+<rect class="para" x="6.0" y="-11.5" width="4.5" height="0.5"/>
+<rect class="shelter" x="-61.5" y="9.8" width="2.5" height="1.2"/>
+<rect class="shelter" x="59.0" y="9.8" width="2.5" height="1.2"/>
+<rect class="shelter" x="-42.5" y="-6.5" width="1.2" height="2.5"/>
+<rect class="shelter" x="41.3" y="-6.5" width="1.2" height="2.5"/>
+<rect class="shelter" x="-48.6" y="6.5" width="0.6" height="4.5"/>
+<rect class="shelter" x="48.0" y="6.5" width="0.6" height="4.5"/>
+<rect class="shelter" x="-44.0" y="6.5" width="0.6" height="4.5"/>
+<rect class="shelter" x="43.4" y="6.5" width="0.6" height="4.5"/>
+<rect class="shelter" x="-34.0" y="-4.0" width="1.2" height="1.6"/>
+<rect class="shelter" x="32.8" y="-4.0" width="1.2" height="1.6"/>
+<rect class="shelter" x="-27.0" y="6.4" width="1.0" height="1.6"/>
+<rect class="shelter" x="26.0" y="6.4" width="1.0" height="1.6"/>
+<rect class="shelter" x="-57.1" y="-8.0" width="3.1" height="0.5"/>
+<rect class="shelter" x="54.0" y="-8.0" width="3.1" height="0.5"/>
+<rect class="shelter" x="-53.0" y="-11.5" width="7.0" height="0.5"/>
+<rect class="shelter" x="46.0" y="-11.5" width="7.0" height="0.5"/>
+<rect class="shelter" x="-62.0" y="-19.2" width="3.0" height="1.2"/>
+<rect class="shelter" x="59.0" y="-19.2" width="3.0" height="1.2"/>
+<rect class="shelter" x="-52.0" y="-23.0" width="1.2" height="3.0"/>
+<rect class="shelter" x="50.8" y="-23.0" width="1.2" height="3.0"/>
+<rect class="shelter" x="-61.0" y="-24.5" width="1.5" height="2.0"/>
+<rect class="shelter" x="59.5" y="-24.5" width="1.5" height="2.0"/>
+<rect class="shelter" x="-36.0" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="34.5" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="-26.0" y="-21.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="24.5" y="-21.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="-56.0" y="16.0" width="1.0" height="1.0"/>
+<rect class="shelter" x="55.0" y="16.0" width="1.0" height="1.0"/>
+<rect class="shelter" x="-53.0" y="20.0" width="1.0" height="1.0"/>
+<rect class="shelter" x="52.0" y="20.0" width="1.0" height="1.0"/>
+<rect class="shelter" x="-59.5" y="22.0" width="2.0" height="1.5"/>
+<rect class="shelter" x="57.5" y="22.0" width="2.0" height="1.5"/>
+<rect class="shelter" x="-30.0" y="16.0" width="1.2" height="1.0"/>
+<rect class="shelter" x="28.8" y="16.0" width="1.2" height="1.0"/>
+<rect class="shelter" x="-10.5" y="-11.5" width="4.5" height="0.5"/>
+<rect class="shelter" x="6.0" y="-11.5" width="4.5" height="0.5"/>
+<rect class="shelter" x="-9.0" y="-19.0" width="1.5" height="2.5"/>
+<rect class="shelter" x="7.5" y="-19.0" width="1.5" height="2.5"/>
+<rect class="shelter" x="-10.0" y="9.5" width="5.0" height="0.5"/>
+<rect class="shelter" x="5.0" y="9.5" width="5.0" height="0.5"/>
+<rect class="shelter" x="-1.5" y="9.5" width="1.5" height="0.5"/>
+<rect class="shelter" x="0.0" y="9.5" width="1.5" height="0.5"/>
+<rect class="shelter" x="-9.0" y="18.5" width="1.5" height="2.0"/>
+<rect class="shelter" x="7.5" y="18.5" width="1.5" height="2.0"/>
+<rect class="shelter" x="-43.8" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="42.2" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="-17.8" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="16.2" y="-17.0" width="1.5" height="2.0"/>
+<rect class="shelter" x="-20.0" y="6.5" width="5.0" height="0.5"/>
+<rect class="shelter" x="15.0" y="6.5" width="5.0" height="0.5"/>
+<rect class="shelter" x="-57.7" y="-9.0" width="0.6" height="1.5"/>
+<rect class="shelter" x="57.1" y="-9.0" width="0.6" height="1.5"/>
+<rect class="shelter" x="-3.5" y="-11.4" width="3.5" height="0.3"/>
+<rect class="shelter" x="0.0" y="-11.4" width="3.5" height="0.3"/>
+<path id="lane-main" class="lane main" data-lane="main" data-m="78" d="M-72.75 0.25 L-66.75 0.25 L-64.75 -0.75 L-58.75 4.75 L-55.75 6.25 L-51.75 6.25 L-47.75 3.25 L-32.75 3.25 L-29.75 1.75 L-26.25 -2.25 L-8.25 -2.25 L-3.25 0.25"/>
+<path id="lane-high" class="lane high" data-lane="high" data-m="93" d="M-72.75 0.25 L-66.75 -5.75 L-66.75 -8.75 L-64.25 -11.75 L-54.25 -11.75 L-51.25 -14.75 L-50.25 -15.25 L-47.25 -15.25 L-43.25 -17.75 L-16.25 -17.75 L-4.75 -11.75 L-4.75 -5.75 L-3.75 -4.75 L-3.75 -0.75 L-3.25 0.25"/>
+<path id="lane-under" class="lane under" data-lane="under" data-m="95" d="M-72.75 0.25 L-66.75 6.25 L-66.75 9.25 L-65.75 10.25 L-64.25 13.75 L-55.25 13.75 L-54.25 14.25 L-30.25 14.25 L-29.25 14.75 L-29.25 1.75 L-26.25 -2.25 L-8.25 -2.25 L-3.25 0.25"/>
+<g class="mark spawn"><circle cx="-72.8" cy="0.2" r="2.2"/><text x="-72.8" y="7.2">출발지</text></g>
+<g class="mark spawn b"><circle cx="72.8" cy="0.2" r="2.2"/><text x="72.8" y="7.2">상대 출발지</text></g>
+<g class="mark point"><circle cx="0" cy="0" r="3.4"/><text x="0" y="8.6">거점</text></g>
+<circle class="runner main" r="1.5" cx="-72.8" cy="0.2"/>
+<circle class="runner high" r="1.5" cx="-72.8" cy="0.2"/>
+<circle class="runner under" r="1.5" cx="-72.8" cy="0.2"/>
+</svg>
+<!--NEXUS_PLAN_END-->
+        </div>
+        <figcaption><strong>같은 속도로 이동한다고 가정한 거리 비교</strong>2026.10.24 기준 · 좌우 대칭인 맵의 왼쪽 출발지부터 중앙 거점까지 측정했습니다.</figcaption>
+      </figure>
+      <div class="lanes" role="group" aria-label="같은 속도로 움직일 때 진입로별 거리 비교" data-b="3">
+        <button type="button" data-lane="main"><i></i><b>정면 <span>78m</span></b><span>최단 거리로 진입</span><em class="arrive" aria-hidden="true"></em></button>
+        <button type="button" data-lane="high"><i></i><b>옥상 <span>93m</span></b><span>정면보다 15m 더 이동</span><em class="arrive" aria-hidden="true"></em></button>
+        <button type="button" data-lane="under"><i></i><b>지하 <span>95m</span></b><span>정면보다 17m 더 이동</span><em class="arrive" aria-hidden="true"></em></button>
+        <button type="button" class="replay" data-lane="all">세 길 비교</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<nav class="dots" aria-label="장면 이동"></nav>
+<script src="data/works.js?v=20"></script>
+<script src="data/wave.js?v=20"></script>
+<script src="data/postcard.js?v=20"></script>
+<script src="data/skwt.js?v=20"></script>
+<script src="js/work.js?v=20"></script>
+<script src="js/rhythm.js?v=20" defer></script>
+<script src="js/skwt.js?v=18" defer></script>
+<script src="js/bisang.js?v=20" defer></script>
+<script src="js/facade.js?v=20" defer></script>
+<script src="js/jeonho.js?v=2" defer></script>
+<script src="js/lightbox.js?v=4" defer></script>
+<script src="v2.js?v=19" defer></script>
+<script src="js/atmosphere.js?v=19" defer></script>
+<script src="js/copy.js?v=18" defer></script>
+</body>
+</html>

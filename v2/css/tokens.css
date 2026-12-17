@@ -1,0 +1,50 @@
+/* Track A · 토큰. v2.css 뒤에 읽혀 :root 값을 덮는다.
+   글자는 여전히 다섯 단계(이름 · 제목 · 보조 · 본문 · 메타). 이름과 장면 제목만 과감하게 키웠다.
+   1440×900 기준: 이름 147 · 제목 43 · 보조 26 · 본문 19 · 메타 14. 1920×1080에서는 --u를 따라 커진다. */
+:root {
+  --mut: #45536c;   /* QA: 안개·격자 위 캡션 대비 4.2 → 4.5 이상 */
+  --t-display: max(72px, calc(var(--u) * 10.2));
+  --t-h: max(30px, calc(var(--u) * 3.0));
+  --t-lead: max(19px, calc(var(--u) * 1.8));
+  --t-body: max(16px, calc(var(--u) * 1.32));
+  --t-meta: max(13px, calc(var(--u) * 1.0));
+
+  /* 분류 색: 흰 글자를 얹어도 WCAG AA(4.5:1) 이상. 앞 넷은 기존 사이트 분류 색 */
+  --cat-ue: #1457b8;       /* UE5 · LEVEL DESIGN   흰 글자 대비 6.4 */
+  --cat-vr: #0d6e68;       /* INTERACTIVE VR       6.0 */
+  --cat-rhythm: #b0365b;   /* RHYTHM GAME          5.9 */
+  --cat-media: #4f6410;    /* MEDIA ART            6.4 (연잎) */
+  --cat-facade: #b0450d;   /* MEDIA FACADE         5.4 (노을) */
+
+  /* 배경 밀도 */
+  --grid-minor: rgb(15 39 71 / .045);
+  --grid-major: rgb(15 39 71 / .085);
+  --grid-cell: 64px;
+  --mark-ink: rgb(15 39 71 / .05);
+  --glow-a: rgb(120 186 255 / .42);
+  --glow-b: rgb(150 230 210 / .32);
+
+  /* 표면 위계 2단
+     정적 정보(사실 칸 · 역할 목록 · 스펙): 낮은 채도 반투명 바탕 + 머리카락 선. 손대는 곳이 아니라는 신호
+     조작 요소(확대되는 그림 · 다음 카드 · 길 단추 · 작업 줄): 위쪽 흰 하이라이트 + 그림자, hover에 한 단계 떠오름 */
+  --surf-static: rgb(240 245 251 / .62);
+  --hairline: rgb(15 39 71 / .1);
+  --hi-inset: inset 0 1px 0 rgb(255 255 255 / .85);
+  --lift-0: 0 1px 2px rgb(15 39 71 / .06), 0 10px 24px -16px rgb(15 39 71 / .35);
+  --lift-1: 0 2px 4px rgb(15 39 71 / .07), 0 22px 40px -18px rgb(20 87 184 / .45);
+  /* 확대 힌트: 그림 오른쪽 아래 작은 돋보기(+). 배경 원은 받는 쪽에서 */
+  --zoom-hint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2747' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L20 20M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E");
+  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='11' height='11' rx='2.4'/%3E%3Cpath d='M15.5 8.5V6.4A1.9 1.9 0 0 0 13.6 4.5H6.4A1.9 1.9 0 0 0 4.5 6.4v7.2a1.9 1.9 0 0 0 1.9 1.9h2.1'/%3E%3C/svg%3E");
+  --ok: #0d6e68;   /* 복사 완료 등 성공 상태. 흰 글자 대비 6.0 */
+
+  /* CTA */
+  --cta-h: max(50px, calc(var(--u) * 3.6));
+  --cta-fs: max(15px, calc(var(--u) * 1.15));
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  --arrow-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v15M6 13l6 6 6-6'/%3E%3C/svg%3E");
+  --arrow-out: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E");
+}
+@media (max-width: 1023px), (max-height: 600px) {
+  :root { --grid-cell: 40px; --t-display: max(64px, calc(var(--u) * 16)); }
+}

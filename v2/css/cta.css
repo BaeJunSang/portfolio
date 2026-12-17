@@ -1,0 +1,98 @@
+/* Track A · CTA, 고정 도크, 분류 배지, 상세 마지막 장면(next-scene).
+   CTA 배치 규칙
+   1 장면 하나에 채운 CTA(.cta-primary)는 하나만. 나머지는 .cta-ghost나 .cta-arrow
+   2 히어로: 대표작 바로 보기(primary) + 작업 전체(ghost, .down)
+   3 상세 첫 장면: 기술 검증 바로가기(primary, .down) + 동선 보기(arrow)
+   4 상세 마지막 장면: 다음 프로젝트 카드(1순위) + 이메일 복사(primary) · 이력서(ghost) · GitHub · 작업 목록(arrow)
+   5 두 번째 장면부터 오른쪽 아래 도크(이력서 · GitHub · 이메일 복사)가 떠 있다. 마지막 버튼이 primary
+   6 이메일은 복사가 1순위(button.copy-mail[data-copy], js/copy.js), 메일 앱 열기(mailto)는 .cta-arrow 보조 */
+
+/* ── 버튼 */
+button.cta, button.cta-dock-item { border: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: var(--cta-h); padding: 0 1.45em; border-radius: 999px; font: 700 var(--cta-fs)/1 var(--sans); letter-spacing: -.005em; white-space: nowrap; overflow: hidden; isolation: isolate; transition: translate .35s var(--spring), box-shadow .25s, background-color .2s, border-color .2s, color .2s; }
+.cta::after { content: ""; flex: none; width: 1.05em; height: 1.05em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: translate .35s var(--spring); }
+.cta.down::after { -webkit-mask-image: var(--arrow-down); mask-image: var(--arrow-down); }
+.cta.out::after { -webkit-mask-image: var(--arrow-out); mask-image: var(--arrow-out); }
+.cta.no-arrow::after { display: none; }
+.cta:hover { translate: 0 -3px; }
+.cta:hover::after { translate: .28em 0; }
+.cta.down:hover::after { translate: 0 .22em; }
+.cta.out:hover::after { translate: .18em -.18em; }
+.cta:active { translate: 0 1px; transition-duration: .08s; }
+.cta:focus-visible { outline: 3px solid var(--sel); outline-offset: 3px; }
+
+.cta-primary { background: var(--sel); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -4px 0 rgb(0 0 0 / .18), 0 10px 24px -12px rgb(20 87 184 / .7); }
+/* 빛이 한 번 스쳐 지나간다 */
+.cta-primary::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%) -120% 0 / 220% 100% no-repeat; transition: background-position .8s var(--out); }
+.cta-primary:hover { background: #0f4ca5; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), inset 0 -4px 0 rgb(0 0 0 / .2), 0 16px 30px -12px rgb(20 87 184 / .8); }
+.cta-primary:hover::before { background-position: 120% 0; }
+
+/* 하늘 그림 위에서도 흔들리지 않게: 바탕 .88 + 남색 테두리(.48, 흰 바탕 대비 3:1 이상) + 위쪽 하이라이트 */
+.cta-ghost { background: rgb(255 255 255 / .88); color: var(--hi); box-shadow: var(--hi-inset), inset 0 0 0 1.5px rgb(15 39 71 / .48), 0 6px 16px -12px rgb(15 39 71 / .4); backdrop-filter: blur(6px); }
+.cta-ghost:hover { color: var(--sel); box-shadow: var(--hi-inset), inset 0 0 0 2px var(--sel), 0 10px 22px -14px rgb(20 87 184 / .6); background: #fff; }
+
+.copy-mail.copied { outline: 2px solid currentColor; outline-offset: -4px; }
+.contact .copy-mail { min-width:8.8em; }
+
+/* 글자 링크형: 밑줄이 자라고 화살표가 나간다 */
+.cta-arrow { display: inline-flex; align-items: center; gap: .45em; padding-block: .4em; font: 700 var(--cta-fs)/1.2 var(--sans); color: var(--sel); background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size .35s var(--out), color .2s; }
+.cta-arrow::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: translate .35s var(--spring); }
+.cta-arrow:hover { background-size: calc(100% - 1.45em) 2px; }
+.cta-arrow:hover::after { translate: .3em 0; }
+
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+
+/* 이력서 하단 바로가기 */
+.cta-dock { display:flex; gap: .5rem; align-items:center; justify-content:flex-end; flex-wrap:wrap; }
+.cta-dock-item { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 .95rem; border-radius: 999px; background: none; font: 700 13.5px/1 var(--sans); color: var(--hi); transition: background-color .2s, color .2s, translate .3s var(--spring); }
+.cta-dock-item:hover { background: var(--sel-t); color: var(--sel); translate: 0 -2px; }
+.cta-dock-item:last-child { background: var(--sel); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .28); }
+.cta-dock-item:last-child:hover { background: #0f4ca5; color: #fff; }
+.cta-dock-item:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+
+/* ── 이메일 복사(js/copy.js): 2초 동안 성공 색. 글자가 길어져도 자리가 흔들리지 않게 최소 폭 유지 */
+.copy-mail { min-width: 8.5em; }
+.cta-dock-item.copy-mail { min-width: 7.6em; }
+.copy-mail.copied, .copy-mail.copied:hover { background: var(--ok); color: #fff; }
+/* 화살표 대신 복사 아이콘. 움직이지 않는다. 복사되면 글자가 '이메일 복사됨 ✓'로 바뀌므로 아이콘은 접는다(체크 두 번 방지) */
+.cta.copy-mail::after { -webkit-mask-image: var(--icon-copy); mask-image: var(--icon-copy); width: 1.1em; height: 1.1em; }
+.cta.copy-mail:hover::after { translate: none; }
+.cta.copy-mail.copied::after { width: 0; margin-left: -.55em; }
+.sr-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 분류 배지: 꽉 찬 색 + 흰 영문 대문자. 크기 둘(기본, .lg) */
+.cat-badge { --c: var(--cat-ue); display: inline-flex; align-items: center; gap: .5em; padding: .42em .8em .4em .62em; border-radius: 6px; background: var(--c); color: #fff; font: 800 max(13px, calc(var(--u) * 1.0))/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 14px -8px var(--c); }
+.cat-badge::before { content: ""; width: .55em; height: .55em; border-radius: 1px; background: #fff; rotate: 45deg; flex: none; }
+.cat-badge.lg { font-size: max(14.5px, calc(var(--u) * 1.2)); padding: .5em .95em .48em .75em; }
+.cat-ue { --c: var(--cat-ue); }
+.cat-vr { --c: var(--cat-vr); }
+.cat-rhythm { --c: var(--cat-rhythm); }
+.cat-media { --c: var(--cat-media); }
+.cat-facade { --c: var(--cat-facade); }
+
+/* ── 상세 마지막 장면: 다음 프로젝트 카드 + CTA */
+.next-scene .next-wrap { height: 100%; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: calc(var(--u) * 2) var(--gap); align-content: center; padding: calc(var(--u) * 6) var(--gut) calc(var(--u) * 5); }
+.next-scene .next-wrap > .eyebrow { grid-column: 1 / -1; }
+.next-card { position: relative; display: block; grid-column: 1; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #dfe8f4; box-shadow: 0 0 0 6px #fff, 0 26px 50px -24px rgb(15 39 71 / .55); transition: translate .45s var(--spring), box-shadow .3s; }
+.next-card img, .next-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+.next-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(10 30 60 / .78), rgb(10 30 60 / .1) 55%, transparent); }
+.next-meta { position: absolute; z-index: 1; left: calc(var(--u) * 2.4); right: calc(var(--u) * 2.4); bottom: calc(var(--u) * 2.2); display: grid; justify-items: start; gap: .55rem; color: #fff; }
+.next-title { font: 400 calc(var(--t-h) * 1.15)/1.1 var(--round); }
+.next-line { font: 600 var(--t-body)/1.4 var(--sans); color: rgb(255 255 255 / .88); }
+.next-card:hover { translate: 0 -6px; box-shadow: 0 0 0 6px #fff, 0 34px 60px -24px rgb(20 87 184 / .55); }
+.next-card:hover img, .next-card:hover video { transform: scale(1.05); }
+.next-card:focus-visible { outline: 3px solid var(--sel); outline-offset: 8px; }
+.next-scene .cta-row { grid-column: 2; align-self: end; flex-direction: column; align-items: stretch; }
+.next-scene .cta-row .cta { justify-content: space-between; }
+.next-scene .cta-row .cta-arrow { align-self: flex-start; }
+
+.still .cta, .still .cta::after, .still .cta-dock, .still .next-card, .still .next-card img { transition: none !important; }
+
+@media (max-width: 1023px), (max-height: 600px) {
+  .cta-dock { gap: .25rem; justify-content: space-between; }
+  .cta-dock-item { flex: 1; min-height: 34px; padding: 0 .5rem; font-size: 13px; }
+  .cta-dock-item.copy-mail { min-width: 0; flex: 1.35; }
+  .next-scene .next-wrap { display: flex; flex-direction: column; padding: 56px var(--gut) 96px; }
+  .next-scene .cta-row { flex-direction: row; }
+  .next-scene .cta-row .cta { flex: 1 1 auto; }
+}

@@ -1,0 +1,123 @@
+/* 목록, 미리보기, 다음 작품에는 같은 원화와 실물 비율을 쓴다. */
+.poster {
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #0b111d;
+
+  & > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & > video { z-index: 2; }
+  &::before, &::after { position: absolute; pointer-events: none; }
+}
+
+/* 넥서스 맵과 팀 로고 */
+.poster[data-for="honjae"] {
+  & > img { object-position: 50% 36%; }
+  &::before { content: ""; inset: 0; z-index: 1; background: linear-gradient(34deg, #05091acc, transparent 36%); }
+  &::after {
+    content: ""; inset: auto auto 7% 4.5%; z-index: 1; width: 18%; aspect-ratio: 900/918;
+    background: url(../assets/img/honjae-logo-white.webp) center / contain no-repeat;
+  }
+}
+
+/* 노트와 판정선, 산책로, 병풍의 나비, 지성관 객실 창 */
+.poster[data-for="rhythm-game"] > img {
+  object-position: 50% 30%; filter: saturate(1.3) contrast(1.06);
+}
+.poster[data-for="jeonho-vr"] > img { object-position: 50% center; }
+.poster[data-for="bisang"] > img { object-position: 52% 54%; }
+.poster[data-for="media-facade-2026"] > img { object-position: 62% 42%; }
+.poster[data-for="new-wave-2022"] > img { object-position: 49% 50%; }
+
+/* 엽서 앞면과 뒷면 */
+.poster[data-for="nunnunnun-ar"] {
+  background: linear-gradient(120deg, #8a3631, #3b1117);
+  &::before, & > img {
+    width: 69%; height: auto; aspect-ratio: 1600 / 1081;
+    box-shadow: 0 .3cqw .4cqw #25040b44, .5cqw 1.5cqw 2.5cqw #25040b55;
+  }
+  &::before {
+    content: ""; left: 24%; top: 50%; translate: 0 -50%; rotate: 5deg;
+    background: #f4efe2 url(../../assets/nunnunnun-ar/back.webp) center / cover;
+  }
+  & > img { inset: 50% auto auto 7%; translate: 0 -50%; rotate: -4deg; border: .55cqw solid #fff9ec; }
+}
+
+/* 결승곡 두 점의 정사각형 재킷 */
+.poster[data-for="skwt-2026"] {
+  background: linear-gradient(132deg, #dce5ef, #a1aec5);
+  &::before, & > img {
+    width: 43%; height: auto; aspect-ratio: 1;
+    box-shadow: 0 .25cqw .4cqw #08132144, 1cqw 1.4cqw 2.2cqw #17273d4f;
+  }
+  &::before {
+    content: ""; left: 6%; top: 9%; rotate: -4deg;
+    background: #344760 url(../assets/img/skwt-snowy.webp) center / cover;
+  }
+  & > img { inset: auto 6% 9% auto; rotate: 4deg; }
+}
+
+/* 다음 작품은 한 장의 표지와 짧은 캡션으로 이어지고, 연락처는 하단에 모은다. */
+html[data-work] #next {
+  .next-wrap { width:min(100%, 115svh); margin:auto; grid-template-columns: 1fr; padding:0 var(--gut); gap:2.3svh; }
+  .next-card {
+    grid-column:1; display:grid; aspect-ratio:auto; height:auto; max-height:none;
+    width:100%; gap:2svh; border-radius:0; background:none; overflow:visible;
+  }
+  .next-card:hover { box-shadow:none; }
+  .next-card::after { content:none; }
+  .poster { position:relative; display:block; width:100%; aspect-ratio: 16/9; }
+  .continue { display:grid; grid-template-columns: auto 1fr auto; align-items:center; gap:1.6em; color:var(--fg); }
+  .continue b { color:var(--hi); font:700 var(--t-lead)/1.3 var(--sans); letter-spacing:-.04em; }
+  .continue span { font-size:var(--t-meta); }
+  .continue::after { content:""; width:2.2em; aspect-ratio:1; background:currentColor; mask:var(--arrow) center/contain no-repeat; }
+  .next-acts {
+    grid-column:1; display:flex; flex-direction:row; align-items:center; gap:.4em 1.8em;
+    border-top:1px solid var(--line); padding-top:1.5svh; margin:0;
+  }
+  .next-acts-label { display:none; }
+  .next-acts .cta, .next-links a {
+    padding:0; flex:none; color:var(--fg); background:none; box-shadow:none; min-height:44px;
+    font:600 var(--t-meta)/1.4 var(--sans); border:0; border-radius:0; align-items:center;
+  }
+  .next-acts :is(.cta,a):hover { color:var(--sel); translate:none; }
+  .next-links { margin:0; gap:1.8em; }
+  .next-acts .cta::before { content:none; }
+  @media (max-width:1023px), (max-height:600px) {
+    .next-wrap { width:100%; padding-block:46px; gap:22px; }
+    .next-card { min-height:0; gap:18px; }
+    .continue { grid-template-columns:1fr auto; gap:6px 12px; }
+    .continue::after { grid-area:1/2/3/3; width:1.8em; }
+    .next-acts, .next-links { flex-wrap:wrap; justify-content:start; gap:0 1.35em; }
+    .next-links { display:contents; }
+  }
+}
+
+/* 작업 첫 화면과 끝 화면에서 가장 먼저 할 수 있는 동작 */
+html[data-work] {
+  #cover .sum .cta-row { flex-direction: row; align-items: center; gap: .3em clamp(14px,1.6vw,32px); }
+  #cover .cta-row .cta { font-weight: 700; min-height: 44px; letter-spacing: -.02em; gap: .45em; }
+  &:not(:is([data-work="jeonho-vr"],[data-work="skwt-2026"],[data-work="nunnunnun-ar"])) #cover .cta-row .cta-primary, #next .next-acts .copy-mail {
+    color: var(--bg); background: var(--sel); padding-inline: 1.05em;
+    border-radius: var(--r); line-height: 1.25; box-shadow: none;
+  }
+  &:not(:is([data-work="jeonho-vr"],[data-work="skwt-2026"],[data-work="nunnunnun-ar"])) #cover .cta-row .cta-primary:is(:hover,:focus-visible), #next .next-acts .copy-mail:is(:hover,:focus-visible) {
+    background: var(--hi); color: var(--bg); translate: 0 -2px;
+  }
+  &:is([data-work="jeonho-vr"],[data-work="skwt-2026"],[data-work="nunnunnun-ar"]) #cover .cta-row .cta {
+    padding: 0; background:none; color:var(--sel); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.33em;
+  }
+  #cover .cta-row .cta-arrow { color: var(--hi); }
+  #cover .cta-row .cta-arrow:is(:hover,:focus-visible) { color: var(--sel); text-decoration: underline; text-underline-offset: .35em; }
+  #cover .cta-row .cta.down::after { mask-image: var(--arrow-down); }
+  #cover .cta-row .cta:hover::after { translate: 0 .18em; }
+  #next .next-links [href$="#works"]::after { scale: -1 1; }
+  #next .next-links [href$="#works"]:hover::after { translate: -.2em 0; }
+  #next .next-acts .copy-mail { min-height: 44px; font-weight: 750; min-width: 8em; justify-content:center; }
+  #next .next-acts .copy-mail.copied { background: var(--hi); }
+  @media (max-width: 420px) {
+    #cover .sum .cta-row { column-gap: 14px; }
+    #cover .cta-row .cta { font-size: 14px; gap: .25em; }
+    #cover .cta-row .cta-primary { padding-inline: .8em; }
+  }
+}

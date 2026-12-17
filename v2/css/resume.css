@@ -1,0 +1,153 @@
+/* 이력서(resume.html): 장면 스냅 없이 한 장으로 흐르는 문서. 글자 단계는 v2 토큰 그대로(제목 · 보조 · 본문 · 메타) */
+body[data-page="resume"] { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+.cv { width: min(100%, 1240px); margin-inline: auto; padding: calc(var(--u) * 5) var(--gut) 0; outline: none; }
+
+/* 머리: 이름, 하는 일, 한 단락, 연락 줄 */
+.cv-head { display: grid; gap: calc(var(--u) * .9); padding-bottom: calc(var(--u) * 3); background: var(--dots) 0 100%; }
+.cv-head h1 { font: 400 calc(var(--t-h) * 1.5)/1.05 var(--round); color: var(--name, #0a3699); letter-spacing: -.02em; margin: 0; }
+.cv-head .role { font: 400 var(--t-lead)/1.3 var(--round); color: var(--hi); }
+.cv-head .lede { max-width: 46em; font-size: var(--t-body); line-height: 1.7; color: var(--fg); text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem; margin: calc(var(--u) * .6) 0 0; padding: 0; list-style: none; }
+.links { align-items: center; }
+/* 보조 알약(사이트 · GitHub · PDF · 인쇄). 이메일 복사는 cta.css의 .cta-primary, 메일 앱 열기는 .cta-arrow 그대로 */
+.links li:not(.addr) a:not(.cta-arrow), .links .print { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: rgb(255 255 255 / .8); font: 700 var(--t-meta)/1 var(--sans); color: var(--hi); box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)); transition: border-color .2s, color .2s, translate .3s var(--spring, ease); }
+.links li:not(.addr) a:not(.cta-arrow):hover, .links .print:hover { border-color: var(--sel); color: var(--sel); translate: 0 -2px; }
+.links .print-only { display: none; }  /* 지금 보고 있는 사이트 주소는 인쇄에서만 */
+.links .addr { font: 700 var(--t-body)/1 var(--sans); color: var(--hi); margin-right: .4rem; font-variant-numeric: tabular-nums; }
+
+/* 본문: 왼쪽 작업, 오른쪽 학력 · 경험 · 자격 · 도구 */
+.cv-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: calc(var(--u) * 4); padding-top: calc(var(--u) * 3); }
+.cv h2 { display: flex; align-items: baseline; gap: .5rem; margin: 0 0 calc(var(--u) * 1); font: 400 var(--t-lead)/1.2 var(--round); color: var(--hi); }
+.cv h2 span { font: 700 var(--t-meta)/1 var(--sans); color: var(--sel); }
+.cv h3 { margin: calc(var(--u) * 1.6) 0 .2rem; font: 700 var(--t-meta)/1.3 var(--sans); color: var(--sel); letter-spacing: .01em; }
+.cv h3 small { margin-left: .5rem; font-weight: 500; color: var(--mut); }
+.jobs { margin: 0; padding: 0; list-style: none; }
+.jobs li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 1rem; padding: calc(var(--u) * 1.05) 0; background: var(--dots) 0 100%; }
+.jobs li:last-child { background: none; }
+/* 대표작 행은 누르는 표면: 행 전체가 링크, 위 하이라이트와 hover 때 들림 */
+.jobs.feat { display: grid; gap: .6rem; }
+.jobs.feat li { position: relative; padding: calc(var(--u) * 1) calc(var(--u) * 1.2); border-radius: 14px; background: rgb(255 255 255 / .62); box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)), 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)), var(--lift-0, 0 1px 2px rgb(15 39 71 / .06)); transition: translate .3s var(--spring, ease), box-shadow .3s; }
+.jobs.feat li:last-child { background: rgb(255 255 255 / .62); }
+.jobs.feat .what a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.jobs.feat .what a::after { content: "→"; display: inline-block; margin-left: .3em; font-weight: 700; color: var(--sel); transition: translate .25s var(--out); }
+.jobs.feat li:has(a:hover), .jobs.feat li:has(a:focus-visible) { translate: 0 -2px; box-shadow: var(--hi-inset, inset 0 1px 0 rgb(255 255 255 / .85)), 0 0 0 1px rgb(20 87 184 / .28), var(--lift-1, 0 12px 26px -14px rgb(15 39 71 / .38)); }
+.jobs.feat li:has(a:hover) .what a::after, .jobs.feat li:has(a:focus-visible) .what a::after { translate: 4px 0; }
+.jobs.feat a:focus-visible { outline: none; }
+.jobs.feat li:has(a:focus-visible) { outline: 2px solid var(--sel); outline-offset: 2px; }
+.when { margin: .2rem 0 0; font: 600 var(--t-meta)/1.4 var(--sans); color: var(--mut); font-variant-numeric: tabular-nums; }
+.what { margin: 0; font-size: var(--t-body); line-height: 1.4; }
+.what a { font-weight: 800; color: var(--hi); text-decoration: underline; text-decoration-color: rgb(15 39 71 / .25); text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.what a:hover { color: var(--sel); text-decoration-color: currentColor; }
+.what a[target="_blank"]::after { content: " ↗"; font-weight: 600; color: var(--mut); }
+.what span { margin-left: .35rem; font-size: var(--t-meta); color: var(--mut); }
+.line { margin: .35rem 0 0; font-size: var(--t-body); line-height: 1.6; color: var(--fg); text-wrap: pretty; }
+
+.cv-side { display: grid; gap: calc(var(--u) * 1.4); align-content: start; }
+/* 정적 정보는 한 단계 뒤로: 낮은 채도 표면 + hairline, 그림자 없음 */
+.cv-side > section { padding: calc(var(--u) * 1.3) calc(var(--u) * 1.4); border-radius: 14px; background: var(--surf-static, rgb(255 255 255 / .42)); box-shadow: 0 0 0 1px var(--hairline, rgb(15 39 71 / .1)); }
+.rows, .kit { margin: 0; display: grid; gap: .55rem; }
+.rows div, .kit div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: .8rem; padding-bottom: .55rem; background: var(--dots) 0 100%; }
+.rows div:last-child, .kit div:last-child { background: none; padding-bottom: 0; }
+.cv dt { font: 700 var(--t-meta)/1.5 var(--sans); color: var(--sel); }
+.cv dd { margin: 0; font-size: var(--t-body); line-height: 1.5; color: var(--hi); }
+.cv dd span { font-size: var(--t-meta); color: var(--mut); }
+.kit dd { font-size: var(--t-meta); line-height: 1.55; color: var(--fg); }
+
+body[data-page="resume"] .cta-dock {
+  width: min(100%, 1240px); margin: 32px auto 0; padding: 16px var(--gut) 0; border-top: 1px solid var(--line);
+}
+
+@media (max-width: 1023px) {
+  .cv { padding-top: 40px; }
+  .cv-body { grid-template-columns: 1fr; gap: 40px; }
+  .jobs li { grid-template-columns: 1fr; gap: .2rem; }
+  .links .addr { width: 100%; }
+}
+
+/* 화면용 배경과 인쇄용 레이아웃을 분리한다. */
+@media screen {
+  body[data-page="resume"] {
+    --hairline: #4477a82a;
+    --mut: #445a75;
+    --fg: #2b405d;
+    background: linear-gradient(180deg, #def0ff, #f9fcff 36rem);
+    &::before, .atmo-grid, .atmo-glow { display: none; }
+    .atmo-noise { opacity: .035; }
+  }
+  .cv-head {
+    position: relative; isolation: isolate; background: none;
+    border-bottom: 1px solid #3168a44f; gap: max(12px, .82 * var(--u));
+  }
+  .cv-head .lede { max-width: min(72%, 40em); }
+  .cv-head .role { font: 740 var(--t-lead)/1.38 var(--sans); letter-spacing: -.038em; }
+  .cv-head h1 { letter-spacing: -.045em; }
+  .cv h2 { font: 780 var(--t-lead)/1.3 var(--sans); letter-spacing: -.04em; }
+  .cv h3 { margin-block: max(24px,1.4 * var(--u)) 12px; }
+  .cv-side { gap: max(16px, 1.6 * var(--u)); }
+  .cv-side > section { background: #eef6feaa; padding: max(18px,1.55 * var(--u)); }
+  .jobs.feat li { background: #ffffffd6; padding: max(18px,1.35 * var(--u)); }
+  .jobs li { grid-template-columns: 7.2em minmax(0, 1fr); }
+  .line { line-height: 1.68; letter-spacing: -.014em; }
+  .rows div, .kit div { grid-template-columns: 6.2em minmax(0, 1fr); }
+  .rows div:not(:last-child), .kit div:not(:last-child), .jobs:not(.feat) li:not(:last-child) {
+    background: linear-gradient(90deg,#567eab40,#567eab15) left bottom / 100% 1px no-repeat;
+  }
+  .cv-side h2 { margin-bottom: 1rem; }
+  .cv-body { padding-top: max(34px,3 * var(--u)); }
+}
+@media screen and (max-width: 1023px) {
+  .cv-head .lede { max-width: 42em; }
+  .jobs li { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 420px) {
+  .hd { padding-inline: 12px; white-space: nowrap; }
+  .hd .brand { font-size: 14px; gap: 5px; }
+  .hd .brand img { width: 26px; height: 26px; }
+  .hd .nav { gap: 10px; font-size: 13px; }
+  .hd .nav a { padding-inline: 0; }
+  .hd .motion { padding-inline: .65em; font-size: 12px; height: 36px; }
+}
+@media screen and (max-width: 640px) {
+  .cv-head .role { margin-top: 5px; font-size: clamp(16px,4.35vw,19px); }
+  .cv-head { padding-bottom: 28px; }
+  .cv-head .links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:12px; }
+  .cv-head .links .addr { grid-column:1/-1; padding:6px 0; }
+  .cv-head .links li:not(.addr) :is(a,button) {
+    width:100%; min-height:44px; justify-content:center; padding-inline:6px; font-size:14px;
+  }
+  .cv { padding-top: 30px; }
+  .cv-side { gap: 18px; }
+  .rows div, .kit div { grid-template-columns: 1fr; gap: .25rem; }
+}
+
+/* A4 한 장: 머리줄 · 도크 · 배경 · 인쇄 단추를 빼고 글자를 줄인다 */
+@media print {
+  @page { size: A4; margin: 12mm 13mm; }
+  :root { --t-h: 18pt; --t-lead: 11.5pt; --t-body: 8.6pt; --t-meta: 7.6pt; --u: 3.4px; --gut: 0px; }
+  body, body::before { background: #fff !important; }
+  body { padding: 0 !important; }
+  .hd, .cta-dock, .skip, .atmo, .print, .dots, .copy-mail, .links .cta-arrow, .links li:has(.copy-mail), .links li:has(.cta-arrow), .links li:has(.print) { display: none !important; }
+  .links .addr { font-size: var(--t-body); margin: 0 4pt 0 0; }
+  .links .print-only { display: list-item; list-style: none; }
+  .jobs.feat { gap: 0; }
+  .jobs.feat li, .jobs.feat li:last-child { padding: 3.6pt 0; border-radius: 0; background: var(--dots) 0 100% !important; box-shadow: none; translate: none; }
+  .jobs.feat li:last-child { background: none !important; }
+  .jobs.feat .what a::after { display: none; }
+  .cv-side > section { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .cv { width: 100%; padding: 0; }
+  .cv-head { display: block; padding-bottom: 6pt; }   /* 인쇄에서 grid 머리가 통째로 다음 쪽으로 밀리던 것 */
+  .cv-head > * + * { margin-top: 2pt; }
+  .cv-head .lede { max-width: none; }
+  .links { margin-top: 3pt; gap: 4pt; }
+  .links a { min-height: 0; padding: 2pt 6pt; border-color: #c7d2e1; background: none !important; color: #0f2747 !important; }
+  .cv-body { display: flex; gap: 16pt; padding-top: 7pt; }
+  .cv-works { flex: 7 1 0; min-width: 0; }
+  .cv-side { flex: 3 1 0; min-width: 0; }
+  .jobs li { grid-template-columns: 6.6em minmax(0, 1fr); gap: 6pt; padding: 3.6pt 0; break-inside: avoid; }
+  .line { margin-top: 1.5pt; line-height: 1.45; }
+  .cv h3 { margin-top: 6pt; }
+  .cv-side { gap: 9pt; }
+  .rows div, .kit div { grid-template-columns: 1fr; gap: 0; padding-bottom: 3pt; }
+  .what a { text-decoration: none; }
+  .what a[target="_blank"]::after, .cv h3 small { display: none; }
+}
