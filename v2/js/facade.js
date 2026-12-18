@@ -1,7 +1,14 @@
 if (document.documentElement.dataset.work === 'media-facade-2026') {
-  document.querySelector('#solve .media-fig').insertAdjacentHTML('afterbegin', `
-    <div class="window-study">
-      <svg id="facade-concept" viewBox="0 0 720 125" fill="none" stroke="currentColor" stroke-width="1.5" role="img"
+  const cover = document.querySelector('#cover');
+  const film = cover.querySelector('.cover-art');
+  const credit = document.createElement('figcaption');
+  const subtitle = cover.querySelector('.sub');
+  credit.textContent = subtitle.textContent;
+  subtitle.remove();
+  film.append(credit);
+  cover.querySelector('.cta-row').insertAdjacentHTML('beforebegin', `
+    <button type="button" class="window-study" aria-label="지성관 기둥과 객실 창틀 개념도. 외벽 구성도 크게 보기" aria-haspopup="dialog" title="외벽 구성도 크게 보기">
+      <svg id="facade-concept" viewBox="0 0 720 125" fill="none" stroke="currentColor" stroke-width="2" role="img"
         aria-label="지성관 창 사이의 기둥을 비행기 창틀로 표현한 개념도">
         <defs>
           <pattern id="column-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
@@ -19,23 +26,27 @@ if (document.documentElement.dataset.work === 'media-facade-2026') {
         <path d="M44 15H121V110H44ZM173 15H250V110H173Z"/>
         <path d="M49 20H116V105H49ZM178 20H245V105H178Z" stroke-width="1"/>
         <path d="M137 6H157V119H137Z" fill="url(#column-hatch)" stroke="var(--sel)"/>
-        <path d="M310 62H410M396 49L410 62L396 75" stroke="var(--sel)" stroke-width="2.5"/>
+        <path d="M296 62H396M382 49L396 62L382 75" stroke="var(--sel)" stroke-width="3"/>
         <path d="M476 8Q524 10 573 10T670 8M476 117Q524 115 573 115T670 117" stroke-opacity=".5"/>
         <image href="assets/img/media-facade-2026-frame.webp" x="357" y="-28" width="430" height="181" clip-path="url(#cabin-study)"/>
         <path d="M535 15Q563 15 563 40V85Q563 110 535 110H611Q583 110 583 85V40Q583 15 611 15Z" fill="url(#column-hatch)" stroke="var(--sel)"/>
         <use href="#frame-study" x="509"/><use href="#frame-study" x="584"/>
         <use href="#frame-study" x="434"/><use href="#frame-study" x="659"/>
       </svg>
-      <span>지성관 창 사이의 기둥</span><span>영상 속 객실 창틀</span>
-    </div>`);
+      <span>지성관 기둥</span><span>객실 창틀</span>
+    </button>`);
 
-  const plan = document.querySelector('#proof .ev:first-child');
-  const sketch = plan.querySelector('.ev-media');
-  const caption = plan.querySelector('figcaption');
-  const coverPlan = sketch.cloneNode(true);
-  coverPlan.className = 'media';
-  coverPlan.querySelector('img').loading = 'eager';
-  document.querySelector('#cover .cover-art').prepend(coverPlan);
+  document.querySelector('#solve .grid').insertAdjacentHTML('afterbegin', `
+    <figure class="media-fig site-photo">
+      <div class="media">
+        <img src="assets/img/media-facade-2026-site.jpg" width="1600" height="1200" loading="lazy" fetchpriority="low"
+          alt="지성관 간판 위로 보이는 붉은 벽돌과 유리창, 회색 기둥">
+      </div>
+      <figcaption>지성관 외벽 · 실측 당시 사진</figcaption>
+    </figure>`);
+
+  const sketch = document.querySelector('#proof .ev:first-child .ev-media');
+  cover.querySelector('.window-study').addEventListener('click', () => window.v2Lightbox.open(sketch));
   // 원본 구성도의 화소 좌표로만 표시한다. 영상에는 도면을 투영하지 않는다.
   sketch.id = 'facade-plan';
   sketch.insertAdjacentHTML('beforeend', `
@@ -44,8 +55,6 @@ if (document.documentElement.dataset.work === 'media-facade-2026') {
       <g><path d="M230 84H256V282H230ZM408 105H434V282H408ZM586 84H612V282H586ZM764 84H790V282H764Z"/></g>
       <g stroke-width="7"><path d="M1048 301L1031 289M976 248L942 179L930 153L880 102M942 179L868 188L823 158M990 201L1003 163L1039 127"/></g>
     </svg>`);
-  const detail = caption.querySelector('span');
-  detail.setAttribute('aria-live', 'polite');
   const guide = document.querySelector('#proof .say');
   guide.insertAdjacentHTML('beforeend', `
     <div class="plan-key" role="radiogroup" aria-label="도면에서 강조할 부분">
@@ -57,7 +66,6 @@ if (document.documentElement.dataset.work === 'media-facade-2026') {
   const traces = sketch.querySelectorAll('.plan-trace g');
   const highlight = () => keys.forEach((key, i) => {
     traces[i].classList.toggle('selected', key.checked);
-    if (key.checked) detail.textContent = ['유리창 위치', '창틀이 될 기둥', '가지에 가리는 영역'][i];
   });
   guide.addEventListener('change', highlight);
   highlight();

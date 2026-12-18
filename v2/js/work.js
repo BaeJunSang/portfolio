@@ -8,8 +8,8 @@
   document.documentElement.dataset.work = id;
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   const w = W[id];
-  const actions = [['#proof', w.first], w.second];
-  if (['honjae', 'jeonho-vr', 'bisang', 'new-wave-2022', 'nunnunnun-ar', 'skwt-2026'].includes(id)) actions.reverse();
+  const actions = [w.primary || ['#proof', w.first], w.second].filter(Boolean);
+  if (['jeonho-vr', 'new-wave-2022', 'nunnunnun-ar'].includes(id)) actions.reverse();
   const main = document.querySelector('main.scenes');
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const rich = s => esc(s).replace(/&lt;(\/?)mark&gt;/g, '<$1mark>');   // 제목의 <mark>만 살린다
@@ -38,7 +38,7 @@
       <div class="sum" data-b="3">
         <p class="label">개요</p>
         <p>${esc(w.summary)}</p>
-        <div class="cta-row">${actions.map(([href, label], i) => `<a class="cta down ${i ? 'cta-arrow' : 'cta-primary'}" href="${esc(href)}">${esc(label)}</a>`).join('')}</div>
+        <div class="cta-row">${actions.map(([href, label], i) => `<a class="cta ${href.startsWith('#') ? 'down' : 'out'} ${i ? 'cta-arrow' : 'cta-primary'}" href="${esc(href)}"${href.startsWith('#') ? '' : ' target="_blank" rel="noopener"'}>${esc(label)}</a>`).join('')}</div>
       </div>
       <dl class="spec" data-b="4">
         ${w.spec.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}

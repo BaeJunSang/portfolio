@@ -110,10 +110,10 @@ body[data-page="resume"] .cta-dock {
 @media screen and (max-width: 640px) {
   .cv-head .role { margin-top: 5px; font-size: clamp(16px,4.35vw,19px); }
   .cv-head { padding-bottom: 28px; }
-  .cv-head .links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin-top:12px; }
-  .cv-head .links .addr { grid-column:1/-1; padding:6px 0; }
+  .cv-head .links { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:8px; }
+  .cv-head .links .addr { grid-column:1/3; padding:6px 0; font-size:clamp(13px,4vw,16px); }
   .cv-head .links li:not(.addr) :is(a,button) {
-    width:100%; min-height:44px; justify-content:center; padding-inline:6px; font-size:14px;
+    width:100%; min-height:44px; justify-content:center; padding-inline:2px; font-size:clamp(12px,3.45vw,14px);
   }
   .cv { padding-top: 30px; }
   .cv-side { gap: 18px; }

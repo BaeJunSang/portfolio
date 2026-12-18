@@ -100,9 +100,10 @@ if (document.documentElement.dataset.work === 'jeonho-vr') {
       status.textContent = '';
       dialog.querySelector('output').textContent = point + ' / 3';
       const focus = document.activeElement;
-      if ((point === 1 && focus === prev) || (point === 3 && focus === next)) canvas.focus({ preventScroll: true });
+      if (point === 1 && focus === prev) canvas.focus({ preventScroll: true });
       prev.disabled = point === 1;
-      next.disabled = point === 3;
+      next.disabled = false;
+      next.textContent = point === 3 ? '처음으로' : '다음 지점';
       face(yaw);
     } catch {
       if (loading === img) status.textContent = '사진을 불러오지 못했습니다. 다시 시도해 주세요.';
@@ -119,7 +120,10 @@ if (document.documentElement.dataset.work === 'jeonho-vr') {
   dialog.querySelector('.walk-close').onclick = () => dialog.close();
   dialog.querySelector('.walk-front').onclick = () => face(0);
   prev.onclick = () => visit(point - 1);
-  next.onclick = () => visit(point + 1);
+  next.onclick = () => {
+    if (point === 3) { face(0); visit(1); }
+    else visit(point + 1);
+  };
   step.onclick = () => visit(point + (Math.cos(yaw) > 0 ? 1 : -1));
   dialog.onclose = () => {
     loading = photo = null;

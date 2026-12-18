@@ -207,3 +207,26 @@ html[data-work] {
     .nav { gap: 8px; }
   }
 }
+html[data-work="honjae"] {
+  .edge-note { border-top:1px solid var(--line); padding-top:1em; font:500 var(--t-meta)/1.62 var(--sans); color:var(--mut); }
+  .edge-note b { display:block; margin-bottom:.35em; color:#ffca75; }
+  #install { background:#14151a; }
+  #install .media { aspect-ratio:3/2; }
+  #install .facts-row { gap:1.7em; margin-top:.65em; }
+  #install .facts-row div { padding:0; box-shadow:none; border-radius:0; }
+  #install dt { font:750 var(--t-lead)/1.2 var(--sans); }
+  #install .h { font-size:clamp(26px,3.15 * var(--u),64px); }
+  #install .h mark { display:block; }
+  @media(min-width:1024px) and (min-height:601px) {
+    #install .media-fig { grid-column:6 / -1; padding-left:2vw; }
+    #install .say { gap:1.45svh; }
+    #install .body { font-size:max(16px,1.2 * var(--u)); }
+  }
+  @media(max-width:1023px),(max-height:600px) {
+    #install .grid { padding-block:52px; }
+    .plan text { font-size:5.2px; }
+    .plan .spawn text { text-anchor:start; }
+    .plan .spawn.b text { text-anchor:end; }
+    .plan .spawn.b { opacity:.85; }
+  }
+}

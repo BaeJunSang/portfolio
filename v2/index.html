@@ -9,18 +9,18 @@
 <meta property="og:title" content="배준상 · 인터랙티브 콘텐츠 · 테크니컬 아티스트">
 <meta property="og:description" content="배준상의 2022–2026 작업 8선. 게임 맵과 리듬게임, VR 산책로, 미디어아트, 프로젝션 매핑, WebAR 엽서와 음원 재킷을 소개합니다.">
 <meta property="og:url" content="https://baejunsang.github.io/portfolio/v2/">
-<meta property="og:image" content="https://baejunsang.github.io/portfolio/v2/assets/og/home.jpg">
+<meta property="og:image" content="https://baejunsang.github.io/portfolio/v2/assets/og/home.jpg?v=21">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/site-round.woff2?v=20" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v2.css?v=20">
-<link rel="stylesheet" href="css/tokens.css?v=4">
-<link rel="stylesheet" href="css/atmosphere.css?v=4">
-<link rel="stylesheet" href="css/cta.css?v=19">
-<link rel="stylesheet" href="css/home.css?v=20">
-<link rel="stylesheet" href="css/posters.css?v=20">
+<link rel="preload" href="assets/fonts/site-round.woff2?v=21" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="v2.css?v=21">
+<link rel="stylesheet" href="css/tokens.css?v=21">
+<link rel="stylesheet" href="css/atmosphere.css?v=21">
+<link rel="stylesheet" href="css/cta.css?v=21">
+<link rel="stylesheet" href="css/home.css?v=21">
+<link rel="stylesheet" href="css/posters.css?v=21">
 <title>배준상 · 인터랙티브 콘텐츠 · 테크니컬 아티스트</title>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -45,15 +45,21 @@
 
     <div class="intro-col">
       <div class="intro-copy">
-        <p class="byline" data-b="0"><strong>배준상</strong><span>인터랙티브 콘텐츠 · 테크니컬 아티스트</span></p>
+        <p class="byline" data-b="0"><strong>배준상</strong><span>언리얼 엔진 · 인터랙티브 콘텐츠 제작</span></p>
         <h1 class="pitch" id="intro-name" data-b="1">관람객의 발걸음을 <br><em>멈추게</em> 하는 <br>콘텐츠를 만듭니다.</h1>
         <a class="browse" href="#works" data-b="4">작업 전체 보기<span aria-hidden="true"></span></a>
       </div>
 
-      <a class="live" data-b="5" href="work.html?id=honjae">
-        <video data-src="assets/clips/honjae-03-nexus-play.mp4" poster="assets/clips/honjae-03-nexus-center.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
-        <span><small>대표작</small><b>혼재</b><span>맵 3종 설계 · 전시 PC 6대 운영</span></span>
-      </a>
+      <div class="featured" data-b="5" role="group" aria-label="대표작">
+        <a class="live" href="work.html?id=honjae">
+          <video data-src="assets/clips/honjae-03-nexus-play.mp4" poster="assets/clips/honjae-03-nexus-center.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span><small>게임 · 졸업 전시</small><b>혼재</b><span>맵 3종 설계 · 전시 PC 6대 운영</span></span>
+        </a>
+        <a class="live" href="work.html?id=jeonho-vr">
+          <img src="assets/img/jeonho-vr-road.webp" alt="">
+          <span><small>VR · 유료 의뢰</small><b>전호습지 360° VR</b><span>1인 제작 · 약 3주 만에 학교 납품</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -66,59 +72,59 @@
       </header>
 
       <ol class="works">
-        <li><a href="work.html?id=honjae" data-id="honjae" data-cap="캐릭터 기술에 맞춘 진입로 설계 · 졸업 전시 나흘간 PC 6대 운영">
+        <li><a href="work.html?id=honjae" data-id="honjae" data-cap="최단 거리와 시야를 고려한 세 진입로 설계 · 졸업 전시 나흘간 PC 6대 운영">
           <span class="no">01</span>
           <span class="t"><b>혼재</b><span>4인 팀장 · 점령전 맵 3종 설계와 전시 운영</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="honjae"><img src="assets/img/honjae-map-nexus.webp" alt="" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="honjae"><img data-src="assets/img/honjae-map-nexus.webp" alt="" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=rhythm-game" data-id="rhythm-game" data-cap="플레이어 3명이 테스트한 시제품 · 건반 입력을 네 등급으로 판정">
           <span class="no">02</span>
           <span class="t"><b>건반형 리듬게임</b><span>1인 개발 · 음악에 맞춘 노트 이동과 입력 판정</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="rhythm-game"><img src="assets/img/rhythm-notes.webp" alt="" width="1152" height="720" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="rhythm-game"><img data-src="assets/img/rhythm-notes.webp" alt="" width="1152" height="720" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=jeonho-vr" data-id="jeonho-vr" data-cap="산책로 1.29km 직접 촬영 · 이동 지점 88곳에서 219곳으로 확대">
           <span class="no">03</span>
-          <span class="t"><b>전호습지 360° VR</b><span>1인 제작 · 학교 축제용 VR 앱을 약 3주 만에 납품</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="jeonho-vr"><img src="assets/img/jeonho-vr-walk-3.webp" alt="" loading="lazy"></span>
+          <span class="t"><b>전호습지 360° VR</b><span>1인 제작 · 학교 축제용 VR 앱 유료 납품</span></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="jeonho-vr"><img data-src="assets/img/jeonho-vr-walk-3.webp" alt="" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=bisang" data-id="bisang" data-cap="기획과 영상 제작 전담 · 두 카메라로 연결한 비행 장면">
           <span class="no">04</span>
           <span class="t"><b>비상 <i>飛翔</i></b><span>2인 작업 · 나비의 비행을 담은 1분 영상 연출</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="bisang"><img src="assets/img/bisang-final.webp" alt="" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="bisang"><img data-src="assets/img/bisang-final.webp" alt="" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=media-facade-2026" data-id="media-facade-2026" data-cap="지성관 기둥을 비행기 창틀로 설계 · 객실 연출과 편집은 공동 작업">
           <span class="no">05</span>
           <span class="t"><b>지성관 미디어파사드</b><span>15인 팀장 · 외벽용 영상 기획, 별도 공간 상영</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="media-facade-2026"><img src="assets/img/media-facade-2026-windows.webp" alt="" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="media-facade-2026"><img data-src="assets/img/media-facade-2026-windows.webp" alt="" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=new-wave-2022" data-id="new-wave-2022" data-cap="18인 팀 · 파도와 사슴, 고래 영상 세 편과 축제 타이틀 제작">
           <span class="no">06</span>
           <span class="t"><b>NEW WAVE</b><span>1학년 영상 총괄 · 대학 본부 외벽에 이틀간 상영</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="new-wave-2022"><img src="assets/img/wave-festival.webp" alt="" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="new-wave-2022"><img data-src="../assets/new-wave-2022/site-whale.webp" alt="" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=nunnunnun-ar" data-id="nunnunnun-ar" data-cap="휴대폰으로 비추면 썰매가 달리는 엽서 · 수업용 미배포 시안">
           <span class="no">07</span>
           <span class="t"><b>눈, 눈, 눈</b><span>4인 팀장 · 공연 홍보용 AR 엽서 시안 연출</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="nunnunnun-ar"><img src="../assets/nunnunnun-ar/front.webp" alt="" width="1600" height="1081" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="nunnunnun-ar"><img data-src="../assets/nunnunnun-ar/front.webp" alt="" width="1600" height="1081" loading="lazy"></span>
         </a></li>
         <li><a href="work.html?id=skwt-2026" data-id="skwt-2026" data-cap="곡에 맞춰 만든 재킷과 쇼케이스용 가로 이미지 · 두 곡 듣기">
           <span class="no">08</span>
           <span class="t"><b>SKWT 2026</b><span>7인 디자인팀 · 결승곡 재킷 두 점 제작</span></span>
-          <span class="thumb poster" aria-hidden="true" data-for="skwt-2026"><img src="assets/img/skwt-shards.webp" alt="" loading="lazy"></span>
+          <span class="thumb poster" aria-hidden="true" data-preview="skwt-2026"><img data-src="assets/img/skwt-shards.webp" alt="" loading="lazy"></span>
         </a></li>
       </ol>
 
       <a class="stage" href="work.html?id=honjae" aria-label="혼재 상세 보기" tabindex="-1">
-        <div class="stage-item poster" aria-hidden="true" data-for="honjae"><img src="assets/img/honjae-map-nexus.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/honjae-04-suer-core.mp4" poster="assets/clips/honjae-04-suer-core.webp"></video></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="rhythm-game"><img src="assets/img/rhythm-notes.webp" alt="" width="1152" height="720" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/rhythm-game-01-notes.mp4" poster="assets/clips/rhythm-game-01-notes.webp"></video></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="jeonho-vr"><img src="assets/img/jeonho-vr-walk-3.webp" alt="" loading="lazy"></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="bisang"><img src="assets/img/bisang-final.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/bisang-01-screen.mp4" poster="assets/clips/bisang-01-screen.webp"></video></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="media-facade-2026"><img src="assets/img/media-facade-2026-windows.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/media-facade-2026-06-windows.mp4" poster="assets/clips/media-facade-2026-06-windows.webp"></video></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="new-wave-2022"><img src="assets/img/wave-festival.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/wave-festival.mp4" poster="assets/img/wave-festival.webp"></video></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="nunnunnun-ar"><img src="../assets/nunnunnun-ar/front.webp" alt="" width="1600" height="1081" loading="lazy"></div>
-        <div class="stage-item poster" aria-hidden="true" data-for="skwt-2026"><img src="assets/img/skwt-shards.webp" alt="" width="1920" height="1920" loading="lazy"></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="honjae"><img data-src="assets/img/honjae-map-nexus.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/honjae-04-suer-core.mp4"></video></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="rhythm-game"><img data-src="assets/img/rhythm-notes.webp" alt="" width="1152" height="720" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/rhythm-game-01-notes.mp4"></video></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="jeonho-vr"><img data-src="assets/img/jeonho-vr-walk-3.webp" alt="" loading="lazy"></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="bisang"><img data-src="assets/img/bisang-final.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/bisang-01-screen.mp4"></video></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="media-facade-2026"><img data-src="assets/img/media-facade-2026-windows.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/media-facade-2026-06-windows.mp4"></video></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="new-wave-2022"><img data-src="../assets/new-wave-2022/site-whale.webp" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/clips/wave-whales.mp4"></video></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="nunnunnun-ar"><img data-src="../assets/nunnunnun-ar/front.webp" alt="" width="1600" height="1081" loading="lazy"></div>
+        <div class="stage-item poster" aria-hidden="true" data-preview="skwt-2026"><img data-src="assets/img/skwt-shards.webp" alt="" width="1920" height="1920" loading="lazy"></div>
         <div class="stage-info">
-          <span><b class="stage-title">혼재</b><span class="stage-cap">캐릭터 기술에 맞춘 진입로 설계 · 졸업 전시 나흘간 PC 6대 운영</span></span>
+          <span><b class="stage-title">혼재</b><span class="stage-cap">최단 거리와 시야를 고려한 세 진입로 설계 · 졸업 전시 나흘간 PC 6대 운영</span></span>
           <span class="stage-link">작품 보기</span>
         </div>
       </a>
@@ -146,9 +152,9 @@
 </main>
 
 <nav class="dots" aria-label="장면 이동"></nav>
-<script src="v2.js?v=19" defer></script>
-<script src="js/atmosphere.js?v=19" defer></script>
-<script src="js/home.js?v=20" defer></script>
-<script src="js/copy.js?v=18" defer></script>
+<script src="v2.js?v=21" defer></script>
+<script src="js/atmosphere.js?v=21" defer></script>
+<script src="js/home.js?v=21" defer></script>
+<script src="js/copy.js?v=21" defer></script>
 </body>
 </html>

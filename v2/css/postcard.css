@@ -101,6 +101,7 @@ html[data-work="nunnunnun-ar"] {
   #print figcaption b, #proof .ev figcaption b { color: var(--sel); }
   #proof .ev figcaption { gap: .7em; }
   #proof .ev-media { aspect-ratio: 600/1298; height: auto; background: #090a0d; box-shadow: 0 8px 24px #380e1838; }
+  #proof [data-zoom]::after { bottom:24%; }
   #proof .ev-row { align-items: start; }
   #proof .ev { gap: 1em; }
   #proof .ev-media img { object-fit: contain; }
@@ -160,5 +161,21 @@ html[data-work="nunnunnun-ar"] {
     #proof .ev-row { grid-template-columns: 1fr; }
     #proof .ev-media { width: min(100%, 240px); justify-self: center; }
     #print .gal { width: 100%; }
+  }
+}
+html[data-work="nunnunnun-ar"] {
+  @media(min-width:1024px) and (min-height:601px) {
+    #proof .stack { grid-template-columns:minmax(0,min(100%,var(--u) * 97)); }
+    #proof .ev-row.n3 { grid-template-columns: repeat(3,minmax(0,1fr)); gap:2vw; }
+    #proof .ev { grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); gap:1.2vw; }
+    #proof .ev figcaption b { font-size:clamp(19px,1.6vw,33px); }
+    #proof .ev figcaption span { font-size:max(15px,1.12 * var(--u)); }
+  }
+  @media(max-width:1023px),(max-height:600px) {
+    #proof .ev-row.n3 { grid-template-columns:1fr; }
+    #proof .ev { align-items:center; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); }
+    #proof .ev figcaption b { font-size:clamp(18px,5vw,26px); }
+    #cover .sum .cta-row .cta-primary.down { color:#441a16; background:#fff1d5; border-radius:4px; border:0; width:min(45%,260px); }
+    #cover .sum .cta-row .cta-primary.down:is(:hover,:focus-visible) { color:#651311; background:white; }
   }
 }

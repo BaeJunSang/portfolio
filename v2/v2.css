@@ -4,8 +4,8 @@
    - 크기의 기준 단위 --u는 가로(1vw)와 장면 높이 중 작은 쪽을 따른다. 낮은 노트북 화면에서도 장면이 넘치지 않게.
    - 강조는 장면마다 한 구절만, 하늘색 형광펜 한 줄. 흰 외곽선 글자는 쓰지 않는다(12-07 기각). */
 
-@font-face { font-family: "Site Sans"; src: url(assets/fonts/site-sans.woff2?v=20) format("woff2"); font-weight: 400 800; font-display: swap; }
-@font-face { font-family: "Site Round"; src: url(assets/fonts/site-round.woff2?v=20) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Site Sans"; src: url(assets/fonts/site-sans.woff2?v=21) format("woff2"); font-weight: 400 800; font-display: swap; }
+@font-face { font-family: "Site Round"; src: url(assets/fonts/site-round.woff2?v=21) format("woff2"); font-weight: 400 900; font-display: swap; }
 
 :root {
   --bg: #f4f6fb;

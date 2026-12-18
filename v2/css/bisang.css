@@ -233,3 +233,10 @@ html[data-work="bisang"] {
     .cuts img { aspect-ratio: 1; }
   }
 }
+html[data-work="bisang"] #solve .facts-row {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1em;
+  div { padding:0; border:0; }
+  dt img { display:block; width:100%; aspect-ratio:16/9; margin-bottom:.45em; }
+  dd { color:var(--fg); }
+  @media(min-width:1024px) and (min-height:601px) { dt { font-size:clamp(18px,1.52vw,28px); } }
+}

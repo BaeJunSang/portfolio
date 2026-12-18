@@ -1,8 +1,8 @@
-@font-face { font-family: "Paper Head"; src: url(../assets/fonts/paper-head.woff2?v=20) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Ink Serif"; src: url(../assets/fonts/ink-serif.woff2?v=20) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Cut Sans"; src: url(../assets/fonts/cut-sans.woff2?v=20) format("woff2"); font-weight: 900; font-display: swap; }
-@font-face { font-family: "Bodoni Cut"; src: url(../assets/fonts/bodoni-cut.woff2?v=20) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
-@font-face { font-family: "Climate"; src: url(../assets/fonts/stage-tide.woff2?v=20) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Paper Head"; src: url(../assets/fonts/paper-head.woff2?v=21) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Ink Serif"; src: url(../assets/fonts/ink-serif.woff2?v=21) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cut Sans"; src: url(../assets/fonts/cut-sans.woff2?v=21) format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Bodoni Cut"; src: url(../assets/fonts/bodoni-cut.woff2?v=21) format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Climate"; src: url(../assets/fonts/stage-tide.woff2?v=21) format("woff2"); font-weight: 900; font-display: swap; }
 
 /* Track C1 · 상세 페이지 장면(js/work.js가 그림). v2.css의 .cover · .say · .proof · .ev 를 그대로 쓰고 새 장면만 더한다.
    역할·툴(.role-scene), 문제 해결(.solve-scene), 결과물(.gallery-scene), 증거 2칸(.ev-row.n2). 그림은 모두 16:9 액자 하나에 주장 하나 */

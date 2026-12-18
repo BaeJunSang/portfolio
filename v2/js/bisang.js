@@ -47,7 +47,14 @@ if (document.documentElement.dataset.work === 'bisang') {
   // 본편 33.5초부터 시작하는 영상. 암전 양쪽의 프레임을 멈춰 비교할 수 있게 한다.
   const film = document.querySelector('#solve video');
   const caption = document.querySelector('#solve figcaption');
-  const cues = [[0, '객차'], [2.32, '터널'], [3.74, '계단'], [5.62, '빌딩']];
+  const cues = [[0, '객차'], [2.7, '터널'], [3.35, '계단'], [5.62, '빌딩']];
+  document.querySelectorAll('#solve .facts-row dt').forEach((time,i) => {
+    const frame = document.createElement('img');
+    frame.src = 'assets/img/bisang-' + (i ? 'stairs' : 'tunnel') + '.webp';
+    frame.alt = i ? '계단 위로 이어지는 나비' : '어두워지기 전 터널 천장';
+    frame.loading = 'lazy';
+    time.prepend(frame);
+  });
   const track = document.createElement('div');
   track.className = 'crossing';
   track.role = 'group';

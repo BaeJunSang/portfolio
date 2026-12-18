@@ -3,15 +3,28 @@ window.V2_WORKS['new-wave-2022'] = {
   tagline: '대학 본부 외벽에서 이틀간 상영한 대동제 영상',
   cat: ['cat-facade', '대학 본부 외벽에서 이틀간 상영'], mark: 'NEW WAVE',
   eyebrow: '06   /   2022 대동제   ·   V-CON',
-  summary: '파도·사슴·고래 영상 세 편과 축제 타이틀을 만들었습니다. 건물 아래에서 올려다보는 관객의 시점에 맞춰 고래가 창과 기둥 사이를 지나도록 경로를 그렸습니다.',
+  summary: '파도·사슴·고래 영상 세 편과 축제 타이틀을 만들었습니다. 관객이 아래에서 올려다볼 때 고래가 창과 기둥 사이로 지나가도록 경로를 그렸습니다.',
   spec: [['상영', '10월 6–7일 · 대학 본부 외벽'], ['현장', '매핑 보조, 음향 설정, 부스 운영과 촬영'], ['기록', '디마저널 제196호 표지 게재']],
   tools: ['After Effects', 'Illustrator', 'Photoshop', 'MadMapper'],
-  hero: { video: 'assets/clips/wave-festival.mp4', poster: 'assets/img/wave-festival.webp', alt: '대학 본부 외벽과 기둥 위로 NEW WAVE 타이틀이 움직이는 투사 영상' },
-  thumbnail: '../assets/new-wave-2022/final.webp',
-  first: '상영 기록 보기', second: ['#mapping', '원본과 외벽 비교'],
+  hero: { src: '../assets/new-wave-2022/site-whale.webp', alt: '달을 향해 올라가는 고래를 대학 본부 외벽에 투사한 장면' },
+  art: `
+    <figure class="media" data-full>
+      <div class="whale-frame"><div class="whale-film">
+        <img src="assets/img/wave-moon.webp" fetchpriority="high" alt="보름달을 향해 헤엄치는 두 고래의 영상 원본">
+      </div></div>
+      <figcaption><b>영상 원본</b><span>달 아래 창의 위치 추정</span></figcaption>
+    </figure>
+    <figure class="media" data-full>
+      <div class="whale-frame"><div class="whale-site">
+        <img src="../assets/new-wave-2022/site-whale.webp" fetchpriority="high" alt="대학 본부 외벽에 투사한 고래. 달 아래 창의 왼쪽 모서리에 고래 머리가 닿는다">
+      </div></div>
+      <figcaption><b>대학 본부 외벽</b><span>창 왼쪽 모서리를 지나는 고래</span></figcaption>
+    </figure>`,
+  first: '현장 영상과 학보', second: ['#mapping', '세 장면 비교'],
+  links: [['타이틀 투사 영상 보기 · 8초', 'assets/clips/wave-festival.mp4']],
   scenes: [
     { type: 'gallery', id: 'mapping', name: '원본과 현장', mark: 'MAPPING',
-      eyebrow: '02   /   영상 원본과 대학 본부 상영 사진', h: '창과 기둥 사이에 <mark>세 장면을 맞추다</mark>',
+      eyebrow: '02   /   영상 원본과 대학 본부 상영 사진', h: '창과 기둥 사이로 <mark>이어지는 세 장면</mark>',
       items: [
         { src: '../assets/new-wave-2022/src-wave.webp', alt: '여러 겹의 파도와 왼쪽에 놓인 배의 키', b: '01   파도' },
         { src: '../assets/new-wave-2022/site-wave.webp', alt: '본부 건물의 창 아래 벽에 길게 투사한 파도', b: '창 아래로 번지는 물결', t: '파도의 윗선을 따라가면 창 아래 긴 벽에서 기둥까지 물빛이 이어집니다.' },
@@ -27,7 +40,7 @@ window.V2_WORKS['new-wave-2022'] = {
         { src: 'assets/img/wave-whale-study.webp', alt: '큰 푸른 고래가 밤하늘을 가로지르는 초기 일러스트', b: '큰 고래를 담은 초기 그림' },
         { video: 'assets/clips/wave-projection.mp4', poster: 'assets/img/wave-projection.webp', alt: '큰 고래의 지느러미가 외벽의 창을 지나가는 실제 초기 투사 영상', b: '초기 그림의 시험 투사', t: '고래 한 마리가 창 여러 칸을 가로지릅니다. 지느러미가 창 사이로 내려옵니다.' },
         { src: 'assets/img/wave-sky.webp', alt: '고래를 얹기 전, 오른쪽에 달이 있는 보랏빛 하늘의 일러스트 원본', b: '완성 영상의 달빛 배경' },
-        { video: 'assets/clips/wave-whales.mp4', poster: 'assets/img/wave-whales.webp', alt: '달을 향하는 작은 고래와 위에서 내려오는 큰 고래를 담은 완성 영상의 일부', b: '완성 영상 속 고래들', t: '작은 고래 두 마리는 달을 향해 올라가고 큰 고래는 화면 위에서 내려옵니다.' }
+        { video: 'assets/clips/wave-whales.mp4', poster: 'assets/img/wave-moon.webp', alt: '달을 향하는 작은 고래와 위에서 내려오는 큰 고래를 담은 완성 영상의 일부', b: '완성 영상 · 1분 55초부터 10초', t: '작은 고래 두 마리는 달을 향해 올라가고 큰 고래는 화면 위에서 내려옵니다.' }
       ]
     },
     { type: 'proof', id: 'proof', name: '상영 기록', mark: 'FESTIVAL',

@@ -4,13 +4,13 @@ if (document.documentElement.dataset.work === 'rhythm-game') {
   const demo = document.createElement('div');
   demo.className = 'judge-demo';
   demo.innerHTML = `
-    <label for="judge-distance">노트 위치</label>
+    <label for="judge-distance">판정선과 거리</label>
     <output for="judge-distance"></output>
     <input id="judge-distance" type="range" min="-200" max="200" value="0" aria-describedby="judge-tip">
     <div aria-hidden="true"><span>빠름</span><strong>판정선</strong><span>늦음</span></div>
     <dl aria-label="거리별 판정 기준">${grades.map(([max, grade], i) => `
       <div><dt>${grade}</dt><dd>${i ? grades[i-1][0] + ' 초과' : ''} ${isFinite(max) ? max + ' 이하' : ''}</dd></div>`).join('')}</dl>
-    <p id="judge-tip">입력 지연 시간은 이 체험으로 측정할 수 없습니다.</p>`;
+    <p id="judge-tip">이 판정은 위치 기준입니다. 키를 누른 뒤의 반응 시간은 따로 측정해야 합니다.</p>`;
   const note = demo.querySelector('input');
   const result = demo.querySelector('output');
   const levels = demo.querySelectorAll('dl div');

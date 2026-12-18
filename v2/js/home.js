@@ -30,12 +30,20 @@
   const scene = $('#works');
   const preview = $('.stage');
   const cap = $('.stage-cap');
-  const stage = new Map($$('.stage-item').map(s => [s.dataset.for, s]));
+  const stage = new Map($$('.stage-item').map(s => [s.dataset.preview, s]));
   let cur = null, worksSeen = false, previewing = false;
+  const revealPoster = box => {
+    const img = $('img[data-src]', box);
+    if (!img) return;
+    box.dataset.for = box.dataset.preview;
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  };
   const syncStage = () => {
     stage.forEach((s, id) => {
       const v = $('video', s), on = cur && id === cur.dataset.id;
       s.classList.toggle('on', !!on);
+      if (on && worksSeen && wide.matches) revealPoster(s);
       if (!v) return;
       if (on && worksSeen && wide.matches && !still() && previewing) {
         if (!v.getAttribute('src')) v.src = v.dataset.src;
@@ -87,8 +95,27 @@
         if (!wide.matches) selected.scrollIntoView({ block: 'center', behavior: 'instant' });
       }, { once: true });
     }
-    new IntersectionObserver(([e]) => { worksSeen = e.intersectionRatio > .5; if (!worksSeen) previewing = false; syncStage(); }, { threshold: [0, .5, 1] }).observe(scene);
-    wide.addEventListener('change', syncStage);
+    const thumbnails = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        revealPoster(entry.target);
+        thumbnails.unobserve(entry.target);
+      }
+    }, {rootMargin:'160px 0px'});
+    $$('.works .thumb').forEach(box => thumbnails.observe(box));
+    // 좁은 화면에서는 홈에서 본 대표작 두 편을 같은 순서로 두고 작품 번호는 유지한다.
+    const arrange = () => {
+      const vr = links.find(a => a.dataset.id === 'jeonho-vr').parentElement;
+      const rhythm = links.find(a => a.dataset.id === 'rhythm-game').parentElement;
+      if (wide.matches) rhythm.after(vr); else rhythm.before(vr);
+      syncStage();
+    };
+    arrange();
+    wide.addEventListener('change', arrange);
+    new IntersectionObserver(([e]) => {
+      worksSeen = e.isIntersecting;
+      if (!worksSeen) previewing = false;
+      syncStage();
+    }, {rootMargin:'160px 0px'}).observe(scene);
   }
 
   // 모션 끄기/켜기를 누르면 영상 상태를 다시 맞춘다

@@ -15,7 +15,7 @@
     box.dataset.zoom = '';
     box.tabIndex = 0;
     box.setAttribute('role', 'button');
-    box.setAttribute('aria-label', `크게 보기: ${img.alt || '그림'}`);
+    box.setAttribute('aria-label', `${box.hasAttribute('data-full') ? '전체 보기' : '크게 보기'}: ${img.alt || '그림'}`);
   });
 
   const dlg = document.createElement('dialog');
@@ -44,7 +44,7 @@
     stage.replaceChildren();
     if (v) {
       const big = document.createElement('video');
-      Object.assign(big, { src: v.currentSrc || v.src, poster: v.poster, muted: true, loop: true, playsInline: true, controls: true, autoplay: true });
+      Object.assign(big, { src: v.currentSrc || v.src, poster: v.poster, muted: true, loop: true, playsInline: true, controls: true, autoplay: !v.paused });
       big.setAttribute('aria-label', v.getAttribute('aria-label') || '');
       if (v.currentTime) big.currentTime = v.currentTime;   // 보던 프레임부터
       stage.append(big);

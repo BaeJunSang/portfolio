@@ -10,13 +10,13 @@ window.V2_WORKS = {
     tagline: '4인 팀장으로 맵 3종 설계와 졸업 전시 PC 6대 운영',
     cat: ['cat-ue', 'UE5 · LEVEL DESIGN'], mark: 'HONJAE',
     eyebrow: '01   /   4인 팀장   ·   OFFLIMITS',
-    summary: '캐릭터의 기술에 맞춰 맵 크기와 진입로를 조정했습니다. 졸업 전시에서는 관람객이 스킬 키를 찾지 못하는 모습을 보고 첫 스킬 사용법을 안내에 추가했습니다.',
+    summary: '거점까지 빨리 가는 정면, 위에서 내려다보는 옥상, 상대의 시선을 피하는 지하로 길을 나눴습니다. 전시 때 첫 스킬 키를 찾지 못한 관람객을 보고 조작 안내를 보완했습니다.',
     spec: [['기간', '2026.03–2026.11'], ['시연', '졸업 전시 나흘간 PC 6대 운영'], ['역할', '동선과 조명 설계, AI를 활용한 캐릭터 3D 제작']],
     tools: ['Unreal Engine', 'Blender', 'Houdini', 'Python', 'Tripo', 'Meshy'],
     hero: { src: 'assets/img/honjae-map-nexus.webp', alt: '넥서스 맵 중앙 거점과 주변 건물, 양쪽에서 올라오는 계단' },
     art: `<img src="assets/img/honjae-map-nexus.webp" alt="넥서스 맵의 중앙 거점과 주변 건물, 양쪽에서 올라오는 계단" fetchpriority="high">
-          <a class="map-inset" href="#route">넥서스 진입로 비교 ↓</a>`,
-    first: '재질 전후 비교', second: ['#exhibit', '졸업 전시 운영'],
+          <a class="map-inset" href="#proof">재질과 성능 비교 ↓</a>`,
+    primary: ['#route', '넥서스 진입로 비교'], second: ['#exhibit', '졸업 전시 운영'],
     scenes: [
       { type: 'role', id: 'role', mark: 'ROLE', name: '역할·툴', eyebrow: '02 · 역할과 툴',
         h: '맵 설계부터 <mark>전시 운영까지</mark>',
@@ -36,14 +36,21 @@ window.V2_WORKS = {
           { video: 'assets/clips/honjae-04-suer-core.mp4', poster: 'assets/clips/honjae-04-suer-core.webp', alt: '수에르 맵 혼천의 거점을 도는 화면', b: '수에르 · 구름 위 신전', t: '조명과 후처리를 직접 조정한 신전 맵' },
           { video: 'assets/clips/honjae-06-astra-cross.mp4', poster: 'assets/clips/honjae-06-astra-cross.webp', alt: '아스트라 맵 운석이 떨어진 교차로', b: '아스트라 · 운석이 떨어진 교차로', t: '상가와 도로가 남은 교차로 한가운데 거점' }
         ] },
-      { type: 'gallery', id: 'exhibit', mark: 'EXHIBIT', name: '졸업 전시', eyebrow: '05 · 졸업 전시   /   2026.11.26–29',
+      { type: 'solve', id: 'install', mark: 'INSTALL', name: '부스 설치', eyebrow: '05 · 전시 준비   /   경기아트센터',
+        h: '커튼 두 장으로 <mark>약 65만 원을 아꼈습니다</mark>',
+        body: ['전시를 2주 앞두고 벽에 시트지와 테이프를 붙일 수 없다는 걸 알았습니다. 맞춤 커튼 견적은 약 80만 원으로, 부스 예산 100만 원의 대부분을 차지했습니다.',
+               '기성 커튼 두 장을 케이블 타이로 잇고 연결부가 드러나지 않게 천을 접었습니다.'],
+        facts: [['약 80만 원', '맞춤 제작 견적'], ['15만 원', '기성 커튼 두 장']],
+        media: {src:'assets/img/honjae-curtain.jpg', alt:'혼재 부스의 PC 여섯 대 뒤로 검은 커튼 두 장을 가로로 이은 모습'},
+        cap: '전시 PC 뒤 벽면을 덮은 커튼입니다. 가운데 가로로 접힌 부분이 두 장을 이은 자리입니다.' },
+      { type: 'gallery', id: 'exhibit', mark: 'EXHIBIT', name: '졸업 전시', eyebrow: '06 · 졸업 전시   /   2026.11.26–29',
         h: '관람객 세 명과 봇 두 명이 <mark>한 팀으로</mark>',
         items: [
           { src: 'assets/img/honjae-booth.webp', alt: '혼재 전시 부스 전경', b: '다음 차례를 기다리며 경기 관전', t: '시연용 PC와 관전용 TV 사이에 배너 두 장을 세워 게임을 하는 자리와 경기를 지켜보는 자리를 나눴습니다.' },
           { src: 'assets/img/honjae-expo-play.webp', alt: '전시장에서 게임을 하는 화면', b: '첫 스킬 사용법 추가', t: '스킬 키를 찾지 못하는 관람객이 있어 처음 스킬을 쓸 때 어떤 키를 누르는지 안내했습니다.' },
           { src: 'assets/img/honjae-booth-pcs.webp', alt: '부스의 PC 자리', b: 'PC 6대에 맞춘 그래픽 설정', t: 'PC마다 사양이 달라 그래픽 품질을 네 단계로 나눴습니다. 고장 난 PC는 개인 장비로 교체했습니다.' }
         ] },
-      { type: 'proof', id: 'proof', mark: 'TA', name: '기술 검증', eyebrow: '06 · 기술 검증',
+      { type: 'proof', id: 'proof', mark: 'TA', name: '기술 검증', eyebrow: '07 · 기술 검증',
         h: '벽면 재질과 <mark>렌더링 성능 비교</mark>',
         // 같은 크기 슬라이더 둘. probe: 두 장이 생기기 전까지 숨김(DLSS 캡처는 별도 작업 중)
         ba: [
@@ -66,11 +73,11 @@ window.V2_WORKS = {
     tagline: '1인 개발 · 음악과 노트의 움직임을 맞추고 건반 입력을 네 등급으로 판정',
     cat: ['cat-rhythm', 'RHYTHM GAME'], mark: 'RHYTHM',
     eyebrow: '02   /   1인 프로젝트   ·   2025',
-    summary: '박자에 맞춰 노트가 판정선에 닿도록 만들었습니다. 건반을 누른 순간 노트와 선 사이의 거리로 등급을 정하고, 다음 노트가 잘 보이도록 타격 효과를 줄였습니다.',
+    summary: '건반을 누른 순간 노트와 판정선 사이의 거리로 등급을 정했습니다. 타격 효과를 줄여 다음 노트가 잘 보인다는 평을 받았지만, 숙련자는 최고 등급을 받기 쉽다고 했습니다.',
     spec: [['기간', '2025.09–2025.12'], ['구분', '수업용 프로토타입'], ['AI 활용', '곡 파일을 읽는 C++ 코드는 Gemini가 작성']],
     tools: ['Unreal Engine', 'Blueprint', 'C++', 'osu! 에디터'],
     hero: { video: 'assets/video/rhythm-game-loop.mp4', poster: 'assets/img/rhythm-game-play.webp', alt: '밝은 노트가 화면 안쪽에서 판정선으로 다가오는 플레이 영상' },
-    first: '판정 체험하기', second: ['#solve', '플레이 의견 보기'],
+    first: '판정 체험하기', second: ['#solve', '3인 테스트 의견'],
     scenes: [
       { type: 'role', id: 'role', mark: 'ROLE', name: '입력 설계', eyebrow: '02 · 제작 과정',
         h: '건반을 누르면 <mark>어떻게 판정할까?</mark>',
@@ -80,8 +87,8 @@ window.V2_WORKS = {
           ['입력 확인하기', '건반을 누른 순간 노트가 판정선에서 얼마나 떨어졌는지 계산했습니다.'],
           ['결과 보여주기', '다음 노트를 가리지 않게 타격 효과를 줄이고 판정마다 글자색을 달리했습니다.']
         ],
-        media: { video: 'assets/clips/rhythm-game-02-a.mp4', poster: 'assets/clips/rhythm-game-02-a.webp', fb: 'assets/img/rhythm-game-cover.webp', alt: '노트가 판정선에 접근하고 타격 결과가 표시되는 영상' },
-        cap: '화면 안쪽에서 다가오는 노트와 하단의 판정선' },
+        media: { video: 'assets/clips/rhythm-game-02-a.mp4', poster: 'assets/img/rhythm-input.webp', alt: '노트가 판정선에 접근하고 타격 결과가 표시되는 영상' },
+        cap: '아래 흰 선에 노트가 닿을 때 누르면 거리 차이가 0에 가까워져 Perfect로 판정됩니다.' },
       { type: 'solve', id: 'solve', mark: 'READ', name: '플레이 테스트', eyebrow: '03 · 3인 플레이 테스트',
         h: '잘 보이는 노트와 <mark>넓은 판정 범위</mark>',
         body: ['리듬게임 국가대표 선수, 노트 배치 제작자, 일반 게이머가 참여했습니다. 다음에 칠 노란색 노트가 잘 보인다는 의견이 나왔습니다.',
@@ -92,12 +99,12 @@ window.V2_WORKS = {
       { type: 'proof', id: 'proof', mark: 'TA', name: '판정 로직', eyebrow: '04 · 블루프린트',
         h: '판정선에 가까울수록 <mark>높은 등급</mark>',
         items: [
-          { src: 'assets/img/rhythm-game-blueprint.webp', alt: '노트와 판정선 사이 거리를 네 등급으로 나누고 점수와 콤보를 갱신하는 블루프린트 전체', contain: true, b: '건반을 누른 순간의 거리', t: '노트를 움직이면 판정선과의 거리에 따라 등급이 바뀝니다. 숫자는 게임 안에서 두 위치의 차이를 나타냅니다.' }
+          { src: 'assets/img/rhythm-game-blueprint.webp', alt: '노트와 판정선 사이 거리를 네 등급으로 나누고 점수와 콤보를 갱신하는 블루프린트 전체', contain: true, b: '건반을 누른 순간의 거리', t: '노트를 움직이면 판정선과의 거리에 따라 등급이 바뀝니다. 숫자는 게임 속 위치 차이입니다.' }
         ] },
       { type: 'gallery', id: 'play', mark: 'PLAY', name: '프로토타입', eyebrow: '05 · STOVE 인디',
         h: '스토브 등록 후 <mark>외부 배포를 보류한 이유</mark>',
         items: [
-          { src: 'assets/img/rhythm-game-stove.webp', alt: '스토브 인디의 프로토타입 리듬게임 등록 화면. DEMO 및 출시 예정으로 표시되어 있다.', contain: true, b: '입력 지연 목표 미달', t: '소개 페이지와 홍보 영상을 직접 만들었습니다. 건반을 눌러 게임이 반응하기까지 걸리는 시간은 목표로 잡은 3ms 이내로 줄이지 못했습니다.' }
+          { src: 'assets/img/rhythm-game-stove.webp', alt: '스토브 인디의 프로토타입 리듬게임 등록 화면. DEMO 및 출시 예정으로 표시되어 있다.', contain: true, b: '입력 지연 목표 미달', t: '소개 페이지와 홍보 영상을 제작했지만, 키를 누른 뒤 게임이 반응할 때까지의 지연을 목표치인 3ms 이내로 줄이지 못해 배포를 보류했습니다.' }
         ] }
     ]
   },
@@ -133,11 +140,11 @@ window.V2_WORKS = {
         media: { src: 'assets/img/jeonho-vr-route.webp', alt: '360° 카메라의 GPS 기록으로 그린 전호습지 탐방로', contain: true },
         cap: 'GPS 기록에서 추린 편도 1.29km의 탐방 경로' },
       { type: 'gallery', id: 'app', mark: 'APP', name: '체험 안내', eyebrow: '04 · 축제 체험',
-        h: '헤드셋 한 대를 <mark>여러 학생이 돌려 쓰려면</mark>',
+        h: '헤드셋 한 대로 <mark>다음 학생도 출발점에서</mark>',
         items: [
           { src: 'assets/img/jeonho-vr-road.webp', alt: '산책로 앞쪽의 이동 표시', b: '길 위의 점을 선택해 이동', t: '컨트롤러로 점을 가리키고 방아쇠를 당깁니다. A와 B로 앞뒤를 오가거나 지도에서 먼 지점으로 바로 갈 수도 있습니다.' },
-          { src: 'assets/img/jeonho-vr-welcome.webp', alt: '앱 시작 시 나타나는 컨트롤러 조작 안내', contain: true, b: '첫 화면에서 조작법 확인', t: '처음 쓰는 학생도 따라 하도록 버튼의 위치와 쓰임을 그려 넣었습니다.' },
-          { src: 'assets/img/jeonho-vr-settings.webp', alt: '처음 상태로 초기화 버튼과 보정본 선택이 있는 탐방 설정', contain: true, b: '다음 학생에게 넘기기 전', t: '초기화하면 이동 기록이 지워지고 출발점으로 돌아갑니다. 보정본과 조작 안내도 다시 표시됩니다.' }
+          { src: 'assets/img/jeonho-vr-welcome.webp', alt: '앱 시작 시 나타나는 컨트롤러 조작 안내', contain: true, b: '초기화 실패에 대비한 테스트', t: 'PC 시험판에서 사진 로딩 시간을 초과하도록 설정했습니다. 기존 위치와 이동 기록이 유지되고, 재시도하면 첫 화면이 열리는지 확인했습니다.' },
+          { src: 'assets/img/jeonho-vr-settings.webp', alt: '처음 상태로 초기화 버튼과 보정본 선택이 있는 탐방 설정', contain: true, b: '다음 학생에게 넘기기 전', t: '‘처음 상태로 초기화’를 누르면 이동 기록을 지우고 출발점에서 보정본과 조작 안내를 다시 표시합니다. Quest 3에 219개 지점의 사진을 설치했습니다.' }
         ] },
       { type: 'proof', id: 'proof', mark: 'TA', name: '화질 비교', eyebrow: '05 · Quest 3 착용 테스트',
         h: '같은 자리에서 <mark>원본과 보정본을 비교했습니다</mark>',
@@ -158,15 +165,15 @@ window.V2_WORKS = {
     spec: [['기간', '2026.03–2026.06'], ['팀', '2인 · 캡스톤 디자인 수업'], ['역할', '기획부터 영상 제작까지 전담']],
     tools: ['Unreal Engine', 'Blueprint', 'Niagara', 'Sequencer'],
     hero: { video: 'assets/clips/bisang-05-building.mp4', poster: 'assets/clips/bisang-05-building.webp', alt: '빌딩을 따라 푸른 빛의 궤적을 남기며 나는 나비' },
-    first: '비행 경로와 빛 연출', second: ['#solve', '장면 전환 보기'],
+    primary: ['../assets/bisang/film.mp4', '1분 전체 영상 보기'], second: ['#solve', '7초 장면 전환 분석'],
     scenes: [
       { type: 'solve', id: 'solve', mark: 'RISE', name: '장면 전환', eyebrow: '02 · 장면 전환   /   7초 발췌',
         h: '두 카메라로 이은 <mark>한 번의 비행</mark>',
         body: ['지하철에서 지상으로 올라갈 때, 두 카메라의 속도가 달라 비행이 끊겨 보였습니다.',
-               '터널이 어두워지는 순간에 카메라를 바꿨습니다. 암전 앞뒤로 화면이 같은 속도로 올라가도록 여러 번 조정했습니다.'],
-        facts: [['00:33.5', '객차 안'], ['00:40.5', '빌딩 앞']],
+               '터널이 어두워질 때 카메라를 바꿨습니다. 터널 천장에서 계단 위로 시선이 이어지도록 암전 양쪽의 상승 속도를 맞췄습니다.'],
+        facts: [['00:36.2', '암전 전 · 터널'], ['00:36.9', '암전 후 · 계단']],
         media: { video: 'assets/clips/bisang-crossing.mp4', poster: 'assets/clips/bisang-crossing.webp', alt: '객차 문과 어두운 터널을 지나 계단 위 밤거리로 이어지는 나비의 비행' },
-        cap: '장소를 선택해 암전 전후의 움직임을 멈춰 볼 수 있습니다.' },
+        cap: '본편 33.5초부터 40.5초까지 · 장소를 누르면 해당 장면에서 멈춥니다.' },
       { type: 'proof', id: 'proof', mark: 'TA', name: '움직임과 빛', eyebrow: '03 · 움직임과 빛',
         h: '날갯짓을 따라 <mark>빛이 흩어지도록</mark>',
         items: [
@@ -196,34 +203,33 @@ window.V2_WORKS = {
   },
 
   'media-facade-2026': {
-    title: '지성관 미디어파사드', sub: '외벽 구성도와 객실 창틀',
+    title: '지성관 미디어파사드', sub: '〈공항으로 간 학생회〉 · 객실 장면 6초',
     tagline: '지성관 외벽용으로 설계해 별도 공간에서 상영한 축제 영상',
     cat: ['cat-facade', '외벽용 설계 · 별도 공간 상영'], mark: 'FACADE',
-    eyebrow: '05   /   2026 대학 축제   ·   15인 팀장',
-    summary: '학교생활을 안내하는 학생회를 비행기 기장에 빗댔습니다. 후배 한 명과 함께 지성관 기둥 간격에 맞춰 객실 창틀을 배치하고 영상을 편집했습니다.',
-    spec: [['기간', '2026.04–2026.05'], ['완성본', '〈공항으로 간 학생회〉 · 1분 47초'], ['상영', '외벽용 프로젝터를 구하지 못해 다른 공간에서 상영']],
+    eyebrow: '05   /   대학 축제   ·   2026.04–2026.05',
+    summary: '창 사이 기둥을\n비행기 창틀로',
+    spec: [['팀장', '15인 팀 운영 · 세 파트에 5명씩 배정'], ['공동 제작', '후배 한 명과 객실 구성·카메라 연출·편집'], ['완성본', '1분 47초 · 외벽용 프로젝터를 구하지 못해 다른 공간에서 상영']],
     tools: ['Unreal Engine', 'Blender', 'MadMapper', 'Photoshop', 'Premiere Pro', 'After Effects'],
     hero: { video: 'assets/clips/media-facade-2026-06-windows.mp4', poster: 'assets/clips/media-facade-2026-06-windows.webp', alt: '객실 창이 나란히 이어지는 완성 영상의 한 장면' },
-    first: '외벽 구성도 보기', second: ['#solve', '창틀 연출 보기'],
+    first: '외벽 구성도 보기', second: ['#solve', '실측 사진 보기'],
     scenes: [
-      { type: 'solve', id: 'solve', mark: 'WINDOW', name: '외벽 구성', eyebrow: '02 · 외벽 구성',
-        h: '창 사이 기둥을 <mark>비행기 창틀로</mark>',
-        body: ['지성관에는 세로로 긴 유리창이 반복됩니다. 유리에 영상을 쏘면 벽보다 흐리게 보일 거라고 판단했습니다.',
-               '외벽 구성도에서 유리창은 검게 표시하고 기둥 자리에 비행기 창틀을 배치했습니다.'],
-        facts: [['지성관', '외벽 투사 설계'], ['1분 47초', '완성 영상']],
+      { type: 'solve', id: 'solve', mark: 'WINDOW', name: '외벽 실측', eyebrow: '02 · 지성관 외벽 실측',
+        h: '기둥 간격에 맞춘 <mark>객실 창</mark>',
+        body: ['유리를 통과하는 빛 때문에 창에서는 영상이 흐릿해질 거라고 봤습니다. 도면에서 유리창은 검게 표시하고, 창 사이 기둥에 맞춰 객실 창틀을 배치했습니다.'],
+        facts: [['3,440 × 1,440', '완성본 해상도'], ['1분 47초', '전체 길이']],
         media: { video: 'assets/clips/media-facade-2026-07-transition.mp4', poster: 'assets/clips/media-facade-2026-07-transition.webp', alt: '객실 창에서 구름 위 비행기로 이어지는 전환' },
         cap: '객실 창에서 구름 위로 · 4.5초 발췌' },
       { type: 'proof', id: 'proof', mark: 'TA', name: '투사 설계', eyebrow: '03 · 투사 설계',
         h: '지성관 외벽에 맞춘 <mark>화면 설계</mark>',
         items: [
-          { src: 'assets/img/media-facade-2026-sketch.webp', alt: '창과 기둥, 나뭇가지 위치를 표시한 외벽 구성도', contain: true, b: '지성관 외벽 구성도', t: '유리창은 검게 표시하고 기둥을 창틀로 삼았습니다. 로고는 나뭇가지 위로 옮겼습니다.' },
-          { video: 'assets/clips/media-facade-2026-hero.mp4', poster: 'assets/clips/media-facade-2026-hero.webp', alt: '해 질 무렵 비행기 조종실에 나란히 앉은 두 인물', b: '조종실 · 4초 발췌', t: '학생회를 기장으로 표현한 완성 영상의 한 장면입니다.' }
+          { src: 'assets/img/media-facade-2026-sketch.webp', alt: '창과 기둥, 나뭇가지 위치를 표시한 외벽 구성도', contain: true, b: '지성관 외벽 구성도', t: '1 유리창 · 2 기둥 · 3 나뭇가지' },
+          { video: 'assets/clips/media-facade-2026-hero.mp4', poster: 'assets/clips/media-facade-2026-hero.webp', alt: '해 질 무렵 비행기 조종실에 나란히 앉은 두 인물', b: '조종실 · 4초 발췌', t: '축제 주제 ‘비상’에 맞춰 학교생활을 안내하는 학생회를 기장에 빗댔습니다.' }
         ] },
       { type: 'role', id: 'role', mark: 'ROLE', name: '제작과 상영', eyebrow: '04 · 제작과 상영',
         h: '후배들이 만든 소품으로 <mark>객실을 채웠습니다</mark>',
         items: [
-          ['팀 운영', '축제 주제 ‘비상’에 맞춰 학생회와 비행을 연결했습니다. 1학년의 제작 실습을 돕기 위해 파트마다 부팀장을 뒀습니다.', ''],
-          ['객실 연출', '1학년이 만든 소품으로 후배 한 명과 객실을 구성했습니다. 카메라 연출과 편집도 함께했습니다.', ''],
+          ['팀 운영', '기획·모델링·영상 연출에 5명씩 배정했습니다. 1학년의 제작 실습을 돕기 위해 파트마다 부팀장을 뒀습니다.', ''],
+          ['공동 제작', '1학년이 만든 소품으로 후배 한 명과 객실을 구성했습니다. 카메라 연출과 편집도 함께했습니다.', ''],
           ['AI 활용', '팀이 만든 모델과 장면을 바탕으로 스토리보드 이미지와 영상 일부를 생성했습니다.', ''],
           ['상영', '외벽에 쓸 프로젝터를 구하지 못해 다른 공간에서 완성 영상을 상영했습니다.', ''],
         ],

@@ -27,7 +27,14 @@
   const applySnap = () => root.classList.toggle('snap', snapOn());
   applySnap(); wide.addEventListener('change', applySnap);
   const H = () => scenes.length ? scenes[0].getBoundingClientRect().height : innerHeight;
-  const cur = () => Math.max(0, Math.min(scenes.length - 1, Math.round(scrollY / H())));
+  const cur = () => {
+    if (snapOn()) return Math.max(0, Math.min(scenes.length - 1, Math.round(scrollY / H())));
+    if (scrollY + innerHeight >= root.scrollHeight - 2) return scenes.length - 1;
+    for (let i = scenes.length - 1; i > 0; --i) {
+      if (scenes[i].getBoundingClientRect().top <= innerHeight * .32) return i;
+    }
+    return 0;
+  };
   const stats = window.__v2 = { settles: [], steps: 0 };
   let t0 = 0;
   const go = i => {
@@ -86,8 +93,39 @@
     if (location.hash !== a.hash) history.pushState(null, '', a.hash);
     go(i);
   });
-  const markDot = () => { const c = cur(); $$('a', dots || document.createElement('i')).forEach((a, i) => a.setAttribute('aria-current', i === c)); };
-  addEventListener('scroll', markDot, { passive: true }); markDot();
+  if (scenes.length > 1) {
+    const nav = dots ? $$('a', dots) : [];
+    let selected = -1;
+    function markDot() {
+      const current = cur();
+      if (current === selected) return;
+      selected = current;
+      nav.forEach((a, i) => a.setAttribute('aria-current', i === current));
+    }
+    // 한 번의 스크롤은 방문 기록을 늘리지 않는다. 화면 밖에 남은 초점만 옮긴다.
+    function settled() {
+      markDot();
+      const scene = scenes[selected];
+      if (location.hash !== '#' + scene.id && (selected || location.hash))
+        history.replaceState(history.state, '', '#' + scene.id);
+      const focused = document.activeElement;
+      const previous = focused.closest('.scene');
+      if (previous && previous !== scene) {
+        const rect = focused.getBoundingClientRect();
+        if (rect.bottom <= 60 || rect.top >= innerHeight) scene.focus({preventScroll:true});
+      }
+    }
+    let timer;
+    addEventListener('scroll', () => {
+      markDot();
+      if (!('onscrollend' in document)) {
+        clearTimeout(timer);
+        timer = setTimeout(settled, 160);
+      }
+    }, { passive:true });
+    document.addEventListener('scrollend', settled);
+    markDot();
+  }
 
   // ── 차례 등장
   const enter = new Map();       // 장면별로 처음 켜질 때 할 일
@@ -122,8 +160,8 @@
     };
     const fall = $('.fall', intro), tumble = $('.tumble', intro);
     if (fall) {
-      const later = () => (window.requestIdleCallback || setTimeout)(() => bindLoop(fall), { timeout: 1500 });
-      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+      // 정지 화면과 CSS 부유 모션을 먼저 사용하고, 캐릭터를 직접 조작할 때 루프를 받는다.
+      tumble.addEventListener('click', () => bindLoop(fall), {once:true});
     }
     const contact = $('#contact'), wave = $('.wave img');
     if (contact && wave) enter.set(contact, () => {
