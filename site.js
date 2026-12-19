@@ -421,7 +421,7 @@ function renderResume() {
       <div class="cv-contact">
         <a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a>
         <a href="index.html">${site.replace("https://", "")}</a>
-        <a class="btn primary cv-pdf" href="baejunsang-portfolio.pdf" download="배준상_포트폴리오.pdf">포트폴리오 PDF</a>
+        <a class="btn primary cv-pdf" href="baejunsang-portfolio.pdf?v=6464ccf5c6" download="배준상_포트폴리오.pdf">포트폴리오 PDF</a>
         <button class="btn cv-print" type="button">이력서 인쇄</button>
       </div>
     </header>
